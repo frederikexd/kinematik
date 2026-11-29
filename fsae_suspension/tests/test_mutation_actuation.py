@@ -292,3 +292,61 @@ def test_characterized_node_synthesis(monkeypatch):
         r = ac.synthesize_actuation(HP, t, nodes=nodes, obstacles=obs, n_node_candidates=3, **kw)
         res[k] = {"r": r, "log": log}
     check("actuation_nodes", res)
+
+
+def _skewed_rocker():
+    """Default corner with the rocker's pushrod and spring points pushed off the rocker plane, so the couple,
+    the axial force and both out-of-plane angles are non-zero and every term of the mount-load balance counts."""
+    d = HP.as_dict()
+    k = np.asarray(SuspensionKinematics(HP)._rocker_axis, float)
+    k = k / np.linalg.norm(k)
+    d["rocker_pushrod"] = list(np.asarray(d["rocker_pushrod"], float) + 9.0 * k)
+    d["rocker_spring"] = list(np.asarray(d["rocker_spring"], float) - 6.0 * k)
+    return Hardpoints.from_dict(d)
+
+
+def test_rocker_mount_loads_pinned():
+    sk = _skewed_rocker()
+    res = {
+        "skew": ac.rocker_mount_loads(sk, (-30.0, -12.5, 0.0, 7.0, 30.0), Fz_N=1234.0, spacing_mm=22.0, step_mm=4.0),
+        "skew_default_args": ac.rocker_mount_loads(sk),
+        "skew_offgrid": ac.rocker_mount_loads(sk, (3.3, -1.7), step_mm=5.0),
+        "skew_bump_only": ac.rocker_mount_loads(sk, (0.0, 18.0), step_mm=6.0),
+        "default": ac.rocker_mount_loads(HP, (-25.0, 0.0, 25.0)),
+        "unreachable": ac.rocker_mount_loads(sk, (-200.0, -150.0, 0.0, 150.0, 200.0), step_mm=50.0),
+    }
+    check("actuation_rocker_mount_loads", res)
+
+
+def test_rocker_mount_loads_static_equals_bearing_check_and_guards():
+    sk = _skewed_rocker()
+
+    class _C:
+        name = "v"
+        Fz = 1000.0
+    st = ac.rocker_mount_loads(sk, (0.0,), Fz_N=1000.0, spacing_mm=17.0)[0]
+    ref = ac.rocker_bearing_loads(sk, [_C()], ac.RockerBearing(spacing_mm=17.0))[0]
+    assert st["pushrod_N"] == pytest.approx(ref["pushrod_N"], rel=1e-12)
+    assert st["spring_N"] == pytest.approx(ref["spring_N"], rel=1e-12)
+    assert st["pivot_radial_N"] == pytest.approx(ref["pivot_radial_N"], rel=1e-12)
+    assert st["pivot_axial_N"] == pytest.approx(ref["pivot_axial_N"], rel=1e-12)
+    assert st["couple_Nm"] * 1000.0 == pytest.approx(ref["couple_Nmm"], rel=1e-12)
+    assert st["worse_bearing_N"] == pytest.approx(0.5 * ref["pivot_radial_N"] + ref["couple_Nmm"] / 17.0, rel=1e-12)
+    d = HP.as_dict()
+    d["pushrod_outer"] = None
+    with pytest.raises(ValueError, match="actuation points incomplete"):
+        ac.rocker_mount_loads(Hardpoints.from_dict(d))
+
+
+def test_rocker_angle_root_choice():
+    k = np.array([0.0, 0.0, 1.0])
+    piv = np.zeros(3)
+    r0 = np.array([10.0, 0.0, 0.0])
+    po = np.array([10.0, 10.0, 0.0])
+    # points on the circle at distance 10 from po: angle 0 and angle pi/2 (both 10 mm away)
+    assert ac._rocker_angle(piv, k, r0, po, 10.0, 0.1) == pytest.approx(0.0, abs=1e-9)
+    assert ac._rocker_angle(piv, k, r0, po, 10.0, 1.4) == pytest.approx(np.pi / 2, abs=1e-9)
+    assert ac._rocker_angle(piv, k, r0, po, 10.0, -0.2) == pytest.approx(0.0, abs=1e-9)
+    assert ac._rocker_angle(piv, k, r0, po, 100.0, 0.0) is None
+    tilted = ac._rocker_angle(piv, np.array([0.0, 0.0, 1.0]), np.array([10.0, 0.0, 3.0]), po, 10.0 * np.sqrt(1.09), 0.1)
+    assert tilted == pytest.approx(0.0, abs=1e-9)
