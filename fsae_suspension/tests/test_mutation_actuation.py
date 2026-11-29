@@ -308,12 +308,12 @@ def _skewed_rocker():
 def test_rocker_mount_loads_pinned():
     sk = _skewed_rocker()
     res = {
-        "skew": ac.rocker_mount_loads(sk, (-30.0, -12.5, 0.0, 7.0, 30.0), Fz_N=1234.0, spacing_mm=22.0, step_mm=4.0),
+        "skew": ac.rocker_mount_loads(sk, (-30.0, -12.5, 0.0, 7.0, 30.0), Fz_N=1234.0, spacing_mm=22.0),
         "skew_default_args": ac.rocker_mount_loads(sk),
-        "skew_offgrid": ac.rocker_mount_loads(sk, (3.3, -1.7), step_mm=5.0),
-        "skew_bump_only": ac.rocker_mount_loads(sk, (0.0, 18.0), step_mm=6.0),
+        "skew_offgrid": ac.rocker_mount_loads(sk, (3.3, -1.7)),
+        "skew_bump_only": ac.rocker_mount_loads(sk, (0.0, 18.0)),
         "default": ac.rocker_mount_loads(HP, (-25.0, 0.0, 25.0)),
-        "unreachable": ac.rocker_mount_loads(sk, (-200.0, -150.0, 0.0, 150.0, 200.0), step_mm=50.0),
+        "unreachable": ac.rocker_mount_loads(sk, (-200.0, -150.0, 0.0, 150.0, 200.0)),
     }
     check("actuation_rocker_mount_loads", res)
 
@@ -334,7 +334,7 @@ def test_rocker_mount_loads_static_equals_bearing_check_and_guards():
     assert st["worse_bearing_N"] == pytest.approx(0.5 * ref["pivot_radial_N"] + ref["couple_Nmm"] / 17.0, rel=1e-12)
     d = HP.as_dict()
     d["pushrod_outer"] = None
-    with pytest.raises(ValueError, match="actuation points incomplete"):
+    with pytest.raises(ValueError, match="^actuation points incomplete$"):
         ac.rocker_mount_loads(Hardpoints.from_dict(d))
 
 

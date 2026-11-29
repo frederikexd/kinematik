@@ -3,15 +3,15 @@
   {
    "couple_Nm": 0.11798082220689662,
    "pivot_axial_N": 2.4883603064083406,
-   "pivot_radial_N": 2931.4790732047127,
+   "pivot_radial_N": 2931.4790732047145,
    "pushrod_N": -1810.3773352478204,
    "pushrod_out_of_plane_deg": 0.0845561749399404,
    "reachable": true,
    "rocker_rotation_deg": -22.866376760180476,
-   "spring_N": -1456.0818728328406,
+   "spring_N": -1456.0818728328425,
    "spring_out_of_plane_deg": 0.0,
    "travel_mm": -25.0,
-   "worse_bearing_N": 1473.6049247494827
+   "worse_bearing_N": 1473.6049247494836
   },
   {
    "couple_Nm": 0.0,
@@ -29,30 +29,30 @@
   {
    "couple_Nm": 0.13739761354740268,
    "pivot_axial_N": 2.897884260774409,
-   "pivot_radial_N": 3687.5013547198487,
+   "pivot_radial_N": 3687.501354719852,
    "pushrod_N": -1822.2539148663436,
    "pushrod_out_of_plane_deg": 0.0844009944476371,
    "reachable": true,
    "rocker_rotation_deg": 17.868022873472942,
-   "spring_N": -2285.7404704435576,
+   "spring_N": -2285.740470443561,
    "spring_out_of_plane_deg": 0.0,
    "travel_mm": 25.0,
-   "worse_bearing_N": 1852.9105182630844
+   "worse_bearing_N": 1852.910518263086
   }
  ],
  "skew": [
   {
    "couple_Nm": 22.53469855318668,
-   "pivot_axial_N": 46.33973411867841,
-   "pivot_radial_N": 3442.449504859517,
+   "pivot_axial_N": 46.339734118678415,
+   "pivot_radial_N": 3442.4495048595168,
    "pushrod_N": -2236.2308850156837,
-   "pushrod_out_of_plane_deg": 2.6379160812067566,
+   "pushrod_out_of_plane_deg": 2.6379160812067575,
    "reachable": true,
    "rocker_rotation_deg": -29.409267968223375,
-   "spring_N": -1602.6563091582743,
+   "spring_N": -1602.656309158274,
    "spring_out_of_plane_deg": 1.724954640436677,
    "travel_mm": -30.0,
-   "worse_bearing_N": 2745.5292321200623
+   "worse_bearing_N": 2745.529232120062
   },
   {
    "couple_Nm": 23.271203527769508,
@@ -81,30 +81,30 @@
    "worse_bearing_N": 3165.059985950438
   },
   {
-   "couple_Nm": 24.477441789937014,
-   "pivot_axial_N": 25.759583458517184,
-   "pivot_radial_N": 4261.60078535341,
+   "couple_Nm": 24.47744178993702,
+   "pivot_axial_N": 25.759583458517085,
+   "pivot_radial_N": 4261.600785353412,
    "pushrod_N": -2248.3967769346878,
-   "pushrod_out_of_plane_deg": 2.763046072546895,
+   "pushrod_out_of_plane_deg": 2.7630460725468953,
    "reachable": true,
    "rocker_rotation_deg": 5.241009429839404,
-   "spring_N": -2497.9313435602826,
+   "spring_N": -2497.9313435602853,
    "spring_out_of_plane_deg": 1.9477847811040612,
    "travel_mm": 7.0,
-   "worse_bearing_N": 3243.4113831283876
+   "worse_bearing_N": 3243.4113831283885
   },
   {
-   "couple_Nm": 26.49460984226278,
-   "pivot_axial_N": 16.880423698513454,
-   "pivot_radial_N": 4643.48618146727,
+   "couple_Nm": 26.494609842262808,
+   "pivot_axial_N": 16.880423698513255,
+   "pivot_radial_N": 4643.486181467276,
    "pushrod_N": -2255.9468140563513,
    "pushrod_out_of_plane_deg": 2.840664839420541,
    "reachable": true,
    "rocker_rotation_deg": 21.22919554622499,
-   "spring_N": -2924.8409695463065,
+   "spring_N": -2924.840969546313,
    "spring_out_of_plane_deg": 2.0715818315905903,
    "travel_mm": 30.0,
-   "worse_bearing_N": 3526.043538109216
+   "worse_bearing_N": 3526.04353810922
   }
  ],
  "skew_bump_only": [
@@ -122,32 +122,32 @@
    "worse_bearing_N": 2977.502074727133
   },
   {
-   "couple_Nm": 20.531513478806332,
-   "pivot_axial_N": 17.65851455967048,
-   "pivot_radial_N": 3596.2234335828634,
+   "couple_Nm": 20.53151347880632,
+   "pivot_axial_N": 17.658514559670564,
+   "pivot_radial_N": 3596.2234335828616,
    "pushrod_N": -1824.8275940243284,
    "pushrod_out_of_plane_deg": 2.8001838202671276,
    "reachable": true,
    "rocker_rotation_deg": 13.053074972454732,
-   "spring_N": -2182.922519409753,
-   "spring_out_of_plane_deg": 2.0074707161832746,
+   "spring_N": -2182.9225194097503,
+   "spring_out_of_plane_deg": 2.007470716183275,
    "travel_mm": 18.0,
-   "worse_bearing_N": 3166.879282045187
+   "worse_bearing_N": 3166.8792820451854
   }
  ],
  "skew_default_args": [
   {
-   "couple_Nm": 18.387241911661192,
-   "pivot_axial_N": 33.436817929382734,
-   "pivot_radial_N": 2934.702936342568,
+   "couple_Nm": 18.387241911661196,
+   "pivot_axial_N": 33.43681792938268,
+   "pivot_radial_N": 2934.7029363425695,
    "pushrod_N": -1813.6833011744036,
-   "pushrod_out_of_plane_deg": 2.6548447645328284,
+   "pushrod_out_of_plane_deg": 2.654844764532829,
    "reachable": true,
    "rocker_rotation_deg": -22.837817385534635,
-   "spring_N": -1458.7341568023778,
-   "spring_out_of_plane_deg": 1.760806505790871,
+   "spring_N": -1458.7341568023794,
+   "spring_out_of_plane_deg": 1.7608065057908713,
    "travel_mm": -25.0,
-   "worse_bearing_N": 2693.1675956153636
+   "worse_bearing_N": 2693.1675956153645
   },
   {
    "couple_Nm": 19.45225740990256,
@@ -178,30 +178,30 @@
  ],
  "skew_offgrid": [
   {
-   "couple_Nm": 19.628108655172273,
-   "pivot_axial_N": 21.951479861510435,
-   "pivot_radial_N": 3405.2323385525333,
+   "couple_Nm": 19.62810865517227,
+   "pivot_axial_N": 21.951479861510535,
+   "pivot_radial_N": 3405.232338552532,
    "pushrod_N": -1821.1232078970138,
-   "pushrod_out_of_plane_deg": 2.7505478077442977,
+   "pushrod_out_of_plane_deg": 2.7505478077442986,
    "reachable": true,
    "rocker_rotation_deg": 2.5038952753664216,
-   "spring_N": -1971.0685717198432,
-   "spring_out_of_plane_deg": 1.9274688395023714,
+   "spring_N": -1971.068571719841,
+   "spring_out_of_plane_deg": 1.9274688395023711,
    "travel_mm": 3.3,
-   "worse_bearing_N": 3011.1567462877515
+   "worse_bearing_N": 3011.1567462877506
   },
   {
-   "couple_Nm": 19.364923786570653,
-   "pivot_axial_N": 23.454709107539742,
-   "pivot_radial_N": 3338.3234363540682,
+   "couple_Nm": 19.364923786570664,
+   "pivot_axial_N": 23.454709107539657,
+   "pivot_radial_N": 3338.323436354071,
    "pushrod_N": -1819.8835053915511,
-   "pushrod_out_of_plane_deg": 2.7336530769852927,
+   "pushrod_out_of_plane_deg": 2.733653076985293,
    "reachable": true,
    "rocker_rotation_deg": -1.3166717058667388,
-   "spring_N": -1897.6884704560375,
+   "spring_N": -1897.68847045604,
    "spring_out_of_plane_deg": 1.899749486569691,
    "travel_mm": -1.7,
-   "worse_bearing_N": 2960.156637281744
+   "worse_bearing_N": 2960.1566372817465
   }
  ],
  "unreachable": [

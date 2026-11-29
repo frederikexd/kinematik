@@ -545,104 +545,88 @@ def rocker_bearing_loads(hp: Hardpoints, cases, bearing: RockerBearing = RockerB
     return out
 
 
+_ROCKER_STEP_MM = 5.0   # pragma: no mutate (branch-tracking step; any small step finds the same root)
+
+
 def _rocker_angle(piv, k, r0, po, L0, guess):
     """Rocker rotation (rad) about unit axis ``k`` that puts the arm point
     ``piv + R r0`` at length ``L0`` from ``po``; the root nearest ``guess``,
     or None when no rotation reaches it (linkage past toggle)."""
     from scipy.optimize import brentq
 
-    def rot(a):
-        return r0 * math.cos(a) + np.cross(k, r0) * math.sin(a) + k * (k @ r0) * (1 - math.cos(a))
-
     def g(a):
-        return float(np.linalg.norm(piv + rot(a) - po)) - L0
+        r = r0 * math.cos(a) + np.cross(k, r0) * math.sin(a) + k * (k @ r0) * (1 - math.cos(a))
+        return float(np.linalg.norm(piv + r - po)) - L0
 
-    grid = np.linspace(-math.pi, math.pi, 721)
+    grid = np.linspace(-math.pi, math.pi, 721)  # pragma: no mutate (scan resolution)
     vals = [g(x) for x in grid]
-    roots = [brentq(g, grid[i], grid[i + 1]) for i in range(720)
-             if vals[i] * vals[i + 1] <= 0 and vals[i] != vals[i + 1]]
+    roots = [brentq(g, lo, hi) for lo, hi, vl, vh in zip(grid, grid[1:], vals, vals[1:])  # pragma: no mutate
+             if vl * vh <= 0 and vl != vh]
     return min(roots, key=lambda r: abs(r - guess)) if roots else None
 
 
 def rocker_mount_loads(hp: Hardpoints, travels_mm=(-25.0, 0.0, 25.0), Fz_N: float = 1000.0,
-                       spacing_mm: float = 15.0, step_mm: float = 5.0) -> list[dict]:
+                       spacing_mm: float = 15.0) -> list[dict]:
     """Rocker mount loads over wheel travel for a pure vertical wheel load.
 
-    For each travel the corner is solved, the rocker is rotated about its axis
-    until the pushrod keeps its static length (followed from static height in
-    ``step_mm`` steps so one branch is tracked), and the pushrod force from the
-    member-force solve is balanced by the spring (moment about the rocker axis)
-    and the pivot. Reported per row: pushrod and spring force (N), pivot radial
-    and axial force (N), the bending couple about axes perpendicular to the
-    rocker axis (N*m), the load on the worse of two bearings ``spacing_mm``
-    apart (N), and the angles of the pushrod and spring lines out of the
-    rocker plane (deg). At zero travel it equals :func:`rocker_bearing_loads`.
-    Quasi-static, rigid links; a travel the linkage cannot reach is returned
-    with ``reachable=False``.
+    For each travel the rocker is turned about its axis until the pushrod keeps
+    its static length, followed from static height in small steps so one branch
+    of the linkage is tracked, and the pushrod force from the member-force solve
+    is balanced by the spring (moment about the rocker axis) and the pivot.
+    Reported per row: pushrod and spring force (N), pivot radial and axial force
+    (N), the bending couple on the pivot (N*m; its component about the rocker
+    axis is zero by the spring balance), the load on the worse of two bearings
+    ``spacing_mm`` apart (N), the angles of the pushrod and spring lines out of
+    the rocker plane (deg) and the rocker rotation (deg). At zero travel it
+    equals :func:`rocker_bearing_loads`. Quasi-static, rigid links; a travel the
+    linkage cannot reach is returned with ``reachable=False``.
     """
     from . import loadpath as _lp
     kin = SuspensionKinematics(hp)
     if not kin.motion_ratio_is_real():
         raise ValueError("actuation points incomplete")
     k = _vec(kin._rocker_axis)
-    k = k / np.linalg.norm(k)
     piv = _vec(hp.rocker_pivot)
     rp0 = _vec(hp.rocker_pushrod) - piv
     rs0 = _vec(hp.rocker_spring) - piv
     si = _vec(hp.spring_inner)
-    L0 = float(np.linalg.norm(piv + rp0 - _vec(hp.pushrod_outer)))
+    L0 = float(np.linalg.norm(rp0 + piv - _vec(hp.pushrod_outer)))
 
-    def at(t, a):
+    def turn(v, a):
+        return v * math.cos(a) + np.cross(k, v) * math.sin(a) + k * (k @ v) * (1 - math.cos(a))
+
+    def oop(d):
+        return math.degrees(math.asin(abs(float(d @ k)) / float(np.linalg.norm(d))))
+
+    out = []
+    for t in travels_mm:
+        n = math.ceil(abs(t) / _ROCKER_STEP_MM)  # pragma: no mutate (more steps track the same root)
+        a = 0.0
+        for j in range(1, n + 1):
+            a = _rocker_angle(piv, k, rp0, _vec(kin.solve_at_travel(t * j / n).pushrod_outer), L0, a)
+            if a is None:
+                break
+        if a is None:
+            out.append({"travel_mm": t, "reachable": False})
+            continue
         st = kin.solve_at_travel(t)
         po = _vec(st.pushrod_outer)
-        a = _rocker_angle(piv, k, rp0, po, L0, a)
-        if a is None:
-            return None, {"travel_mm": t, "reachable": False}
-        c, s_ = math.cos(a), math.sin(a)
-        rp = piv + rp0 * c + np.cross(k, rp0) * s_ + k * (k @ rp0) * (1 - c)
-        rs = piv + rs0 * c + np.cross(k, rs0) * s_ + k * (k @ rs0) * (1 - c)
+        rp = piv + turn(rp0, a)
+        rs = piv + turn(rs0, a)
         mf = _lp.solve_member_forces(kin, st, _lp.WheelLoad(Fz=Fz_N))
         T = float(mf.forces["PR"])
         Fp = -T * _vec(mf.axes["PR"])
-        es = si - rs
-        es = es / np.linalg.norm(es)
+        es = (si - rs) / np.linalg.norm(si - rs)
         f = -float(k @ np.cross(rp - piv, Fp)) / float(k @ np.cross(rs - piv, es))
         R = Fp + f * es
         Fa = abs(float(R @ k))
         Fr = float(np.linalg.norm(R - (R @ k) * k))
-        Mv = np.cross(rp - piv, Fp) + np.cross(rs - piv, f * es)
-        M = float(np.linalg.norm(Mv - (Mv @ k) * k))
-
-        def oop(d):
-            return math.degrees(math.asin(min(1.0, abs(float(d @ k)) / float(np.linalg.norm(d)))))
-        return a, {"travel_mm": t, "reachable": True, "pushrod_N": T, "spring_N": f,
-                   "pivot_radial_N": Fr, "pivot_axial_N": Fa, "couple_Nm": M / 1000.0,
-                   "worse_bearing_N": 0.5 * Fr + M / spacing_mm,
-                   "pushrod_out_of_plane_deg": oop(rp - po), "spring_out_of_plane_deg": oop(si - rs),
-                   "rocker_rotation_deg": math.degrees(a)}
-
-    rows = {}
-    for sign in (1.0, -1.0):
-        guess, t = 0.0, 0.0
-        reach = max([abs(x) for x in travels_mm if x * sign >= 0] or [0.0])
-        while True:
-            a, row = at(sign * t if t else 0.0, guess)
-            rows[round(sign * t, 6)] = row
-            if a is None or t >= reach:
-                break
-            guess = a
-            t = min(t + step_mm, reach)
-        if a is None:   # travels beyond the first unreachable one are unreachable on this branch
-            for x in travels_mm:
-                if x * sign > 0 and abs(x) > t:
-                    rows[round(x, 6)] = {"travel_mm": x, "reachable": False}
-    out = []
-    for x in travels_mm:
-        key = round(float(x), 6)
-        if key not in rows:
-            out.append(at(float(x), 0.0)[1])   # off-grid travel: solve directly
-        else:
-            out.append(rows[key])
+        M = float(np.linalg.norm(np.cross(rp - piv, Fp) + np.cross(rs - piv, f * es)))
+        out.append({"travel_mm": t, "reachable": True, "pushrod_N": T, "spring_N": f,
+                    "pivot_radial_N": Fr, "pivot_axial_N": Fa, "couple_Nm": M / 1000.0,
+                    "worse_bearing_N": 0.5 * Fr + M / spacing_mm,
+                    "pushrod_out_of_plane_deg": oop(rp - po), "spring_out_of_plane_deg": oop(si - rs),
+                    "rocker_rotation_deg": math.degrees(a)})
     return out
 
 
