@@ -3082,6 +3082,41 @@ except Exception:
 # --------------------------------------------------------------------------- #
 #  Sidebar — geometry editor
 # --------------------------------------------------------------------------- #
+def _render_rocker_mount_loads():
+    """Rocker mount loads over travel for the current corner (pure vertical wheel load)."""
+    from suspension import actuation as _act
+    with st.expander("Rocker mount loads over travel", expanded=False):
+        st.caption("Pushrod, spring and pivot forces, the bending couple on the rocker "
+                   "pivot and the load on the worse of the two rocker bearings, at droop, "
+                   "static and bump, for a vertical load at the contact patch. Quasi-static, "
+                   "rigid links. Scale to your case: loads are linear in the wheel load.")
+        c1, c2, c3 = st.columns(3)
+        fz = c1.number_input("Vertical wheel load (N)", 1.0, 20000.0, 1000.0, 50.0,
+                             key="rml_fz", help="1000 N gives values per kN.")
+        sp = c2.number_input("Rocker bearing spacing (mm)", 1.0, 200.0, 15.0, 1.0,
+                             key="rml_sp", help="Distance between the two rocker bearings "
+                             "along the pivot axis; the couple is shared over it.")
+        tr = c3.number_input("Travel either side (mm)", 1.0, 60.0, 25.0, 1.0, key="rml_tr")
+        try:
+            rows = _act.rocker_mount_loads(Hardpoints.from_dict(st.session_state.hp),
+                                           (-tr, 0.0, tr), Fz_N=fz, spacing_mm=sp)
+        except Exception as e:  # incomplete rocker points, unsolvable travel
+            st.info(f"Rocker mount loads need a complete rocker: {e}")
+            return
+        names = {"travel_mm": "travel (mm, + bump)", "pushrod_N": "pushrod (N, + tension)",
+                 "spring_N": "spring (N)", "pivot_radial_N": "pivot radial (N)",
+                 "pivot_axial_N": "pivot axial (N)", "couple_Nm": "couple on pivot (N·m)",
+                 "worse_bearing_N": "worse bearing (N)",
+                 "pushrod_out_of_plane_deg": "pushrod out of rocker plane (°)",
+                 "spring_out_of_plane_deg": "spring out of rocker plane (°)",
+                 "rocker_rotation_deg": "rocker rotation (°)"}
+        table = [{names[k]: (round(v, 2) if isinstance(v, float) else v)
+                  for k, v in r.items() if k in names} if r.get("reachable")
+                 else {names["travel_mm"]: r["travel_mm"], "pushrod (N, + tension)":
+                       "linkage cannot reach this travel"} for r in rows]
+        st.dataframe(table, hide_index=True, use_container_width=True)
+
+
 def _render_hp_import_wishbone():
     """Import hardpoints (OptimumK / Excel / CSV) into the double-wishbone editor."""
     st.markdown(
@@ -3743,6 +3778,7 @@ def render_geometry_editor(loc, expanded=False):
                                                     "upright": "Upright"}[k])
                     _point_rows(loc, ROCKER_POINTS, lambda k: st.session_state.hp[k],
                                 _hp_set_point)
+                    _render_rocker_mount_loads()
             with t_imp:
                 _render_hp_import_wishbone()
         else:

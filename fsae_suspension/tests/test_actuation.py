@@ -156,3 +156,24 @@ def test_wheel_obstacles_ride_with_the_wheel_and_default_is_unchanged():
     assert ac.actuation_metrics(HP, wheel_obstacles=[link]).clearance_mm < 0.0
     assert ac.actuation_metrics(HP, wheel_obstacles=[link], pushrod_skip_mm=40.0).clearance_mm > \
         ac.actuation_metrics(HP, wheel_obstacles=[link]).clearance_mm
+
+
+def test_rocker_mount_loads_static_matches_bearing_check_and_tracks_travel():
+    rows = ac.rocker_mount_loads(HP, (-20.0, 0.0, 20.0), Fz_N=1000.0, spacing_mm=20.0)
+    assert [r["travel_mm"] for r in rows] == [-20.0, 0.0, 20.0]
+    assert all(r["reachable"] for r in rows)
+    st = rows[1]
+
+    class _C:
+        name = "v"
+        Fz = 1000.0
+    ref = ac.rocker_bearing_loads(HP, [_C()], ac.RockerBearing(spacing_mm=20.0))[0]
+    assert st["pushrod_N"] == pytest.approx(ref["pushrod_N"], rel=1e-9)
+    assert st["spring_N"] == pytest.approx(ref["spring_N"], rel=1e-9)
+    assert st["pivot_radial_N"] == pytest.approx(ref["pivot_radial_N"], rel=1e-9)
+    assert st["couple_Nm"] * 1000 == pytest.approx(ref["couple_Nmm"], rel=1e-9)
+    assert st["rocker_rotation_deg"] == pytest.approx(0.0, abs=1e-6)
+    # rocker turns opposite ways in bump and droop, and loads scale with Fz
+    assert rows[0]["rocker_rotation_deg"] * rows[2]["rocker_rotation_deg"] < 0
+    half = ac.rocker_mount_loads(HP, (0.0,), Fz_N=500.0, spacing_mm=20.0)[0]
+    assert half["pivot_radial_N"] == pytest.approx(0.5 * st["pivot_radial_N"], rel=1e-6)
