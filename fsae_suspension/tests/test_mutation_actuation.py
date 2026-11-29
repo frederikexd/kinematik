@@ -350,3 +350,32 @@ def test_rocker_angle_root_choice():
     assert ac._rocker_angle(piv, k, r0, po, 100.0, 0.0) is None
     tilted = ac._rocker_angle(piv, np.array([0.0, 0.0, 1.0]), np.array([10.0, 0.0, 3.0]), po, 10.0 * np.sqrt(1.09), 0.1)
     assert tilted == pytest.approx(0.0, abs=1e-9)
+
+
+def test_rocker_mount_loads_obey_virtual_work_over_travel():
+    """Spring force over wheel load equals the inverse motion ratio at every travel (energy balance), which
+    holds only when the pushrod line follows the turned rocker."""
+    sk = _skewed_rocker()
+    kin = SuspensionKinematics(sk)
+    k = np.asarray(kin._rocker_axis, float)
+    piv = np.asarray(sk.rocker_pivot, float)
+    rp0 = np.asarray(sk.rocker_pushrod, float) - piv
+    rs0 = np.asarray(sk.rocker_spring, float) - piv
+    si = np.asarray(sk.spring_inner, float)
+    L0 = float(np.linalg.norm(rp0 + piv - np.asarray(sk.pushrod_outer, float)))
+
+    def spring_len(t):
+        a = 0.0
+        for j in range(1, 41):
+            a = ac._rocker_angle(piv, k, rp0, np.asarray(kin.solve_at_travel(t * j / 40).pushrod_outer, float), L0, a)
+        c, s = np.cos(a), np.sin(a)
+        rs = rs0 * c + np.cross(k, rs0) * s + k * (k @ rs0) * (1 - c)
+        return float(np.linalg.norm(si - (piv + rs)))
+
+    def cp_z(t):
+        return float(np.asarray(kin.solve_at_travel(t).contact_patch)[2])
+    for t in (-20.0, 15.0):
+        row = ac.rocker_mount_loads(sk, (t,))[0]
+        h = 0.25
+        mr = (spring_len(t - h) - spring_len(t + h)) / (cp_z(t + h) - cp_z(t - h))
+        assert 1000.0 / abs(row["spring_N"]) == pytest.approx(mr, rel=2e-3)
