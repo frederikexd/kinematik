@@ -3082,9 +3082,25 @@ except Exception:
 # --------------------------------------------------------------------------- #
 #  Sidebar — geometry editor
 # --------------------------------------------------------------------------- #
+def _rocker_mount_table(hp_obj, fz, sp, tr):
+    """Rows of the rocker mount loads table (labelled columns), for the editor and the Kinematics report."""
+    from suspension import actuation as _act
+    rows = _act.rocker_mount_loads(hp_obj, (-tr, 0.0, tr), Fz_N=fz, spacing_mm=sp)
+    names = {"travel_mm": "travel (mm, + bump)", "pushrod_N": "pushrod (N, + tension)",
+             "spring_N": "spring (N)", "pivot_radial_N": "pivot radial (N)",
+             "pivot_axial_N": "pivot axial (N)", "couple_Nm": "couple on pivot (N·m)",
+             "worse_bearing_N": "worse bearing (N)",
+             "pushrod_out_of_plane_deg": "pushrod out of rocker plane (°)",
+             "spring_out_of_plane_deg": "spring out of rocker plane (°)",
+             "rocker_rotation_deg": "rocker rotation (°)"}
+    return [{names[k]: (round(v, 2) if isinstance(v, float) else v) for k, v in r.items() if k in names}
+            if r.get("reachable") else {names["travel_mm"]: r["travel_mm"],
+                                        names["pushrod_N"]: "linkage cannot reach this travel"}
+            for r in rows]
+
+
 def _render_rocker_mount_loads():
     """Rocker mount loads over travel for the current corner (pure vertical wheel load)."""
-    from suspension import actuation as _act
     with st.expander("Rocker mount loads over travel", expanded=False):
         st.caption("Pushrod, spring and pivot forces, the bending couple on the rocker "
                    "pivot and the load on the worse of the two rocker bearings, at droop, "
@@ -3098,22 +3114,10 @@ def _render_rocker_mount_loads():
                              "along the pivot axis; the couple is shared over it.")
         tr = c3.number_input("Travel either side (mm)", 1.0, 60.0, 25.0, 1.0, key="rml_tr")
         try:
-            rows = _act.rocker_mount_loads(Hardpoints.from_dict(st.session_state.hp),
-                                           (-tr, 0.0, tr), Fz_N=fz, spacing_mm=sp)
+            table = _rocker_mount_table(Hardpoints.from_dict(st.session_state.hp), fz, sp, tr)
         except Exception as e:  # incomplete rocker points, unsolvable travel
             st.info(f"Rocker mount loads need a complete rocker: {e}")
             return
-        names = {"travel_mm": "travel (mm, + bump)", "pushrod_N": "pushrod (N, + tension)",
-                 "spring_N": "spring (N)", "pivot_radial_N": "pivot radial (N)",
-                 "pivot_axial_N": "pivot axial (N)", "couple_Nm": "couple on pivot (N·m)",
-                 "worse_bearing_N": "worse bearing (N)",
-                 "pushrod_out_of_plane_deg": "pushrod out of rocker plane (°)",
-                 "spring_out_of_plane_deg": "spring out of rocker plane (°)",
-                 "rocker_rotation_deg": "rocker rotation (°)"}
-        table = [{names[k]: (round(v, 2) if isinstance(v, float) else v)
-                  for k, v in r.items() if k in names} if r.get("reachable")
-                 else {names["travel_mm"]: r["travel_mm"], "pushrod (N, + tension)":
-                       "linkage cannot reach this travel"} for r in rows]
         st.dataframe(table, hide_index=True, use_container_width=True)
 
 
@@ -17603,6 +17607,23 @@ with tab1:
                 'outside wheel keeps its contact patch flat as the car rolls. Aim to '
                 'keep bump steer under ~0.1°/10 mm — non-zero toe change with travel '
                 'steers the car over bumps and under load.</p>', unsafe_allow_html=True)
+
+    if _topo == "double_wishbone" and kin.motion_ratio_is_real():
+        _rml_fz = float(st.session_state.get("rml_fz", 1000.0))
+        _rml_sp = float(st.session_state.get("rml_sp", 15.0))
+        _rml_tr = float(st.session_state.get("rml_tr", 25.0))
+        try:
+            _rml = _rocker_mount_table(hp, _rml_fz, _rml_sp, _rml_tr)
+        except Exception:  # an unsolvable linkage is reported in the geometry editor
+            _rml = None
+        if _rml:
+            _rml_title = (f"Rocker mount loads over travel — {_rml_fz:.0f} N vertical at the contact patch, "
+                          f"bearings {_rml_sp:g} mm apart")
+            st.session_state[_CAPTURE_HEADING_KEY] = _rml_title
+            st.markdown(f"**{_rml_title}**")
+            st.dataframe(_rml, hide_index=True, width="stretch")
+            st.caption("Quasi-static, rigid links; loads are linear in the wheel load. Set the load, bearing "
+                       "spacing and travel under Edit suspension geometry → Pushrod & rocker.")
 
 # ----------------------------- TAB 2 --------------------------------------- #
 with tab2:
