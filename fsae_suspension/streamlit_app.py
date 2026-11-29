@@ -3118,7 +3118,14 @@ def _render_rocker_mount_loads():
         except Exception as e:  # incomplete rocker points, unsolvable travel
             st.info(f"Rocker mount loads need a complete rocker: {e}")
             return
-        st.dataframe(table, hide_index=True, use_container_width=True)
+        import pandas as _pd_rml
+        # The Kinematics tab renders the same table with a heading for the report; keep this copy out of it.
+        _was = st.session_state.get(_CAPTURE_PAUSED_KEY)
+        st.session_state[_CAPTURE_PAUSED_KEY] = True
+        try:
+            st.dataframe(_pd_rml.DataFrame(table), hide_index=True, width="stretch")
+        finally:
+            st.session_state[_CAPTURE_PAUSED_KEY] = _was
 
 
 def _render_hp_import_wishbone():
@@ -17621,7 +17628,9 @@ with tab1:
                           f"bearings {_rml_sp:g} mm apart")
             st.session_state[_CAPTURE_HEADING_KEY] = _rml_title
             st.markdown(f"**{_rml_title}**")
-            st.dataframe(_rml, hide_index=True, width="stretch")
+            # a DataFrame, not a list of rows: the report capture reads a bare list as the container
+            import pandas as _pd_rml
+            st.dataframe(_pd_rml.DataFrame(_rml), hide_index=True, width="stretch")
             st.caption("Quasi-static, rigid links; loads are linear in the wheel load. Set the load, bearing "
                        "spacing and travel under Edit suspension geometry → Pushrod & rocker.")
 
