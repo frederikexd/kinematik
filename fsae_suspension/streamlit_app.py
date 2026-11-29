@@ -17647,7 +17647,7 @@ with tab1:
         except Exception:  # an unsolvable linkage is reported in the geometry editor
             _rml = None
         if _rml:
-            _rml_title = (f"Rocker mount loads over travel — {_rml_fz:.0f} N vertical at the contact patch, "
+            _rml_title = (f"Rocker mount loads over travel — {round(_rml_fz)} N vertical at the contact patch, "
                           f"bearings {_rml_sp:g} mm apart")
             st.session_state[_CAPTURE_HEADING_KEY] = _rml_title
             st.markdown(f"**{_rml_title}**")

@@ -554,13 +554,13 @@ def _rocker_angle(piv, k, r0, po, L0, guess):
     or None when no rotation reaches it (linkage past toggle)."""
     from scipy.optimize import brentq
 
-    def g(a):
+    def _g(a):
         r = r0 * math.cos(a) + np.cross(k, r0) * math.sin(a) + k * (k @ r0) * (1 - math.cos(a))
         return float(np.linalg.norm(piv + r - po)) - L0
 
     grid = np.linspace(-math.pi, math.pi, 721)  # pragma: no mutate (scan resolution)
-    vals = [g(x) for x in grid]
-    roots = [brentq(g, lo, hi) for lo, hi, vl, vh in zip(grid, grid[1:], vals, vals[1:])  # pragma: no mutate
+    vals = [_g(x) for x in grid]
+    roots = [brentq(_g, lo, hi) for lo, hi, vl, vh in zip(grid, grid[1:], vals, vals[1:])  # pragma: no mutate
              if vl * vh <= 0 and vl != vh]
     return min(roots, key=lambda r: abs(r - guess)) if roots else None
 
@@ -592,10 +592,10 @@ def rocker_mount_loads(hp: Hardpoints, travels_mm=(-25.0, 0.0, 25.0), Fz_N: floa
     si = _vec(hp.spring_inner)
     L0 = float(np.linalg.norm(rp0 + piv - _vec(hp.pushrod_outer)))
 
-    def turn(v, a):
+    def _turn(v, a):
         return v * math.cos(a) + np.cross(k, v) * math.sin(a) + k * (k @ v) * (1 - math.cos(a))
 
-    def oop(d):
+    def _oop(d):
         return math.degrees(math.asin(abs(float(d @ k)) / float(np.linalg.norm(d))))
 
     out = []
@@ -611,8 +611,8 @@ def rocker_mount_loads(hp: Hardpoints, travels_mm=(-25.0, 0.0, 25.0), Fz_N: floa
             continue
         st = kin.solve_at_travel(t)
         po = _vec(st.pushrod_outer)
-        rp = piv + turn(rp0, a)
-        rs = piv + turn(rs0, a)
+        rp = piv + _turn(rp0, a)
+        rs = piv + _turn(rs0, a)
         # The member solve aims the pushrod at the rocker's pushrod point; at travel that point has
         # turned with the rocker, so solve with it where it now is (at static height this is the same).
         kin_t = SuspensionKinematics(Hardpoints.from_dict({**hp.as_dict(), "rocker_pushrod": list(rp)})) \
@@ -629,7 +629,7 @@ def rocker_mount_loads(hp: Hardpoints, travels_mm=(-25.0, 0.0, 25.0), Fz_N: floa
         out.append({"travel_mm": t, "reachable": True, "pushrod_N": T, "spring_N": f,
                     "pivot_radial_N": Fr, "pivot_axial_N": Fa, "couple_Nm": M / 1000.0,
                     "worse_bearing_N": 0.5 * Fr + M / spacing_mm,
-                    "pushrod_out_of_plane_deg": oop(rp - po), "spring_out_of_plane_deg": oop(si - rs),
+                    "pushrod_out_of_plane_deg": _oop(rp - po), "spring_out_of_plane_deg": _oop(si - rs),
                     "rocker_rotation_deg": math.degrees(a)})
     return out
 
