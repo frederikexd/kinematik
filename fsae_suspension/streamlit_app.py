@@ -3128,6 +3128,24 @@ def _render_rocker_mount_loads():
             st.session_state[_CAPTURE_PAUSED_KEY] = _was
 
 
+
+
+def _is_import_note(t):
+    return (t.startswith("Points arrived on the left side") or t.startswith("Missing for a complete ")
+            or (t.startswith("Imported ") and " hardpoints (" in t))
+
+
+def _drop_import_notes():
+    """Remove captured report notes written by an earlier hardpoint import, from every feature."""
+    try:
+        for _feat in st.session_state.get(_FEATURE_RESULTS_KEY, {}).values():
+            _v = _feat.get("verdicts")
+            if _v:
+                _v[:] = [r for r in _v if not _is_import_note(str(r.get("text", "")))]
+    except Exception:
+        pass
+
+
 def _render_hp_import_wishbone():
     """Import hardpoints (OptimumK / Excel / CSV) into the double-wishbone editor."""
     st.markdown(
@@ -3238,6 +3256,11 @@ def _render_hp_import_wishbone():
                                  f"to the editor", key="_hpi_apply"):
                         for _k, _xyz in _res.mapped.items():
                             st.session_state.hp[_k] = list(_xyz)
+                        # A new import replaces the geometry, so the notes an
+                        # earlier import left in the reports (its mirror or
+                        # frame warnings, its "Imported ..." line) no longer
+                        # describe it and must not reach the next PDF.
+                        _drop_import_notes()
                         st.session_state.pop("_sweep_cache", None)
                         st.session_state.pop("_sweep_sig", None)
                         st.success(
