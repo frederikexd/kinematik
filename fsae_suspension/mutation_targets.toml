@@ -1025,6 +1025,15 @@ tests = [
 ]
 deselect = []
 
+[[group]]
+name = "sim_handoff"
+files = ["suspension/sim_handoff.py"]
+tests = [
+    "tests/test_mutation_sim_handoff.py",
+    "tests/test_sim_handoff.py",
+]
+deselect = []
+
 # --------------------------------------------------------------------------------------------
 # PENDING groups — suites are in place but these modules are not yet at the 99% floor. Uncomment
 # a block once a full run of `python scripts/mutation_gate.py --group NAME` reaches 99%.
@@ -1061,16 +1070,6 @@ deselect = []
 # tests = [
 #     "tests/test_mutation_pcb_doctor.py",
 #     "tests/test_pcb_doctor.py",
-# ]
-# deselect = []
-#
-# sim_handoff: suite written, never run
-# [[group]]
-# name = "sim_handoff"
-# files = ["suspension/sim_handoff.py"]
-# tests = [
-#     "tests/test_mutation_sim_handoff.py",
-#     "tests/test_sim_handoff.py",
 # ]
 # deselect = []
 #
