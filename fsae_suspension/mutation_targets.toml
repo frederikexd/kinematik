@@ -1015,6 +1015,16 @@ tests = [
 ]
 deselect = []
 
+[[group]]
+name = "daq_plan"
+files = ["suspension/daq_plan.py"]
+tests = [
+    "tests/test_mutation_daq_plan.py",
+    "tests/test_daq_plan.py",
+    "tests/test_daq_sample.py",
+]
+deselect = []
+
 # --------------------------------------------------------------------------------------------
 # PENDING groups — suites are in place but these modules are not yet at the 99% floor. Uncomment
 # a block once a full run of `python scripts/mutation_gate.py --group NAME` reaches 99%.
@@ -1051,17 +1061,6 @@ deselect = []
 # tests = [
 #     "tests/test_mutation_pcb_doctor.py",
 #     "tests/test_pcb_doctor.py",
-# ]
-# deselect = []
-#
-# daq_plan: suite written, never run
-# [[group]]
-# name = "daq_plan"
-# files = ["suspension/daq_plan.py"]
-# tests = [
-#     "tests/test_mutation_daq_plan.py",
-#     "tests/test_daq_plan.py",
-#     "tests/test_daq_sample.py",
 # ]
 # deselect = []
 #

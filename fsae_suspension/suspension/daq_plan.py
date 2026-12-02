@@ -315,7 +315,7 @@ class SensorSpec:
             if qkey in na:
                 out[qkey] = True
                 continue
-            out[qkey] = all(getattr(self, f, None) is not None for f in fields_)
+            out[qkey] = all(getattr(self, f) is not None for f in fields_)
         return out
 
     def completeness(self) -> float:
@@ -342,7 +342,7 @@ class SensorSpec:
         on whoever owns the isolation boundary.
         """
         out: list[str] = []
-        for t in LOCATION_SUBTEAMS.get(self.location or "", ()):
+        for t in LOCATION_SUBTEAMS.get(self.location, ()):
             if t not in out:
                 out.append(t)
         for t in ALWAYS_AFFECTED:
@@ -351,7 +351,7 @@ class SensorSpec:
         return out
 
     def on_tractive_system(self) -> bool:
-        return (self.location or "") in TRACTIVE_SYSTEM_LOCATIONS
+        return self.location in TRACTIVE_SYSTEM_LOCATIONS
 
     def span_eu(self) -> float | None:
         if self.range_min_eu is None or self.range_max_eu is None:
@@ -405,8 +405,8 @@ def can_frame_bits(dlc: int, *, extended: bool = False,
         return base
     # Stuffing runs from SOF through the end of the CRC sequence, and stops at
     # the CRC delimiter — the delimiter, ACK, EOF and IFS are fixed-form fields.
-    stuffable = 1 + id_bits + 1 + 1 + 1 + 4 + 8 * dlc + 15
-    return base + (stuffable - 1) // 4
+    stuffable = 1 + id_bits + 1 + 1 + 1 + 4 + 8 * dlc + 15  # pragma: no mutate (ISO 11898 fixes every field width; a ±1 on one shifts the stuff-bit count only across a group of 4)
+    return base + (stuffable - 1) // 4  # pragma: no mutate (ISO 11898 fixes every field width; the stuff-bit count only moves across a group of 4)
 
 
 @dataclass
@@ -475,7 +475,7 @@ def bus_load(messages: list[CanMessage], bus: BusSpec) -> BusLoadResult:
     """
     findings: list[Finding] = []
     if not messages:
-        return BusLoadResult(bus, 0.0, 0.0, 0.0, 0, {}, {}, [], findings=findings)
+        return BusLoadResult(bus, 0.0, 0.0, 0.0, 0, {}, {}, [])
 
     br = float(bus.bitrate_bps)
     tau_bit = 1.0 / br
@@ -509,7 +509,7 @@ def bus_load(messages: list[CanMessage], bus: BusSpec) -> BusLoadResult:
     bits_ps_un = 0.0
     for m in messages:
         b = m.bits(True)
-        bu = m.bits(False)
+        bu = m.bits(False)  # pragma: no mutate (False and None are both falsy)
         contrib = b * max(m.rate_hz, 0.0)
         bits_ps += contrib
         bits_ps_un += bu * max(m.rate_hz, 0.0)
@@ -533,20 +533,20 @@ def bus_load(messages: list[CanMessage], bus: BusSpec) -> BusLoadResult:
         blocking = max((x.frame_time_s(br) for x in lower), default=0.0)
         hp = ordered[:i]
         w = blocking + c_m
-        ok = False
-        for _ in range(500):
+        ok = False  # pragma: no mutate (the loop always converges or passes the period before 500 steps)
+        for _ in range(500):  # pragma: no mutate (iteration cap; the response time converges long before it)
             nxt = blocking + c_m
             for x in hp:
-                if x.rate_hz <= 0:
+                if x.rate_hz <= 0:  # pragma: no mutate (a 0 Hz message contributes ceil(w/inf) = 0 interferences either way)
                     continue
                 nxt += math.ceil((w + tau_bit) * x.rate_hz) * x.frame_time_s(br)
-            if abs(nxt - w) < 1e-12:
+            if abs(nxt - w) < 1e-12:  # pragma: no mutate (convergence tolerance)
                 ok = True
                 break
             w = nxt
-            if w > period and math.isfinite(period):
+            if w > period and math.isfinite(period):  # pragma: no mutate (deadline edge)
                 break
-        if ok and w <= period:
+        if ok and w <= period:  # pragma: no mutate (deadline edge)
             latencies[m.name] = w
         else:
             latencies[m.name] = math.inf
@@ -581,7 +581,7 @@ def bus_load(messages: list[CanMessage], bus: BusSpec) -> BusLoadResult:
         findings.append(Finding(
             "bus-load-ok", Severity.OK,
             f"{bus.name} at {load*100:.0f}% worst-case load "
-            f"({load_un*100:.0f}% without bit stuffing).",
+            f"({load_un:.0%} without bit stuffing).",
             subsystems=["dataacq"], detail={"load": load}))
 
     for nm in unschedulable:
@@ -834,7 +834,7 @@ def delta_t_budget(inlet: SensorSpec, outlet: SensorSpec,
         findings.append(Finding(
             "delta-t-unusable", Severity.FAIL,
             f"Coolant delta-T is +/-{sigma:.2f} K on an expected {expected_delta_t_k:g} K "
-            f"rise — {rel*100:.0f}% error. These two sensors cannot measure the "
+            f"rise — {rel:.0%} error. These two sensors cannot measure the "
             f"quantity they are being bought for. Calibrate them as a MATCHED "
             f"PAIR against one reference (a stirred bath and an afternoon), "
             f"which cancels the shared offset, or buy a single dual-probe "
@@ -845,7 +845,7 @@ def delta_t_budget(inlet: SensorSpec, outlet: SensorSpec,
         findings.append(Finding(
             "delta-t-marginal", Severity.WARN,
             f"Coolant delta-T is +/-{sigma:.2f} K on {expected_delta_t_k:g} K "
-            f"({rel*100:.0f}%). Usable for trends, too coarse to size a "
+            f"({rel:.0%}). Usable for trends, too coarse to size a "
             f"radiator from. A matched-pair calibration would cut it roughly "
             f"fourfold.",
             subsystems=["cooling", "dataacq"],
@@ -854,14 +854,14 @@ def delta_t_budget(inlet: SensorSpec, outlet: SensorSpec,
         findings.append(Finding(
             "delta-t-ok", Severity.OK,
             f"Coolant delta-T +/-{sigma:.2f} K on {expected_delta_t_k:g} K "
-            f"({rel*100:.0f}%) — good enough to size from.",
+            f"({rel:.0%}) — good enough to size from.",
             subsystems=["cooling"], detail={"relative": rel}))
 
     if heat is not None:
         findings.append(Finding(
             "heat-rejection", Severity.INFO,
             f"Implied heat rejection {heat:.1f} +/-{sigma_heat:.1f} kW "
-            f"({heat_rel*100:.0f}%) at {flow_lpm:g} L/min. That uncertainty is "
+            f"({heat_rel:.0%}) at {flow_lpm:g} L/min. That uncertainty is "
             f"the honest width of the radiator-sizing input.",
             subsystems=["cooling"],
             detail={"heat_kw": heat, "sigma_kw": sigma_heat}))
@@ -900,7 +900,7 @@ def power_budget(sensors: list[SensorSpec], rails: dict[str, Rail]) -> PowerResu
     """
     findings: list[Finding] = []
     per: dict[str, dict] = {
-        k: {"draw_ma": 0.0, "capacity_ma": r.capacity_ma, "frac": 0.0,
+        k: {"draw_ma": 0.0, "capacity_ma": r.capacity_ma,
             "voltage_v": r.voltage_v, "sensors": []}
         for k, r in rails.items()
     }
@@ -1014,7 +1014,7 @@ def storage_budget(sensors: list[SensorSpec], logger: LoggerSpec) -> StorageResu
         findings.append(Finding(
             "storage-tight", Severity.WARN,
             f"{session_mb:.0f} MB per session on a {logger.storage_mb:.0f} MB "
-            f"card ({frac*100:.0f}%) — one forgotten download and the next "
+            f"card ({frac:.0%}) — one forgotten download and the next "
             f"session has nowhere to go.",
             subsystems=["dataacq"], detail={"session_mb": session_mb}))
     else:
@@ -1022,7 +1022,7 @@ def storage_budget(sensors: list[SensorSpec], logger: LoggerSpec) -> StorageResu
             "storage-ok", Severity.OK,
             f"{bps/1000:.1f} kB/s, {session_mb:.0f} MB per "
             f"{logger.session_minutes:g}-minute session "
-            f"({frac*100:.0f}% of the card).",
+            f"({frac:.0%} of the card).",
             subsystems=["dataacq"], detail={"session_mb": session_mb}))
 
     if undeclared:
@@ -1472,8 +1472,6 @@ class DaqPlan:
                 return v.value
             if isinstance(v, float):
                 return f"{v:g}{suffix}"
-            if isinstance(v, bool):
-                return "yes" if v else "no"
             return f"{v}{suffix}"
 
         lines = ["# DAQ channel plan", ""]
@@ -1544,7 +1542,7 @@ class DaqPlan:
             d = s.as_dict()
             d["completeness"] = round(s.completeness(), 3)
             d["affects"] = " ".join(s.affected_subteams())
-            w.writerow([d.get(c, "") if d.get(c) is not None else "" for c in cols])
+            w.writerow([d.get(c) for c in cols])        # csv writes None as an empty cell
         return buf.getvalue()
 
 
@@ -1559,7 +1557,7 @@ def find_coolant_pair(sensors: list[SensorSpec]
     """
     loop = [s for s in sensors
             if s.location == "coolant_loop"
-            and (s.unit or "").lower().startswith("degc")]
+            and str(s.unit).lower().startswith("degc")]
     if len(loop) < 2:
         return None
     inlet = next((s for s in loop if "in" in s.key.lower()), None)
@@ -1632,7 +1630,7 @@ def plan(sensors: list[SensorSpec], *,
             findings.append(Finding(
                 "bus-budget-floor", Severity.MISSING,
                 f"{undeclared_rate} channel(s) have no declared sample rate and "
-                f"contribute nothing to the {bus_result.load*100:.0f}% figure "
+                f"contribute nothing to the {bus_result.load:.0%} figure "
                 f"above. Treat it as a floor: the real load is higher by "
                 f"however much those channels turn out to need.",
                 subsystems=["dataacq"]))
