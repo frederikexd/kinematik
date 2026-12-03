@@ -26,6 +26,50 @@ HAND = """|RECORD=Board|THICKNESS=1.6mm|
 |RECORD=Polygon|LAYER=BOTTOM|NET=2|VX0=0mm|VY0=10mm|VX1=20mm|VY1=10mm|VX2=20mm|VY2=14mm|VX3=0mm|VY3=14mm|
 |RECORD=Track|LAYER=BOTTOM|NET=2|X1=2mm|Y1=12mm|X2=18mm|Y2=12mm|WIDTH=0.2mm|
 """
+HAND2 = """
+|RECORD=Net|ID=3|NAME=SPLIT|
+|RECORD=Pad|NAME=6|COMPONENT=0|LAYER=TOP|NET=3|X=1mm|Y=20mm|XSIZE=1mm|YSIZE=1mm|SHAPE=ROUND|
+|RECORD=Pad|NAME=6|COMPONENT=0|LAYER=MULTILAYER|NET=3|X=19mm|Y=20mm|XSIZE=1.2mm|YSIZE=1.2mm|HOLESIZE=0.6mm|SHAPE=ROUND|
+|RECORD=Net|ID=4|NAME=APART|
+|RECORD=Pad|NAME=8|COMPONENT=0|LAYER=TOP|NET=4|X=1mm|Y=30mm|XSIZE=1mm|YSIZE=1mm|SHAPE=ROUND|
+|RECORD=Pad|NAME=9|COMPONENT=0|LAYER=TOP|NET=4|X=9mm|Y=30mm|XSIZE=1mm|YSIZE=1mm|SHAPE=ROUND|
+|RECORD=Track|LAYER=TOP|NET=4|X1=9mm|Y1=30mm|X2=15mm|Y2=30mm|WIDTH=0.3mm|
+|RECORD=Pad|NAME=10|COMPONENT=0|LAYER=TOP|NET=4|X=15mm|Y=30mm|XSIZE=1mm|YSIZE=1mm|SHAPE=ROUND|
+|RECORD=Net|ID=5|NAME=BARE|
+|RECORD=Track|LAYER=TOP|NET=5|X1=1mm|Y1=35mm|X2=9mm|Y2=35mm|WIDTH=0.3mm|
+|RECORD=Track|LAYER=TOP|NET=3|X1=1mm|Y1=20mm|X2=10mm|Y2=20mm|WIDTH=0.5mm|
+|RECORD=Via|X=10mm|Y=20mm|DIAMETER=0.8mm|HOLESIZE=0.4mm|NET=3|
+|RECORD=Track|LAYER=BOTTOM|NET=3|X1=10mm|Y1=20mm|X2=19mm|Y2=20mm|WIDTH=0.5mm|
+|RECORD=Polygon|LAYER=TOP|NET=3|VX0=0mm|VY0=19mm|VX1=4mm|VY1=19mm|VX2=0mm|VY2=23mm|
+"""
+
+
+def _variants():
+    """The hand board (plus a net split across both layers by a via, and a triangular pour) and copies that move
+    what the parser never sets: bottom pads that inherit the footprint's side, a pad's copper offset, a custom pad's
+    primitives, a KiCad 5 stroked fill, and a board that names no copper layers. Net 3 ends on a through pad that
+    shares its name with the other end; net 4 has a pad off on its own; net 5 has copper but no pads."""
+    import copy
+    base = parse_altium_ascii(HAND + HAND2.lstrip("\n"))
+    out = {"split": base}
+    b = copy.deepcopy(base)
+    b.footprints[0].layer = "B.Cu"
+    for p in b.footprints[0].pads:
+        if p.layer == "B.Cu":
+            p.layer = ""
+    out["inherit"] = b
+    b = copy.deepcopy(base)
+    b.footprints[0].pads[0].copper_offset = (0.3, -0.2)
+    b.footprints[0].pads[2].primitives = [("poly", [(10.0, -9.0), (12.0, -9.0), (12.0, -8.0)]),
+                                          ("seg", (10.0, -9.0, 8.0, -7.0, 0.2))]
+    out["custom"] = b
+    b = copy.deepcopy(base)
+    b.zones[0].stroke_mm = 0.3
+    out["stroked"] = b
+    b = copy.deepcopy(base)
+    b.copper_layers = []
+    out["no_layers"] = b
+    return out
 
 
 def _boards():
@@ -75,7 +119,66 @@ def _cases():
                             plain(P._cells_polygon([(0, 0), (2, 0), (1, 2)], h)),
                             plain(P._cells_polygon([(0, 0), (1, 1)], h))]
     yield "consts", [P.POUR_TEMP_C, P.MAX_CELLS_PER_LAYER, P.GRID_TOL_PCT, P.K_TERM]
+    for name, b in _variants().items():
+        yield f"variant.{name}", [plain(P._pour_at(b, nid, 0.25, max_cells=400_000)) for nid in (1, 2, 3, 4, 5)]
 
 
 def test_every_net_through_the_sheet_solve():
     check_lazy("pcb_pour", _cases(), rel=1e-6)   # the sheet solve is iterative: repeatable to ~1e-9
+
+
+def _cells(res):
+    I, J, c = res
+    order = np.lexsort((J, I))
+    return {"n": int(len(I)), "cov": round(float(c.sum()), 9), "i": [int(I.min()), int(I.max())] if len(I) else [],
+            "j": [int(J.min()), int(J.max())] if len(J) else [],
+            "sha": __import__("hashlib").sha256(np.round(np.stack([I[order], J[order], c[order]]), 9).tobytes()).hexdigest()[:16]}
+
+
+def _shapes():
+    from types import SimpleNamespace as NS
+    for shape, size, extra in (("round", (1.6, 1.6), {}), ("round", (2.4, 1.2), {}), ("round", (1.0, 2.2), {}),
+                               ("roundrect", (2.0, 1.2), {}), ("roundrect", (2.0, 1.2), {"rratio": 0.5}),
+                               ("roundrect", (1.5, 1.5), {"rratio": 0.1}), ("rect", (2.0, 1.0), {}),
+                               ("oval", (2.0, 1.0), {})):
+        for ang, off in ((0.0, (0.0, 0.0)), (30.0, (0.3, -0.2)), (90.0, (0.0, 0.0))):
+            pad = NS(size=size, at=(1.3, -0.7), copper_offset=off, angle_deg=ang, shape=shape, **extra)
+            for h in (0.1, 0.25):
+                yield f"pad.{shape}.{size}.{extra}.{ang}.{h}", _cells(P._cells_pad(pad, h))
+    yield "disc", [_cells(P._cells_disc(0.4, -0.2, r, 0.1)) for r in (0.05, 0.5, 1.3)]
+    yield "capsule", [_cells(P._cells_capsule(0.0, 0.0, bx, by, 0.3, 0.1)) for bx, by in ((2.0, 0.5), (0.0, 0.0), (-1.0, 1.5))]
+    yield "polygon", [_cells(P._cells_polygon([(0, 0), (2, 0), (2, 1), (0, 1.5)], 0.1)),
+                      _cells(P._cells_polygon([(0, 0), (1, 1), (2, 0), (1, 0.4)], 0.2))]
+    import scipy.sparse as sp
+    n = 60
+    A = (sp.diags([4.0] * n) + sp.diags([-1.0] * (n - 1), 1) + sp.diags([-1.0] * (n - 1), -1)).tocsr()
+    B = np.stack([np.linspace(0, 1, n), np.cos(np.arange(n))], axis=1)
+    yield "solve.direct", np.round(P._solve(A, B), 9).tolist()
+    yield "solve.iterative", np.round(P._solve(A, B, direct_max=0), 7).tolist()
+    import sys
+    saved = sys.modules.get("pyamg")
+    sys.modules["pyamg"] = None
+    try:
+        yield "solve.fallback", np.round(P._solve(A, B, direct_max=0), 9).tolist()
+    finally:
+        if saved is None:
+            sys.modules.pop("pyamg", None)
+        else:
+            sys.modules["pyamg"] = saved
+
+
+def test_every_pad_shape_and_solver_path():
+    check_lazy("pcb_pour_shapes", _shapes())
+
+
+def test_the_grid_follows_the_narrowest_current_path():
+    """Only this net's positive track widths and spokes count, then the 0.0125–0.05 mm clamp."""
+    from types import SimpleNamespace as NS
+
+    def board(widths, zones):
+        return NS(segments_of=lambda nid: [NS(width_mm=w) for w in widths],
+                  zones=[NS(net=n, spoke_mm=s) for n, s in zones])
+    assert P.pour_grid_mm(board([0.6, 0.0], [(1, 0.5), (2, 0.1), (1, 0.0)]), 1) == 0.5 / 12.0
+    assert P.pour_grid_mm(board([2.0], []), 1) == 0.05
+    assert P.pour_grid_mm(board([], []), 1) == 0.5 / 12.0
+    assert P.pour_grid_mm(board([0.06], []), 1) == 0.0125

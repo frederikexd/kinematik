@@ -1044,6 +1044,15 @@ tests = [
 ]
 deselect = []
 
+[[group]]
+name = "pcb_pour"
+files = ["suspension/pcb_pour.py"]
+tests = [
+    "tests/test_mutation_pcb_pour.py",
+    "tests/test_pcb_doctor.py",
+]
+deselect = []
+
 # --------------------------------------------------------------------------------------------
 # PENDING groups — suites are in place but these modules are not yet at the 99% floor. Uncomment
 # a block once a full run of `python scripts/mutation_gate.py --group NAME` reaches 99%.
@@ -1068,16 +1077,6 @@ deselect = []
 # files = ["suspension/pcb_doctor.py"]
 # tests = [
 #     "tests/test_mutation_pcb_doctor.py",
-#     "tests/test_pcb_doctor.py",
-# ]
-# deselect = []
-#
-# pcb_pour: suite written, never run
-# [[group]]
-# name = "pcb_pour"
-# files = ["suspension/pcb_pour.py"]
-# tests = [
-#     "tests/test_mutation_pcb_pour.py",
 #     "tests/test_pcb_doctor.py",
 # ]
 # deselect = []

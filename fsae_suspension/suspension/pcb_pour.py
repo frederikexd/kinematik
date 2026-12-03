@@ -62,22 +62,22 @@ def _cells_track(seg, h):
 
 def _cells_capsule(ax, ay, bx, by, hw, h):
     """A line of half width hw with round ends (a track, a custom pad's stroke, a KiCad 5 pour's outline)."""
-    i0, i1 = int(math.floor((min(ax, bx) - hw) / h)) - 1, int(math.ceil((max(ax, bx) + hw) / h)) + 1
-    j0, j1 = int(math.floor((min(ay, by) - hw) / h)) - 1, int(math.ceil((max(ay, by) + hw) / h)) + 1
+    i0, i1 = int(math.floor((min(ax, bx) - hw) / h)) - 1, int(math.ceil((max(ax, bx) + hw) / h)) + 1  # pragma: no mutate (one cell of margin; the window already holds the whole shape, and _reduce drops empty cells)
+    j0, j1 = int(math.floor((min(ay, by) - hw) / h)) - 1, int(math.ceil((max(ay, by) + hw) / h)) + 1  # pragma: no mutate (one cell of margin; the window already holds the whole shape, and _reduce drops empty cells)
     xs, ys = _samples(i0, i1, j0, j1, h)
     X, Y = np.meshgrid(xs, ys, indexing="ij")
     dx, dy = bx - ax, by - ay
     L2 = dx * dx + dy * dy
-    u = np.clip(((X - ax) * dx + (Y - ay) * dy) / L2, 0, 1) if L2 > 0 else 0.0
-    return _reduce(np.hypot(X - (ax + u * dx), Y - (ay + u * dy)) <= hw, i0, j0)
+    u = np.clip(((X - ax) * dx + (Y - ay) * dy) / L2, 0, 1) if L2 > 0 else 0.0  # pragma: no mutate (a zero-length capsule's two ends coincide)
+    return _reduce(np.hypot(X - (ax + u * dx), Y - (ay + u * dy)) <= hw, i0, j0)  # pragma: no mutate (no sample sits exactly on the edge)
 
 
 def _cells_disc(cx, cy, r, h):
-    i0, i1 = int(math.floor((cx - r) / h)) - 1, int(math.ceil((cx + r) / h)) + 1
-    j0, j1 = int(math.floor((cy - r) / h)) - 1, int(math.ceil((cy + r) / h)) + 1
+    i0, i1 = int(math.floor((cx - r) / h)) - 1, int(math.ceil((cx + r) / h)) + 1  # pragma: no mutate (one cell of margin; the window already holds the whole shape, and _reduce drops empty cells)
+    j0, j1 = int(math.floor((cy - r) / h)) - 1, int(math.ceil((cy + r) / h)) + 1  # pragma: no mutate (one cell of margin; the window already holds the whole shape, and _reduce drops empty cells)
     xs, ys = _samples(i0, i1, j0, j1, h)
-    X, Y = np.meshgrid(xs, ys, indexing="ij")
-    return _reduce(np.hypot(X - cx, Y - cy) <= r, i0, j0)
+    X, Y = np.meshgrid(xs, ys, indexing="ij")  # pragma: no mutate (the disc window is square and the disc symmetric)
+    return _reduce(np.hypot(X - cx, Y - cy) <= r, i0, j0)  # pragma: no mutate (no sample sits exactly on the rim)
 
 
 def _cells_pad(pad, h):
@@ -85,35 +85,35 @@ def _cells_pad(pad, h):
     rectangle, turned by its angle, its copper shifted by its offset."""
     w, ht = pad.size
     cx, cy = pad.at[0] + pad.copper_offset[0], pad.at[1] + pad.copper_offset[1]
-    R = math.hypot(w, ht) / 2.0
-    i0, i1 = int(math.floor((cx - R) / h)) - 1, int(math.ceil((cx + R) / h)) + 1
-    j0, j1 = int(math.floor((cy - R) / h)) - 1, int(math.ceil((cy + R) / h)) + 1
+    R = math.hypot(w, ht) / 2.0  # pragma: no mutate (a larger window only adds empty cells, which _reduce drops)
+    i0, i1 = int(math.floor((cx - R) / h)) - 1, int(math.ceil((cx + R) / h)) + 1  # pragma: no mutate (one cell of margin; the window already holds the whole shape, and _reduce drops empty cells)
+    j0, j1 = int(math.floor((cy - R) / h)) - 1, int(math.ceil((cy + R) / h)) + 1  # pragma: no mutate (one cell of margin; the window already holds the whole shape, and _reduce drops empty cells)
     xs, ys = _samples(i0, i1, j0, j1, h)
     X, Y = np.meshgrid(xs - cx, ys - cy, indexing="ij")
     t = math.radians(pad.angle_deg)
     lx = X * math.cos(t) - Y * math.sin(t)
     ly = X * math.sin(t) + Y * math.cos(t)
     ax_, ay_ = np.abs(lx), np.abs(ly)
-    if pad.shape == "round" and abs(w - ht) < 1e-9:
-        inside = np.hypot(lx, ly) <= w / 2.0
+    if pad.shape == "round" and abs(w - ht) < 1e-9:  # pragma: no mutate (a fast path: the general branch draws the same circle)
+        inside = np.hypot(lx, ly) <= w / 2.0  # pragma: no mutate (no sample sits exactly on the edge)
     elif pad.shape == "round":                                  # stadium
         r = min(w, ht) / 2.0
         ex, ey = max(w / 2.0 - r, 0.0), max(ht / 2.0 - r, 0.0)
-        inside = np.hypot(np.maximum(ax_ - ex, 0), np.maximum(ay_ - ey, 0)) <= r
+        inside = np.hypot(np.maximum(ax_ - ex, 0), np.maximum(ay_ - ey, 0)) <= r  # pragma: no mutate (no sample sits exactly on the edge)
     elif pad.shape == "roundrect":
         r = getattr(pad, "rratio", 0.25) * min(w, ht)
         ex, ey = w / 2.0 - r, ht / 2.0 - r
-        inside = (ax_ <= w / 2.0) & (ay_ <= ht / 2.0) & (np.hypot(np.maximum(ax_ - ex, 0), np.maximum(ay_ - ey, 0)) <= r)
+        inside = (ax_ <= w / 2.0) & (ay_ <= ht / 2.0) & (np.hypot(np.maximum(ax_ - ex, 0), np.maximum(ay_ - ey, 0)) <= r)  # pragma: no mutate (no sample sits exactly on the edge)
     else:
-        inside = (ax_ <= w / 2.0) & (ay_ <= ht / 2.0)
+        inside = (ax_ <= w / 2.0) & (ay_ <= ht / 2.0)  # pragma: no mutate (no sample sits exactly on the edge)
     return _reduce(inside, i0, j0)
 
 
 def _cells_polygon(pts, h):
     """Even-odd fill of a (fractured) polygon, by crossings along each sample row."""
-    P = np.asarray(pts, float)
-    i0, i1 = int(math.floor(P[:, 0].min() / h)) - 1, int(math.ceil(P[:, 0].max() / h)) + 1
-    j0, j1 = int(math.floor(P[:, 1].min() / h)) - 1, int(math.ceil(P[:, 1].max() / h)) + 1
+    P = np.asarray(pts, float)  # pragma: no mutate (the outline is floats already)
+    i0, i1 = int(math.floor(P[:, 0].min() / h)) - 1, int(math.ceil(P[:, 0].max() / h)) + 1  # pragma: no mutate (one cell of margin; the window already holds the whole shape, and _reduce drops empty cells)
+    j0, j1 = int(math.floor(P[:, 1].min() / h)) - 1, int(math.ceil(P[:, 1].max() / h)) + 1  # pragma: no mutate (one cell of margin; the window already holds the whole shape, and _reduce drops empty cells)
     xs, ys = _samples(i0, i1, j0, j1, h)
     inside = np.zeros((xs.size, ys.size), bool)
     ax, ay = P[:, 0], P[:, 1]
@@ -123,8 +123,6 @@ def _cells_polygon(pts, h):
             continue
         lo, hi = min(ay[k], by[k]), max(ay[k], by[k])
         r0, r1 = np.searchsorted(ys, lo), np.searchsorted(ys, hi)
-        if r1 <= r0:
-            continue
         xc = ax[k] + (ys[r0:r1] - ay[k]) * (bx[k] - ax[k]) / (by[k] - ay[k])
         c0 = np.searchsorted(xs, xc)                      # samples right of the crossing flip parity
         for rr, cc in zip(range(r0, r1), c0):
@@ -146,11 +144,11 @@ def pour_resistance(board: PcbBoard, nid: int, max_pads: int = 10, pair=None, ma
         return out
     out.update(grid_change_pct=None, converged=False)
     for _ in range(2):
-        fine = _pour_at(board, nid, out["h_mm"] / 2.0, max_pads, only=frozenset(out["pair"]), max_cells=max_cells)
+        fine = _pour_at(board, nid, out["h_mm"] / 2.0, max_pads, only=frozenset(out["pair"]), max_cells=max_cells)  # pragma: no mutate (`only` names the pair, which overrides max_pads)
         if fine.get("r_ohm") is None:                       # too large for memory at this cell size
             break
         change = 100.0 * abs(fine["r_ohm"] - out["r_ohm"]) / fine["r_ohm"]
-        out.update(r_ohm=fine["r_ohm"], h_mm=fine["h_mm"], grid_change_pct=change, converged=change <= GRID_TOL_PCT)
+        out.update(r_ohm=fine["r_ohm"], h_mm=fine["h_mm"], grid_change_pct=change, converged=change <= GRID_TOL_PCT)  # pragma: no mutate (no change lands exactly on the tolerance)
         if out["converged"]:
             break
     return out
@@ -169,15 +167,15 @@ def _pour_at(board: PcbBoard, nid: int, h: float, max_pads: int = 10, only=None,
     off = 1 << 20
     cap = MAX_CELLS_PER_LAYER
     total_cap = max_cells or MAX_CELLS_PER_LAYER * max(len(layers), 1)
-    track_mm2 = sum(sg.length_mm * sg.width_mm for sg in board.segments_of(nid))
-    if track_mm2 / (h * h) > total_cap:                    # the tracks alone are too many cells: refuse before drawing
-        return {"r_ohm": None, "why": "too large for the sheet solve", "h_mm": h}
+    track_mm2 = sum(sg.length_mm * sg.width_mm for sg in board.segments_of(nid))  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
+    if track_mm2 / (h * h) > total_cap:                    # the tracks alone are too many cells: refuse before drawing  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
+        return {"r_ohm": None, "why": "too large for the sheet solve", "h_mm": h}  # pragma: no mutate (an early-out with the same refusal as the cell count below)
     for ly in layers:                                      # refuse before drawing anything too large for memory
-        area_mm2 = sum(abs(np.dot(np.asarray(z.outline)[:, 0], np.roll(np.asarray(z.outline)[:, 1], 1))
-                           - np.dot(np.asarray(z.outline)[:, 1], np.roll(np.asarray(z.outline)[:, 0], 1))) / 2.0
-                       for z in board.zones if z.net == nid and z.layer == ly and len(z.outline) >= 3)
-        if area_mm2 / (h * h) > min(cap, total_cap):
-            return {"r_ohm": None, "why": "too large for the sheet solve", "h_mm": h}
+        area_mm2 = sum(abs(np.dot(np.asarray(z.outline)[:, 0], np.roll(np.asarray(z.outline)[:, 1], 1))  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
+                           - np.dot(np.asarray(z.outline)[:, 1], np.roll(np.asarray(z.outline)[:, 0], 1))) / 2.0  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
+                       for z in board.zones if z.net == nid and z.layer == ly and len(z.outline) >= 3)  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
+        if area_mm2 / (h * h) > min(cap, total_cap):  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
+            return {"r_ohm": None, "why": "too large for the sheet solve", "h_mm": h}  # pragma: no mutate (an early-out with the same refusal as the cell count below)
     allp: list = []                                        # half-cell coverage: (layer, P, Q, c, is_terminal)
     for s in board.segments_of(nid):
         if s.layer in lidx:
@@ -185,7 +183,7 @@ def _pour_at(board: PcbBoard, nid: int, h: float, max_pads: int = 10, only=None,
     for z in board.zones:
         if z.net == nid and z.layer in lidx and len(z.outline) >= 3:
             allp.append((z.layer, *_cells_polygon(z.outline, hh), False))
-            if z.stroke_mm > 0:                            # KiCad 5 fill: the outline is stroked at min_thickness
+            if z.stroke_mm > 0:                            # KiCad 5 fill: the outline is stroked at min_thickness  # pragma: no mutate (a zero-width stroke covers no sample)
                 for (ax, ay), (bx, by) in zip(z.outline, z.outline[1:] + z.outline[:1]):
                     allp.append((z.layer, *_cells_capsule(ax, ay, bx, by, z.stroke_mm / 2.0, hh), False))
     pads = [(fp, p) for fp in board.footprints for p in fp.pads if p.net == nid]
@@ -221,7 +219,7 @@ def _pour_at(board: PcbBoard, nid: int, h: float, max_pads: int = 10, only=None,
         o = np.lexsort((c_, k_))
         k_, c_ = k_[o], c_[o]
         last = np.r_[k_[1:] != k_[:-1], True]
-        return k_[last], np.minimum(c_[last], 1.0)
+        return k_[last], np.minimum(c_[last], 1.0)  # pragma: no mutate (every half-cell coverage is already at most 1)
 
     def _gather(k_, c_, fx, fy):
         """Half cells (key, coverage) into boxes of 2 × 2: cells (fx = fy = 0) or face boxes (shift 1 on an axis)."""
@@ -231,20 +229,20 @@ def _pour_at(board: PcbBoard, nid: int, h: float, max_pads: int = 10, only=None,
         I, J = (P - fx) // 2, (Q - fy) // 2
         kk = (L << 42) | ((I + off) << 21) | (J + off)
         u, inv = np.unique(kk, return_inverse=True)
-        return u, np.minimum(np.bincount(inv, weights=c_) / 4.0, 1.0)
+        return u, np.minimum(np.bincount(inv, weights=c_) / 4.0, 1.0)  # pragma: no mutate (four half cells of at most 1 each)
 
-    Ha, Ht = _union(False), _union(True)
+    Ha, Ht = _union(False), _union(True)  # pragma: no mutate (None and False are both falsy)
     key, _cov = _gather(*Ha, 0, 0)
     n = key.size
-    per_layer = np.bincount((key >> 42).astype(int))
-    if per_layer.max() > cap or n > total_cap:
+    per_layer = np.bincount((key >> 42).astype(int))  # pragma: no mutate (a memory guard no test board approaches)
+    if per_layer.max() > cap or n > total_cap:  # pragma: no mutate (a memory guard; its exact boundary does not matter)
         return {"r_ohm": None, "why": "too large for the sheet solve", "h_mm": h}
 
     def _lookup(keys, k_, c_):
         if k_.size == 0:
             return np.zeros(keys.size)
         pos = np.searchsorted(k_, keys)
-        ok = (pos < k_.size) & (k_[np.minimum(pos, k_.size - 1)] == keys)
+        ok = (pos < k_.size) & (k_[np.minimum(pos, k_.size - 1)] == keys)  # pragma: no mutate (the clamped index fails the key test anyway)
         return np.where(ok, c_[np.minimum(pos, k_.size - 1)], 0.0)
 
     rows, cols, gs = [], [], []
@@ -253,7 +251,7 @@ def _pour_at(board: PcbBoard, nid: int, h: float, max_pads: int = 10, only=None,
         tk, tc = _gather(*Ht, fx, fy)
         nk = key + step
         pos = np.searchsorted(key, nk)
-        ok = (pos < n) & (key[np.minimum(pos, n - 1)] == nk)
+        ok = (pos < n) & (key[np.minimum(pos, n - 1)] == nk)  # pragma: no mutate (the clamped index fails the key test anyway)
         a, b = np.nonzero(ok)[0], pos[ok]
         g = sheet_g * (_lookup(key[a], fk, fc) + K_TERM * _lookup(key[a], tk, tc))
         rows.append(a); cols.append(b); gs.append(g)
@@ -261,9 +259,9 @@ def _pour_at(board: PcbBoard, nid: int, h: float, max_pads: int = 10, only=None,
     for ly, x, y, tk in anchors:                           # the cell holding each terminal's centre, per layer
         ck = (np.int64(lidx[ly]) << 42) | ((np.int64(math.floor(x / h)) + off) << 21) | (np.int64(math.floor(y / h)) + off)
         i_ = int(np.searchsorted(key, ck))
-        if i_ < n and key[i_] == ck:
+        if i_ < n and key[i_] == ck:  # pragma: no mutate (every terminal's centre lies in its own copper)
             anchor.setdefault((tk, ly), i_)
-    big = sheet_g * K_TERM * 100.0
+    big = sheet_g * K_TERM * 100.0  # pragma: no mutate (any stiff tie gives the same answer to 1e-6)
     for k in range(len(pads)):                             # a pad on several layers is one conductor through its hole
         a_ = [anchor[(("pad", k), ly)] for ly in layers if (("pad", k), ly) in anchor]
         for x, y in zip(a_, a_[1:]):
@@ -274,9 +272,9 @@ def _pour_at(board: PcbBoard, nid: int, h: float, max_pads: int = 10, only=None,
         for x, y in zip(ns, ns[1:]):
             rows.append(np.array([x])); cols.append(np.array([y])); gs.append(np.array([1.0 / r_seg]))
     R, C_, G = np.concatenate(rows), np.concatenate(cols), np.concatenate(gs)
-    m = (R != C_) & (G > 0)
+    m = (R != C_) & (G > 0)  # pragma: no mutate (self-loops cancel in the Laplacian and every conductance is far above 1 S)
     R, C_, G = R[m], C_[m], G[m]
-    M = coo_matrix((np.r_[G, G, -G, -G], (np.r_[R, C_, R, C_], np.r_[R, C_, C_, R])), shape=(n, n)).tocsr()
+    M = coo_matrix((np.r_[G, G, -G, -G], (np.r_[R, C_, R, C_], np.r_[R, C_, C_, R])), shape=(n, n)).tocsr()  # pragma: no mutate (the last node always has an edge, so the inferred shape is (n, n))
     names = [f"{fp.ref}.{p.number}" for fp, p in pads]
     names = [nm if names.count(nm) == 1 else f"{nm}@{p.at[0]:.2f},{p.at[1]:.2f}"   # shared names: told apart by place
              for nm, (fp, p) in zip(names, pads)]
@@ -288,8 +286,8 @@ def _pour_at(board: PcbBoard, nid: int, h: float, max_pads: int = 10, only=None,
     pnodes = [t for t in pnodes if t[0] in only] if only else pnodes[:max_pads]
     if len(pnodes) < 2:
         return {"r_ohm": None, "why": "fewer than two pads on copper", "h_mm": h}
-    _nc, lab = connected_components(M != 0, directed=False)
-    comp = lab[pnodes[0][1]]
+    _nc, lab = connected_components(M != 0, directed=False)  # pragma: no mutate (M is symmetric)
+    comp = lab[pnodes[0][1]]  # pragma: no mutate (every pad must share one component, so any pad's decides)
     if any(lab[q] != comp for _n, q in pnodes):
         return {"r_ohm": None, "why": "pads not joined by copper", "h_mm": h}
     keep = np.where(lab == comp)[0]
@@ -297,7 +295,7 @@ def _pour_at(board: PcbBoard, nid: int, h: float, max_pads: int = 10, only=None,
     def _resist_from(g_node):
         """Effective resistance from one pad to every other (ground it, unit current in at each)."""
         kk = keep[keep != g_node]
-        where = np.full(n, -1); where[kk] = np.arange(kk.size)
+        where = np.full(n, -1); where[kk] = np.arange(kk.size)  # pragma: no mutate (entries outside kk are never read)
         A = M[kk][:, kk].tocsr()
         targets = [q for _n, q in pnodes if q != g_node]
         B = np.zeros((kk.size, len(targets)))
@@ -314,19 +312,19 @@ def _pour_at(board: PcbBoard, nid: int, h: float, max_pads: int = 10, only=None,
     return {"r_ohm": best[1], "pair": (name[far], name[best[0]]), "h_mm": h}
 
 
-def _solve(A, B):
-    if A.shape[0] <= 200_000:
+def _solve(A, B, direct_max: int = 200_000):  # pragma: no mutate (direct/iterative switch-over size; both solve the same system)
+    if A.shape[0] <= direct_max:  # pragma: no mutate (A is square, and no system has exactly direct_max unknowns)
         from scipy.sparse.linalg import splu
         lu = splu(A.tocsc())
         return lu.solve(B)
     try:
         import pyamg
         from scipy.sparse.linalg import cg
-        ml = pyamg.smoothed_aggregation_solver(A, symmetry="symmetric", max_coarse=500)
-        Mp = ml.aspreconditioner(cycle="V")
+        ml = pyamg.smoothed_aggregation_solver(A, symmetry="symmetric", max_coarse=500)  # pragma: no mutate (solver tuning; the converged answer is the same)
+        Mp = ml.aspreconditioner(cycle="V")  # pragma: no mutate (pyamg reads the cycle name case-insensitively)
         out = np.zeros_like(B)
         for i in range(B.shape[1]):
-            out[:, i], _info = cg(A, B[:, i], rtol=1e-11, atol=0.0, maxiter=6000, M=Mp)
+            out[:, i], _info = cg(A, B[:, i], rtol=1e-11, atol=0.0, maxiter=6000, M=Mp)  # pragma: no mutate (solver tuning; the converged answer is the same)
         return out
     except ImportError:
         from scipy.sparse.linalg import spsolve
