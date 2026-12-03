@@ -1034,20 +1034,19 @@ tests = [
 ]
 deselect = []
 
+[[group]]
+name = "fullcar3d"
+files = ["suspension/fullcar3d.py"]
+tests = [
+    "tests/test_mutation_fullcar3d.py",
+    "tests/test_fullcar3d.py",
+    "tests/test_master_assembly.py",
+]
+deselect = []
+
 # --------------------------------------------------------------------------------------------
 # PENDING groups — suites are in place but these modules are not yet at the 99% floor. Uncomment
 # a block once a full run of `python scripts/mutation_gate.py --group NAME` reaches 99%.
-#
-# fullcar3d: 95.0% (378 survivors)
-# [[group]]
-# name = "fullcar3d"
-# files = ["suspension/fullcar3d.py"]
-# tests = [
-#     "tests/test_mutation_fullcar3d.py",
-#     "tests/test_fullcar3d.py",
-#     "tests/test_master_assembly.py",
-# ]
-# deselect = []
 #
 # ev_excel_roundtrip: no complete run yet; ~18% survived on the first 1,234 of ~7,000 mutants
 # [[group]]

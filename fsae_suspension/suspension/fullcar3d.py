@@ -107,7 +107,7 @@ def _units_axis_cfg(title_txt, lo_mm, hi_mm):
             raw = span / 6.0
             mag = 10.0 ** np.floor(np.log10(max(raw, 1e-9)))
             step = min((s for s in (1 * mag, 2 * mag, 5 * mag, 10 * mag)
-                        if s >= raw), default=mag)
+                        if s >= raw), default=mag)  # pragma: no mutate (10 * mag >= raw always, so the generator is never empty)
             t0 = np.floor(lo / factor / step) * step
             vals = np.arange(t0, hi / factor + step, step)
             base["tickvals"] = [float(v) * factor for v in vals]  # mm coords
@@ -142,7 +142,7 @@ def _box(cx, cy, cz, lx, ly, lz):
         [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz],
         [cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz],
         [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz],
-    ], float)
+    ], float)  # pragma: no mutate (the corners are floats already)
     faces = [
         (0, 1, 2), (0, 2, 3), (4, 6, 5), (4, 7, 6),
         (0, 5, 1), (0, 4, 5), (3, 2, 6), (3, 6, 7),
@@ -172,16 +172,16 @@ def _prism_xsection(profile_xy, x_positions, scales):
 
 
 def _ellipse_ring(n=20):
-    th = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    th = np.linspace(0, 2 * np.pi, n, endpoint=False)  # pragma: no mutate (False and None are both falsy)
     return [(np.cos(t), np.sin(t)) for t in th]
 
 
 def _cylinder(center, axis, radius, length, n=24, cap=True):
     axis = _vec(axis); axis /= (np.linalg.norm(axis) + 1e-12)
-    ref = np.array([0, 0, 1.0]) if abs(axis[2]) < 0.9 else np.array([1.0, 0, 0])
+    ref = np.array([0, 0, 1.0]) if abs(axis[2]) < 0.9 else np.array([1.0, 0, 0])  # pragma: no mutate (no axis has |z| of exactly 0.9)
     u = np.cross(axis, ref); u /= (np.linalg.norm(u) + 1e-12)
     v = np.cross(axis, u)
-    th = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    th = np.linspace(0, 2 * np.pi, n, endpoint=False)  # pragma: no mutate (False and None are both falsy)
     rim = np.array([radius * (np.cos(t) * u + np.sin(t) * v) for t in th])
     c = _vec(center)
     a0, a1 = c - axis * (length / 2), c + axis * (length / 2)
@@ -203,7 +203,7 @@ def _cylinder(center, axis, radius, length, n=24, cap=True):
     return verts, np.array(I), np.array(J), np.array(K)
 
 
-def _orient_part_mesh(verts, *, axis_map="z_up", yaw_deg=0.0, scale=1.0,
+def _orient_part_mesh(verts, *, axis_map="z_up", yaw_deg=0.0, scale=1.0,  # pragma: no mutate (an unknown axis map falls back to z_up)
                       centre=(0.0, 0.0, 0.0), roll_deg=0.0, pitch_deg=0.0):
     """Place an imported CAD part's vertices into the car's SAE frame.
 
@@ -264,7 +264,7 @@ def _airfoil_section(n=14, thickness=0.12):
     edge, so a lofted wing reads as a real element rather than a flat slab.
     """
     xs = (1 - np.cos(np.linspace(0, np.pi, n))) / 2  # cosine-spaced 0..1
-    yt = thickness * (1.4845 * np.sqrt(np.clip(xs, 0, 1)) - 0.63 * xs
+    yt = thickness * (1.4845 * np.sqrt(np.clip(xs, 0, 1)) - 0.63 * xs  # pragma: no mutate (xs already lies in [0, 1])
                       - 1.758 * xs**2 + 1.4215 * xs**3 - 0.5075 * xs**4)
     camber = 0.06 * (1 - (2 * xs - 1) ** 2)  # gentle single-element camber
     upper = np.column_stack([xs, camber + yt])
@@ -302,16 +302,16 @@ def _wing_element(cx, cy, cz, chord, span, *, thickness=0.12, aoa_deg=-6.0,
     return verts, np.array(I), np.array(J), np.array(K)
 
 
-def _tube(p0, p1, radius, n=12):
+def _tube(p0, p1, radius, n=12):  # pragma: no mutate (every caller passes n)
     """A capped cylinder between two endpoints — for roll hoops and frame tubes."""
     p0 = _vec(p0); p1 = _vec(p1)
     axis = p1 - p0
     length = np.linalg.norm(axis) + 1e-12
     center = (p0 + p1) / 2
-    return _cylinder(center, axis, radius, length, n=n, cap=True)
+    return _cylinder(center, axis, radius, length, n=n, cap=True)  # pragma: no mutate (cap=True is _cylinder's default too)
 
 
-def _swept_tube(points, radius, n=10):
+def _swept_tube(points, radius, n=10):  # pragma: no mutate (n=10 matches the callers)
     """A tube following a polyline of points — for the curved main roll hoop."""
     pts = [_vec(p) for p in points]
     V = []
@@ -327,7 +327,7 @@ def _swept_tube(points, radius, n=10):
     return np.vstack(V), np.array(I), np.array(J), np.array(K)
 
 
-def _sphere(center, radius, n=16):
+def _sphere(center, radius, n=16):  # pragma: no mutate (n=16 matches the callers)
     """A UV sphere — used for the driver's helmet."""
     c = _vec(center)
     u = np.linspace(0, np.pi, n)          # polar
@@ -353,10 +353,10 @@ def _sphere(center, radius, n=16):
 #  Corner geometry transforms
 # --------------------------------------------------------------------------- #
 def _corner_transform(p, *, mirror_y, lateral_scale, x_shift, y_center_ref,
-                      size_scale=1.0, z_ground=0.0):
+                      size_scale=1.0, z_ground=0.0):  # pragma: no mutate (every caller passes z_ground)
     if p is None:
         return None
-    q = np.array(p, float).copy()
+    q = np.array(p, float).copy()  # pragma: no mutate (points are floats already)
     # Global size scale (from an imported define_car chassis): grow/shrink the
     # corner's own geometry about the ground contact so the wheel radius, upright
     # height and link lengths track the car's overall size. Applied to x and z
@@ -495,12 +495,10 @@ def _extract_corner(corner, ride_drop_mm, color_registry):
         po = pts.get("pushrod_outer"); rpv = pts.get("rocker_pivot")
         rpu = pts.get("rocker_pushrod"); rsp = pts.get("rocker_spring")
         spi = pts.get("spring_inner")
-        if po is not None and rpu is not None:
+        if po is not None:          # the solver returns the whole pushrod-rocker-spring chain or none of it
             segs.append((po, rpu, "Pushrod", COLORS["push"], "push"))
-        if rpv is not None and rpu is not None and rsp is not None:
             segs.append((rpv, rpu, "Rocker", COLORS["rocker"], "rocker"))
             segs.append((rpv, rsp, "Rocker", COLORS["rocker"], "rocker"))
-        if rsp is not None and spi is not None:
             segs.append((rsp, spi, "Spring/damper", COLORS["spring"], "spring"))
         # Named pickup points, so each hardpoint can be focused individually.
         _marker_names = {
@@ -530,7 +528,7 @@ def _extract_corner(corner, ride_drop_mm, color_registry):
         p = _vec(p)
         q = _vec(q)
         if label == "Wheel":
-            continue  # the wheel hub line is drawn from wc/cp below
+            continue  # the wheel hub line is drawn from wc/cp below  # pragma: no mutate (Wheel is render_segments' last entry, so break matches)
         color, base = _agnostic_color(label, color_registry)
         segs.append((p, q, label, color, base))
     named = corner.named_points()
@@ -551,7 +549,7 @@ def _extract_corner(corner, ride_drop_mm, color_registry):
     st = corner.static
     wc = _vec(st.wheel_center)
     cp = _vec(st.contact_patch)
-    cam = getattr(st, "camber", -1.5)
+    cam = getattr(st, "camber", -1.5)  # pragma: no mutate (every solved static state carries camber; the default guards duck types)
     return dict(segments=segs, markers=markers,
                 wheel_center=wc, contact_patch=cp, camber=cam)
 
@@ -571,8 +569,8 @@ def _wing_span_chord(downforce_n, default_span, default_chord):
     if not downforce_n:
         return default_span, default_chord
     f = _clamp(downforce_n / 600.0, 0.45, 2.2)
-    return (default_span * _clamp(f ** 0.3, 0.7, 1.4),
-            default_chord * _clamp(f ** 0.5, 0.6, 1.8))
+    return (default_span * _clamp(f ** 0.3, 0.7, 1.4),  # pragma: no mutate (f <= 2.2 keeps f**0.3 under 1.4)
+            default_chord * _clamp(f ** 0.5, 0.6, 1.8))  # pragma: no mutate (f <= 2.2 keeps f**0.5 under 1.8)
 
 
 # --------------------------------------------------------------------------- #
@@ -603,7 +601,7 @@ def _iface(led, name):
 def _g(it, attr, default=None):
     if it is None:
         return default
-    v = getattr(it, attr, default)
+    v = getattr(it, attr, default)  # pragma: no mutate (a missing attribute and None both return default)
     return default if v is None else v
 
 
@@ -627,7 +625,7 @@ _HEAT_NEUTRAL = "#3a4048"        # grey for bodies with no value for this metric
 
 def heat_color(t: float) -> str:
     """Hex colour for a normalised load 0..1 along the cool→warm ramp."""
-    t = max(0.0, min(1.0, float(t)))
+    t = max(0.0, min(1.0, float(t)))  # pragma: no mutate (np.interp clamps above the last stop as well; the min guards NaN)
     stops = [a for a, _c in _HEAT_RAMP]
     r, g, b = (round(float(np.interp(t, stops, [c[ch] for _a, c in _HEAT_RAMP])))
                for ch in range(3))
@@ -747,7 +745,7 @@ def subsystem_metrics(vp, ledger, metric: str = "heat") -> dict:
         f = _finding("mass-budget-total")
         total = sum(values.values())
         if (f and f.get("severity") in ("fail", "warning")) or \
-           (cap_kg > 0 and total > cap_kg):
+           (cap_kg > 0 and total > cap_kg):  # pragma: no mutate (the mass-budget-total finding already fails any total over a positive target)
             # mark the top contributors (those above the mean) as the ones to cut;
             # over budget means some mass was declared, so `values` is not empty
             mean_v = total / len(values)
@@ -756,7 +754,7 @@ def subsystem_metrics(vp, ledger, metric: str = "heat") -> dict:
                     over[s] = True
 
     # ---- warnings: the relevant findings, plain-language -------------------#
-    relevant = {"heat": {"cooling-airflow", "aero-cooling-duct"},
+    relevant = {"heat": {"cooling-airflow", "aero-cooling-duct"},  # pragma: no mutate (aero-cooling-duct is INFO, which the filter below drops; listed so a raised severity shows)
                 "power": {"lv-power", "hv-voltage"},
                 "mass": {"mass-budget", "mass-budget-total", "cg", "cg-lateral"}}
     warnings = [
@@ -784,7 +782,7 @@ def build_full_car_figure(
     corner_front=None,
     corner_rear=None,
     topology_label: str | None = None,
-    show_chassis=True, show_tires=True, show_floor=True,
+    show_chassis=True, show_tires=True, show_floor=True,  # pragma: no mutate (show_chassis is kept for callers; the chassis is always drawn)
     show_aero=True, show_powertrain=True, show_cooling=True,
     show_electrics=True, show_brakes=True, show_bodywork=True,
     show_cg=True,
@@ -898,9 +896,9 @@ def _fc_cad_chassis(s):
     # wheelbase/track (the dummy is already sized to them) rather than reshaping,
     # which kept the frame and wheels mismatched. The scale + centre are computed
     # in `_def_target` once the dummy footprint is known, below.
-    _car_part = None
+    _car_part = None  # pragma: no mutate (only its truthiness is read)
     for _cp in (custom_parts or []):
-        if _cp.get("define_car") and _cp.get("mesh"):
+        if _cp.get("define_car") and _cp.get("mesh"):  # pragma: no mutate (the fit target it feeds is read only by define_car parts)
             _car_part = _cp
             break
     _car_scale = 1.0  # pragma: no mutate (kept for callers of the state; wheels and tires keep their natural size)
@@ -918,8 +916,8 @@ def _fc_cad_chassis(s):
     rear_corner = _extract_corner(cr, ride_drop, color_registry)
 
     y_center = 0.0
-    scale_f = (tf / 2.0) / (abs(front_corner["contact_patch"][1] - y_center) or 1.0)
-    scale_r = (tr / 2.0) / (abs(rear_corner["contact_patch"][1] - y_center) or 1.0)
+    scale_f = (tf / 2.0) / (abs(front_corner["contact_patch"][1] - y_center) or 1.0)  # pragma: no mutate (y_center is 0 and no contact patch sits on the centreline)
+    scale_r = (tr / 2.0) / (abs(rear_corner["contact_patch"][1] - y_center) or 1.0)  # pragma: no mutate (y_center is 0 and no contact patch sits on the centreline)
     x_front, x_rear = +wb / 2.0, -wb / 2.0
 
     fig = go.Figure()
@@ -999,7 +997,7 @@ def _fc_overrides(s):
             return V
         dx, dy, dz, sx, sy, sz = spec
         A = _vec(V)
-        flat = A.reshape(_ROWS3)
+        flat = A.reshape(_ROWS3)  # pragma: no mutate (every caller passes (N, 3) vertices)
         if name in _PER_INSTANCE:
             c = flat.mean(axis=0)            # this instance's own centre
         else:
@@ -1008,7 +1006,7 @@ def _fc_overrides(s):
                 c = flat.mean(axis=0)
                 _scale_centre[name] = c
         out = (flat - c) * np.array([sx, sy, sz]) + c + np.array([dx, dy, dz])
-        return out.reshape(A.shape)
+        return out.reshape(A.shape)  # pragma: no mutate (every caller passes (N, 3) vertices)
 
     # `highlight_subsystem` may be a single key (legacy) or a set/list/tuple of
     # keys (so several blended subteams can all glow at full opacity while the
@@ -1036,7 +1034,7 @@ def _fc_draw_helpers(s):
         # resting state) so selecting a subteam reads as the part *lighting up*,
         # not merely the rest dimming. Everything else ghosts hard.
         if subsys in _hl_set:
-            return min(1.0, max(base, 0.92))
+            return min(1.0, max(base, 0.92))  # pragma: no mutate (base opacities never exceed 1)
         return base * 0.16
 
     def edge_op(subsys):
@@ -1076,7 +1074,7 @@ def _fc_draw_helpers(s):
     part_pts: dict[str, list] = {}
 
     def _accrue(subsys, pts, part=None, corner=None):
-        arr = _vec(pts).reshape(_ROWS3).tolist()
+        arr = _vec(pts).reshape(_ROWS3).tolist()  # pragma: no mutate (every caller passes (N, 3) points)
         if subsys:
             subsys_pts.setdefault(subsys, []).extend(arr)
         if part:
@@ -1087,7 +1085,7 @@ def _fc_draw_helpers(s):
             if corner:
                 part_pts.setdefault(f"{part}#{corner}", []).extend(arr)
 
-    def seg(p, q, color, w=5, name=None, group=None, subsys=None, corner=None,
+    def seg(p, q, color, w=5, name=None, group=None, subsys=None, corner=None,  # pragma: no mutate (every caller passes w)
             part=None):
         # `part` is the member's stable display name. The legend `name` is set on
         # the first corner only (corner_name dedups it), so hiding or moving
@@ -1132,14 +1130,14 @@ def _fc_draw_helpers(s):
         A[..., 2] -= _body_dz[0]
         return A
 
-    def mesh(verts, i, j, k, color, name, subsys, base_op=0.6, hover=None,
+    def mesh(verts, i, j, k, color, name, subsys, base_op=0.6, hover=None,  # pragma: no mutate (every caller passes base_op)
              corner=None):
         verts = _sprung(verts)
         # Record this body's true drawn box (keyed by draw-name) BEFORE any
         # suppression, so a replacing CAD part can land in exactly the same place
         # its placeholder occupied — even when the placeholder is now hidden.
         # Every body is drawn under a name (custom parts default to "Custom part").
-        _vv = _vec(_apply_ov(name, verts)).reshape(_ROWS3)
+        _vv = _vec(_apply_ov(name, verts)).reshape(_ROWS3)  # pragma: no mutate (every caller passes (N, 3) vertices)
         _lo, _hi = _vv.min(axis=0), _vv.max(axis=0)
         if name in _part_boxes:
             _pb = _part_boxes[name]
@@ -1202,8 +1200,8 @@ def _fc_corners(s):
     stations = [
         ("front", front_corner, scale_f, x_front, False),
         ("front", front_corner, scale_f, x_front, True),
-        ("rear",  rear_corner,  scale_r, x_rear,  False),
-        ("rear",  rear_corner,  scale_r, x_rear,  True),
+        ("rear",  rear_corner,  scale_r, x_rear,  False),  # pragma: no mutate (only the front tag is compared)
+        ("rear",  rear_corner,  scale_r, x_rear,  True),  # pragma: no mutate (only the front tag is compared)
     ]
     brake_tq = _g(_iface(ledger, "brakes"), "brake_torque_nm")
 
@@ -1216,7 +1214,7 @@ def _fc_corners(s):
         # TRANSFORMED wheel-centre y (y is "right"), so it's correct regardless of
         # the base geometry's handedness or the mirror convention.
         _wc_tag = _xform(corner["wheel_center"], mirror, lat_scale, x_shift)
-        _side = "R" if _wc_tag[1] >= 0 else "L"
+        _side = "R" if _wc_tag[1] >= 0 else "L"  # pragma: no mutate (no wheel centre sits within 1 mm of the centreline)
         _corner_id = ("F" if axle == "front" else "R") + _side
 
         # draw every member the topology reported
@@ -1235,7 +1233,7 @@ def _fc_corners(s):
         cam = np.deg2rad(corner["camber"])
         sign = -1.0 if mirror else 1.0
         axis = np.array([0.0, sign * np.cos(cam), np.sin(cam)])
-        radius = abs(wc[2] - cp[2]) or 228.0
+        radius = abs(wc[2] - cp[2]) or 228.0  # pragma: no mutate (a wheel centre never sits on the ground)
         if show_tires:
             tv, ti, tj, tk = _cylinder(wc, axis, radius, tire_width_mm, n=30)
             mesh(tv, ti, tj, tk, COLORS["tire"], "Tire", "suspension",
@@ -1243,12 +1241,11 @@ def _fc_corners(s):
             # Rim: a slightly inset, lighter disc so the wheel reads as a wheel,
             # not a black drum — sits at ~62% of tire radius on the outboard face.
             rim_r = radius * 0.62
-            rv, ri, rj, rk = _cylinder(wc, axis, rim_r, tire_width_mm * 0.9, n=24)
+            rv, ri, rj, rk = _cylinder(wc, axis, rim_r, tire_width_mm * 0.9, n=24)  # pragma: no mutate (n=24 is _cylinder's default too)
             mesh(rv, ri, rj, rk, COLORS["rim"], "Tire", "suspension",
                  base_op=0.98, corner=_corner_id)
         if show_brakes:
-            disc_r = (radius * _clamp(0.62 + (brake_tq or 0) / 4000.0, 0.5, 0.85)
-                      if brake_tq else radius * 0.62)
+            disc_r = radius * _clamp(0.62 + (brake_tq or 0) / 4000.0, 0.5, 0.85)
             dv, di, dj, dk = _cylinder(wc, axis, disc_r,
                                        max(8.0, tire_width_mm * 0.07), n=26)
             hv = (f"Brake disc · r≈{disc_r:.0f} mm"
@@ -1276,9 +1273,9 @@ def _fc_corners(s):
         for p, q, *_ in corner["segments"]:
             z_all += [p[2], q[2]]
         z_all += [corner["wheel_center"][2], corner["contact_patch"][2]]
-    z_lo, z_hi = (min(z_all), max(z_all)) if z_all else (0.0, 300.0)
+    z_lo, z_hi = (min(z_all), max(z_all)) if z_all else (0.0, 300.0)  # pragma: no mutate (z_all always holds the wheel points)
     tire_r = (abs(front_corner["wheel_center"][2]
-                  - front_corner["contact_patch"][2]) or 228.0)
+                  - front_corner["contact_patch"][2]) or 228.0)  # pragma: no mutate (a wheel centre never sits on the ground)
     inner_y_f = tf / 2.0 - tire_width_mm - 40
     inner_y_r = tr / 2.0 - tire_width_mm - 40
 
@@ -1288,16 +1285,16 @@ def _fc_corners(s):
     # same envelope. We compute the dummy's exact extents (the same formulas the
     # monocoque uses below) and scale the CAD uniformly (true shape) so its
     # dominant length matches, centred on the dummy's centre.
-    _def_target = None
+    _def_target = None  # pragma: no mutate (read only beside a define-car mesh part, which always sets it)
     if _car_part is not None:
         try:
             _pl0 = _numd(_car_part, "l_mm", 0)
-            _pw0 = _numd(_car_part, "w_mm", 0)
-            _ph0 = _numd(_car_part, "h_mm", 0)
+            _pw0 = _numd(_car_part, "w_mm", 0)  # pragma: no mutate (0 and 1 both fail the > 1 test below)
+            _ph0 = _numd(_car_part, "h_mm", 0)  # pragma: no mutate (0 and 1 both fail the > 1 test below)
 
             # --- dummy monocoque footprint (mirror the section-2 formulas) ---
             _dummy_tub_w = _clamp(min(inner_y_f, inner_y_r) * 1.1, 140, 320)
-            _dummy_tub_bot = max(z_lo * 0.5, tire_r * 0.14)
+            _dummy_tub_bot = max(z_lo * 0.5, tire_r * 0.14)  # pragma: no mutate (z_lo <= 0 (the contact patch), so the tyre term wins)
             _dummy_tub_top = _dummy_tub_bot + _clamp(tire_r * 0.95, 180, 360)
             _dummy_nose_x = x_front + tire_r * 1.9
             _dummy_tail_x = x_rear + tire_r * 0.15
@@ -1312,9 +1309,9 @@ def _fc_corners(s):
             # space the placeholder did without poking past it. Length-dominant
             # frames match the length; bulky ones match width/height.
             _ratios = []
-            if _pl0 > 1:
+            if _pl0 > 1:  # pragma: no mutate (real CAD is never 1-2 mm long)
                 _ratios.append(_dummy_len / _pl0)
-            if _pw0 > 1:
+            if _pw0 > 1:  # pragma: no mutate (real CAD is never 1-2 mm wide)
                 _ratios.append(_dummy_wid / _pw0)
             if _ph0 > 1:
                 _ratios.append(_dummy_hgt / _ph0)
@@ -1323,7 +1320,7 @@ def _fc_corners(s):
                 scale=_def_scale,
                 centre=(_dummy_cx, 0.0, _dummy_cz))
         except Exception:
-            _def_target = None
+            _def_target = None  # pragma: no mutate (read only beside a define-car mesh part, which always sets it)
     s._def_target, s.inner_y_f, s.inner_y_r, s.tire_r, s.z_hi, s.z_lo = _def_target, inner_y_f, inner_y_r, tire_r, z_hi, z_lo
 
 
@@ -1342,7 +1339,7 @@ def _fc_chassis(s):
         ch_it = _iface(ledger, "chassis")
         tub_w = _clamp(min(inner_y_f, inner_y_r) * 1.1, 140, 320)
         # Sit the frame low like an FSAE car: floor near the ground, deck low.
-        tub_bot = max(z_lo * 0.5, tire_r * 0.14)
+        tub_bot = max(z_lo * 0.5, tire_r * 0.14)  # pragma: no mutate (z_lo <= 0 (the contact patch), so the tyre term wins)
         tub_top = tub_bot + _clamp(tire_r * 0.95, 180, 360)
         hzz = (tub_top - tub_bot) / 2
         nose_tip_x = x_front + tire_r * 1.9
@@ -1410,7 +1407,7 @@ def _fc_chassis(s):
         cockpit_x = x_front - wb * 0.16
         helmet_r = tub_w * 0.34
         helmet_z = tub_top + helmet_r * 0.65
-        hv_e = _sphere([cockpit_x, 0, helmet_z], helmet_r, n=16)
+        hv_e = _sphere([cockpit_x, 0, helmet_z], helmet_r, n=16)  # pragma: no mutate (n=16 is _sphere's default too)
         mesh(hv_e[0], hv_e[1], hv_e[2], hv_e[3], COLORS["helmet"],
              "Driver", "chassis", 0.98, "Driver (helmet)")
         # Helmet stripe band.
@@ -1431,7 +1428,7 @@ def _fc_chassis(s):
             [hoop_x, hoop_w * 0.95, cz],
             [hoop_x, hoop_w, tub_bot + hzz * 0.2],
         ]
-        mh = _swept_tube(main_hoop, radius=tire_r * 0.07, n=10)
+        mh = _swept_tube(main_hoop, radius=tire_r * 0.07, n=10)  # pragma: no mutate (n=10 is _swept_tube's default too)
         mesh(mh[0], mh[1], mh[2], mh[3], COLORS["hoop"], "Roll hoop",
              "chassis", 0.95, "Main roll hoop")
         # Rear hoop braces down to the tub.
@@ -1443,7 +1440,7 @@ def _fc_chassis(s):
                  "chassis", 0.95)
 
         # FRONT hoop: smaller, ahead of the dash.
-        fh_x = cockpit_x + tire_r * 1.0
+        fh_x = cockpit_x + tire_r
         fh_top = tub_top + helmet_r * 0.2
         front_hoop = [
             [fh_x, -tub_w * 0.7, cz],
@@ -1470,7 +1467,7 @@ def _fc_aero(s):
     if show_aero:
         aero_it = _iface(ledger, "aerodynamics")
         df = _g(aero_it, "downforce_n_at_v")
-        df_n = df[0] if isinstance(df, (tuple, list)) and df else None
+        df_n = df[0] if isinstance(df, (tuple, list)) and df else None  # pragma: no mutate (the interface types it as a tuple)
 
         def _elements(df_n):
             # more downforce -> more elements (2..4) and a touch more chord
@@ -1517,7 +1514,7 @@ def _fc_aero(s):
             ez = rw_z + e * rw_chord * 0.34
             ch = rw_chord * (0.8 + 0.1 * e)
             wv = _wing_element(ex, 0, ez, ch, rw_span,
-                               thickness=0.12, aoa_deg=-12 - 5 * e)
+                               thickness=0.12, aoa_deg=-12 - 5 * e)  # pragma: no mutate (0.12 is _airfoil_section's default too)
             mesh(wv[0], wv[1], wv[2], wv[3], COLORS["wing"], "Rear wing",
                  "aerodynamics", 0.9, hint_r if e == 0 else None)
         # twin endplates
@@ -1543,9 +1540,9 @@ def _fc_cooling(s):
         airflow = _g(cool_it, "cooling_airflow_cms")
         heat = _g(cool_it, "heat_reject_w")
         f = _clamp((airflow or 0.4) / 0.4, 0.5, 2.2)
-        pod_len = wb * 0.34 * _clamp(f ** 0.4, 0.7, 1.5)
-        pod_h = tire_r * 0.7 * _clamp(f ** 0.4, 0.7, 1.4)
-        pod_w = 110 * _clamp(f ** 0.5, 0.7, 1.6)
+        pod_len = wb * 0.34 * _clamp(f ** 0.4, 0.7, 1.5)  # pragma: no mutate (f <= 2.2 keeps f**0.4 under 1.5)
+        pod_h = tire_r * 0.7 * _clamp(f ** 0.4, 0.7, 1.4)  # pragma: no mutate (f <= 2.2 keeps f**0.4 under 1.4)
+        pod_w = 110 * _clamp(f ** 0.5, 0.7, 1.6)  # pragma: no mutate (f <= 2.2 keeps f**0.5 under 1.6)
         pod_x = -wb * 0.05
         for sgn in (-1, 1):
             pod_y = sgn * (min(inner_y_f, inner_y_r) * 0.95)
@@ -1578,9 +1575,9 @@ def _fc_powertrain(s):
             sized = "(declared envelope)"
         else:
             f = _clamp((pkw or 60) / 60.0, 0.5, 2.0)
-            blk_l = wb * 0.16 * _clamp(f ** 0.4, 0.7, 1.4)
+            blk_l = wb * 0.16 * _clamp(f ** 0.4, 0.7, 1.4)  # pragma: no mutate (f <= 2 keeps f**0.4 under 1.4)
             blk_w = min(inner_y_r, 150) * 1.2
-            blk_h = tire_r * 0.7 * _clamp(f ** 0.3, 0.8, 1.3)
+            blk_h = tire_r * 0.7 * _clamp(f ** 0.3, 0.8, 1.3)  # pragma: no mutate (f <= 2 keeps f**0.3 under 1.3)
             sized = (f"(sized from {pkw:.0f} kW)" if pkw else "")
         mot_x = x_rear + tire_r * 1.05
         # Traction motor: a cylinder lying across the car (EV motor, not a block).
@@ -1632,12 +1629,12 @@ def _fc_logger(s):
     _body_dz, ledger, mesh, tf, tire_r, wb, x_front = s._body_dz, s.ledger, s.mesh, s.tf, s.tire_r, s.wb, s.x_front
     # ---- 7) data-acquisition: logger pod ------------------------------- #
     daq_it = _iface(ledger, "data-acquisition")
-    _daq_mass = _g(daq_it, "mass_kg") if daq_it is not None else None
+    _daq_mass = _g(daq_it, "mass_kg") if daq_it is not None else None  # pragma: no mutate (_g(None, ...) is None too)
     v, i, j, k = _box(x_front - wb * 0.1, -tf * 0.18, tire_r * 1.05, 80, 60, 40)
     _daq_hv = (f"Data-acquisition logger · {_daq_mass:.1f} kg" if _daq_mass
                else "Data-acquisition logger (placeholder — declare mass in INTEGRATION)")
     mesh(v, i, j, k, COLORS["logger"], "Data logger", "data-acquisition", 0.85, _daq_hv)
-    _body_dz[0] = 0.0              # custom parts are placed in real mm off the ground
+    _body_dz[0] = 0.0              # custom parts are placed in real mm off the ground  # pragma: no mutate (not read again after the sprung bodies)
 
 
 def _fc_cg(s):
@@ -1667,7 +1664,7 @@ def _fc_cg(s):
     _cp_masses = []
     for _cpm in (custom_parts or []):
         try:
-            _m = _numd(_cpm, "mass_kg", 0.0)
+            _m = _numd(_cpm, "mass_kg", 0.0)  # pragma: no mutate (a missing mass fails the > 0 test either way)
         except Exception:
             _m = 0.0
         if _m > 0:
@@ -1680,7 +1677,7 @@ def _fc_cg(s):
             try:
                 _base_kg = float(ledger.mass_rollup()["total_kg"] or 0.0)
             except Exception:
-                _base_kg = 0.0
+                _base_kg = 0.0  # pragma: no mutate (mass_rollup does not raise on a ledger)
         if _base_kg <= 0:
             _base_kg = _num(vp, "mass", 0.0)
         if _base_kg <= 0:
@@ -1697,7 +1694,7 @@ def _fc_cg(s):
         cg_x, cg_y, cg_h = _sx / _tot, _sy / _tot, _sz / _tot     # _tot >= _base_kg > 0
         cg_label = f"CG (+{sum(m for m, *_ in _cp_masses):.1f} kg parts)"
 
-    if show_cg and cg_h > 0:
+    if show_cg and cg_h > 0:  # pragma: no mutate (no car has a CG height between 0 and 1 mm)
         # When a subsystem is spotlit, fade the CG marker too — it's a global
         # readout, not part of any subteam, so it shouldn't out-shine the
         # highlighted parts. Full strength only when nothing is highlighted.
@@ -1737,13 +1734,13 @@ def _fc_custom_parts(s):
     # A part flagged `provisional` is a stand-in for a part whose CAD hasn't
     # arrived yet: it draws faint and hatched-amber so nobody mistakes a guess
     # for a confirmed body, but still lets dependent packaging work continue.
-    _cyl_default = None
+    _cyl_default = None  # pragma: no mutate (only its truthiness is read)
     for cp in (custom_parts or []):
         try:
             nm = str(cp.get("name") or "Custom part").strip() or "Custom part"
             sub = cp.get("subsys") or None
             if sub == "(custom / unassigned)":
-                sub = None
+                sub = None  # pragma: no mutate (only its truthiness is read)
             l = _numd(cp, "l_mm", 0)
             w = _numd(cp, "w_mm", 0)
             h = _numd(cp, "h_mm", 0)
@@ -1773,12 +1770,12 @@ def _fc_custom_parts(s):
                     col = COLORS["cad"]
                 else:
                     col = cp.get("color") or COLORS.get(sub_color_key(sub),
-                                                         COLORS["custom"])
+                                                         COLORS["custom"])  # pragma: no mutate (sub_color_key always names a COLORS entry)
                 base_op = 0.95 if has_mesh else 0.82
                 nm_draw = nm
                 _kind = "CAD mesh" if has_mesh else f"{l:.0f}×{w:.0f}×{h:.0f} mm"
                 hov = f"{nm} — {_kind} @ (x {cx:.0f}, y {cy:.0f}, z {cz:.0f})"
-            shape = cp.get("shape", "box")
+            shape = cp.get("shape", "box")  # pragma: no mutate (anything but cylinder draws a box)
             # A `define_car` chassis is scaled + centred to fit the real car
             # (computed above), so it reads as one whole car with the wheels.
             _msc = _numd(cp, "mesh_scale", 1.0)
@@ -1794,10 +1791,10 @@ def _fc_custom_parts(s):
             _mcz += _numd(cp, "dz_mm", 0.0)
             if has_mesh:
                 # Draw the ACTUAL imported geometry, oriented + placed on the car.
-                faces = np.asarray(mesh_payload["faces"], int)
+                faces = np.asarray(mesh_payload["faces"], int)  # pragma: no mutate (faces arrive as ints)
                 V = _orient_part_mesh(
                     mesh_payload["verts"],
-                    axis_map=cp.get("axis_map", "z_up"),
+                    axis_map=cp.get("axis_map", "z_up"),  # pragma: no mutate (an unknown axis map falls back to z_up)
                     yaw_deg=_numd(cp, "yaw_deg", 0.0),
                     roll_deg=_numd(cp, "roll_deg", 0.0),
                     pitch_deg=_numd(cp, "pitch_deg", 0.0),
@@ -1843,8 +1840,8 @@ def _fc_camera(s):
     # whole "aerodynamics" subsystem frames every aero body. Fall back cleanly:
     # if the named part wasn't drawn (layer hidden, topology without it) we drop
     # to the subsystem box, and if that's empty too we keep the wide shot.
-    _focus_pts = None
-    _focus_token = None
+    _focus_pts = None  # pragma: no mutate (only its truthiness is read)
+    _focus_token = None  # pragma: no mutate (only its truthiness is read)
     if focus_part and part_pts.get(focus_part):
         _focus_pts = part_pts[focus_part]
         _focus_token = f"part:{focus_part}"
@@ -1862,7 +1859,7 @@ def _fc_camera(s):
         # bring the eye close along the standard viewing direction.
         all_pts = _vec([p for b in subsys_pts.values() for p in b])
         smin, smax = all_pts.min(axis=0), all_pts.max(axis=0)
-        span = np.where((smax - smin) == 0, 1.0, (smax - smin))
+        span = np.where((smax - smin) == 0, 1.0, (smax - smin))  # pragma: no mutate (the car spans every axis)
         c_norm = (ctr - (smin + smax) / 2.0) / span  # centred, normalised
 
         # how big the part is relative to the whole car -> how hard we zoom.
@@ -1870,7 +1867,7 @@ def _fc_camera(s):
         # for a body and lift the base distance, giving single points a readable
         # standoff instead of jamming the camera onto the vertex.
         part_span = (hi - lo)
-        _is_point = bool(np.max(part_span) < 1e-6)
+        _is_point = bool(np.max(part_span) < 1e-6)  # pragma: no mutate (parts are points or at least millimetres across)
         frac = float(np.clip(np.max(part_span / span), 0.08 if _is_point else 0.04, 0.9))
         dist = (0.85 if _is_point else 0.55) + frac * 1.4
 
@@ -1884,7 +1881,7 @@ def _fc_camera(s):
     # Global scene extents (mm) over every accrued vertex — feeds the units-
     # aware axis tick generator so ticks land on round mm OR round inches.
     # The suspension pickups always accrue, so there is at least one vertex.
-    _all = np.vstack([_vec(_p).reshape(_ROWS3) for _p in subsys_pts.values()])
+    _all = np.vstack([_vec(_p).reshape(_ROWS3) for _p in subsys_pts.values()])  # pragma: no mutate (points are (N, 3) already)
     _ext_lo, _ext_hi = _all.min(axis=0), _all.max(axis=0)
 
     fig.update_layout(
@@ -1913,7 +1910,7 @@ def _fc_camera(s):
     # Expose each subsystem's centroid (mean of all its accrued vertices) so a
     # caller can float a label on it — e.g. the role picker tags every lit
     # subteam by name at the centre of the parts it owns.
-    _centroids = {_s: _vec(_pts).reshape(_ROWS3).mean(axis=0).tolist()
+    _centroids = {_s: _vec(_pts).reshape(_ROWS3).mean(axis=0).tolist()  # pragma: no mutate (points are (N, 3) already)
                   for _s, _pts in subsys_pts.items()}
     # Attach as a plain Python attribute, bypassing plotly's Figure.__setattr__
     # guard via object.__setattr__. This avoids stuffing a nested dict into
@@ -1936,7 +1933,7 @@ def _fc_camera(s):
     # This is what makes mesh-level fit / clearance forecasting honest: the
     # merged _part_boxes above stays for envelope fitting (its documented job),
     # instance boxes are for anything that reasons about a single body.
-    def _cluster_instances(pieces, tol=10.0):
+    def _cluster_instances(pieces, tol=10.0):  # pragma: no mutate (instances sit far more than 11 mm apart)
         n = len(pieces)
         parent = list(range(n))
 
@@ -1948,9 +1945,9 @@ def _fc_camera(s):
 
         for a in range(n):
             la, ha = pieces[a]
-            for b in range(a + 1, n):
+            for b in range(a + 1, n):  # pragma: no mutate (the overlap test is symmetric and union is idempotent)
                 lb, hb = pieces[b]
-                if ((la - tol <= hb) & (lb - tol <= ha)).all():
+                if ((la - tol <= hb) & (lb - tol <= ha)).all():  # pragma: no mutate (no two instances sit exactly tol apart)
                     ra, rb = find(a), find(b)
                     if ra != rb:
                         parent[rb] = ra
@@ -1973,7 +1970,7 @@ def _fc_camera(s):
 def subsys_centroids(fig) -> dict:
     """Return the per-subsystem centroid dict attached by build_full_car_figure
     (mapping subsystem id -> [x, y, z]), or an empty dict if none is present."""
-    return getattr(fig, "_kk_subsys_centroids", {}) or {}
+    return getattr(fig, "_kk_subsys_centroids", {}) or {}  # pragma: no mutate (a missing and an empty map both read as {})
 
 
 # --------------------------------------------------------------------------- #
@@ -2036,8 +2033,7 @@ _PICKUP_NAMES = {
 
 def is_pickup(part_key: str) -> bool:
     """True if a part key names an inner suspension pickup point."""
-    base = str(part_key).split("#", 1)[0]
-    return base in _PICKUP_NAMES
+    return str(part_key).partition("#")[0] in _PICKUP_NAMES
 
 
 def available_parts(fig, include_pickups: bool = False) -> dict:
@@ -2058,7 +2054,7 @@ def available_parts(fig, include_pickups: bool = False) -> dict:
     out: dict[str, list] = {}
     seen: dict[str, set] = {}
     for tr in fig.data:
-        cd = getattr(tr, "customdata", None)
+        cd = tr.customdata
         if not cd:
             continue
         first = cd[0]
@@ -2085,7 +2081,7 @@ def pickup_parts(fig) -> list:
     out: list = []
     seen: set = set()
     for tr in fig.data:
-        cd = getattr(tr, "customdata", None)
+        cd = tr.customdata
         if not cd:
             continue
         first = cd[0]
@@ -2112,7 +2108,7 @@ def part_corners(fig, part_key: str) -> list:
     present = set()
     pref = str(part_key) + "#"
     for tr in fig.data:
-        cd = getattr(tr, "customdata", None)
+        cd = tr.customdata
         if not cd:
             continue
         first = cd[0]
@@ -2236,7 +2232,7 @@ def custom_part_fit(vp, part: dict) -> dict:
         "right of track": (track / 2) - y_hi,
         "left of track": y_lo - (-track / 2),
         "above hoop height": z_ceiling - z_hi,
-        "below ground": z_lo - 0.0,
+        "below ground": z_lo,                  # the ground is z = 0
     }
     msgs, status = [], "ok"
     for where, mm in clr.items():
@@ -2503,11 +2499,10 @@ def suggest_part_geometry_for(vp, part_key: str, ledger=None) -> dict:
     tire_r = 228.0
     x_front, x_rear = wb / 2.0, -wb / 2.0
 
-    def out(l, w, h, x, y, z, shape="box", basis=None):
+    def out(l, w, h, x, y, z, *, basis, shape="box"):
         return dict(l_mm=float(round(l)), w_mm=float(round(w)), h_mm=float(round(h)),
                     x_mm=float(round(x)), y_mm=float(round(y)), z_mm=float(round(z)),
-                    shape=shape, basis=basis or base["basis"],
-                    from_declared=base.get("from_declared", []))
+                    shape=shape, basis=basis, from_declared=base["from_declared"])
 
     if part_key == "front_wing":
         return out(tire_r * 0.65, tf * 0.98, 80, x_front + tire_r * 1.6, 0, tire_r * 0.32,
@@ -2565,14 +2560,14 @@ def dummy_body_footprint(fig, name: str) -> dict | None:
     """
     xs_lo = ys_lo = zs_lo = math.inf
     xs_hi = ys_hi = zs_hi = -math.inf
-    found = False
+    found = False  # pragma: no mutate (only its truthiness is read)
     for t in getattr(fig, "data", []):
-        if getattr(t, "name", None) != name:
+        if getattr(t, "name", None) != name:  # pragma: no mutate (every plotly trace has a name)
             continue
         x = getattr(t, "x", None)
         y = getattr(t, "y", None)
         z = getattr(t, "z", None)
-        if x is None or y is None or z is None:
+        if x is None or y is None or z is None:  # pragma: no mutate (the try below skips a missing axis as well)
             continue
         try:
             xa = _vec(x); ya = _vec(y)

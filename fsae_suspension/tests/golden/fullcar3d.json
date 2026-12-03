@@ -73967,6 +73967,5552 @@ false
 "z_mm": 205.0
 }
 },
+"edge_helpers": {
+"fake_hp": [
+true,
+false
+],
+"labels2": [
+[
+"Tire \u00b7 FR#x",
+false
+],
+[
+"Pickup:uca \u00b7 RL#2",
+false
+],
+[
+"A \u00b7 ",
+false
+]
+],
+"heat": [
+"#d62121",
+"#d62121"
+],
+"dims2": {
+"centre_mm": [
+5.0,
+10.0,
+15.0
+],
+"h_mm": 0.0,
+"l_mm": 0.0,
+"size_mm": [
+0.0,
+0.0,
+0.0
+],
+"w_mm": 0.0
+},
+"reconcile3": {
+"deltas": [
+9.6,
+-10.0,
+0.0
+],
+"messages": [
+"Real part differs from your stand-in: L +10 mm, W -10 mm. Repackage around the real size."
+],
+"status": "resize"
+},
+"reconcile4": {
+"deltas": [
+10.0,
+-9.6,
+0.0
+],
+"messages": [
+"Real part differs from your stand-in: L +10 mm, W -10 mm. Repackage around the real size."
+],
+"status": "resize"
+},
+"footprint": {
+"h_mm": 390.0,
+"l_mm": 100.0,
+"w_mm": 100.0,
+"x_mm": 50.0,
+"y_mm": 0.0,
+"z_mm": 205.0
+},
+"orient_flat": [
+[
+-2.0,
+-2.5,
+-3.0
+],
+[
+-1.0,
+-0.5,
+0.0
+],
+[
+2.0,
+2.5,
+3.0
+]
+],
+"influence_brakes": [
+{
+"detail": "no downforce \u2192 nominal wings",
+"status": "default",
+"subsystem": "aerodynamics"
+},
+{
+"detail": "no power/envelope \u2192 nominal motor",
+"status": "default",
+"subsystem": "powertrain"
+},
+{
+"detail": "0.40 m\u00b3/s \u2192 sidepod size",
+"status": "sized",
+"subsystem": "cooling"
+},
+{
+"detail": "declared envelope \u2192 battery box",
+"status": "sized",
+"subsystem": "electrics"
+},
+{
+"detail": "800 N\u00b7m \u2192 brake-disc diameter",
+"status": "sized",
+"subsystem": "brakes"
+},
+{
+"detail": "Pushrod \u00b7 track F/R 1200/1180 mm \u00b7 wheelbase 1550 mm \u00b7 spring 35 N/mm",
+"status": "live",
+"subsystem": "suspension"
+},
+{
+"detail": "32.0 kg spaceframe",
+"status": "live",
+"subsystem": "chassis"
+},
+{
+"detail": "declared 148.0 kg vs target 230 kg (\u0394 -82.0 kg); CG needs all masses+positions",
+"status": "rollup",
+"subsystem": "ALL"
+}
+],
+"suggest_mid": {
+"chassis": {
+"basis": [
+"L = central tub length",
+"W = interior width",
+"H = tub depth"
+],
+"from_declared": [],
+"h_mm": 365.0,
+"l_mm": 775.0,
+"shape": "box",
+"w_mm": 275.0,
+"x_mm": -124.0,
+"y_mm": 0.0,
+"z_mm": 205.0
+},
+"aerodynamics": {
+"basis": [
+"L = wing chord",
+"W ~ front track",
+"H = element stack"
+],
+"from_declared": [],
+"h_mm": 80.0,
+"l_mm": 148.0,
+"shape": "box",
+"w_mm": 686.0,
+"x_mm": 1140.0,
+"y_mm": 0.0,
+"z_mm": 73.0
+},
+"cooling": {
+"basis": [
+"L from sidepod length",
+"W ~ radiator core thickness",
+"H to fit the duct"
+],
+"from_declared": [],
+"h_mm": 217.0,
+"l_mm": 465.0,
+"shape": "box",
+"w_mm": 130.0,
+"x_mm": -78.0,
+"y_mm": 195.0,
+"z_mm": 160.0
+},
+"powertrain": {
+"basis": [
+"L from wheelbase (rear motor bay)",
+"W \u2264 interior track width",
+"H ~ tyre radius (sits low)"
+],
+"from_declared": [],
+"h_mm": 205.0,
+"l_mm": 248.0,
+"shape": "cylinder",
+"w_mm": 240.0,
+"x_mm": -536.0,
+"y_mm": 0.0,
+"z_mm": 182.0
+},
+"electrics": {
+"basis": [
+"L from wheelbase (accumulator bay)",
+"W \u2264 interior track width",
+"H to clear floor and stay under hoop"
+],
+"from_declared": [
+"L",
+"W",
+"H"
+],
+"h_mm": 300.0,
+"l_mm": 600.0,
+"shape": "box",
+"w_mm": 400.0,
+"x_mm": -31.0,
+"y_mm": 0.0,
+"z_mm": 160.0
+},
+"suspension": {
+"basis": [
+"upright/linkage package",
+"inboard of the wheel",
+"corner height"
+],
+"from_declared": [],
+"h_mm": 300.0,
+"l_mm": 300.0,
+"shape": "box",
+"w_mm": 200.0,
+"x_mm": 775.0,
+"y_mm": 230.0,
+"z_mm": 228.0
+},
+"brakes": {
+"basis": [
+"L = disc + caliper thickness",
+"W/H = disc diameter (corner package)",
+"at the wheel"
+],
+"from_declared": [],
+"h_mm": 280.0,
+"l_mm": 60.0,
+"shape": "cylinder",
+"w_mm": 280.0,
+"x_mm": 775.0,
+"y_mm": 290.0,
+"z_mm": 205.0
+}
+},
+"round5": {
+"lv_offbus": {
+"blurb": "Continuous electrical draw on the low-voltage system \u2014 what the supply has to feed.",
+"capacity": 10.0,
+"label": "Electrical draw",
+"metric": "power",
+"norm": {
+"aerodynamics": 0.1,
+"cooling": 0.266667,
+"data-acquisition": 0.033333,
+"electrics": 1.0,
+"powertrain": 0.166667
+},
+"over": {
+"aerodynamics": true,
+"cooling": true,
+"data-acquisition": true
+},
+"unit": "W",
+"values": {
+"aerodynamics": 30.0,
+"cooling": 80.0,
+"data-acquisition": 10.0,
+"electrics": 300.0,
+"powertrain": 50.0
+},
+"vmax": 300.0,
+"warnings": [
+{
+"message": "LV loads (aerodynamics) draw 30 W but the LV supply provides 10 W.",
+"severity": "fail",
+"subsystems": [
+"aerodynamics",
+"electrics"
+]
+}
+]
+},
+"mass_warn": {
+"blurb": "Each subsystem's mass \u2014 what drives the car's weight and where the CG ends up.",
+"capacity": 230.0,
+"label": "Mass",
+"metric": "mass",
+"norm": {
+"chassis": 1.0,
+"electrics": 0.6
+},
+"over": {
+"chassis": true
+},
+"unit": "kg",
+"values": {
+"chassis": 100.0,
+"electrics": 60.0
+},
+"vmax": 100.0,
+"warnings": [
+{
+"message": "6 subsystem(s) have not declared a mass: aerodynamics, brakes, cooling, data-acquisition, powertrain, suspension. The car mass total \u2014 and therefore suspension's load transfer and the lap sim \u2014 is incomplete.",
+"severity": "missing",
+"subsystems": [
+"aerodynamics",
+"brakes",
+"cooling",
+"data-acquisition",
+"powertrain",
+"suspension"
+]
+},
+{
+"message": "Declared subsystem mass 160.0 kg vs target 155 kg (target net of 75 kg driver = 155 kg) (+5.0 kg). And not everyone has reported \u2014 the real total is higher.",
+"severity": "warning",
+"subsystems": [
+"chassis",
+"electrics"
+]
+},
+{
+"message": "Combined CG not computable \u2014 some subsystems gave mass but no CG location. Suspension is using an assumed CG height that nobody has confirmed against real layout.",
+"severity": "missing",
+"subsystems": [
+"suspension"
+]
+}
+]
+},
+"default_metric": "heat",
+"df": {
+"sized": [
+{
+"detail": "500 N @ 20 m/s \u2192 wing span/chord",
+"status": "sized",
+"subsystem": "aerodynamics"
+},
+{
+"detail": "no power/envelope \u2192 nominal motor",
+"status": "default",
+"subsystem": "powertrain"
+},
+{
+"detail": "no airflow \u2192 nominal sidepods",
+"status": "default",
+"subsystem": "cooling"
+},
+{
+"detail": "no mass/envelope \u2192 placeholder battery box",
+"status": "default",
+"subsystem": "electrics"
+},
+{
+"detail": "no torque \u2192 nominal discs",
+"status": "default",
+"subsystem": "brakes"
+},
+{
+"detail": "track F/R 1200/1180 mm \u00b7 wheelbase 1550 mm \u00b7 spring 35 N/mm",
+"status": "live",
+"subsystem": "suspension"
+},
+{
+"detail": "spaceframe (no mass declared)",
+"status": "live",
+"subsystem": "chassis"
+},
+{
+"detail": "declared 0.0 kg vs target 230 kg (\u0394 -230.0 kg); CG needs all masses+positions",
+"status": "rollup",
+"subsystem": "ALL"
+}
+],
+"zero_f": [
+{
+"detail": "no downforce \u2192 nominal wings",
+"status": "default",
+"subsystem": "aerodynamics"
+},
+{
+"detail": "no power/envelope \u2192 nominal motor",
+"status": "default",
+"subsystem": "powertrain"
+},
+{
+"detail": "no airflow \u2192 nominal sidepods",
+"status": "default",
+"subsystem": "cooling"
+},
+{
+"detail": "no mass/envelope \u2192 placeholder battery box",
+"status": "default",
+"subsystem": "electrics"
+},
+{
+"detail": "no torque \u2192 nominal discs",
+"status": "default",
+"subsystem": "brakes"
+},
+{
+"detail": "track F/R 1200/1180 mm \u00b7 wheelbase 1550 mm \u00b7 spring 35 N/mm",
+"status": "live",
+"subsystem": "suspension"
+},
+{
+"detail": "spaceframe (no mass declared)",
+"status": "live",
+"subsystem": "chassis"
+},
+{
+"detail": "declared 0.0 kg vs target 230 kg (\u0394 -230.0 kg); CG needs all masses+positions",
+"status": "rollup",
+"subsystem": "ALL"
+}
+],
+"zero_v": [
+{
+"detail": "500 N @ 0 m/s \u2192 wing span/chord",
+"status": "sized",
+"subsystem": "aerodynamics"
+},
+{
+"detail": "no power/envelope \u2192 nominal motor",
+"status": "default",
+"subsystem": "powertrain"
+},
+{
+"detail": "no airflow \u2192 nominal sidepods",
+"status": "default",
+"subsystem": "cooling"
+},
+{
+"detail": "no mass/envelope \u2192 placeholder battery box",
+"status": "default",
+"subsystem": "electrics"
+},
+{
+"detail": "no torque \u2192 nominal discs",
+"status": "default",
+"subsystem": "brakes"
+},
+{
+"detail": "track F/R 1200/1180 mm \u00b7 wheelbase 1550 mm \u00b7 spring 35 N/mm",
+"status": "live",
+"subsystem": "suspension"
+},
+{
+"detail": "spaceframe (no mass declared)",
+"status": "live",
+"subsystem": "chassis"
+},
+{
+"detail": "declared 0.0 kg vs target 230 kg (\u0394 -230.0 kg); CG needs all masses+positions",
+"status": "rollup",
+"subsystem": "ALL"
+}
+]
+},
+"ring": 20,
+"orient_default": [
+[
+-0.5,
+-1.0,
+-1.5
+],
+[
+0.5,
+1.0,
+1.5
+]
+],
+"dims_lo": {
+"centre_mm": [
+5.5,
+11.0,
+16.5
+],
+"h_mm": 27.0,
+"l_mm": 9.0,
+"size_mm": [
+9.0,
+18.0,
+27.0
+],
+"w_mm": 18.0
+},
+"reconcile_defaults": [
+{
+"deltas": [
+7.9,
+0.0,
+0.0
+],
+"messages": [
+"Real part matches your stand-in within tolerance \u2014 your packaging holds."
+],
+"status": "match"
+},
+{
+"deltas": [
+8.1,
+0.0,
+0.0
+],
+"messages": [
+"Real part differs from your stand-in: L +8 mm. Repackage around the real size."
+],
+"status": "resize"
+},
+{
+"deltas": [
+15.5,
+0.0,
+0.0
+],
+"messages": [
+"Real part matches your stand-in within tolerance \u2014 your packaging holds."
+],
+"status": "match"
+}
+],
+"reconcile_small": {
+"deltas": [
+1.0,
+0.0,
+0.0
+],
+"messages": [
+"Extents match but on different axes \u2014 likely a mirror/orientation swap. Check before cutting."
+],
+"status": "mirrored"
+},
+"labels": [
+"AbC",
+true,
+false
+],
+"shared": {
+"aero": [
+[
+"Shared",
+"Shared"
+]
+],
+"chassis": [
+[
+"Shared",
+"Shared"
+]
+]
+},
+"track_defaults": [
+{
+"clearances": {
+"above hoop height": 920.0,
+"behind rear axle": 725.0,
+"below ground": 170.0,
+"front of front axle": 725.0,
+"left of track": 1100.5,
+"right of track": 0.5
+},
+"messages": [
+"only 0 mm clear right of track"
+],
+"status": "tight"
+},
+{
+"basis": [
+"L from wheelbase (accumulator bay)",
+"W \u2264 interior track width",
+"H to clear floor and stay under hoop"
+],
+"from_declared": [],
+"h_mm": 251.0,
+"l_mm": 341.0,
+"shape": "box",
+"w_mm": 340.0,
+"x_mm": -31.0,
+"y_mm": 0.0,
+"z_mm": 160.0
+}
+],
+"narrow": {
+"basis": [
+"L from wheelbase (accumulator bay)",
+"W \u2264 interior track width",
+"H to clear floor and stay under hoop"
+],
+"from_declared": [],
+"h_mm": 251.0,
+"l_mm": 341.0,
+"shape": "box",
+"w_mm": 228.0,
+"x_mm": -31.0,
+"y_mm": 0.0,
+"z_mm": 160.0
+},
+"env_parts": {
+"front_wing": {
+"basis": [
+"chord",
+"\u2248 front track",
+"element stack"
+],
+"from_declared": [
+"L",
+"W",
+"H"
+],
+"h_mm": 80.0,
+"l_mm": 148.0,
+"shape": "box",
+"w_mm": 1176.0,
+"x_mm": 1140.0,
+"y_mm": 0.0,
+"z_mm": 73.0
+},
+"rear_wing": {
+"basis": [
+"chord",
+"\u2248 rear track",
+"tall element stack"
+],
+"from_declared": [
+"L",
+"W",
+"H"
+],
+"h_mm": 120.0,
+"l_mm": 160.0,
+"shape": "box",
+"w_mm": 1086.0,
+"x_mm": -957.0,
+"y_mm": 0.0,
+"z_mm": 262.0
+}
+},
+"big": {
+"traces": [
+[
+"scatter3d",
+"Upper wishbone",
+2,
+"c8231d23c85c333ec4b7"
+],
+[
+"scatter3d",
+null,
+2,
+"dfd470efc81b34f152c8"
+],
+[
+"scatter3d",
+"Lower wishbone",
+2,
+"7c2fe87e767d7c13fbe4"
+],
+[
+"scatter3d",
+null,
+2,
+"df5177ef332baa8fa650"
+],
+[
+"scatter3d",
+"Upright",
+2,
+"8c84a58e27f6f661bfe4"
+],
+[
+"scatter3d",
+"Pushrod",
+2,
+"95e20a854b4e72eedb68"
+],
+[
+"scatter3d",
+"Rocker",
+2,
+"0584dc048105ed438635"
+],
+[
+"scatter3d",
+null,
+2,
+"b8d148d27e5008557c58"
+],
+[
+"scatter3d",
+"Spring/damper",
+2,
+"810a22972ee1d5f34650"
+],
+[
+"scatter3d",
+"Wheel hub",
+2,
+"2aaa3b7fc295fac82bf4"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"8f719567c1a62ebffa0c"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"8b881d693aed193dd515"
+],
+[
+"mesh3d",
+"Brake disc",
+2,
+"27934825cdd2f86bc4a1"
+],
+[
+"scatter3d",
+null,
+1,
+"8cbb3874dbcb85e62b37"
+],
+[
+"scatter3d",
+null,
+1,
+"34bb9b268cb9ccddc8e1"
+],
+[
+"scatter3d",
+null,
+1,
+"9076ca4370bbe62c8fb2"
+],
+[
+"scatter3d",
+null,
+1,
+"b55c4932a4fc8983fc29"
+],
+[
+"scatter3d",
+null,
+1,
+"185027494412a52b5acc"
+],
+[
+"scatter3d",
+null,
+1,
+"b410e3a1ecae1eb83419"
+],
+[
+"scatter3d",
+null,
+1,
+"2a2acb5e79c477a54805"
+],
+[
+"scatter3d",
+null,
+1,
+"99987013dc3faed9278a"
+],
+[
+"scatter3d",
+null,
+2,
+"32becf2ac2bc7a5ff04c"
+],
+[
+"scatter3d",
+null,
+2,
+"0fa0c7f893e2f8e2d979"
+],
+[
+"scatter3d",
+null,
+2,
+"4f185eae0eb0ad1242ad"
+],
+[
+"scatter3d",
+null,
+2,
+"6a3574373f5e0e23aa18"
+],
+[
+"scatter3d",
+null,
+2,
+"fe4dc3ab8b471ec4468d"
+],
+[
+"scatter3d",
+null,
+2,
+"a9e3a6f29b25e73c858f"
+],
+[
+"scatter3d",
+null,
+2,
+"1f7ae738877a36f62b71"
+],
+[
+"scatter3d",
+null,
+2,
+"95f4976dde880042f1c4"
+],
+[
+"scatter3d",
+null,
+2,
+"83dc2b6baf32a0d03182"
+],
+[
+"scatter3d",
+null,
+2,
+"61f47147c5074aa6d3e7"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"4c7a2d4e6087e56c12ad"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"9545853cdf9a6d323bb7"
+],
+[
+"mesh3d",
+"Brake disc",
+2,
+"09c67334c3b2d3735847"
+],
+[
+"scatter3d",
+null,
+1,
+"7ada9b57efa43f71ffdf"
+],
+[
+"scatter3d",
+null,
+1,
+"e55b9f9600efcd59708f"
+],
+[
+"scatter3d",
+null,
+1,
+"0439bba9f5ab1690bcf3"
+],
+[
+"scatter3d",
+null,
+1,
+"4bb1249bdce2ff543b63"
+],
+[
+"scatter3d",
+null,
+1,
+"a61e190de1b20f3f5042"
+],
+[
+"scatter3d",
+null,
+1,
+"823b33b27500795706f5"
+],
+[
+"scatter3d",
+null,
+1,
+"ca510baf3d477b9c1fe0"
+],
+[
+"scatter3d",
+null,
+1,
+"d5149301147a9622bd17"
+],
+[
+"scatter3d",
+null,
+2,
+"1f9092416d1c2c6291db"
+],
+[
+"scatter3d",
+null,
+2,
+"fee555609aa27f894af1"
+],
+[
+"scatter3d",
+null,
+2,
+"c4eedae302f9a48c8922"
+],
+[
+"scatter3d",
+null,
+2,
+"7a94fbdb965cc23c5f84"
+],
+[
+"scatter3d",
+null,
+2,
+"595ddbbea4026194812a"
+],
+[
+"scatter3d",
+null,
+2,
+"502757969f589fbe808d"
+],
+[
+"scatter3d",
+null,
+2,
+"4561f0c44a0d312a7734"
+],
+[
+"scatter3d",
+null,
+2,
+"d4f4f7ef0629a0bfc168"
+],
+[
+"scatter3d",
+null,
+2,
+"9589eb8e5b48261ae3b7"
+],
+[
+"scatter3d",
+null,
+2,
+"795578c016f6bb3f8d06"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"ee20808ed2f9068eb4ba"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"bfeab473974ebdb17735"
+],
+[
+"mesh3d",
+"Brake disc",
+2,
+"7959b3fb08e5edaa4583"
+],
+[
+"scatter3d",
+null,
+1,
+"8df54f54a81b70bb7dd2"
+],
+[
+"scatter3d",
+null,
+1,
+"f4e6e56b464ecc928a35"
+],
+[
+"scatter3d",
+null,
+1,
+"5917ff3ac223101bafef"
+],
+[
+"scatter3d",
+null,
+1,
+"994548c1b4c52a8392df"
+],
+[
+"scatter3d",
+null,
+1,
+"9b48e4b796e3cbbbc161"
+],
+[
+"scatter3d",
+null,
+1,
+"fb8e3ea03740c9345208"
+],
+[
+"scatter3d",
+null,
+1,
+"4ae0bc4dbf950bd1d310"
+],
+[
+"scatter3d",
+null,
+1,
+"96dd4b0cca9259d1a20b"
+],
+[
+"scatter3d",
+null,
+2,
+"612f72990953f296426c"
+],
+[
+"scatter3d",
+null,
+2,
+"5493268c8be1b502d709"
+],
+[
+"scatter3d",
+null,
+2,
+"e105d985a598972b93fa"
+],
+[
+"scatter3d",
+null,
+2,
+"6b2f8b995c5024b9ac99"
+],
+[
+"scatter3d",
+null,
+2,
+"9a893ac242465a6d6106"
+],
+[
+"scatter3d",
+null,
+2,
+"9c8cd9c36df40ae95a42"
+],
+[
+"scatter3d",
+null,
+2,
+"a67ca8cec8a162186488"
+],
+[
+"scatter3d",
+null,
+2,
+"828467d0f340dfaa438b"
+],
+[
+"scatter3d",
+null,
+2,
+"cb1408281ac30146cec9"
+],
+[
+"scatter3d",
+null,
+2,
+"542e12518a4a8a580e73"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"108fe4486437166f5158"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"c6893bd43695f4aa8bcb"
+],
+[
+"mesh3d",
+"Brake disc",
+2,
+"abfe6ee53c8e6437bb98"
+],
+[
+"scatter3d",
+null,
+1,
+"72596479a538dc247a10"
+],
+[
+"scatter3d",
+null,
+1,
+"aba507920a567bb0bd56"
+],
+[
+"scatter3d",
+null,
+1,
+"c97b7c3d0dc55535ef03"
+],
+[
+"scatter3d",
+null,
+1,
+"991e98d88cf3da64f24c"
+],
+[
+"scatter3d",
+null,
+1,
+"ed7fffb8ee57cf978c86"
+],
+[
+"scatter3d",
+null,
+1,
+"8055725d62e6d32dfc15"
+],
+[
+"scatter3d",
+null,
+1,
+"b57ad2e27887f64f23f2"
+],
+[
+"scatter3d",
+null,
+1,
+"2c9cd4c6e1ce169349c7"
+],
+[
+"mesh3d",
+"Spaceframe",
+2,
+"865d65e15a7e0faee5c3"
+],
+[
+"mesh3d",
+"Driver",
+2,
+"4731590315dbe70d4a06"
+],
+[
+"scatter3d",
+null,
+2,
+"0bc26d8b29e2874f38df"
+],
+[
+"mesh3d",
+"Roll hoop",
+2,
+"e4343da2907d17a479cc"
+],
+[
+"mesh3d",
+"Roll hoop",
+2,
+"e0d64f6cd6b9068e1b8e"
+],
+[
+"mesh3d",
+"Roll hoop",
+2,
+"6f9e3a919e13c052f2f6"
+],
+[
+"mesh3d",
+"Roll hoop",
+2,
+"f5aea17f1f104415fbf3"
+],
+[
+"mesh3d",
+"Front wing",
+2,
+"7ab7196eba3cf93b8528"
+],
+[
+"mesh3d",
+"Front wing",
+2,
+"e08022dcbc31b82c6ef4"
+],
+[
+"mesh3d",
+"Front wing",
+2,
+"a37d1216fa16610d75de"
+],
+[
+"mesh3d",
+"Front wing",
+2,
+"40df3aae4f1950f8ef05"
+],
+[
+"mesh3d",
+"Front wing",
+2,
+"f1c97c641d5a78771b13"
+],
+[
+"scatter3d",
+null,
+2,
+"dd4f5b81b38a3eadde9d"
+],
+[
+"scatter3d",
+null,
+2,
+"82df1ad702d8ab41e39d"
+],
+[
+"mesh3d",
+"Rear wing",
+2,
+"d635db1f9478863b63bc"
+],
+[
+"mesh3d",
+"Rear wing",
+2,
+"66ef0f71e6eae8d2c978"
+],
+[
+"mesh3d",
+"Rear wing",
+2,
+"3acad8e64ed66895d6f4"
+],
+[
+"mesh3d",
+"Rear wing",
+2,
+"1bb9a5a524a8fa4c50ca"
+],
+[
+"mesh3d",
+"Rear wing",
+2,
+"ffc44d5ae2e3c958fa7a"
+],
+[
+"scatter3d",
+null,
+2,
+"2148b97e4f3a7c375c0b"
+],
+[
+"scatter3d",
+null,
+2,
+"e9615b1be3adf4128214"
+],
+[
+"mesh3d",
+"Sidepod (cooling)",
+2,
+"a4b8f8a56e95db8ef5a4"
+],
+[
+"mesh3d",
+"Radiator core",
+2,
+"6711f5e81c0b0d9bde10"
+],
+[
+"mesh3d",
+"Sidepod (cooling)",
+2,
+"f68b4b5d66eca2a0b1ab"
+],
+[
+"mesh3d",
+"Radiator core",
+2,
+"9a517cfac92374172035"
+],
+[
+"mesh3d",
+"Motor + inverter",
+2,
+"bfb7f25ec6b55616e235"
+],
+[
+"mesh3d",
+"Motor + inverter",
+2,
+"3b7c6b0f41880b770149"
+],
+[
+"scatter3d",
+null,
+2,
+"201daf1e6ec1bf1eae17"
+],
+[
+"scatter3d",
+null,
+2,
+"b9c67099143c90632db1"
+],
+[
+"mesh3d",
+"Accumulator",
+2,
+"71e8fc16536c1ad56fa3"
+],
+[
+"mesh3d",
+"Data logger",
+2,
+"34898ea6addd31e88316"
+],
+[
+"scatter3d",
+"Centre of gravity",
+1,
+"8d9b642f5f2e5e0a7d0d"
+],
+[
+"surface",
+"Ground",
+3,
+"a5be867c7413ebb20667"
+],
+[
+"mesh3d",
+"Bracket",
+2,
+"4488a2ee1a95d550c13b"
+]
+],
+"layout": "ac428d20d05841fa6d03",
+"n": 118,
+"boxes": {
+"Accumulator": {
+"centre": [
+-182.2,
+0.0,
+107.4
+],
+"size": [
+248.0,
+192.0,
+125.4
+]
+},
+"Bracket": {
+"centre": [
+0.0,
+0.0,
+300.0
+],
+"size": [
+100.0,
+80.0,
+60.0
+]
+},
+"Brake disc": {
+"centre": [
+0.0,
+0.0,
+228.0
+],
+"size": [
+1832.72,
+1210.025114,
+280.892308
+]
+},
+"Data logger": {
+"centre": [
+620.0,
+-216.0,
+221.4
+],
+"size": [
+80.0,
+60.0,
+40.0
+]
+},
+"Driver": {
+"centre": [
+528.182258,
+0.0,
+301.24
+],
+"size": [
+214.043448,
+215.222459,
+217.6
+]
+},
+"Front wing": {
+"centre": [
+1084.862071,
+0.0,
+76.164
+],
+"size": [
+246.219858,
+1182.0,
+155.496
+]
+},
+"Motor + inverter": {
+"centre": [
+-553.71,
+0.0,
+186.791737
+],
+"size": [
+211.78,
+180.0,
+218.556526
+]
+},
+"Radiator core": {
+"centre": [
+186.0,
+0.0,
+130.2
+],
+"size": [
+8.0,
+791.0,
+127.68
+]
+},
+"Rear wing": {
+"centre": [
+-1079.152,
+0.0,
+668.28
+],
+"size": [
+328.32,
+975.6,
+361.152
+]
+},
+"Roll hoop": {
+"centre": [
+454.470746,
+0.0,
+223.466677
+],
+"size": [
+623.858507,
+620.269047,
+381.119895
+]
+},
+"Sidepod (cooling)": {
+"centre": [
+-77.5,
+0.0,
+130.2
+],
+"size": [
+527.0,
+813.0,
+159.6
+]
+},
+"Spaceframe": {
+"centre": [
+233.7,
+0.0,
+152.0025
+],
+"size": [
+1977.0,
+348.0,
+302.794582
+]
+},
+"Tire": {
+"centre": [
+0.0,
+0.0,
+228.0
+],
+"size": [
+2006.0,
+1381.892261,
+458.058431
+]
+}
+},
+"instances": {
+"Accumulator": [
+{
+"centre": [
+-182.2,
+0.0,
+107.4
+],
+"size": [
+248.0,
+192.0,
+125.4
+]
+}
+],
+"Bracket": [
+{
+"centre": [
+0.0,
+0.0,
+300.0
+],
+"size": [
+100.0,
+80.0,
+60.0
+]
+}
+],
+"Brake disc": [
+{
+"centre": [
+775.0,
+595.041322,
+228.0
+],
+"size": [
+282.72,
+19.942469,
+280.892308
+]
+},
+{
+"centre": [
+775.0,
+-595.041322,
+228.0
+],
+"size": [
+282.72,
+19.942469,
+280.892308
+]
+},
+{
+"centre": [
+-775.0,
+585.123967,
+228.0
+],
+"size": [
+282.72,
+19.942469,
+280.892308
+]
+},
+{
+"centre": [
+-775.0,
+-585.123967,
+228.0
+],
+"size": [
+282.72,
+19.942469,
+280.892308
+]
+}
+],
+"Data logger": [
+{
+"centre": [
+620.0,
+-216.0,
+221.4
+],
+"size": [
+80.0,
+60.0,
+40.0
+]
+}
+],
+"Driver": [
+{
+"centre": [
+528.182258,
+0.0,
+301.24
+],
+"size": [
+214.043448,
+215.222459,
+217.6
+]
+}
+],
+"Front wing": [
+{
+"centre": [
+1084.862071,
+0.0,
+76.164
+],
+"size": [
+246.219858,
+1182.0,
+155.496
+]
+}
+],
+"Motor + inverter": [
+{
+"centre": [
+-553.71,
+0.0,
+186.791737
+],
+"size": [
+211.78,
+180.0,
+218.556526
+]
+}
+],
+"Radiator core": [
+{
+"centre": [
+186.0,
+-351.5,
+130.2
+],
+"size": [
+8.0,
+88.0,
+127.68
+]
+},
+{
+"centre": [
+186.0,
+351.5,
+130.2
+],
+"size": [
+8.0,
+88.0,
+127.68
+]
+}
+],
+"Rear wing": [
+{
+"centre": [
+-1079.152,
+0.0,
+668.28
+],
+"size": [
+328.32,
+975.6,
+361.152
+]
+}
+],
+"Roll hoop": [
+{
+"centre": [
+279.905253,
+0.0,
+223.466677
+],
+"size": [
+274.727522,
+620.269047,
+381.119895
+]
+},
+{
+"centre": [
+755.0,
+0.0,
+195.860203
+],
+"size": [
+22.8,
+468.457332,
+157.347062
+]
+}
+],
+"Sidepod (cooling)": [
+{
+"centre": [
+-77.5,
+-351.5,
+130.2
+],
+"size": [
+527.0,
+110.0,
+159.6
+]
+},
+{
+"centre": [
+-77.5,
+351.5,
+130.2
+],
+"size": [
+527.0,
+110.0,
+159.6
+]
+}
+],
+"Spaceframe": [
+{
+"centre": [
+233.7,
+0.0,
+152.0025
+],
+"size": [
+1977.0,
+348.0,
+302.794582
+]
+}
+],
+"Tire": [
+{
+"centre": [
+775.0,
+595.041322,
+228.0
+],
+"size": [
+456.0,
+191.809616,
+458.058431
+]
+},
+{
+"centre": [
+775.0,
+-595.041322,
+228.0
+],
+"size": [
+456.0,
+191.809616,
+458.058431
+]
+},
+{
+"centre": [
+-775.0,
+585.123967,
+228.0
+],
+"size": [
+456.0,
+191.809616,
+458.058431
+]
+},
+{
+"centre": [
+-775.0,
+-585.123967,
+228.0
+],
+"size": [
+456.0,
+191.809616,
+458.058431
+]
+}
+]
+},
+"centroids": {
+"aerodynamics": [
+12.497343,
+0.0,
+365.161773
+],
+"brakes": [
+0.0,
+0.0,
+228.0
+],
+"chassis": [
+406.48354,
+0.0,
+170.421467
+],
+"cooling": [
+54.25,
+0.0,
+130.2
+],
+"data-acquisition": [
+620.0,
+-216.0,
+221.4
+],
+"electrics": [
+-182.2,
+0.0,
+107.4
+],
+"powertrain": [
+-547.275862,
+0.0,
+179.18069
+],
+"suspension": [
+2.985714,
+0.0,
+224.762857
+]
+},
+"parts": {
+"aerodynamics": [
+[
+"Front wing",
+"Front wing"
+],
+[
+"Rear wing",
+"Rear wing"
+]
+],
+"brakes": [
+[
+"Brake disc (\u00d74)",
+"Brake disc"
+]
+],
+"chassis": [
+[
+"Spaceframe",
+"Spaceframe"
+],
+[
+"Driver",
+"Driver"
+],
+[
+"Roll hoop",
+"Roll hoop"
+]
+],
+"cooling": [
+[
+"Sidepod",
+"Sidepod (cooling)"
+],
+[
+"Radiator core",
+"Radiator core"
+]
+],
+"data-acquisition": [
+[
+"Data logger",
+"Data logger"
+]
+],
+"electrics": [
+[
+"Accumulator",
+"Accumulator"
+]
+],
+"powertrain": [
+[
+"Motor + inverter",
+"Motor + inverter"
+]
+],
+"suspension": [
+[
+"Upper wishbone",
+"upper"
+],
+[
+"Lower wishbone",
+"lower"
+],
+[
+"Upright",
+"upright"
+],
+[
+"Pushrod",
+"push"
+],
+[
+"Rocker",
+"rocker"
+],
+[
+"Spring / damper",
+"spring"
+],
+[
+"Wheel hub",
+"wheel"
+],
+[
+"Tire",
+"Tire"
+]
+]
+},
+"parts_all": {
+"aerodynamics": [
+[
+"Front wing",
+"Front wing"
+],
+[
+"Rear wing",
+"Rear wing"
+]
+],
+"brakes": [
+[
+"Brake disc (\u00d74)",
+"Brake disc"
+]
+],
+"chassis": [
+[
+"Spaceframe",
+"Spaceframe"
+],
+[
+"Driver",
+"Driver"
+],
+[
+"Roll hoop",
+"Roll hoop"
+]
+],
+"cooling": [
+[
+"Sidepod",
+"Sidepod (cooling)"
+],
+[
+"Radiator core",
+"Radiator core"
+]
+],
+"data-acquisition": [
+[
+"Data logger",
+"Data logger"
+]
+],
+"electrics": [
+[
+"Accumulator",
+"Accumulator"
+]
+],
+"powertrain": [
+[
+"Motor + inverter",
+"Motor + inverter"
+]
+],
+"suspension": [
+[
+"Upper wishbone",
+"upper"
+],
+[
+"Lower wishbone",
+"lower"
+],
+[
+"Upright",
+"upright"
+],
+[
+"Pushrod",
+"push"
+],
+[
+"Rocker",
+"rocker"
+],
+[
+"Spring / damper",
+"spring"
+],
+[
+"Wheel hub",
+"wheel"
+],
+[
+"Tire",
+"Tire"
+],
+[
+"Upper front pickup",
+"Upper front pickup"
+],
+[
+"Upper rear pickup",
+"Upper rear pickup"
+],
+[
+"Lower front pickup",
+"Lower front pickup"
+],
+[
+"Lower rear pickup",
+"Lower rear pickup"
+],
+[
+"Upper ball joint",
+"Upper ball joint"
+],
+[
+"Lower ball joint",
+"Lower ball joint"
+],
+[
+"Tie rod inner",
+"Tie rod inner"
+],
+[
+"Tie rod outer",
+"Tie rod outer"
+]
+]
+},
+"pickups": [
+[
+"Upper front pickup",
+"Upper front pickup"
+],
+[
+"Upper rear pickup",
+"Upper rear pickup"
+],
+[
+"Lower front pickup",
+"Lower front pickup"
+],
+[
+"Lower rear pickup",
+"Lower rear pickup"
+],
+[
+"Upper ball joint",
+"Upper ball joint"
+],
+[
+"Lower ball joint",
+"Lower ball joint"
+],
+[
+"Tie rod inner",
+"Tie rod inner"
+],
+[
+"Tie rod outer",
+"Tie rod outer"
+]
+],
+"corners": {
+"suspension": [],
+"brakes": [],
+"chassis": [],
+"aerodynamics": [],
+"cooling": [],
+"powertrain": [],
+"electrics": [],
+"data-acquisition": []
+},
+"dummies": {
+"Driver": {
+"h_mm": 217.6,
+"l_mm": 214.043448,
+"w_mm": 215.222459,
+"x_mm": 528.182258,
+"y_mm": 0.0,
+"z_mm": 301.24
+},
+"Accumulator": {
+"h_mm": 125.4,
+"l_mm": 248.0,
+"w_mm": 192.0,
+"x_mm": -182.2,
+"y_mm": 0.0,
+"z_mm": 107.4
+},
+"Nope": null
+}
+},
+"sized_big": {
+"traces": [
+[
+"scatter3d",
+"Upper wishbone",
+2,
+"0a3d181d32e5ec04eeb7"
+],
+[
+"scatter3d",
+null,
+2,
+"1e32d2c79d642a0c12f5"
+],
+[
+"scatter3d",
+"Lower wishbone",
+2,
+"08a62fe5a1a3a30676d3"
+],
+[
+"scatter3d",
+null,
+2,
+"27a3ad20b847994e43c5"
+],
+[
+"scatter3d",
+"Upright",
+2,
+"e9cc6dbb3c4ae87e8fee"
+],
+[
+"scatter3d",
+"Tie rod",
+2,
+"2c7362ee00a78a86b041"
+],
+[
+"scatter3d",
+"Pushrod",
+2,
+"6f52024303b9866a9989"
+],
+[
+"scatter3d",
+"Rocker",
+2,
+"555fb7a008f2ad27dfc7"
+],
+[
+"scatter3d",
+null,
+2,
+"f4271ecdf7153fa8cc96"
+],
+[
+"scatter3d",
+"Spring/damper",
+2,
+"6ea510c1ab711919ef9c"
+],
+[
+"scatter3d",
+"Wheel hub",
+2,
+"fb1d8e3f4a5e25dd7837"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"42a641578a6462e5b05c"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"cac4d6ad358b4756a862"
+],
+[
+"mesh3d",
+"Brake disc",
+2,
+"d50ed0249bbf6986bce4"
+],
+[
+"scatter3d",
+null,
+1,
+"420f5b490840948b97f8"
+],
+[
+"scatter3d",
+null,
+1,
+"5a1a55033a78cdfff4c4"
+],
+[
+"scatter3d",
+null,
+1,
+"b742730cf71ed904e5b1"
+],
+[
+"scatter3d",
+null,
+1,
+"b679379f8f6d38117ed7"
+],
+[
+"scatter3d",
+null,
+1,
+"50d57be20169e004f788"
+],
+[
+"scatter3d",
+null,
+1,
+"e4da70c355919dfafe46"
+],
+[
+"scatter3d",
+null,
+1,
+"7c772c0dc2a5d7325c17"
+],
+[
+"scatter3d",
+null,
+1,
+"e9138700056a79bdb362"
+],
+[
+"scatter3d",
+null,
+2,
+"5d7efd8d499d3fd6a7f0"
+],
+[
+"scatter3d",
+null,
+2,
+"c3f50fe8d8ccbaf28a2c"
+],
+[
+"scatter3d",
+null,
+2,
+"583bb6de3307b577fa36"
+],
+[
+"scatter3d",
+null,
+2,
+"9b67f6450bbc2b1a9756"
+],
+[
+"scatter3d",
+null,
+2,
+"43ed3ef5cd5224277b2f"
+],
+[
+"scatter3d",
+null,
+2,
+"95d8c5067c35ac82c421"
+],
+[
+"scatter3d",
+null,
+2,
+"d4d8244463a6b378d26c"
+],
+[
+"scatter3d",
+null,
+2,
+"d4bc2e23ca2192b499e7"
+],
+[
+"scatter3d",
+null,
+2,
+"35e8c60811ee3a4453e4"
+],
+[
+"scatter3d",
+null,
+2,
+"3c8c6504315ff5efd3da"
+],
+[
+"scatter3d",
+null,
+2,
+"f0ec7383cb66ca5f7b97"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"51f5a8959347ad18a228"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"84e7ee490b634d7569ad"
+],
+[
+"mesh3d",
+"Brake disc",
+2,
+"2ac0c291031c56fa98b0"
+],
+[
+"scatter3d",
+null,
+1,
+"5196ba1f4d3457b8b8b7"
+],
+[
+"scatter3d",
+null,
+1,
+"a7feec276af4a3a8e4ec"
+],
+[
+"scatter3d",
+null,
+1,
+"23b4950e8d112876f4a7"
+],
+[
+"scatter3d",
+null,
+1,
+"f2f574263240eafa7bea"
+],
+[
+"scatter3d",
+null,
+1,
+"bcf8e19e195ab77c9a6c"
+],
+[
+"scatter3d",
+null,
+1,
+"0320ab27bdf1eb4d6dbe"
+],
+[
+"scatter3d",
+null,
+1,
+"e191aa7eb8cc30bcef01"
+],
+[
+"scatter3d",
+null,
+1,
+"343321babec142cb78d5"
+],
+[
+"scatter3d",
+null,
+2,
+"5a102b4f7208cf16d5d5"
+],
+[
+"scatter3d",
+null,
+2,
+"13e18fcce0233887b44a"
+],
+[
+"scatter3d",
+null,
+2,
+"d8a138351fb475f75463"
+],
+[
+"scatter3d",
+null,
+2,
+"593beed1e07fc364e933"
+],
+[
+"scatter3d",
+null,
+2,
+"d816afdbbb8e1b31cd55"
+],
+[
+"scatter3d",
+null,
+2,
+"f44d5341c0de412eb2c8"
+],
+[
+"scatter3d",
+null,
+2,
+"d39add68e3f9c466f542"
+],
+[
+"scatter3d",
+null,
+2,
+"4bb530be659221c00afd"
+],
+[
+"scatter3d",
+null,
+2,
+"7cb82ffb9618dbc8e262"
+],
+[
+"scatter3d",
+null,
+2,
+"3896a8a3e7d2c120a780"
+],
+[
+"scatter3d",
+null,
+2,
+"696839273b10d8d95b3f"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"05feec49eb6e616f4715"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"0c5237316c831c76f731"
+],
+[
+"mesh3d",
+"Brake disc",
+2,
+"89fc2f7176823dc27551"
+],
+[
+"scatter3d",
+null,
+1,
+"c048b9a9bb3f440aad23"
+],
+[
+"scatter3d",
+null,
+1,
+"0e0a3420dcc19dc52c94"
+],
+[
+"scatter3d",
+null,
+1,
+"77506f4966288f0e4f0c"
+],
+[
+"scatter3d",
+null,
+1,
+"df666f7951b16b6ef725"
+],
+[
+"scatter3d",
+null,
+1,
+"a248641e89938df859e2"
+],
+[
+"scatter3d",
+null,
+1,
+"b5f1138ee37dfcc1aa45"
+],
+[
+"scatter3d",
+null,
+1,
+"405ac79a3edaaa9ad491"
+],
+[
+"scatter3d",
+null,
+1,
+"e45b255eb5eb9cded275"
+],
+[
+"scatter3d",
+null,
+2,
+"2a08b4877af32d5a3925"
+],
+[
+"scatter3d",
+null,
+2,
+"270a60db17813411ff56"
+],
+[
+"scatter3d",
+null,
+2,
+"96144214c3b4c99d3327"
+],
+[
+"scatter3d",
+null,
+2,
+"30582ee0e7f56493dc12"
+],
+[
+"scatter3d",
+null,
+2,
+"338dea08e8e826499eb0"
+],
+[
+"scatter3d",
+null,
+2,
+"7895cf24d91f1891abdd"
+],
+[
+"scatter3d",
+null,
+2,
+"b65594d21464a0566ef9"
+],
+[
+"scatter3d",
+null,
+2,
+"0610122cc838c5eaef9a"
+],
+[
+"scatter3d",
+null,
+2,
+"65ed2d62e805103677e3"
+],
+[
+"scatter3d",
+null,
+2,
+"a8184a747898f823cbfe"
+],
+[
+"scatter3d",
+null,
+2,
+"458bb464ca4c3811a23a"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"9b625aee90a64a8516db"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"5ff276967ddbf937def3"
+],
+[
+"mesh3d",
+"Brake disc",
+2,
+"581f5e41d3650efcdd56"
+],
+[
+"scatter3d",
+null,
+1,
+"fd8e5eca2344e0bdc9b9"
+],
+[
+"scatter3d",
+null,
+1,
+"e06cd8d58515c047d4bd"
+],
+[
+"scatter3d",
+null,
+1,
+"6167d0af3ac23b98aba1"
+],
+[
+"scatter3d",
+null,
+1,
+"8989abf86b0d55543050"
+],
+[
+"scatter3d",
+null,
+1,
+"a0c424e6fdb13506b115"
+],
+[
+"scatter3d",
+null,
+1,
+"c1e674d500f7ea4c00f2"
+],
+[
+"scatter3d",
+null,
+1,
+"a6145c22623b416a2831"
+],
+[
+"scatter3d",
+null,
+1,
+"72ead98cf46dca320b09"
+],
+[
+"mesh3d",
+"Spaceframe",
+2,
+"504380a1086cc8a54cc2"
+],
+[
+"mesh3d",
+"Driver",
+2,
+"5b5f2feb7f07424b1516"
+],
+[
+"scatter3d",
+null,
+2,
+"3c7abbd7b4d2cce81e46"
+],
+[
+"mesh3d",
+"Roll hoop",
+2,
+"bf6affa6138fb4bf0d44"
+],
+[
+"mesh3d",
+"Roll hoop",
+2,
+"320dbec013a24c3f9315"
+],
+[
+"mesh3d",
+"Roll hoop",
+2,
+"8ad0f527cb3388242284"
+],
+[
+"mesh3d",
+"Roll hoop",
+2,
+"7a18781d2c35db9bee77"
+],
+[
+"mesh3d",
+"Front wing",
+2,
+"4cd0b8739a72217cf248"
+],
+[
+"mesh3d",
+"Front wing",
+2,
+"c2d80c376181a6bde100"
+],
+[
+"mesh3d",
+"Front wing",
+2,
+"3786c6a3c188ae738492"
+],
+[
+"mesh3d",
+"Front wing",
+2,
+"cf04a2aa2c39e379ac68"
+],
+[
+"mesh3d",
+"Front wing",
+2,
+"939017f4e3b1fb75ad1c"
+],
+[
+"mesh3d",
+"Front wing",
+2,
+"73b583df7415a5fc2ecf"
+],
+[
+"scatter3d",
+null,
+2,
+"24d0496621866287ccd7"
+],
+[
+"scatter3d",
+null,
+2,
+"b021eed1d3f56f0a707b"
+],
+[
+"mesh3d",
+"Rear wing",
+2,
+"628885d7881245cf06a7"
+],
+[
+"mesh3d",
+"Rear wing",
+2,
+"dd496589bd3f47e62d94"
+],
+[
+"mesh3d",
+"Rear wing",
+2,
+"e31d62beccf26c88837d"
+],
+[
+"mesh3d",
+"Rear wing",
+2,
+"1fd8b3d17a67ffbed71c"
+],
+[
+"mesh3d",
+"Rear wing",
+2,
+"453ade51881d3b02dcb8"
+],
+[
+"mesh3d",
+"Rear wing",
+2,
+"605ea56e04e36ace3a9f"
+],
+[
+"scatter3d",
+null,
+2,
+"5361021d1430e8d5d983"
+],
+[
+"scatter3d",
+null,
+2,
+"069e2152876665e82d9b"
+],
+[
+"mesh3d",
+"Sidepod (cooling)",
+2,
+"aa73c2ed97e4a8e56c8f"
+],
+[
+"mesh3d",
+"Radiator core",
+2,
+"58943921aec4e96613d5"
+],
+[
+"mesh3d",
+"Sidepod (cooling)",
+2,
+"2e8b47a2e201bb2de017"
+],
+[
+"mesh3d",
+"Radiator core",
+2,
+"8c0b05df2ddb57115d23"
+],
+[
+"mesh3d",
+"Motor + inverter",
+2,
+"93ffb020a7b55645ce98"
+],
+[
+"mesh3d",
+"Motor + inverter",
+2,
+"4419a770ce2bc2f8fea3"
+],
+[
+"scatter3d",
+null,
+2,
+"703fb9eb7ae4c2c00aed"
+],
+[
+"scatter3d",
+null,
+2,
+"342f96eef34586d793bc"
+],
+[
+"mesh3d",
+"Accumulator",
+2,
+"c5d8f3e3b78a196fd9c3"
+],
+[
+"mesh3d",
+"Data logger",
+2,
+"a87ab027871613169997"
+],
+[
+"scatter3d",
+"Centre of gravity",
+1,
+"8d9b642f5f2e5e0a7d0d"
+],
+[
+"surface",
+"Ground",
+3,
+"d3aaf2ae686f907c95a3"
+]
+],
+"layout": "4d1e19426cadf21c8ba9",
+"n": 123,
+"boxes": {
+"Accumulator": {
+"centre": [
+-182.2,
+0.0,
+125.4
+],
+"size": [
+560.0,
+440.0,
+280.0
+]
+},
+"Brake disc": {
+"centre": [
+0.0,
+0.0,
+228.0
+],
+"size": [
+1832.72,
+436.471395,
+280.892308
+]
+},
+"Data logger": {
+"centre": [
+620.0,
+-75.6,
+239.4
+],
+"size": [
+80.0,
+60.0,
+40.0
+]
+},
+"Driver": {
+"centre": [
+527.517238,
+0.0,
+279.46
+],
+"size": [
+93.644008,
+94.159826,
+95.2
+]
+},
+"Front wing": {
+"centre": [
+1007.231432,
+0.0,
+122.045127
+],
+"size": [
+462.960823,
+527.437391,
+265.906865
+]
+},
+"Motor + inverter": {
+"centre": [
+-563.374562,
+0.0,
+209.967462
+],
+"size": [
+271.688838,
+12.0,
+269.074646
+]
+},
+"Radiator core": {
+"centre": [
+283.701622,
+0.0,
+148.2
+],
+"size": [
+8.0,
+149.525093,
+175.02172
+]
+},
+"Rear wing": {
+"centre": [
+-1007.789999,
+0.0,
+743.944314
+],
+"size": [
+582.104081,
+444.304756,
+535.674983
+]
+},
+"Roll hoop": {
+"centre": [
+454.949002,
+0.0,
+194.481917
+],
+"size": [
+622.901997,
+289.432184,
+284.169938
+]
+},
+"Sidepod (cooling)": {
+"centre": [
+-77.5,
+0.0,
+148.2
+],
+"size": [
+722.403244,
+182.156367,
+218.777149
+]
+},
+"Spaceframe": {
+"centre": [
+233.7,
+0.0,
+170.0025
+],
+"size": [
+1965.0,
+156.0,
+291.381904
+]
+},
+"Tire": {
+"centre": [
+0.0,
+0.0,
+228.0
+],
+"size": [
+2006.0,
+608.338542,
+458.058431
+]
+}
+},
+"instances": {
+"Accumulator": [
+{
+"centre": [
+-182.2,
+0.0,
+125.4
+],
+"size": [
+560.0,
+440.0,
+280.0
+]
+}
+],
+"Brake disc": [
+{
+"centre": [
+775.0,
+208.264463,
+228.0
+],
+"size": [
+282.72,
+19.942469,
+280.892308
+]
+},
+{
+"centre": [
+775.0,
+-208.264463,
+228.0
+],
+"size": [
+282.72,
+19.942469,
+280.892308
+]
+},
+{
+"centre": [
+-775.0,
+208.264463,
+228.0
+],
+"size": [
+282.72,
+19.942469,
+280.892308
+]
+},
+{
+"centre": [
+-775.0,
+-208.264463,
+228.0
+],
+"size": [
+282.72,
+19.942469,
+280.892308
+]
+}
+],
+"Data logger": [
+{
+"centre": [
+620.0,
+-75.6,
+239.4
+],
+"size": [
+80.0,
+60.0,
+40.0
+]
+}
+],
+"Driver": [
+{
+"centre": [
+527.517238,
+0.0,
+279.46
+],
+"size": [
+93.644008,
+94.159826,
+95.2
+]
+}
+],
+"Front wing": [
+{
+"centre": [
+1007.231432,
+0.0,
+122.045127
+],
+"size": [
+462.960823,
+527.437391,
+265.906865
+]
+}
+],
+"Motor + inverter": [
+{
+"centre": [
+-563.374562,
+0.0,
+209.967462
+],
+"size": [
+271.688838,
+12.0,
+269.074646
+]
+}
+],
+"Radiator core": [
+{
+"centre": [
+283.701622,
+0.0,
+148.2
+],
+"size": [
+8.0,
+149.525093,
+175.02172
+]
+}
+],
+"Rear wing": [
+{
+"centre": [
+-1007.789999,
+0.0,
+743.944314
+],
+"size": [
+582.104081,
+444.304756,
+535.674983
+]
+}
+],
+"Roll hoop": [
+{
+"centre": [
+280.138433,
+0.0,
+194.481917
+],
+"size": [
+273.280859,
+289.432184,
+284.169938
+]
+},
+{
+"centre": [
+755.0,
+0.0,
+205.878963
+],
+"size": [
+22.8,
+218.182202,
+136.589542
+]
+}
+],
+"Sidepod (cooling)": [
+{
+"centre": [
+-77.5,
+0.0,
+148.2
+],
+"size": [
+722.403244,
+182.156367,
+218.777149
+]
+}
+],
+"Spaceframe": [
+{
+"centre": [
+233.7,
+0.0,
+170.0025
+],
+"size": [
+1965.0,
+156.0,
+291.381904
+]
+}
+],
+"Tire": [
+{
+"centre": [
+775.0,
+208.264463,
+228.0
+],
+"size": [
+456.0,
+191.809616,
+458.058431
+]
+},
+{
+"centre": [
+775.0,
+-208.264463,
+228.0
+],
+"size": [
+456.0,
+191.809616,
+458.058431
+]
+},
+{
+"centre": [
+-775.0,
+208.264463,
+228.0
+],
+"size": [
+456.0,
+191.809616,
+458.058431
+]
+},
+{
+"centre": [
+-775.0,
+-208.264463,
+228.0
+],
+"size": [
+456.0,
+191.809616,
+458.058431
+]
+}
+]
+},
+"centroids": {
+"aerodynamics": [
+16.987484,
+0.0,
+444.859489
+],
+"brakes": [
+0.0,
+0.0,
+228.0
+],
+"chassis": [
+406.047049,
+0.0,
+174.529342
+],
+"cooling": [
+103.100811,
+0.0,
+148.2
+],
+"data-acquisition": [
+620.0,
+-75.6,
+239.4
+],
+"electrics": [
+-182.2,
+0.0,
+125.4
+],
+"powertrain": [
+-548.368799,
+0.0,
+200.233709
+],
+"suspension": [
+3.43662,
+0.0,
+225.526761
+]
+},
+"parts": {
+"aerodynamics": [
+[
+"Front wing",
+"Front wing"
+],
+[
+"Rear wing",
+"Rear wing"
+]
+],
+"brakes": [
+[
+"Brake disc (\u00d74)",
+"Brake disc"
+]
+],
+"chassis": [
+[
+"Spaceframe",
+"Spaceframe"
+],
+[
+"Driver",
+"Driver"
+],
+[
+"Roll hoop",
+"Roll hoop"
+]
+],
+"cooling": [
+[
+"Sidepod",
+"Sidepod (cooling)"
+],
+[
+"Radiator core",
+"Radiator core"
+]
+],
+"data-acquisition": [
+[
+"Data logger",
+"Data logger"
+]
+],
+"electrics": [
+[
+"Accumulator",
+"Accumulator"
+]
+],
+"powertrain": [
+[
+"Motor + inverter",
+"Motor + inverter"
+]
+],
+"suspension": [
+[
+"Upper wishbone",
+"upper"
+],
+[
+"Lower wishbone",
+"lower"
+],
+[
+"Upright",
+"upright"
+],
+[
+"Tie rod",
+"tie"
+],
+[
+"Pushrod",
+"push"
+],
+[
+"Rocker",
+"rocker"
+],
+[
+"Spring / damper",
+"spring"
+],
+[
+"Wheel hub",
+"wheel"
+],
+[
+"Tire",
+"Tire"
+]
+]
+},
+"parts_all": {
+"aerodynamics": [
+[
+"Front wing",
+"Front wing"
+],
+[
+"Rear wing",
+"Rear wing"
+]
+],
+"brakes": [
+[
+"Brake disc (\u00d74)",
+"Brake disc"
+]
+],
+"chassis": [
+[
+"Spaceframe",
+"Spaceframe"
+],
+[
+"Driver",
+"Driver"
+],
+[
+"Roll hoop",
+"Roll hoop"
+]
+],
+"cooling": [
+[
+"Sidepod",
+"Sidepod (cooling)"
+],
+[
+"Radiator core",
+"Radiator core"
+]
+],
+"data-acquisition": [
+[
+"Data logger",
+"Data logger"
+]
+],
+"electrics": [
+[
+"Accumulator",
+"Accumulator"
+]
+],
+"powertrain": [
+[
+"Motor + inverter",
+"Motor + inverter"
+]
+],
+"suspension": [
+[
+"Upper wishbone",
+"upper"
+],
+[
+"Lower wishbone",
+"lower"
+],
+[
+"Upright",
+"upright"
+],
+[
+"Tie rod",
+"tie"
+],
+[
+"Pushrod",
+"push"
+],
+[
+"Rocker",
+"rocker"
+],
+[
+"Spring / damper",
+"spring"
+],
+[
+"Wheel hub",
+"wheel"
+],
+[
+"Tire",
+"Tire"
+],
+[
+"Upper front pickup",
+"Upper front pickup"
+],
+[
+"Upper rear pickup",
+"Upper rear pickup"
+],
+[
+"Lower front pickup",
+"Lower front pickup"
+],
+[
+"Lower rear pickup",
+"Lower rear pickup"
+],
+[
+"Upper ball joint",
+"Upper ball joint"
+],
+[
+"Lower ball joint",
+"Lower ball joint"
+],
+[
+"Tie rod inner",
+"Tie rod inner"
+],
+[
+"Tie rod outer",
+"Tie rod outer"
+]
+]
+},
+"pickups": [
+[
+"Upper front pickup",
+"Upper front pickup"
+],
+[
+"Upper rear pickup",
+"Upper rear pickup"
+],
+[
+"Lower front pickup",
+"Lower front pickup"
+],
+[
+"Lower rear pickup",
+"Lower rear pickup"
+],
+[
+"Upper ball joint",
+"Upper ball joint"
+],
+[
+"Lower ball joint",
+"Lower ball joint"
+],
+[
+"Tie rod inner",
+"Tie rod inner"
+],
+[
+"Tie rod outer",
+"Tie rod outer"
+]
+],
+"corners": {
+"suspension": [],
+"brakes": [],
+"chassis": [],
+"aerodynamics": [],
+"cooling": [],
+"powertrain": [],
+"electrics": [],
+"data-acquisition": []
+},
+"dummies": {
+"Driver": {
+"h_mm": 95.2,
+"l_mm": 93.644008,
+"w_mm": 94.159826,
+"x_mm": 527.517238,
+"y_mm": 0.0,
+"z_mm": 279.46
+},
+"Accumulator": {
+"h_mm": 280.0,
+"l_mm": 560.0,
+"w_mm": 440.0,
+"x_mm": -182.2,
+"y_mm": 0.0,
+"z_mm": 125.4
+},
+"Nope": null
+}
+},
+"sized_small": {
+"traces": [
+[
+"scatter3d",
+"Upper wishbone",
+2,
+"0a3d181d32e5ec04eeb7"
+],
+[
+"scatter3d",
+null,
+2,
+"1e32d2c79d642a0c12f5"
+],
+[
+"scatter3d",
+"Lower wishbone",
+2,
+"08a62fe5a1a3a30676d3"
+],
+[
+"scatter3d",
+null,
+2,
+"27a3ad20b847994e43c5"
+],
+[
+"scatter3d",
+"Upright",
+2,
+"e9cc6dbb3c4ae87e8fee"
+],
+[
+"scatter3d",
+"Tie rod",
+2,
+"2c7362ee00a78a86b041"
+],
+[
+"scatter3d",
+"Pushrod",
+2,
+"6f52024303b9866a9989"
+],
+[
+"scatter3d",
+"Rocker",
+2,
+"555fb7a008f2ad27dfc7"
+],
+[
+"scatter3d",
+null,
+2,
+"f4271ecdf7153fa8cc96"
+],
+[
+"scatter3d",
+"Spring/damper",
+2,
+"6ea510c1ab711919ef9c"
+],
+[
+"scatter3d",
+"Wheel hub",
+2,
+"fb1d8e3f4a5e25dd7837"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"42a641578a6462e5b05c"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"cac4d6ad358b4756a862"
+],
+[
+"mesh3d",
+"Brake disc",
+2,
+"d50ed0249bbf6986bce4"
+],
+[
+"scatter3d",
+null,
+1,
+"420f5b490840948b97f8"
+],
+[
+"scatter3d",
+null,
+1,
+"5a1a55033a78cdfff4c4"
+],
+[
+"scatter3d",
+null,
+1,
+"b742730cf71ed904e5b1"
+],
+[
+"scatter3d",
+null,
+1,
+"b679379f8f6d38117ed7"
+],
+[
+"scatter3d",
+null,
+1,
+"50d57be20169e004f788"
+],
+[
+"scatter3d",
+null,
+1,
+"e4da70c355919dfafe46"
+],
+[
+"scatter3d",
+null,
+1,
+"7c772c0dc2a5d7325c17"
+],
+[
+"scatter3d",
+null,
+1,
+"e9138700056a79bdb362"
+],
+[
+"scatter3d",
+null,
+2,
+"5d7efd8d499d3fd6a7f0"
+],
+[
+"scatter3d",
+null,
+2,
+"c3f50fe8d8ccbaf28a2c"
+],
+[
+"scatter3d",
+null,
+2,
+"583bb6de3307b577fa36"
+],
+[
+"scatter3d",
+null,
+2,
+"9b67f6450bbc2b1a9756"
+],
+[
+"scatter3d",
+null,
+2,
+"43ed3ef5cd5224277b2f"
+],
+[
+"scatter3d",
+null,
+2,
+"95d8c5067c35ac82c421"
+],
+[
+"scatter3d",
+null,
+2,
+"d4d8244463a6b378d26c"
+],
+[
+"scatter3d",
+null,
+2,
+"d4bc2e23ca2192b499e7"
+],
+[
+"scatter3d",
+null,
+2,
+"35e8c60811ee3a4453e4"
+],
+[
+"scatter3d",
+null,
+2,
+"3c8c6504315ff5efd3da"
+],
+[
+"scatter3d",
+null,
+2,
+"f0ec7383cb66ca5f7b97"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"51f5a8959347ad18a228"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"84e7ee490b634d7569ad"
+],
+[
+"mesh3d",
+"Brake disc",
+2,
+"2ac0c291031c56fa98b0"
+],
+[
+"scatter3d",
+null,
+1,
+"5196ba1f4d3457b8b8b7"
+],
+[
+"scatter3d",
+null,
+1,
+"a7feec276af4a3a8e4ec"
+],
+[
+"scatter3d",
+null,
+1,
+"23b4950e8d112876f4a7"
+],
+[
+"scatter3d",
+null,
+1,
+"f2f574263240eafa7bea"
+],
+[
+"scatter3d",
+null,
+1,
+"bcf8e19e195ab77c9a6c"
+],
+[
+"scatter3d",
+null,
+1,
+"0320ab27bdf1eb4d6dbe"
+],
+[
+"scatter3d",
+null,
+1,
+"e191aa7eb8cc30bcef01"
+],
+[
+"scatter3d",
+null,
+1,
+"343321babec142cb78d5"
+],
+[
+"scatter3d",
+null,
+2,
+"5a102b4f7208cf16d5d5"
+],
+[
+"scatter3d",
+null,
+2,
+"13e18fcce0233887b44a"
+],
+[
+"scatter3d",
+null,
+2,
+"d8a138351fb475f75463"
+],
+[
+"scatter3d",
+null,
+2,
+"593beed1e07fc364e933"
+],
+[
+"scatter3d",
+null,
+2,
+"d816afdbbb8e1b31cd55"
+],
+[
+"scatter3d",
+null,
+2,
+"f44d5341c0de412eb2c8"
+],
+[
+"scatter3d",
+null,
+2,
+"d39add68e3f9c466f542"
+],
+[
+"scatter3d",
+null,
+2,
+"4bb530be659221c00afd"
+],
+[
+"scatter3d",
+null,
+2,
+"7cb82ffb9618dbc8e262"
+],
+[
+"scatter3d",
+null,
+2,
+"3896a8a3e7d2c120a780"
+],
+[
+"scatter3d",
+null,
+2,
+"696839273b10d8d95b3f"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"05feec49eb6e616f4715"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"0c5237316c831c76f731"
+],
+[
+"mesh3d",
+"Brake disc",
+2,
+"89fc2f7176823dc27551"
+],
+[
+"scatter3d",
+null,
+1,
+"c048b9a9bb3f440aad23"
+],
+[
+"scatter3d",
+null,
+1,
+"0e0a3420dcc19dc52c94"
+],
+[
+"scatter3d",
+null,
+1,
+"77506f4966288f0e4f0c"
+],
+[
+"scatter3d",
+null,
+1,
+"df666f7951b16b6ef725"
+],
+[
+"scatter3d",
+null,
+1,
+"a248641e89938df859e2"
+],
+[
+"scatter3d",
+null,
+1,
+"b5f1138ee37dfcc1aa45"
+],
+[
+"scatter3d",
+null,
+1,
+"405ac79a3edaaa9ad491"
+],
+[
+"scatter3d",
+null,
+1,
+"e45b255eb5eb9cded275"
+],
+[
+"scatter3d",
+null,
+2,
+"2a08b4877af32d5a3925"
+],
+[
+"scatter3d",
+null,
+2,
+"270a60db17813411ff56"
+],
+[
+"scatter3d",
+null,
+2,
+"96144214c3b4c99d3327"
+],
+[
+"scatter3d",
+null,
+2,
+"30582ee0e7f56493dc12"
+],
+[
+"scatter3d",
+null,
+2,
+"338dea08e8e826499eb0"
+],
+[
+"scatter3d",
+null,
+2,
+"7895cf24d91f1891abdd"
+],
+[
+"scatter3d",
+null,
+2,
+"b65594d21464a0566ef9"
+],
+[
+"scatter3d",
+null,
+2,
+"0610122cc838c5eaef9a"
+],
+[
+"scatter3d",
+null,
+2,
+"65ed2d62e805103677e3"
+],
+[
+"scatter3d",
+null,
+2,
+"a8184a747898f823cbfe"
+],
+[
+"scatter3d",
+null,
+2,
+"458bb464ca4c3811a23a"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"9b625aee90a64a8516db"
+],
+[
+"mesh3d",
+"Tire",
+2,
+"5ff276967ddbf937def3"
+],
+[
+"mesh3d",
+"Brake disc",
+2,
+"581f5e41d3650efcdd56"
+],
+[
+"scatter3d",
+null,
+1,
+"fd8e5eca2344e0bdc9b9"
+],
+[
+"scatter3d",
+null,
+1,
+"e06cd8d58515c047d4bd"
+],
+[
+"scatter3d",
+null,
+1,
+"6167d0af3ac23b98aba1"
+],
+[
+"scatter3d",
+null,
+1,
+"8989abf86b0d55543050"
+],
+[
+"scatter3d",
+null,
+1,
+"a0c424e6fdb13506b115"
+],
+[
+"scatter3d",
+null,
+1,
+"c1e674d500f7ea4c00f2"
+],
+[
+"scatter3d",
+null,
+1,
+"a6145c22623b416a2831"
+],
+[
+"scatter3d",
+null,
+1,
+"72ead98cf46dca320b09"
+],
+[
+"mesh3d",
+"Spaceframe",
+2,
+"504380a1086cc8a54cc2"
+],
+[
+"mesh3d",
+"Driver",
+2,
+"5b5f2feb7f07424b1516"
+],
+[
+"scatter3d",
+null,
+2,
+"3c7abbd7b4d2cce81e46"
+],
+[
+"mesh3d",
+"Roll hoop",
+2,
+"bf6affa6138fb4bf0d44"
+],
+[
+"mesh3d",
+"Roll hoop",
+2,
+"320dbec013a24c3f9315"
+],
+[
+"mesh3d",
+"Roll hoop",
+2,
+"8ad0f527cb3388242284"
+],
+[
+"mesh3d",
+"Roll hoop",
+2,
+"7a18781d2c35db9bee77"
+],
+[
+"mesh3d",
+"Front wing",
+2,
+"edc51c5661880d126cd7"
+],
+[
+"mesh3d",
+"Front wing",
+2,
+"a09a242b1166df92f6db"
+],
+[
+"mesh3d",
+"Front wing",
+2,
+"aff352852de75a0aed15"
+],
+[
+"mesh3d",
+"Front wing",
+2,
+"3d0115b8329d9ed1c7fb"
+],
+[
+"scatter3d",
+null,
+2,
+"8f7d834f92056e8c3ba2"
+],
+[
+"scatter3d",
+null,
+2,
+"697ee99fdad16edfec0c"
+],
+[
+"mesh3d",
+"Rear wing",
+2,
+"b57b9ff90edd02533d88"
+],
+[
+"mesh3d",
+"Rear wing",
+2,
+"4b50157e2966794d288e"
+],
+[
+"mesh3d",
+"Rear wing",
+2,
+"d2ccc7a13d6cb635e7b0"
+],
+[
+"mesh3d",
+"Rear wing",
+2,
+"30256fed0d5493b70e39"
+],
+[
+"scatter3d",
+null,
+2,
+"b677d16b8e4218d6fa2b"
+],
+[
+"scatter3d",
+null,
+2,
+"46c7fd4bc8aaa5f7edc5"
+],
+[
+"mesh3d",
+"Sidepod (cooling)",
+2,
+"d0b0d0c81cc27ea4a327"
+],
+[
+"mesh3d",
+"Radiator core",
+2,
+"29ea7ac795059c2e19ba"
+],
+[
+"mesh3d",
+"Sidepod (cooling)",
+2,
+"f41dccea9f64e01e1a1e"
+],
+[
+"mesh3d",
+"Radiator core",
+2,
+"b85f3fc322093a917f30"
+],
+[
+"mesh3d",
+"Motor + inverter",
+2,
+"5ab3189fc2ac7f6ee5d9"
+],
+[
+"mesh3d",
+"Motor + inverter",
+2,
+"de85c948527106e9d6af"
+],
+[
+"scatter3d",
+null,
+2,
+"51687161f85a78fb6746"
+],
+[
+"scatter3d",
+null,
+2,
+"52a96c71c6914c09a5cf"
+],
+[
+"mesh3d",
+"Accumulator",
+2,
+"1f015e9d21e2107ab5fa"
+],
+[
+"mesh3d",
+"Data logger",
+2,
+"a87ab027871613169997"
+],
+[
+"scatter3d",
+"Centre of gravity",
+1,
+"8d9b642f5f2e5e0a7d0d"
+],
+[
+"surface",
+"Ground",
+3,
+"d3aaf2ae686f907c95a3"
+],
+[
+"mesh3d",
+"Long frame",
+2,
+"ed846f0d2266ef91e294"
+],
+[
+"mesh3d",
+"Bolt-on",
+2,
+"24614048f54ce75ae88a"
+],
+[
+"mesh3d",
+"Ballast",
+2,
+"d50035612140f065dced"
+]
+],
+"layout": "49038d8af76d061d10e0",
+"n": 122,
+"boxes": {
+"Accumulator": {
+"centre": [
+-182.2,
+0.0,
+125.4
+],
+"size": [
+206.305764,
+162.097386,
+103.152882
+]
+},
+"Ballast": {
+"centre": [
+300.0,
+0.0,
+150.0
+],
+"size": [
+50.0,
+50.0,
+50.0
+]
+},
+"Bolt-on": {
+"centre": [
+500.0,
+30.0,
+200.0
+],
+"size": [
+100.0,
+80.0,
+60.0
+]
+},
+"Brake disc": {
+"centre": [
+0.0,
+0.0,
+228.0
+],
+"size": [
+1832.72,
+436.471395,
+280.892308
+]
+},
+"Data logger": {
+"centre": [
+620.0,
+-75.6,
+239.4
+],
+"size": [
+80.0,
+60.0,
+40.0
+]
+},
+"Driver": {
+"centre": [
+527.517238,
+0.0,
+279.46
+],
+"size": [
+93.644008,
+94.159826,
+95.2
+]
+},
+"Front wing": {
+"centre": [
+1115.911849,
+0.0,
+87.184076
+],
+"size": [
+142.240756,
+329.921012,
+104.309888
+]
+},
+"Long frame": {
+"centre": [
+233.7,
+0.0,
+140.22
+],
+"size": [
+1949.0,
+116.94,
+116.94
+]
+},
+"Motor + inverter": {
+"centre": [
+-565.6,
+0.0,
+203.444866
+],
+"size": [
+240.0,
+200.0,
+205.410269
+]
+},
+"Radiator core": {
+"centre": [
+186.0,
+0.0,
+148.2
+],
+"size": [
+8.0,
+107.0,
+127.68
+]
+},
+"Rear wing": {
+"centre": [
+-1095.363437,
+0.0,
+677.260938
+],
+"size": [
+220.243752,
+279.035949,
+242.268127
+]
+},
+"Roll hoop": {
+"centre": [
+454.949002,
+0.0,
+194.481917
+],
+"size": [
+622.901997,
+289.432184,
+284.169938
+]
+},
+"Sidepod (cooling)": {
+"centre": [
+-77.5,
+0.0,
+148.2
+],
+"size": [
+527.0,
+129.0,
+159.6
+]
+},
+"Spaceframe": {
+"centre": [
+233.7,
+0.0,
+170.0025
+],
+"size": [
+1965.0,
+156.0,
+291.381904
+]
+},
+"Tire": {
+"centre": [
+0.0,
+0.0,
+228.0
+],
+"size": [
+2006.0,
+608.338542,
+458.058431
+]
+}
+},
+"instances": {
+"Accumulator": [
+{
+"centre": [
+-182.2,
+0.0,
+125.4
+],
+"size": [
+206.305764,
+162.097386,
+103.152882
+]
+}
+],
+"Ballast": [
+{
+"centre": [
+300.0,
+0.0,
+150.0
+],
+"size": [
+50.0,
+50.0,
+50.0
+]
+}
+],
+"Bolt-on": [
+{
+"centre": [
+500.0,
+30.0,
+200.0
+],
+"size": [
+100.0,
+80.0,
+60.0
+]
+}
+],
+"Brake disc": [
+{
+"centre": [
+775.0,
+208.264463,
+228.0
+],
+"size": [
+282.72,
+19.942469,
+280.892308
+]
+},
+{
+"centre": [
+775.0,
+-208.264463,
+228.0
+],
+"size": [
+282.72,
+19.942469,
+280.892308
+]
+},
+{
+"centre": [
+-775.0,
+208.264463,
+228.0
+],
+"size": [
+282.72,
+19.942469,
+280.892308
+]
+},
+{
+"centre": [
+-775.0,
+-208.264463,
+228.0
+],
+"size": [
+282.72,
+19.942469,
+280.892308
+]
+}
+],
+"Data logger": [
+{
+"centre": [
+620.0,
+-75.6,
+239.4
+],
+"size": [
+80.0,
+60.0,
+40.0
+]
+}
+],
+"Driver": [
+{
+"centre": [
+527.517238,
+0.0,
+279.46
+],
+"size": [
+93.644008,
+94.159826,
+95.2
+]
+}
+],
+"Front wing": [
+{
+"centre": [
+1115.911849,
+0.0,
+87.184076
+],
+"size": [
+142.240756,
+329.921012,
+104.309888
+]
+}
+],
+"Long frame": [
+{
+"centre": [
+233.7,
+0.0,
+140.22
+],
+"size": [
+1949.0,
+116.94,
+116.94
+]
+}
+],
+"Motor + inverter": [
+{
+"centre": [
+-565.6,
+0.0,
+203.444866
+],
+"size": [
+240.0,
+200.0,
+205.410269
+]
+}
+],
+"Radiator core": [
+{
+"centre": [
+186.0,
+0.0,
+148.2
+],
+"size": [
+8.0,
+107.0,
+127.68
+]
+}
+],
+"Rear wing": [
+{
+"centre": [
+-1095.363437,
+0.0,
+677.260938
+],
+"size": [
+220.243752,
+279.035949,
+242.268127
+]
+}
+],
+"Roll hoop": [
+{
+"centre": [
+280.138433,
+0.0,
+194.481917
+],
+"size": [
+273.280859,
+289.432184,
+284.169938
+]
+},
+{
+"centre": [
+755.0,
+0.0,
+205.878963
+],
+"size": [
+22.8,
+218.182202,
+136.589542
+]
+}
+],
+"Sidepod (cooling)": [
+{
+"centre": [
+-77.5,
+0.0,
+148.2
+],
+"size": [
+527.0,
+129.0,
+159.6
+]
+}
+],
+"Spaceframe": [
+{
+"centre": [
+233.7,
+0.0,
+170.0025
+],
+"size": [
+1965.0,
+156.0,
+291.381904
+]
+}
+],
+"Tire": [
+{
+"centre": [
+775.0,
+208.264463,
+228.0
+],
+"size": [
+456.0,
+191.809616,
+458.058431
+]
+},
+{
+"centre": [
+775.0,
+-208.264463,
+228.0
+],
+"size": [
+456.0,
+191.809616,
+458.058431
+]
+},
+{
+"centre": [
+-775.0,
+208.264463,
+228.0
+],
+"size": [
+456.0,
+191.809616,
+458.058431
+]
+},
+{
+"centre": [
+-775.0,
+-208.264463,
+228.0
+],
+"size": [
+456.0,
+191.809616,
+458.058431
+]
+}
+]
+},
+"centroids": {
+"aerodynamics": [
+10.1161,
+0.0,
+363.606265
+],
+"brakes": [
+0.0,
+0.0,
+228.0
+],
+"chassis": [
+406.047049,
+0.0,
+174.529342
+],
+"cooling": [
+54.25,
+0.0,
+148.2
+],
+"data-acquisition": [
+620.0,
+-75.6,
+239.4
+],
+"electrics": [
+-182.2,
+0.0,
+125.4
+],
+"powertrain": [
+-547.993103,
+0.0,
+196.386207
+],
+"suspension": [
+3.43662,
+0.0,
+225.526761
+]
+},
+"parts": {
+"aerodynamics": [
+[
+"Front wing",
+"Front wing"
+],
+[
+"Rear wing",
+"Rear wing"
+]
+],
+"brakes": [
+[
+"Brake disc (\u00d74)",
+"Brake disc"
+]
+],
+"chassis": [
+[
+"Spaceframe",
+"Spaceframe"
+],
+[
+"Driver",
+"Driver"
+],
+[
+"Roll hoop",
+"Roll hoop"
+]
+],
+"cooling": [
+[
+"Sidepod",
+"Sidepod (cooling)"
+],
+[
+"Radiator core",
+"Radiator core"
+]
+],
+"data-acquisition": [
+[
+"Data logger",
+"Data logger"
+]
+],
+"electrics": [
+[
+"Accumulator",
+"Accumulator"
+]
+],
+"powertrain": [
+[
+"Motor + inverter",
+"Motor + inverter"
+]
+],
+"suspension": [
+[
+"Upper wishbone",
+"upper"
+],
+[
+"Lower wishbone",
+"lower"
+],
+[
+"Upright",
+"upright"
+],
+[
+"Tie rod",
+"tie"
+],
+[
+"Pushrod",
+"push"
+],
+[
+"Rocker",
+"rocker"
+],
+[
+"Spring / damper",
+"spring"
+],
+[
+"Wheel hub",
+"wheel"
+],
+[
+"Tire",
+"Tire"
+]
+]
+},
+"parts_all": {
+"aerodynamics": [
+[
+"Front wing",
+"Front wing"
+],
+[
+"Rear wing",
+"Rear wing"
+]
+],
+"brakes": [
+[
+"Brake disc (\u00d74)",
+"Brake disc"
+]
+],
+"chassis": [
+[
+"Spaceframe",
+"Spaceframe"
+],
+[
+"Driver",
+"Driver"
+],
+[
+"Roll hoop",
+"Roll hoop"
+]
+],
+"cooling": [
+[
+"Sidepod",
+"Sidepod (cooling)"
+],
+[
+"Radiator core",
+"Radiator core"
+]
+],
+"data-acquisition": [
+[
+"Data logger",
+"Data logger"
+]
+],
+"electrics": [
+[
+"Accumulator",
+"Accumulator"
+]
+],
+"powertrain": [
+[
+"Motor + inverter",
+"Motor + inverter"
+]
+],
+"suspension": [
+[
+"Upper wishbone",
+"upper"
+],
+[
+"Lower wishbone",
+"lower"
+],
+[
+"Upright",
+"upright"
+],
+[
+"Tie rod",
+"tie"
+],
+[
+"Pushrod",
+"push"
+],
+[
+"Rocker",
+"rocker"
+],
+[
+"Spring / damper",
+"spring"
+],
+[
+"Wheel hub",
+"wheel"
+],
+[
+"Tire",
+"Tire"
+],
+[
+"Upper front pickup",
+"Upper front pickup"
+],
+[
+"Upper rear pickup",
+"Upper rear pickup"
+],
+[
+"Lower front pickup",
+"Lower front pickup"
+],
+[
+"Lower rear pickup",
+"Lower rear pickup"
+],
+[
+"Upper ball joint",
+"Upper ball joint"
+],
+[
+"Lower ball joint",
+"Lower ball joint"
+],
+[
+"Tie rod inner",
+"Tie rod inner"
+],
+[
+"Tie rod outer",
+"Tie rod outer"
+]
+]
+},
+"pickups": [
+[
+"Upper front pickup",
+"Upper front pickup"
+],
+[
+"Upper rear pickup",
+"Upper rear pickup"
+],
+[
+"Lower front pickup",
+"Lower front pickup"
+],
+[
+"Lower rear pickup",
+"Lower rear pickup"
+],
+[
+"Upper ball joint",
+"Upper ball joint"
+],
+[
+"Lower ball joint",
+"Lower ball joint"
+],
+[
+"Tie rod inner",
+"Tie rod inner"
+],
+[
+"Tie rod outer",
+"Tie rod outer"
+]
+],
+"corners": {
+"suspension": [],
+"brakes": [],
+"chassis": [],
+"aerodynamics": [],
+"cooling": [],
+"powertrain": [],
+"electrics": [],
+"data-acquisition": []
+},
+"dummies": {
+"Driver": {
+"h_mm": 95.2,
+"l_mm": 93.644008,
+"w_mm": 94.159826,
+"x_mm": 527.517238,
+"y_mm": 0.0,
+"z_mm": 279.46
+},
+"Accumulator": {
+"h_mm": 103.152882,
+"l_mm": 206.305764,
+"w_mm": 162.097386,
+"x_mm": -182.2,
+"y_mm": 0.0,
+"z_mm": 125.4
+},
+"Nope": null
+}
+},
+"ticks": {
+"in": [
+{
+"backgroundcolor": "#0e1216",
+"color": "#8d99a6",
+"gridcolor": "#1d242c",
+"ticktext": [
+"0",
+"5",
+"10",
+"15",
+"20",
+"25"
+],
+"tickvals": [
+0.0,
+127.0,
+254.0,
+381.0,
+508.0,
+635.0
+],
+"title": "x [in]"
+},
+{
+"backgroundcolor": "#0e1216",
+"color": "#8d99a6",
+"gridcolor": "#1d242c",
+"ticktext": [
+"0",
+"0.02",
+"0.04",
+"0.06",
+"0.08",
+"0.1",
+"0.12"
+],
+"tickvals": [
+0.0,
+0.508,
+1.016,
+1.524,
+2.032,
+2.54,
+3.048
+],
+"title": "x [in]"
+},
+{
+"backgroundcolor": "#0e1216",
+"color": "#8d99a6",
+"gridcolor": "#1d242c",
+"ticktext": [
+"-50",
+"0",
+"50",
+"100"
+],
+"tickvals": [
+-1270.0,
+0.0,
+1270.0,
+2540.0
+],
+"title": "x [in]"
+}
+],
+"mm": [
+{
+"backgroundcolor": "#0e1216",
+"color": "#8d99a6",
+"gridcolor": "#1d242c",
+"ticktext": [
+"0",
+"100",
+"200",
+"300",
+"400",
+"500",
+"600"
+],
+"tickvals": [
+0.0,
+100.0,
+200.0,
+300.0,
+400.0,
+500.0,
+600.0
+],
+"title": "x [mm]"
+},
+{
+"backgroundcolor": "#0e1216",
+"color": "#8d99a6",
+"gridcolor": "#1d242c",
+"ticktext": [
+"0",
+"0.5",
+"1",
+"1.5",
+"2",
+"2.5",
+"3"
+],
+"tickvals": [
+0.0,
+0.5,
+1.0,
+1.5,
+2.0,
+2.5,
+3.0
+],
+"title": "x [mm]"
+},
+{
+"backgroundcolor": "#0e1216",
+"color": "#8d99a6",
+"gridcolor": "#1d242c",
+"ticktext": [
+"-2000",
+"-1000",
+"0",
+"1000",
+"2000"
+],
+"tickvals": [
+-2000.0,
+-1000.0,
+0.0,
+1000.0,
+2000.0
+],
+"title": "x [mm]"
+}
+]
+}
+},
+"fit2": [
+{
+"clearances": {
+"above hoop height": 920.0,
+"behind rear axle": 1425.0,
+"below ground": 170.0,
+"front of front axle": 25.0,
+"left of track": 550.0,
+"right of track": 550.0
+},
+"messages": [
+"sits inside the wheelbase, track and hoop-height envelope"
+],
+"status": "ok"
+},
+{
+"clearances": {
+"above hoop height": 1145.0,
+"behind rear axle": 1425.0,
+"below ground": -55.0,
+"front of front axle": 25.0,
+"left of track": 550.0,
+"right of track": 550.0
+},
+"messages": [
+"pokes out below ground by 55 mm"
+],
+"status": "over"
+},
+{
+"clearances": {
+"above hoop height": 1146.0,
+"behind rear axle": 1425.0,
+"below ground": -56.0,
+"front of front axle": 25.0,
+"left of track": 550.0,
+"right of track": 550.0
+},
+"messages": [
+"pokes out below ground by 56 mm"
+],
+"status": "over"
+}
+]
+},
+"suggest_types": [
+{
+"front_wing": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+},
+"rear_wing": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+},
+"monocoque": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+},
+"roll_hoop": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+},
+"driver": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+},
+"sidepod": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+},
+"radiator": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+},
+"motor": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+},
+"accumulator": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+},
+"tire": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+},
+"brake_disc": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+},
+"upright": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+}
+},
+{
+"chassis": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+},
+"aerodynamics": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+},
+"cooling": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+},
+"powertrain": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+},
+"electrics": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+},
+"suspension": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+},
+"brakes": {
+"l_mm": "float",
+"w_mm": "float",
+"h_mm": "float",
+"x_mm": "float",
+"y_mm": "float",
+"z_mm": "float",
+"shape": "str",
+"basis": "list",
+"from_declared": "list"
+}
+}
+],
 "anchors": {
 "front_wing": {
 "basis": [

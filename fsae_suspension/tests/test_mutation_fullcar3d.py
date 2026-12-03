@@ -236,6 +236,121 @@ def _gk(name):
     return adapter.GenericKinematics(topologies.example(name))
 
 
+def _edge_helpers():
+    import plotly.graph_objects as go
+
+    class Hardpoints:                       # a re-imported kinematics module's class: same name, new identity
+        pass
+    fig = go.Figure([go.Scatter(x=[1.0], y=[2.0], name="Driver"), go.Pie(labels=["a"], values=[1], name="Driver"),
+                     go.Scatter3d(x=[0.0], y=None, z=[0.0], name="Driver"),
+                     go.Scatter3d(x=[0.0, 100.0], y=[-50.0, 50.0], z=[10.0, 400.0], name="Driver")])
+    return {"fake_hp": [fc._is_wishbone_hardpoints(Hardpoints()), fc._is_wishbone_hardpoints(object())],
+            "labels2": [[fc.part_label(k), fc.is_pickup(k)] for k in ("Tire#FR#x", "pickup:UCA#RL#2", "a#")],
+            "heat": [fc.heat_color(t) for t in (1.5, 0.999)],
+            "dims2": _r(fc.part_dims_from_mesh({"bbox_max": [10.0, 20.0, 30.0]})),
+            "reconcile3": _r(fc.reconcile_part({"l_mm": 10.4, "w_mm": 20.0, "h_mm": 5.0},
+                                               {"l_mm": 20.0, "w_mm": 10.0, "h_mm": 5.0}, tol_mm=0.1, tol_frac=0.0)),
+            "reconcile4": _r(fc.reconcile_part({"l_mm": 10.0, "w_mm": 20.0, "h_mm": 5.0},
+                                               {"l_mm": 20.0, "w_mm": 10.4, "h_mm": 5.0}, tol_mm=0.1, tol_frac=0.0)),
+            "footprint": _r(fc.dummy_body_footprint(fig, "Driver")),
+            "orient_flat": _r(fc._orient_part_mesh([0.0, 0.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0])),
+            "influence_brakes": _r(fc.influence_summary(_vp(), _with_brakes(800.0), "Pushrod")),
+            "suggest_mid": {s: _r(fc.suggest_part_geometry(NS(wheelbase=1550.0, track_front=700.0, track_rear=690.0,
+                                                               cg_height=270.0), s, _ledger()))
+                            for s, *_ in fc.subsystem_catalog()},
+            "round5": _round5(),
+            "fit2": [_r(fc.custom_part_fit(NS(wheelbase=1550.0), p)) for p in (
+                {"l_mm": 100, "w_mm": 80, "h_mm": 60, "x_mm": 700, "y_mm": 0, "z_mm": 200},
+                {"l_mm": 100, "w_mm": 80, "h_mm": 60, "x_mm": 700, "y_mm": 0, "z_mm": -25},
+                {"l_mm": 100, "w_mm": 80, "h_mm": 60, "x_mm": 700, "y_mm": 0, "z_mm": -26})]}
+
+
+def _round5():
+    """Edges the round-5 mutation run left open: defaults, a WARN mass finding, the default metric, an off-bus LV user, a declared
+    downforce, a narrow car, small reconciles, and the group-token overrides/hides, a plain mesh part and per-corner focus."""
+    led_lv = _budget_ledger("lv_default")
+    led_lv.set(SubsystemInterface(name="data-acquisition", power_draw_w=10.0, voltage_v=19.5))
+    led_lv.lv_voltage_v, led_lv.lv_supply_capacity_w = 0.0, 10.0      # no bus voltage: the map assumes 24 V
+    led_mass = IntegrationLedger()
+    led_mass.set(SubsystemInterface(name="chassis", mass_kg=100.0))
+    led_mass.set(SubsystemInterface(name="electrics", mass_kg=60.0))
+    led_mass.includes_driver_kg = 75.0
+    led_env = IntegrationLedger()
+    led_env.set(SubsystemInterface(name="aerodynamics", env_x_mm=500.0, env_y_mm=1100.0, env_z_mm=90.0,
+                                   env_origin_mm=(900.0, -550.0, 50.0)))
+    pk = sorted(fc._PICKUP_NAMES)[0]
+    fig = NS(data=[NS(customdata=[["chassis", "Shared"]]), NS(customdata=[["aero", "Shared"]])])
+    df = {}
+    for k, v in (("sized", (500.0, 20.0)), ("zero_f", (0.0, 20.0)), ("zero_v", (500.0, 0.0))):
+        led = IntegrationLedger()
+        led.set(SubsystemInterface(name="aerodynamics", downforce_n_at_v=v))
+        df[k] = _r(fc.influence_summary(_vp(), led))
+    hp = Hardpoints.default()
+    big = fc.build_full_car_figure(
+        hp_front=hp, vp=_vp(spring_rate_front=1.0), hp_rear=hp, heatmap={"norm": {"brakes": 0.5}},
+        part_overrides={"Upper wishbone": {"dz": 10.0}, "upper": {"dx": 50.0}, "lower": {"dx": 30.0},
+                        "tie": {"hide": True}},
+        focus_subsystem="suspension", focus_part="upper#FL",
+        custom_parts=[{"name": "Bracket", "mesh": _mesh(100, 80, 60), "l_mm": 100.0, "w_mm": 80.0, "h_mm": 60.0,
+                       "x_mm": 0.0, "y_mm": 0.0, "z_mm": 300.0}])
+    return {"lv_offbus": _r(fc.subsystem_metrics(ODD, led_lv, "power")),
+            "mass_warn": _r(fc.subsystem_metrics(_vp(), led_mass, "mass")),
+            "default_metric": _r(fc.subsystem_metrics(_vp(), led_mass))["metric"],
+            "df": df,
+            "ring": len(fc._ellipse_ring()),
+            "orient_default": _r(fc._orient_part_mesh([[0.0, 0.0, 0.0], [1.0, 2.0, 3.0]])),
+            "dims_lo": _r(fc.part_dims_from_mesh({"size_mm": [9.0, 18.0, 27.0], "bbox_min": [1.0, 2.0, 3.0],
+                                                 "bbox_max": [10.0, 20.0, 30.0]})),
+            "reconcile_defaults": [_r(fc.reconcile_part({"l_mm": a, "w_mm": 20.0, "h_mm": 5.0},
+                                                        {"l_mm": b, "w_mm": 20.0, "h_mm": 5.0}))
+                                   for a, b in ((100.0, 107.9), (100.0, 108.1), (300.0, 315.5))],
+            "reconcile_small": _r(fc.reconcile_part({"l_mm": 0.5, "w_mm": 1.0, "h_mm": 1.0},
+                                                    {"l_mm": 1.5, "w_mm": 1.0, "h_mm": 1.0}, tol_mm=0.0, tol_frac=0.5)),
+            "labels": [fc.part_label("AbC"), fc.is_pickup(f"{pk}#FL#2"), fc.is_pickup("x#" + pk)],
+            "shared": _r(fc.available_parts(fig)),
+            "track_defaults": [_r(fc.custom_part_fit(NS(wheelbase=1550.0, track_rear=1300.0),
+                                                     {"l_mm": 100, "w_mm": 99, "h_mm": 60, "x_mm": 0, "y_mm": 550,
+                                                      "z_mm": 200})),
+                               _r(fc.suggest_part_geometry(NS(wheelbase=1550.0, track_front=1300.0), "electrics"))],
+            "narrow": _r(fc.suggest_part_geometry(NS(wheelbase=1550.0, track_front=600.0, track_rear=600.0),
+                                                  "electrics")),
+            "env_parts": {k: _r(fc.suggest_part_geometry_for(_vp(), k, led_env)) for k in ("front_wing", "rear_wing")},
+            "big": _digest(big),
+            **_round5b()}
+
+
+def _round5b():
+    """Bodies sized from the ledger at both ends of their clamps, a define-car part longer than the dummy with a small
+    part beside it (focused), and the unit-axis ticks on spans that land on a power of ten or under one tick."""
+    from suspension import units
+
+    def led(**kw):
+        lg = IntegrationLedger()
+        for name, f in kw.items():
+            lg.set(SubsystemInterface(name=name, **f))
+        return lg
+    env = dict(env_x_mm=300.0, env_y_mm=200.0, env_origin_mm=(0.0, -100.0, 100.0))
+    big = led(aerodynamics=dict(downforce_n_at_v=(1500.0, 20.0)), cooling=dict(cooling_airflow_cms=2.0),
+              powertrain=dict(peak_power_kw=200.0, **env), electrics=dict(mass_kg=50.0, **env))
+    small = led(aerodynamics=dict(downforce_n_at_v=(200.0, 20.0)), powertrain=dict(env_z_mm=150.0, **env),
+                electrics=dict(mass_kg=1.0))
+    F = fc.build_full_car_figure
+    fig_a = F(vp=_vp(track_front=420.0, track_rear=420.0), ledger=big)
+    fig_b = F(vp=_vp(track_front=420.0, track_rear=420.0), ledger=small, focus_part="Ballast", custom_parts=[
+        dict(name="Long frame", define_car=True, mesh=_mesh(5000, 300, 300), l_mm=5000.0, w_mm=300.0, h_mm=300.0),
+        dict(name="Bolt-on", mesh=_mesh(100, 80, 60), x_mm=500.0, y_mm=30.0, z_mm=200.0),
+        dict(name="Ballast", l_mm=50.0, w_mm=50.0, h_mm=50.0, x_mm=300.0, y_mm=0.0, z_mm=150.0)])
+    lbl = units.label
+    try:
+        ticks = {}
+        for u in ("mm", "in"):
+            units.label = lambda _u, u=u: u
+            ticks[u] = [fc._units_axis_cfg("x", lo, hi) for lo, hi in ((0.0, 600.0), (0.0, 3.0), (-1270.0, 1905.0))]
+    finally:
+        units.label = lbl
+    return {"sized_big": _digest(fig_a), "sized_small": _digest(fig_b), "ticks": _r(ticks)}
+
+
 def _helpers():
     """name -> a function computing that helper's output."""
     vp, led = _vp(), _ledger()
@@ -251,6 +366,11 @@ def _helpers():
            "suggest": lambda: {k: _r(fc.suggest_part_geometry_for(vp, k, led)) for k, *_ in fc.part_catalog()},
            "suggest_noledger": lambda: {k: _r(fc.suggest_part_geometry_for(vp, k)) for k, *_ in fc.part_catalog()},
            "suggest_sub": lambda: {s: _r(fc.suggest_part_geometry(vp, s, led)) for s, *_ in fc.subsystem_catalog()},
+           "edge_helpers": lambda: _edge_helpers(),
+           "suggest_types": lambda: [{k: {kk: type(v).__name__ for kk, v in fc.suggest_part_geometry_for(vp, k, led).items()}
+                                      for k, *_ in fc.part_catalog()},
+                                     {s: {kk: type(v).__name__ for kk, v in fc.suggest_part_geometry(vp, s, led).items()}
+                                      for s, *_ in fc.subsystem_catalog()}],
            "anchors": lambda: {k: _r(fc.part_anchor(vp, k, led)) for k, *_ in fc.part_catalog()},
            "fit": lambda: [_r(fc.custom_part_fit(vp, p)) for p in (
                {"l_mm": 200, "w_mm": 150, "h_mm": 100, "x_mm": 800, "y_mm": 0, "z_mm": 300},
