@@ -35,10 +35,11 @@ def _boards():
 
 
 def _pr(d):
-    """A solve's result; its grid change is a difference of two near-equal resistances, so it is kept to 1e-4 %."""
+    """A solve's result; its grid change is a difference of two near-equal resistances, so it is kept to 0.01 %: at 1e-4 % its
+    last digit flipped between CI runners (0.0001 against 0.0002)."""
     d = plain(d)
     if isinstance(d, dict) and isinstance(d.get("grid_change_pct"), float):
-        d["grid_change_pct"] = round(d["grid_change_pct"], 4)
+        d["grid_change_pct"] = round(d["grid_change_pct"], 2)
     return d
 
 

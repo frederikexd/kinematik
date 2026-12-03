@@ -378,7 +378,9 @@ def _props_cases(hp, mp):
 
 
 def test_properties_of(hp, monkeypatch):
-    check_lazy("inverse_genesis.props", _props_cases(hp, monkeypatch), rel=REL, abs_=ABS)
+    # rc migration is a finite difference of the roll centre over travel; its round-off differs by CI CPU at ~2e-5
+    # relative (0.28571255 against 0.28571734), so the property checks compare to 1e-4.
+    check_lazy("inverse_genesis.props", _props_cases(hp, monkeypatch), rel=1e-4, abs_=ABS)
 
 
 # --------------------------------------------------------------------------- #

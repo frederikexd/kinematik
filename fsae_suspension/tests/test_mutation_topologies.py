@@ -16,6 +16,11 @@ from tests._golden_lazy import check_lazy
 
 REL = 1e-6          # the generic kernel solves iteratively
 ABS = 1e-6          # near-zero outputs carry the solver's ~1e-8 round-off, which differs by BLAS
+# A redundant free coordinate of the steered truck linkage at full lock sits near zero and lands up to ~4e-5 apart on
+# different CI CPUs, and the solid-axle instant centre (two near-parallel lines) moves ~1e-6 relative: those two
+# checks get one step looser.
+ABS_TOPOLOGIES = 1e-4
+REL_ADAPTER = 1e-5
 
 
 def _mech(m):
@@ -227,8 +232,8 @@ def _adapter():
 
 
 def test_every_topology_built_and_solved():
-    check_lazy("topologies", _topologies(), rel=REL, abs_=ABS)
+    check_lazy("topologies", _topologies(), rel=REL, abs_=ABS_TOPOLOGIES)
 
 
 def test_generic_kinematics_on_every_topology():
-    check_lazy("adapter", _adapter(), rel=REL, abs_=ABS)
+    check_lazy("adapter", _adapter(), rel=REL_ADAPTER, abs_=ABS)
