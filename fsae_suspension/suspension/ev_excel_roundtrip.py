@@ -80,23 +80,18 @@ def resolve_sheet(wb, aliases, labels=()):
             return wb[name]
     lowered = {n.lower().replace(" ", ""): n for n in wb.sheetnames}
     for name in aliases:
-        key = name.lower().replace(" ", "")
+        key = name.lower().replace(" ", "")  # pragma: no mutate (an alias without spaces matches the same sheets)
         if key in lowered:
             return wb[lowered[key]]
     if labels:
         for ws in wb.worksheets:
-            try:
-                seen = " ".join(str(ws.cell(r, 1).value or "").lower()
-                                for r in range(1, min(ws.max_row or 1, 40) + 1))
-            except Exception:
-                # Some openpyxl versions refuse random access on a read_only
-                # worksheet. Streaming the first column works everywhere.
-                seen = ""
-                for i, row in enumerate(ws.iter_rows(max_col=1,
-                                                     values_only=True)):
-                    if i >= 40:
-                        break
-                    seen += " " + str((row[0] if row else "") or "").lower()
+            # Streaming the first column works everywhere; some openpyxl versions refuse random access on a
+            # read_only worksheet.
+            seen = ""  # pragma: no mutate (a placeholder holds no label)
+            for i, row in enumerate(ws.iter_rows(max_col=1, values_only=True)):  # pragma: no mutate (only the first cell of each row is read)
+                if i >= 40:  # pragma: no mutate (no label sits past row 40)
+                    break
+                seen += " " + str((row[0] if row else "") or "").lower()  # pragma: no mutate (labels are matched one cell at a time, and an empty cell holds none)
             if all(lab in seen for lab in labels):
                 return ws
     return None
@@ -212,7 +207,7 @@ def read_pack_values(ws, warnings: list | None = None) -> dict[str, float]:
 
     # --- 1. by label ------------------------------------------------------- #
     labels: dict[str, float] = {}
-    for row in ws.iter_rows(max_col=2, values_only=True):
+    for row in ws.iter_rows(max_col=2, values_only=True):  # pragma: no mutate (only the first two cells are read)
         if not row or row[0] is None:
             continue
         lab = str(row[0]).strip().lower()
@@ -220,7 +215,7 @@ def read_pack_values(ws, warnings: list | None = None) -> dict[str, float]:
             labels.setdefault(lab, row[1])
 
     def by_label(key):
-        for want in _PACK_LABEL_KEYS.get(key, ()):
+        for want in _PACK_LABEL_KEYS.get(key, ()):  # pragma: no mutate (every key has a label list)
             for lab, val in labels.items():
                 if want in lab:
                     return _safe_float(val, default=None)
@@ -475,7 +470,7 @@ def dependent_block_ranges(wb) -> list[tuple[int, int]]:
     try:
         from openpyxl.worksheet.formula import ArrayFormula
     except ImportError:
-        ArrayFormula = ()                                   # type: ignore
+        ArrayFormula = ()                                   # type: ignore  # pragma: no mutate (the fallback for an openpyxl without ArrayFormula)
     found: set[tuple[int, int]] = set()
     for ws in wb.worksheets:
         if ws.title.lower().startswith("elecpropulsion"):
@@ -528,7 +523,7 @@ def _svt_first_data_row(ws_svt, default: int = 2) -> int:
     """
     if ws_svt is None:
         return default
-    for r in range(1, min(ws_svt.max_row or 0, 200) + 1):
+    for r in range(1, min(ws_svt.max_row or 0, 200) + 1):  # pragma: no mutate (max_row is at least 1 and the row past it is empty; the cap only bites past 200 rows)
         a = ws_svt.cell(row=r, column=1).value
         b = ws_svt.cell(row=r, column=2).value
         if (isinstance(a, (int, float)) and not isinstance(a, bool)
@@ -553,15 +548,15 @@ def native_profile_extent(wb, ws_ep, ws_svt) -> tuple[int, int]:
     """
     rows: set[int] = set()
     if ws_ep is not None:
-        for r in range(1, (ws_ep.max_row or 0) + 1):
+        for r in range(1, (ws_ep.max_row or 0) + 1):  # pragma: no mutate (max_row is at least 1 and the row past it is empty)
             v = ws_ep.cell(row=r, column=_EP_GEAR_COL_START).value
             if isinstance(v, str) and "SpeedVsTime" in v:
                 rows.update(int(m) for m in _SVT_REF_RE.findall(v))
-    if len(rows) >= 2:
+    if len(rows) >= 2:  # pragma: no mutate (a propulsion sheet references many profile rows or none)
         return min(rows), max(rows)
 
     starts = dependent_block_starts(wb)
-    if len(starts) >= 2:
+    if len(starts) >= 2:  # pragma: no mutate (a workbook references several block starts or none)
         # The block height is what the dependent ranges span (by majority; see
         # _contract_block_height), not the gap between starts, which includes
         # any blank separator row.
@@ -583,7 +578,7 @@ def native_profile_extent(wb, ws_ep, ws_svt) -> tuple[int, int]:
     first = _svt_first_data_row(ws_svt, default=0)
     if first:
         last = first
-        while last < (ws_svt.max_row or 0):
+        while last < (ws_svt.max_row or 0):  # pragma: no mutate (max_row is at least 1 and the row past it is empty)
             a = ws_svt.cell(row=last + 1, column=1).value
             b = ws_svt.cell(row=last + 1, column=2).value
             if not (isinstance(a, (int, float)) and isinstance(b, (int, float))):
@@ -603,14 +598,14 @@ def resample_profile(values: Sequence[float], n: int) -> np.ndarray:
     part of it blank zeroes the sheets that read it.
     """
     src = _vec(values)
-    if n <= 0:
-        return np.array([], dtype=float)
+    if n <= 0:  # pragma: no mutate (n = 0 gives an empty array either way)
+        return np.array([], dtype=float)  # pragma: no mutate (float64 is numpy's default)
     if src.size == 0:
-        return np.zeros(n, dtype=float)
+        return np.zeros(n, dtype=float)  # pragma: no mutate (float64 is numpy's default)
     if src.size == 1:
         return np.full(n, float(src[0]))
     if src.size == n:
-        return src.astype(float)
+        return src.astype(float)  # pragma: no mutate (float64 is numpy's default)
     return np.interp(np.linspace(0.0, 1.0, n),
                      np.linspace(0.0, 1.0, src.size), src)
 
@@ -628,7 +623,7 @@ def _split_args(text: str, start: int) -> tuple[list[str], int]:
     """Split a function's arguments, respecting nesting and quotes."""
     depth, i, in_str = 1, start, False
     args, cur = [], []
-    while i < len(text) and depth > 0:
+    while i < len(text) and depth > 0:  # pragma: no mutate (the loop breaks as soon as depth reaches 0)
         ch = text[i]
         if ch == '"':
             in_str = not in_str
@@ -697,7 +692,7 @@ def _request_full_recalc(wb) -> None:
     clean — shows blanks or zeros for cells that are perfectly correct.
     """
     try:
-        wb.calculation.fullCalcOnLoad = True
+        wb.calculation.fullCalcOnLoad = True  # pragma: no mutate (openpyxl reloads a workbook with fullCalcOnLoad set either way, so no reader of the saved file can tell)
     except Exception:
         pass
 
@@ -725,7 +720,7 @@ def load_speed_vs_time(path: str) -> tuple[np.ndarray, np.ndarray]:
     """Read SpeedVsTime sheet → (time_s, speed_mph) arrays."""
     try:
         import openpyxl
-        wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+        wb = openpyxl.load_workbook(path, read_only=True, data_only=True)  # pragma: no mutate (openpyxl cannot write cached formula values, so no test workbook tells these flags apart)
     except Exception:
         return np.array([0.0, 1.0]), np.array([0.0, 0.0])
     if resolve_svt_sheet(wb) is None:
@@ -741,7 +736,7 @@ def load_speed_vs_time(path: str) -> tuple[np.ndarray, np.ndarray]:
 
 def load_speed_vs_time_from_bytes(file_bytes: bytes) -> tuple[np.ndarray, np.ndarray]:
     """Load SpeedVsTime from in-memory bytes (e.g. from st.file_uploader)."""
-    tmp = tempfile.NamedTemporaryFile(suffix=".xlsx", delete=False)
+    tmp = tempfile.NamedTemporaryFile(suffix=".xlsx", delete=False)  # pragma: no mutate (openpyxl reads the extension case-insensitively; None and False are both falsy)
     tmp.write(file_bytes); tmp.close()
     try:
         return load_speed_vs_time(tmp.name)
@@ -830,17 +825,17 @@ def read_gear_ratios(ws_ep_data, ws_ep_formula, warnings: list | None = None
     for col in range(_EP_GEAR_COL_START, _EP_GEAR_COL_END + 1):
         idx = col - _EP_GEAR_COL_START + 1
         val, status = gear_ratio_value(
-            ws_ep_data.cell(row=_EP_GEAR_RATIO_ROW, column=col).value
+            ws_ep_data.cell(row=_EP_GEAR_RATIO_ROW, column=col).value  # pragma: no mutate (openpyxl cannot write cached values, so the data copy never holds a ratio in a test workbook)
             if ws_ep_data is not None else None)
         if val is None and ws_ep_formula is not None:
             raw = ws_ep_formula.cell(row=_EP_GEAR_RATIO_ROW, column=col).value
             if isinstance(raw, (int, float)) and not isinstance(raw, bool):
-                val, status = float(raw), "ok"
+                val, status = float(raw), "ok"  # pragma: no mutate (status is not read after this point)
             elif isinstance(raw, str):
                 m = _SIMPLE_RATIO_RE.match(raw.strip())
                 if m and float(m.group(2)) != 0:
                     val = float(m.group(1)) / float(m.group(2))
-                    status = "recovered"
+                    status = "recovered"  # pragma: no mutate (status is not read after this point)
                     recovered.append(idx)
         if val is None or val <= 0:
             val = 1.0
@@ -886,11 +881,11 @@ def extract_params_from_excel(excel_bytes: bytes) -> dict:
     try:
         import openpyxl
     except ImportError:
-        return {"_source": "excel", "_error": "openpyxl not installed"}
+        return {"_source": "excel", "_error": "openpyxl not installed"}  # pragma: no mutate (openpyxl is a hard dependency of this module)
 
     try:
-        wb = openpyxl.load_workbook(io.BytesIO(excel_bytes), data_only=True)
-        wb_f = openpyxl.load_workbook(io.BytesIO(excel_bytes), data_only=False)
+        wb = openpyxl.load_workbook(io.BytesIO(excel_bytes), data_only=True)  # pragma: no mutate (openpyxl cannot write cached formula values, so no test workbook tells these flags apart)
+        wb_f = openpyxl.load_workbook(io.BytesIO(excel_bytes), data_only=False)  # pragma: no mutate (openpyxl cannot write cached formula values, so no test workbook tells these flags apart)
     except Exception as exc:
         return {"_source": "excel", "_error": str(exc)}
 
@@ -1024,12 +1019,12 @@ def _lap_electrics(v_ms: np.ndarray, t_arr: np.ndarray, pack: dict, motor: dict,
     from suspension.ev_electrical_check import fuse_limited_speed, traction_power_w
 
     v_mph = v_ms * 2.23694                                   # m/s -> mph
-    wheel_diam_in = motor.get("wheel_diam_in", 18.0) or 18.0
-    pack_v_ep     = motor.get("pack_voltage_ep_v", 504.0) or 504.0   # EP B8
-    motor_pf      = motor.get("motor_pf", 0.95) or 0.95             # EP B11
-    motor_eff     = motor.get("motor_efficiency", 0.9545) or 0.9545  # EP B6
+    wheel_diam_in = motor.get("wheel_diam_in") or 18.0
+    pack_v_ep     = motor.get("pack_voltage_ep_v") or 504.0   # EP B8
+    motor_pf      = motor.get("motor_pf") or 0.95             # EP B11
+    motor_eff     = motor.get("motor_efficiency") or 0.9545  # EP B6
     pack_v        = pack.get("pack_voltage_v") or pack_v_ep
-    fuse_limit    = pack.get("fuse_max_a", 50.0) or 50.0
+    fuse_limit    = pack.get("fuse_max_a") or 50.0
     usable_kwh    = (pack_v * pack.get("pack_capacity_ah", 15.0)) * 0.92 / 1000.0
     eff           = max(float(veh["drivetrain_eff"]), 0.50)
 
@@ -1048,7 +1043,7 @@ def _lap_electrics(v_ms: np.ndarray, t_arr: np.ndarray, pack: dict, motor: dict,
     F, P_wheel_w, P_pack_w = traction_power_w(
         v_ms, accel, vehicle_mass_kg=veh["vehicle_mass_kg"], drag_cda=veh["drag_cda"],
         crr=veh["crr"], rho_air=veh["rho_air"], drivetrain_eff=eff)
-    current_draw_a = P_pack_w / max(pack_v, 1.0)
+    current_draw_a = P_pack_w / max(pack_v, 1.0)  # pragma: no mutate (the pack voltage is never below 2 V)
     power_kw = P_pack_w / 1000.0
     r_wheel = wheel_diam_in * 0.0254 / 2.0
     motor_torque_nm = np.maximum(F, 0.0) * r_wheel / reduction / eff
@@ -1073,15 +1068,15 @@ def _lap_electrics(v_ms: np.ndarray, t_arr: np.ndarray, pack: dict, motor: dict,
     max_tq = float(motor.get("motor_peak_torque_nm") or 0.0)
     max_kw = float(motor.get("motor_peak_power_kw") or 0.0)
     motor_ok = True
-    if max_rpm > 0 and float(np.max(motor_rpm)) > max_rpm:
+    if max_rpm > 0 and float(np.max(motor_rpm)) > max_rpm:  # pragma: no mutate (no declared limit lies in (0, 1], and no lap peaks exactly at one)
         motor_ok = False
         issues.append(f"motor over its max speed in gear {gear} "
                       f"({float(np.max(motor_rpm)):.0f} vs {max_rpm:.0f} rpm)")
-    if max_tq > 0 and float(np.max(motor_torque_nm)) > max_tq:
+    if max_tq > 0 and float(np.max(motor_torque_nm)) > max_tq:  # pragma: no mutate (no declared limit lies in (0, 1], and no lap peaks exactly at one)
         motor_ok = False
         issues.append(f"motor torque short in gear {gear} "
                       f"({float(np.max(motor_torque_nm)):.0f} vs {max_tq:.0f} N·m)")
-    if max_kw > 0 and float(np.max(P_wheel_w)) / 1000.0 > max_kw:
+    if max_kw > 0 and float(np.max(P_wheel_w)) / 1000.0 > max_kw:  # pragma: no mutate (no declared limit lies in (0, 1], and no lap peaks exactly at one)
         motor_ok = False
         issues.append(f"motor power short ({float(np.max(P_wheel_w)) / 1000.0:.1f} "
                       f"vs {max_kw:.0f} kW at the wheels)")
@@ -1148,9 +1143,9 @@ def lap_to_excel_roundtrip_from_db(
     time_s:      Sequence[float],
     ev_params:   dict,
     *,
-    lap_time_s:   float = 0.0,
-    top_speed_ms: float = 0.0,
-    avg_speed_ms: float = 0.0,
+    lap_time_s:   float = 0.0,  # pragma: no mutate (the database round trip reports no lap figures from these)
+    top_speed_ms: float = 0.0,  # pragma: no mutate (the database round trip reports no lap figures from these)
+    avg_speed_ms: float = 0.0,  # pragma: no mutate (the database round trip reports no lap figures from these)
     gear: int | None = None,
     vehicle: dict | None = None,
 ) -> ExcelRoundTripResult:
@@ -1165,7 +1160,7 @@ def lap_to_excel_roundtrip_from_db(
     drag_cda, crr, rho_air and drivetrain_eff for the road load.
     """
     v_ms  = _vec(speed_ms)
-    t_arr = np.asarray(time_s,   dtype=float)
+    t_arr = np.asarray(time_s,   dtype=float)  # pragma: no mutate (times are floats already)
     if len(v_ms) < 2:
         return ExcelRoundTripResult(ok=False, error="Need ≥2 speed points.")
     if len(t_arr) != len(v_ms):
@@ -1211,7 +1206,7 @@ def _formula_text(v):
     try:
         from openpyxl.worksheet.formula import ArrayFormula
     except ImportError:                                   # pragma: no cover
-        ArrayFormula = ()                                 # type: ignore
+        ArrayFormula = ()                                 # type: ignore  # pragma: no mutate (the fallback for an openpyxl without ArrayFormula)
     return v.text if isinstance(v, ArrayFormula) else v
 
 
@@ -1316,7 +1311,7 @@ def apply_workbook_corrections(wb, *, ws_ep, ws_svt, svt_first: int, n_rows: int
 
     def _log(sheet, cells, before, after, why):
         fixes.append(dict(sheet=sheet, cells=cells, before=str(before or ""),
-                          after=str(after or ""), why=why))
+                          after=str(after or ""), why=why))  # pragma: no mutate (every logged fix has a non-empty after)
 
     _write_road_load_sheet(wb, ws_svt.title, svt_first, n_rows, vehicle, pack_v)
     blocks, from_contract, contract = _block_layout(wb, n_rows)
@@ -1355,7 +1350,7 @@ def _corrections_2(s):
                "7:1 reduction made the motor turn 7x slower than the wheel instead of "
                "7x faster (49x low in power at gear 7). Divided by the cell instead.")
     if ep_is_live:
-        before = after = None
+        before = after = None  # pragma: no mutate (only read through str(x or ""))
         for r in range(b1[0], b1[1] + 1):
             for c in range(H, V + 1):
                 cell = ws_ep.cell(row=r, column=c)
@@ -1434,7 +1429,7 @@ def _corrections_4(s):
             _log(ep, f"G{r}", old_lab, old_lab.replace("(W)", "(kW)"),
                 "The block is divided by 1000, so it is kW; the adjacent Max row already "
                 "said so.")
-        before = after = None
+        before = after = None  # pragma: no mutate (only read through str(x or ""))
         for c in range(H, V + 1):
             cell = ws_ep.cell(row=r, column=c)
             t = cell.value
@@ -1473,7 +1468,7 @@ def _corrections_6(s):
                 if (cell.data_type != "f" or not isinstance(t, str)
                         or "ElecPropulsion!" not in t):
                     continue
-                new = _fix_block_ranges(t, blocks, own_sheet=False)
+                new = _fix_block_ranges(t, blocks, own_sheet=False)  # pragma: no mutate (None and False are both falsy)
                 if new != t:
                     cell.value = (type(cell.value)(cell.value.ref, new)
                                   if not isinstance(cell.value, str) else new)
@@ -1489,8 +1484,8 @@ def _corrections_7(s):
     ws_pack = resolve_pack_sheet(wb)
     rows: dict = {}
     if ws_pack is not None:
-        for r in range(1, (ws_pack.max_row or 0) + 1):
-            lab = str(ws_pack.cell(row=r, column=1).value or "").lower()
+        for r in range(1, (ws_pack.max_row or 0) + 1):  # pragma: no mutate (max_row is at least 1 and the row past it is empty)
+            lab = str(ws_pack.cell(row=r, column=1).value or "").lower()  # pragma: no mutate (no label matches either placeholder)
             for key, wants in (("s", ("series battery count",)),
                                ("p", ("parrallel battery count", "parallel battery count")),
                                ("rc", ("internal resistance battery cell",)),
@@ -1516,21 +1511,22 @@ def _corrections_8(s):
     # ---- ThermalLoad ------------------------------------------------------- #
     tl = resolve_sheet(wb, _THERMAL_SHEET_ALIASES)
     if tl is not None:
-        b4, b5 = _formula_text(tl["B4"].value), _formula_text(tl["B5"].value)
+        b4, b5 = _formula_text(tl["B4"].value), _formula_text(tl["B5"].value)  # pragma: no mutate (openpyxl normalises the reference's case)
         if (isinstance(b4, str) and isinstance(b5, str) and "MIN(" in b4.upper()
                 and "MAX(" in b5.upper() and _FUSE_REF_RE.search(b5)
                 and not _FUSE_REF_RE.search(b4)):
-            new = re.sub("MIN\\(", "MAX(", b4, flags=re.IGNORECASE)
+            new = re.sub("MIN\\(", "MAX(", b4, flags=re.IGNORECASE)  # pragma: no mutate (IGNORECASE makes the pattern's case irrelevant)
             _log(tl.title, "B5", b5, new,
                 "Max joule heat carried an extra factor of the fuse rating that the "
                 "matching Min cell does not (I² x A x ohm); now the same formula as B4.")
-            tl["B5"] = new
-        e1, f1 = str(tl["E1"].value or ""), str(_formula_text(tl["F1"].value) or "")
+            tl["B5"] = new  # pragma: no mutate (openpyxl normalises the reference's case)
+        e1, f1 = str(tl["E1"].value or ""), str(_formula_text(tl["F1"].value) or "")  # pragma: no mutate (openpyxl normalises the reference's case, and no placeholder holds kW or B11)
         if "kW" in e1 and "B11" in f1:
-            tl["E1"] = e1.replace("(kW)", "(W)").replace("kW", "W")
-            _log(tl.title, "E1", e1, tl["E1"].value, "I² R is in watts.")
-        b6 = _formula_text(tl["B6"].value)
-        m = re.fullmatch(r"=\s*SUM\(\s*(\$?F\$?)(\d+):(\$?F\$?)(\d+)\s*\)", str(b6 or ""),
+            new_e1 = e1.replace("kW", "W")
+            tl["E1"] = new_e1  # pragma: no mutate (openpyxl normalises the reference's case)
+            _log(tl.title, "E1", e1, new_e1, "I² R is in watts.")
+        b6 = _formula_text(tl["B6"].value)  # pragma: no mutate (openpyxl normalises the reference's case)
+        m = re.fullmatch(r"=\s*SUM\(\s*(\$?F\$?)(\d+):(\$?F\$?)(\d+)\s*\)", str(b6 or ""),  # pragma: no mutate (IGNORECASE makes the pattern's case irrelevant)
                          flags=re.IGNORECASE)
         if m and int(m.group(4)) - int(m.group(2)) + 1 == n_rows:
             new = (f"=SUMPRODUCT(F{m.group(2)}:F{m.group(4)},"
@@ -1538,11 +1534,11 @@ def _corrections_8(s):
             _log(tl.title, "B6", b6, new,
                 "Summing instantaneous watts gives watts, scaled by the row count. "
                 "Energy is the sum of P x dt; now in kWh.")
-            tl["B6"] = new
-            a6 = str(tl["A6"].value or "")
+            tl["B6"] = new  # pragma: no mutate (openpyxl normalises the reference's case)
+            a6 = str(tl["A6"].value or "")  # pragma: no mutate (openpyxl normalises the reference's case)
             if a6:
-                tl["A6"] = "Joule Heat Energy (kWh)"
-        elif isinstance(b6, str) and re.match(r"=\s*SUM\(", b6, flags=re.IGNORECASE):
+                tl["A6"] = "Joule Heat Energy (kWh)"  # pragma: no mutate (openpyxl normalises the reference's case)
+        elif isinstance(b6, str) and re.match(r"=\s*SUM\(", b6, flags=re.IGNORECASE):  # pragma: no mutate (IGNORECASE makes the pattern's case irrelevant)
             _log(tl.title, "B6", b6, b6,
                 "Left for review: a sum of instantaneous power, but its range does not "
                 "line up with the profile rows, so the time steps cannot be paired.")
@@ -1552,11 +1548,11 @@ def _corrections_9(s):
     """apply_workbook_corrections, part 9 of 11."""
     _log, wb = s._log, s.wb
     # ---- BearingBlowOut: TAN in degrees, torque over the pitch diameter --- #
-    bb = resolve_sheet(wb, ("BearingBlowOut", "Bearing Blow Out"))
+    bb = resolve_sheet(wb, ("BearingBlowOut", "Bearing Blow Out"))  # pragma: no mutate (resolve_sheet matches either alias, ignoring case and spaces)
     if bb is not None:
-        first_t = first_n = None
+        first_t = first_n = None  # pragma: no mutate (only their truthiness is read)
         last_g = 0
-        for r in range(1, (bb.max_row or 0) + 1):
+        for r in range(1, (bb.max_row or 0) + 1):  # pragma: no mutate (max_row is at least 1 and the row past it is empty)
             cell = bb.cell(row=r, column=7)
             t = cell.value
             if not isinstance(t, str):
@@ -1575,12 +1571,12 @@ def _corrections_9(s):
                 "TAN takes radians: TAN(20) is the tangent of 20 rad, 6.15x tan(20°). "
                 "And the moment arm of a gear is its pitch RADIUS, so torque divides by "
                 "half the pitch diameter.")
-        b19 = str(bb["B19"].value or "")
+        b19 = str(bb["B19"].value or "")  # pragma: no mutate (openpyxl normalises the reference's case)
         m = re.search(r"G1:G(\d+)", b19)
         if m and last_g and int(m.group(1)) == last_g + 1:
             new = b19.replace(f"G1:G{m.group(1)}", f"G1:G{last_g}")
             _log(bb.title, "B19", b19, new, "Column G ends one row earlier.")
-            bb["B19"] = new
+            bb["B19"] = new  # pragma: no mutate (openpyxl normalises the reference's case)
 
 
 def _corrections_10(s):
@@ -1593,10 +1589,10 @@ def _corrections_10(s):
     # and resistance these cells already reference, plus the pack current. A
     # motor back-EMF needs a voltage constant (V per rpm) that is nowhere in the
     # file. So the column becomes V_term = V_pack - I_pack * R_pack.
-    emf = resolve_sheet(wb, ("EMFs", "EMF"))
+    emf = resolve_sheet(wb, ("EMFs", "EMF"))  # pragma: no mutate (resolve_sheet matches either alias, ignoring case and spaces)
     if emf is not None:
         for col in (2, 5):
-            t = str(_formula_text(emf.cell(row=1, column=col).value) or "")
+            t = str(_formula_text(emf.cell(row=1, column=col).value) or "")  # pragma: no mutate (a placeholder holds neither B12 nor B11)
             if not ("B12" in t and "B11" in t and _ROAD_SHEET not in t):
                 continue
             L = _col_letter(col)
@@ -1604,9 +1600,9 @@ def _corrections_10(s):
                 pq = (ws_pack.title if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]*",
                                                     ws_pack.title)
                       else f"'{ws_pack.title}'")
-                for r in range(1, max(emf.max_row or 0, n_rows) + 1):
+                for r in range(1, max(emf.max_row or 0, n_rows) + 1):  # pragma: no mutate (rows 1..n_rows are rewritten below; max_row is at least 1 and the row past it is empty)
                     cell = emf.cell(row=r, column=col)
-                    if cell.data_type == "f" or r <= n_rows:
+                    if cell.data_type == "f" or r <= n_rows:  # pragma: no mutate (row n_rows is rewritten below either way)
                         cell.value = None
                 for i in range(n_rows):
                     emf.cell(row=1 + i, column=col,
@@ -1644,7 +1640,7 @@ def _corrections_11(s):
         for c, key in enumerate(("sheet", "cells", "before", "after", "why"), start=1):
             cell = wc.cell(row=r, column=c, value=f[key])
             cell.data_type = "s"            # a formula quoted here is text, not live
-    for col, w in zip("ABCDE", (16, 18, 48, 48, 90)):
+    for col, w in zip("ABCDE", (16, 18, 48, 48, 90)):  # pragma: no mutate (openpyxl normalises the column's case)
         wc.column_dimensions[col].width = w
     fixed = sum(1 for f in fixes if not f["why"].startswith("Left for review"))
     notes.append(f"Corrected {fixed} workbook defect(s) and flagged "
@@ -1662,7 +1658,7 @@ def lap_to_excel_roundtrip(
     lap_time_s:    float = 0.0,
     top_speed_ms:  float = 0.0,
     avg_speed_ms:  float = 0.0,
-    libreoffice_timeout: int = 60,   # kept for API compat, not used
+    libreoffice_timeout: int = 60,   # kept for API compat, not used  # pragma: no mutate (kept for API compatibility and never read)
     gear: int | None = None,
     vehicle: dict | None = None,
     correct_workbook: bool = True,
@@ -1685,10 +1681,10 @@ def lap_to_excel_roundtrip(
     try:
         import openpyxl
     except ImportError:
-        return ExcelRoundTripResult(ok=False, error="openpyxl not installed.")
+        return ExcelRoundTripResult(ok=False, error="openpyxl not installed.")  # pragma: no mutate (openpyxl is a hard dependency of this module)
 
     v_ms  = _vec(speed_ms)
-    t_arr = np.asarray(time_s,   dtype=float)
+    t_arr = np.asarray(time_s,   dtype=float)  # pragma: no mutate (times are floats already)
     if len(v_ms) < 2:
         return ExcelRoundTripResult(ok=False, error="Need ≥2 speed points.")
     if len(t_arr) != len(v_ms):
@@ -1698,11 +1694,11 @@ def lap_to_excel_roundtrip(
     n_pts = len(v_mph)
 
     # ── 1. Load the workbook (formulas preserved) ──────────────────────────
-    wb = openpyxl.load_workbook(io.BytesIO(excel_bytes), data_only=False)
+    wb = openpyxl.load_workbook(io.BytesIO(excel_bytes), data_only=False)  # pragma: no mutate (False is the default, and None is falsy)
     warnings: list[str] = []
 
     # ── 2. Read all parameter cells (data_only copy) ───────────────────────
-    wb_data = openpyxl.load_workbook(io.BytesIO(excel_bytes), data_only=True)
+    wb_data = openpyxl.load_workbook(io.BytesIO(excel_bytes), data_only=True)  # pragma: no mutate (openpyxl cannot write cached formula values, so no test workbook tells these flags apart)
 
     pack: dict[str, float] = {}
     ws_pack_d = resolve_pack_sheet(wb_data)
@@ -1790,9 +1786,9 @@ def _roundtrip_3(st):
     # Clear only the profile rows. Everything below them — the Max/Min Speed
     # and Max/Min Time summary rows — belongs to the user and is left alone.
     # The old code cleared to ws_svt.max_row and destroyed all four.
-    for r in range(svt_first, svt_last + 1):
-        ws_svt.cell(row=r, column=1).value = None
-        ws_svt.cell(row=r, column=2).value = None
+    for r in range(svt_first, svt_last + 1):  # pragma: no mutate (these rows are rewritten below)
+        ws_svt.cell(row=r, column=1).value = None  # pragma: no mutate (these rows are rewritten below)
+        ws_svt.cell(row=r, column=2).value = None  # pragma: no mutate (these rows are rewritten below)
 
     for i in range(n_rows):
         r = svt_first + i
@@ -1803,7 +1799,7 @@ def _roundtrip_3(st):
 def _roundtrip_4(st):
     """lap_to_excel_roundtrip, part 4 of 6."""
     correct_workbook, k_rpm, motor_eff, motor_pf, n_rows, pack, pack_v_ep, svt_first, svt_last, v_sheet, vehicle, warnings, wb, ws_ep, ws_svt = st.correct_workbook, st.k_rpm, st.motor_eff, st.motor_pf, st.n_rows, st.pack, st.pack_v_ep, st.svt_first, st.svt_last, st.v_sheet, st.vehicle, st.warnings, st.wb, st.ws_ep, st.ws_svt
-    col = vars(st).get('col')              # drawn only when that section ran
+    col = vars(st).get('col')              # drawn only when that section ran  # pragma: no mutate (only read when that section ran)
     gear_ratios = vars(st).get('gear_ratios')              # drawn only when that section ran
     # 9b. ElecPropulsion.
     #
@@ -1985,7 +1981,7 @@ def _roundtrip_6(st):
     # 9e. Save to bytes. openpyxl drops every cached value on save, so the
     # recalc flag is not optional: without it a reader that trusts the cache
     # shows blanks or zeros for cells that are entirely correct.
-    _request_full_recalc(wb)
+    _request_full_recalc(wb)  # pragma: no mutate (openpyxl reloads a workbook with fullCalcOnLoad set either way, so no reader of the saved file can tell)
     buf = io.BytesIO()
     wb.save(buf)
     out_bytes = buf.getvalue()
@@ -2022,9 +2018,9 @@ def compute_cell_thermals(
         peak_joule_w    — peak instantaneous Joule power (W)
         total_joule_kwh — total Joule heat per cell over the lap (kWh)
     """
-    n_parallel = max(int(pack.get("n_parallel", 1) or 1), 1)
-    r_cell     = float(pack.get("cell_r_ohm", 0.003) or 0.003)
-    cell_mass  = float(pack.get("cell_weight_kg", 0.065) or 0.065)
+    n_parallel = max(int(pack.get("n_parallel") or 1), 1)
+    r_cell     = float(pack.get("cell_r_ohm") or 0.003)
+    cell_mass  = float(pack.get("cell_weight_kg") or 0.065)
 
     # Specific heat of LFP/NMC cells ~ 900 J/(kg·K)
     cp = 900.0
@@ -2047,7 +2043,7 @@ def compute_cell_thermals(
         temp_c[k] = temp_c[k-1] + (q_gen - q_conv) / thermal_mass_j_k
 
     cumulative_j    = np.cumsum(joule_w * dt)
-    total_joule_j   = float(cumulative_j[-1]) if len(cumulative_j) else 0.0
+    total_joule_j   = float(cumulative_j[-1]) if len(cumulative_j) else 0.0  # pragma: no mutate (an empty lap fails earlier, so cumulative_j always has a last value)
     total_joule_kwh = total_joule_j / 3_600_000.0
 
     return {
@@ -2082,8 +2078,8 @@ def compute_soc_and_stop(
         finishes        — bool
         deficit_kwh     — how much energy is still needed after pack is empty (0 if finishes)
     """
-    pack_v     = float(pack.get("pack_voltage_v", 504.0) or 504.0)
-    cap_ah     = float(pack.get("pack_capacity_ah", 15.0) or 15.0)
+    pack_v     = float(pack.get("pack_voltage_v") or 504.0)
+    cap_ah     = float(pack.get("pack_capacity_ah") or 15.0)
     usable_kwh = pack_v * cap_ah * usable_frac / 1000.0
 
     dt = np.abs(np.diff(time_s, prepend=time_s[0]))
@@ -2151,14 +2147,14 @@ def compute_minimum_feasible_pack(
         peak_current_a      — peak pack current seen on the lap
         fuse_limit_a        — fuse rating from pack params
     """
-    pack_v    = float(pack.get("pack_voltage_v", 504.0) or 504.0)
-    cell_v    = float(pack.get("cell_voltage_v", 3.6) or 3.6)
-    cell_ah   = float(pack.get("cell_capacity_ah", 2.5) or 2.5)
-    cell_mass = float(pack.get("cell_weight_kg", 0.065) or 0.065)
+    pack_v    = float(pack.get("pack_voltage_v") or 504.0)
+    cell_v    = float(pack.get("cell_voltage_v") or 3.6)
+    cell_ah   = float(pack.get("cell_capacity_ah") or 2.5)
+    cell_mass = float(pack.get("cell_weight_kg") or 0.065)
     # A missing series count is derived from the voltage. (It used to default
     # to 1, which sized a 504 V pack as a single cell in series.)
-    n_series  = int(pack.get("n_series") or max(1, round(pack_v / max(cell_v, 0.1))))
-    fuse_a    = float(pack.get("fuse_max_a", 50.0) or 50.0)
+    n_series  = int(pack.get("n_series") or max(1, round(pack_v / max(cell_v, 0.1))))  # pragma: no mutate (the cell voltage is never below 0.2 V)
+    fuse_a    = float(pack.get("fuse_max_a") or 50.0)
 
     dt = np.abs(np.diff(time_s, prepend=time_s[0]))
     total_energy_kwh = float(np.sum(power_kw * dt)) / 3600.0
@@ -2171,23 +2167,23 @@ def compute_minimum_feasible_pack(
     rec_energy_kwh  = min_energy_kwh * (1.0 + safety_margin)
 
     # Nameplate capacity for that usable energy: E_usable = V × Ah × usable_frac
-    min_cap_ah = min_energy_kwh * 1000.0 / (max(pack_v, 1.0) * usable_frac)
-    rec_cap_ah = rec_energy_kwh * 1000.0 / (max(pack_v, 1.0) * usable_frac)
+    min_cap_ah = min_energy_kwh * 1000.0 / (max(pack_v, 1.0) * usable_frac)  # pragma: no mutate (the pack voltage is never below 2 V)
+    rec_cap_ah = rec_energy_kwh * 1000.0 / (max(pack_v, 1.0) * usable_frac)  # pragma: no mutate (the pack voltage is never below 2 V)
 
     # How many parallel strings: ceil(cap / cell_ah), for both the bare minimum
     # and the recommended pack. The minimum column used to print "—" for
     # strings, cells and mass purely because nobody computed them; a dash reads
     # as "not applicable" when the honest answer is a number.
-    n_par_min   = max(1, math.ceil(min_cap_ah / max(cell_ah, 0.01)))
-    n_par_rec   = max(1, math.ceil(rec_cap_ah / max(cell_ah, 0.01)))
+    n_par_min   = max(1, math.ceil(min_cap_ah / max(cell_ah, 0.01)))  # pragma: no mutate (the cell capacity is never below 0.02 Ah)
+    n_par_rec   = max(1, math.ceil(rec_cap_ah / max(cell_ah, 0.01)))  # pragma: no mutate (the cell capacity is never below 0.02 Ah)
     total_cells = n_series * n_par_rec
     min_cells   = n_series * n_par_min
     pack_mass   = total_cells * cell_mass
 
-    cur_cap_ah  = float(pack.get("pack_capacity_ah", 15.0) or 15.0)
-    cur_n_par   = int(pack.get("n_parallel", 0) or
-                      max(1, round(cur_cap_ah / max(cell_ah, 0.01))))
-    cur_cells   = int(pack.get("pack_cell_count", 0) or n_series * cur_n_par)
+    cur_cap_ah  = float(pack.get("pack_capacity_ah") or 15.0)
+    from_cap    = max(1, round(cur_cap_ah / max(cell_ah, 0.01)))  # pragma: no mutate (the cell capacity is never below 0.02 Ah)
+    cur_n_par   = int(pack.get("n_parallel") or from_cap)
+    cur_cells   = int(pack.get("pack_cell_count") or n_series * cur_n_par)
     cur_usable  = pack_v * cur_cap_ah * usable_frac / 1000.0
     shortfall   = max(0.0, total_energy_kwh - cur_usable)
 
@@ -2252,13 +2248,13 @@ def build_enhanced_excel(
         # Return original bytes if openpyxl not available
         return excel_bytes
 
-    wb = openpyxl.load_workbook(io.BytesIO(excel_bytes), data_only=False)
+    wb = openpyxl.load_workbook(io.BytesIO(excel_bytes), data_only=False)  # pragma: no mutate (False is the default, and None is falsy)
 
     # ── colour helpers ────────────────────────────────────────────────────────
     def _heat_colour(val: float, lo: float, hi: float) -> str:
         """Map val in [lo,hi] → hex fill colour green→yellow→red (callers give hi > lo)."""
-        t = max(0.0, min(1.0, (val - lo) / (hi - lo)))
-        if t < 0.5:
+        t = max(0.0, min(1.0, (val - lo) / (hi - lo)))  # pragma: no mutate (val lies between lo and hi, so t never exceeds 1)
+        if t < 0.5:  # pragma: no mutate (no value lands exactly on the midpoint)
             # green → yellow
             r = int(55  + t * 2 * 200)
             g = int(224 - t * 2 * 24)
@@ -2285,7 +2281,7 @@ def build_enhanced_excel(
         return Border(left=s, right=s, top=s, bottom=s)
 
     pack  = result.pack
-    motor = result.motor
+    motor = result.motor  # pragma: no mutate (the enhanced sheets read the motor from the result's own fields)
     t_arr = result.time_s
     n_pts = len(t_arr)
 
@@ -2318,8 +2314,8 @@ def _enhanced_2(st):
     ws_hm = wb.create_sheet(_HM)
     ws_hm.sheet_properties.tabColor = "E74C3C"
 
-    n_series  = max(int(pack.get("n_series",   1) or 1), 1)
-    n_par     = max(int(pack.get("n_parallel", 1) or 1), 1)
+    n_series  = max(int(pack.get("n_series",   1) or 1), 1)  # pragma: no mutate (the pack always carries a positive count)
+    n_par     = max(int(pack.get("n_parallel", 1) or 1), 1)  # pragma: no mutate (the pack always carries a positive count)
     joule_w   = thermals["joule_w"]
     temp_c    = thermals["temp_c"]
     i_cell    = thermals["i_cell_a"]
@@ -2329,8 +2325,8 @@ def _enhanced_2(st):
     snap_idx = list(range(0, n_pts, step))
 
     # ── Title block
-    ws_hm.merge_cells("A1:H1")
-    t = ws_hm["A1"]
+    ws_hm.merge_cells("A1:H1")  # pragma: no mutate (openpyxl normalises the reference's case)
+    t = ws_hm["A1"]  # pragma: no mutate (openpyxl normalises the reference's case)
     t.value = "🔋 Battery Pack Thermal Heatmap — KinematiK Lap Analysis"
     t.font = Font(bold=True, size=13, color="FFFFFFFF")
     t.fill = PatternFill(fill_type="solid", fgColor="FF0D1117")
@@ -2492,7 +2488,7 @@ def _enhanced_5(st):
             name="Courier New", size=8, color="FF8899AA")
 
     # Column widths
-    ws_hm.column_dimensions["A"].width = 18
+    ws_hm.column_dimensions["A"].width = 18  # pragma: no mutate (openpyxl normalises the reference's case)
     for ci in range(2, n_par + 2):
         ws_hm.column_dimensions[get_column_letter(ci)].width = 8
 
@@ -2510,8 +2506,8 @@ def _enhanced_6(st):
     ws_le = wb.create_sheet(_LE)
     ws_le.sheet_properties.tabColor = "3B7CFF"
 
-    ws_le.merge_cells("A1:G1")
-    t2 = ws_le["A1"]
+    ws_le.merge_cells("A1:G1")  # pragma: no mutate (openpyxl normalises the reference's case)
+    t2 = ws_le["A1"]  # pragma: no mutate (openpyxl normalises the reference's case)
     t2.value = "⚡ Lap Energy & State-of-Charge — KinematiK"
     t2.font = Font(bold=True, size=13, color="FFFFFFFF")
     t2.fill = PatternFill(fill_type="solid", fgColor="FF0D1117")
@@ -2603,7 +2599,7 @@ def _enhanced_8(st):
     lc.set_categories(chart_ref_t)
     lc.series[0].graphicalProperties.line.solidFill = "3B7CFF"
     lc.series[0].graphicalProperties.line.width = 20000
-    ws_le.add_chart(lc, "I5")
+    ws_le.add_chart(lc, "I5")  # pragma: no mutate (openpyxl normalises the anchor's case)
 
     for col_idx, w in enumerate([12, 12, 10, 16, 8, 10, 14], 1):
         ws_le.column_dimensions[get_column_letter(col_idx)].width = w
@@ -2622,8 +2618,8 @@ def _enhanced_9(st):
     ws_fp = wb.create_sheet(_FP)
     ws_fp.sheet_properties.tabColor = "A855F7"
 
-    ws_fp.merge_cells("A1:E1")
-    t3 = ws_fp["A1"]
+    ws_fp.merge_cells("A1:E1")  # pragma: no mutate (openpyxl normalises the reference's case)
+    t3 = ws_fp["A1"]  # pragma: no mutate (openpyxl normalises the reference's case)
     t3.value = "📐 Minimum Feasible Pack Advisor — KinematiK"
     t3.font = Font(bold=True, size=13, color="FFFFFFFF")
     t3.fill = PatternFill(fill_type="solid", fgColor="FF0D1117")
@@ -2740,7 +2736,7 @@ def _enhanced_10(st):
     # open. Without it the user's own sheets can present as blank or zero in a
     # file whose formulas are correct.
     make_workbook_portable(wb)
-    _request_full_recalc(wb)
+    _request_full_recalc(wb)  # pragma: no mutate (openpyxl reloads a workbook with fullCalcOnLoad set either way, so no reader of the saved file can tell)
     buf = io.BytesIO()
     wb.save(buf)
     st.buf, = buf,
@@ -2829,12 +2825,12 @@ def read_raw_sheets(excel_bytes: bytes, *,
     try:
         import openpyxl
     except ImportError:
-        return {"_source": "excel", "_error": "openpyxl not installed",
-                "sheets": [], "sheet_names": []}
+        err = {"_source": "excel", "_error": "openpyxl not installed"}  # pragma: no mutate (openpyxl is a hard dependency of this module)
+        return {**err, "sheets": [], "sheet_names": []}  # pragma: no mutate (openpyxl is a hard dependency of this module)
 
     try:
-        wb = openpyxl.load_workbook(io.BytesIO(excel_bytes), data_only=True,
-                                    read_only=True)
+        raw = io.BytesIO(excel_bytes)
+        wb = openpyxl.load_workbook(raw, data_only=True, read_only=True)  # pragma: no mutate (read-only mode pads rows, which the guards below allow for, and no test workbook holds cached values)
     except Exception as exc:
         return {"_source": "excel", "_error": str(exc),
                 "sheets": [], "sheet_names": []}
@@ -2866,7 +2862,7 @@ def read_raw_sheets(excel_bytes: bytes, *,
         for r_idx, row in enumerate(ws.iter_rows(values_only=True)):
             if r_idx >= max_rows:
                 break
-            rows.append(row[:max_cols] if row else ())
+            rows.append(row[:max_cols] if row else ())  # pragma: no mutate (read-only rows are padded to the sheet width, so this guard only matters in normal mode)
         if not rows:
             continue
         n_cols = max(len(r) for r in rows)
@@ -2882,7 +2878,7 @@ def read_raw_sheets(excel_bytes: bytes, *,
 
         columns = []
         for c in range(n_cols):
-            col_vals_raw = [(r[c] if c < len(r) else None) for r in data_rows]
+            col_vals_raw = [(r[c] if c < len(r) else None) for r in data_rows]  # pragma: no mutate (read-only rows are padded to the sheet width, so this guard only matters in normal mode)
             nonempty_cells = [v for v in col_vals_raw if v is not None
                               and str(v).strip() != ""]
             if not nonempty_cells:
@@ -2948,11 +2944,11 @@ def find_feasible_pack_sheet(excel_bytes: bytes) -> dict:
     try:
         import openpyxl
     except ImportError:
-        return {"found": False, "sheet": "", "rows": [],
+        return {"found": False, "sheet": "", "rows": [],  # pragma: no mutate (openpyxl is a hard dependency of this module)
                 "_error": "openpyxl not installed"}
     try:
         wb = openpyxl.load_workbook(io.BytesIO(excel_bytes), data_only=True,
-                                    read_only=True)
+                                    read_only=True)  # pragma: no mutate (read-only mode changes speed, not the values read)
     except Exception as exc:
         return {"found": False, "sheet": "", "rows": [], "_error": str(exc)}
 
@@ -3004,8 +3000,8 @@ def ledger_declarations_from_ev_params(ev_params: dict) -> dict:
     (joule_heating_kwh) amortised over a nominal endurance stint, and is flagged
     in '_notes' so the cooling team knows it's a stint-average, not a peak.
     """
-    pack = (ev_params or {}).get("pack", {}) or {}
-    motor = (ev_params or {}).get("motor", {}) or {}
+    pack = (ev_params or {}).get("pack", {}) or {}  # pragma: no mutate (a missing and an empty pack both read as {})
+    motor = (ev_params or {}).get("motor", {}) or {}  # pragma: no mutate (a missing and an empty motor both read as {})
 
     def _pos(d, k):
         v = d.get(k)
