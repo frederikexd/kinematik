@@ -1963,6 +1963,13 @@ ROCKER_POINTS = [
     ("spring_inner",   "Spring/damper · chassis mount"),
 ]
 
+# A direct-acting damper reuses two of the rocker slots: its lower mount rides on
+# the body `pushrod_attach` names, and its top mount is the chassis mount.
+DIRECT_DAMPER_POINTS = [
+    ("pushrod_outer", "Damper · lower mount (on wishbone/upright)"),
+    ("spring_inner",  "Damper · chassis mount"),
+]
+
 
 # Provenance / confidence badges live in suspension/provenance.py so the ui/
 # tool modules can import them without a circular dependency on this file. Re-
@@ -3146,6 +3153,19 @@ def _drop_import_notes():
         pass
 
 
+def _drop_rocker_table_capture():
+    """Remove a captured rocker-mount-loads table from every feature's report: the corner it described no longer
+    has a rocker (switched to direct-acting, or the rocker turned off), so it would document a part the car lacks."""
+    try:
+        for _feat in st.session_state.get(_FEATURE_RESULTS_KEY, {}).values():
+            _a = _feat.get("artifacts")
+            if _a:
+                _a[:] = [r for r in _a
+                         if not str(r.get("heading", "")).startswith("Rocker mount loads over travel")]
+    except Exception:
+        pass
+
+
 def _render_hp_import_wishbone():
     """Import hardpoints (OptimumK / Excel / CSV) into the double-wishbone editor."""
     st.markdown(
@@ -3791,9 +3811,9 @@ def render_geometry_editor(loc, expanded=False):
                          lambda: float(st.session_state.hp.get("static_toe", 0.0)),
                          _hp_put("static_toe"), step=0.05, format="%.2f")
             with t_rock:
-                st.caption("Turn on and enter your rocker to get the real motion "
-                           "ratio. Off, the spring is treated as acting straight at "
-                           "the wheel, an estimate.")
+                st.caption("Turn on and enter your rocker, or pick a direct-acting "
+                           "damper, to get the real motion ratio. Off, the spring is "
+                           "treated as acting straight at the wheel, an estimate.")
                 on = _kk_bind(
                     st, "checkbox", loc, "pushrod", "Pushrod-actuated (real motion ratio)",
                     lambda: st.session_state.hp.get("pushrod_outer") is not None,
@@ -3803,16 +3823,35 @@ def render_geometry_editor(loc, expanded=False):
                          "proxy is used and reported spring→wheel rates are only "
                          "indicative.")
                 if on:
-                    _kk_bind(st, "selectbox", loc, "pushrod_attach", "Pushrod mounts on",
+                    # A direct-acting damper has no rocker: the damper runs from its
+                    # lower mount (on a wishbone or the upright) straight to the
+                    # chassis, and the solver's "direct" actuation gives its real
+                    # motion ratio. Without this choice such a car could only be
+                    # entered as a rocker it does not have, or left on the proxy.
+                    _direct = _kk_bind(
+                        st, "selectbox", loc, "actuation", "Damper layout",
+                        lambda: ("direct" if st.session_state.hp.get("actuation") == "direct"
+                                 else "rocker"),
+                        _hp_put("actuation"),
+                        options=["rocker", "direct"],
+                        format_func=lambda k: {"rocker": "Pushrod and rocker",
+                                               "direct": "Direct-acting damper (no rocker)"}[k]
+                    ) == "direct"
+                    _kk_bind(st, "selectbox", loc, "pushrod_attach",
+                             "Damper mounts on" if _direct else "Pushrod mounts on",
                              lambda: st.session_state.hp.get("pushrod_attach", "lower"),
                              _hp_put("pushrod_attach"),
                              options=["lower", "upper", "upright"],
                              format_func=lambda k: {"lower": "Lower wishbone",
                                                     "upper": "Upper wishbone",
                                                     "upright": "Upright"}[k])
-                    _point_rows(loc, ROCKER_POINTS, lambda k: st.session_state.hp[k],
-                                _hp_set_point)
-                    _render_rocker_mount_loads()
+                    if _direct:
+                        _point_rows(loc, DIRECT_DAMPER_POINTS,
+                                    lambda k: st.session_state.hp[k], _hp_set_point)
+                    else:
+                        _point_rows(loc, ROCKER_POINTS, lambda k: st.session_state.hp[k],
+                                    _hp_set_point)
+                        _render_rocker_mount_loads()
             with t_imp:
                 _render_hp_import_wishbone()
         else:
@@ -17577,23 +17616,32 @@ with tab1:
     _kitems2 = [
         ("Motion ratio", f"{_mr:.3f}" if np.isfinite(_mr) else "—",
          "spring/wheel", "good" if _mr_real else "warn"),
-        ("MR source", "rocker" if _mr_real else "proxy", "",
+        ("MR source", (("direct damper" if getattr(kin, "_has_direct", False)
+                        else "rocker") if _mr_real else "proxy"), "",
          "good" if _mr_real else "warn"),
         ("Wheel rate", f"{_wr:.1f}" if np.isfinite(_wr) else "—",
          f"N/mm @{_spring_demo:.0f}", ""),
         ("Anti-dive", f"{_ad:+.0f}" if np.isfinite(_ad) else "—", "%",
          "good" if (np.isfinite(_ad) and 0 <= _ad <= 50) else "warn"),
-        ("Anti-squat", f"{_as:+.0f}" if np.isfinite(_as) else "—", "%",
-         "good" if (np.isfinite(_as) and 0 <= _as <= 60) else "warn"),
-        ("SVA length", f"{kin.side_view_swing_arm_length():.0f}"
-         if np.isfinite(kin.side_view_swing_arm_length()) else "∞", "mm", ""),
+        # Anti-squat is a rear-axle quantity. With no rear corner entered the
+        # rear solve falls back to this front corner, whose "anti-squat" means
+        # nothing, so say there is no rear corner rather than print it.
+        (("Anti-squat", f"{_as:+.0f}" if np.isfinite(_as) else "—", "%",
+          "good" if (np.isfinite(_as) and 0 <= _as <= 60) else "warn")
+         if rear_kin is not kin else
+         ("Anti-squat", "—", "no rear corner", "")),
+        # Level pickups put the side-view instant centre at infinity, but a
+        # float solve returns a huge finite length (−1.1e9 mm was printed);
+        # past 1 km the arm is parallel for every practical purpose.
+        ("SVA length", f"{_sva:.0f}" if (np.isfinite(_sva := kin.side_view_swing_arm_length())
+                                          and abs(_sva) < 1e6) else "∞", "mm", ""),
     ]
     for _c, (_k, _v, _u, _cls) in zip(_kc2, _kitems2):
         _c.markdown(metric(_k, _v, _u, _cls), unsafe_allow_html=True)
     if not _mr_real:
         st.markdown('<span class="tag warn">motion ratio is a direct-acting '
                     'proxy — enable “Pushrod-actuated” in 📐 Kinematics → ✏️ Edit suspension geometry → Pushrod &amp; rocker and enter '
-                    'your rocker geometry for real spring→wheel rates</span>',
+                    'your rocker geometry, or pick a direct-acting damper, for real spring→wheel rates</span>',
                     unsafe_allow_html=True)
     st.write("")
 
@@ -17638,7 +17686,13 @@ with tab1:
                 'keep bump steer under ~0.1°/10 mm — non-zero toe change with travel '
                 'steers the car over bumps and under load.</p>', unsafe_allow_html=True)
 
-    if _topo == "double_wishbone" and kin.motion_ratio_is_real():
+    # Only a corner that HAS a rocker gets a rocker table. motion_ratio_is_real()
+    # is also true for a direct-acting damper, which has no rocker to load; and a
+    # table captured while a rocker was on (the example's, before an import) must
+    # not stay in the report once the corner has none.
+    if not (_topo == "double_wishbone" and kin.hp.has_rocker()):
+        _drop_rocker_table_capture()
+    if _topo == "double_wishbone" and kin.hp.has_rocker():
         _rml_fz = float(st.session_state.get("rml_fz", 1000.0))
         _rml_sp = float(st.session_state.get("rml_sp", 15.0))
         _rml_tr = float(st.session_state.get("rml_tr", 25.0))
