@@ -1,9 +1,9 @@
-# Checking bump steer before the plug: ECU Racing
+# Checking bump steer before the plug: Edith Cowan University Racing
 
 **Team data:** the team's chassis model, CAD and hardpoint coordinates are not published, not stored in the KinematiK
 repository and not available on request. They were used only for this check.
 
-ECU Racing (Edith Cowan University, Perth) builds a carbon monocoque with direct-acting front dampers. The pickup
+Edith Cowan University Racing (Edith Cowan University, Perth) builds a carbon monocoque with direct-acting front dampers. The pickup
 inserts are fixed as soon as manufacturing starts, because the first step is a 1:1 plug of the chassis that the mould
 is taken from. Any change to the front suspension geometry has to be settled before then.
 
@@ -29,7 +29,7 @@ so the team could check every point themselves.
 **What the check can't do:** say which fix to choose. That depends on packaging, steering feel and the team's own
 targets. It is also a rigid-body result: compliance in the links and mounts is not included.
 
-**Credits.** River Jones (Head of Chassis) and Keagan Watts (Technical Director), ECU Racing, shared the chassis model,
+**Credits.** River Jones (Head of Chassis) and Keagan Watts (Technical Director), Edith Cowan University Racing, shared the chassis model,
 hardpoints and their own analysis, and their feedback shaped the bump-steer check. Credit records their contribution
 and does not imply endorsement.
 
