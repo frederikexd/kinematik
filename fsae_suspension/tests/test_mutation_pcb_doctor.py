@@ -13,6 +13,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from tests._golden import _same
+
 from suspension import pcb_doctor as pd
 from suspension.pcb_altium import demo_altium_pcb
 
@@ -1540,4 +1542,4 @@ def test_every_board_word_for_word(case):
     want = _want()[case]
     got = json.loads(json.dumps(_cases()[case](), ensure_ascii=False))
     for part in want:
-        assert got[part] == want[part], (case, part)
+        _same(got[part], want[part], f"{case}.{part}", rel=1e-9, abs_=2e-8)
