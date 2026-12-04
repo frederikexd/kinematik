@@ -123,7 +123,7 @@ def _resolve_subject(lower: str, exclude: str | None = None) -> tuple[str, int] 
         for ph in phrases:
             idx = lower.find(ph)
             if idx >= 0:
-                if best is None or idx < best[1]:
+                if best is None or idx < best[1]:  # pragma: no mutate (no subject's phrase starts another's: no ties)
                     best = (sid, idx)
                 break  # first (most-specific) phrase for this id is enough
     return best
@@ -310,9 +310,9 @@ def assess_coupling(lower: str) -> CouplingVerdict | None:
     naming two recognisable subsystems; otherwise None (so the caller falls
     through to the general reasoner). Deterministic and offline.
     """
-    lower = (lower or "").strip().lower()
-    if not lower:
+    if not (lower and lower.strip()):
         return None
+    lower = lower.strip().lower()
 
     polarity = _polarity(lower)
     if polarity is None:
@@ -325,11 +325,9 @@ def assess_coupling(lower: str) -> CouplingVerdict | None:
     if second is None:
         return None
 
-    a_id, a_pos = first
-    b_id, b_pos = second
-    # Order A,B by where they appear so the explanation reads naturally.
-    if b_pos < a_pos:
-        a_id, b_id = b_id, a_id
+    # A is the subject the sentence names first: `first` is the earliest match of any subject, so the second
+    # (another subject, and no subject's phrase starts another's) always sits after it.
+    a_id, b_id = first[0], second[0]
 
     key = frozenset({a_id, b_id})
     edge = _EDGES.get(key)
@@ -376,14 +374,14 @@ def assess_coupling(lower: str) -> CouplingVerdict | None:
                 "independent on an FSAE car, coupled only weakly through shared "
                 "mass and packaging. Name a specific quantity if you suspect a "
                 "second-order link and it becomes checkable.",
-                a=a_id, b=b_id, discipline="")
+                a=a_id, b=b_id)
         return CouplingVerdict(
             "depends",
             f"{a_id.title()} and {b_id} are only weakly linked on an FSAE car "
             "(mostly through shared mass and packaging). If you mean a specific "
             "mechanism, name the two quantities and it can be checked; as a "
             "broad 'affects', the first-order link is small.",
-            a=a_id, b=b_id, discipline="")
+            a=a_id, b=b_id)
 
     # --- two recognised subsystems but no encoded edge ------------------- #
     # Don't guess a mechanism we haven't encoded — answer DEPENDS honestly and
@@ -396,7 +394,7 @@ def assess_coupling(lower: str) -> CouplingVerdict | None:
         f"the {a_id}\u2192{b_id} link isn't something this screening tool can "
         "settle in the abstract. Name the two numbers you mean and check them "
         "in the relevant tool.",
-        a=a_id, b=b_id, discipline="")
+        a=a_id, b=b_id)
 
 
 def subject_ids() -> list[str]:

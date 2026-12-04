@@ -1110,6 +1110,15 @@ tests = [
 deselect = []
 
 [[group]]
+name = "myth_coupling"
+files = ["suspension/myth_coupling.py"]
+tests = [
+    "tests/test_mutation_myth_coupling.py",
+    "tests/test_myth_general.py",
+]
+deselect = []
+
+[[group]]
 name = "panel2d"
 files = ["suspension/aero/panel2d.py"]
 tests = [
