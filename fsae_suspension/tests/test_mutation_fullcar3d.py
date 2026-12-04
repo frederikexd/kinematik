@@ -15,6 +15,7 @@ import pytest
 from suspension import fullcar3d as fc
 from suspension.interfaces import IntegrationLedger, SubsystemInterface
 from suspension.kinematics import Hardpoints
+from tests._golden import _same
 
 pytestmark = pytest.mark.filterwarnings("ignore")
 GOLD = Path(__file__).parent / "golden" / "fullcar3d.json"
@@ -424,4 +425,8 @@ def test_every_figure_and_helper():
                        ("helpers", _helpers())):
         assert set(cases) == set(want[sec]), sec
         for k, f in cases.items():
-            assert json.loads(json.dumps(f(), default=str)) == want[sec][k], (sec, k)
+            got = json.loads(json.dumps(f(), default=str))
+            if sec == "figures":            # a digest: exact by construction
+                assert got == want[sec][k], (sec, k)
+            else:                           # numbers rounded to 1e-6 can land one step apart on another CI CPU
+                _same(got, want[sec][k], f"{sec}.{k}", rel=1e-9, abs_=2e-6)
