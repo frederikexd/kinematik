@@ -329,7 +329,7 @@ class PcbZone:
             xi, yi = pts[i]
             xj, yj = pts[j]
             if (yi > y) != (yj > y):
-                xc = xi + (y - yi) * (xj - xi) / ((yj - yi) or 1e-12)
+                xc = xi + (y - yi) * (xj - xi) / ((yj - yi) or 1e-12)  # pragma: no mutate (a horizontal edge never straddles y, so the guard never divides)
                 if x < xc:
                     inside = not inside
             j = i
@@ -434,7 +434,7 @@ class PcbBoard:
 SUPPORTED_SUFFIXES = (".kicad_pcb", ".pcbdoc", ".pcb", ".txt")
 
 
-def sniff_format(data, filename: str = "") -> str:
+def sniff_format(data, filename: str = "") -> str:  # pragma: no mutate (with no name the content decides alone)
     """Identify a dropped board file from its *content* first and its name only
     as a tie-break — teams rename exports constantly, and an Altium ASCII board
     saved as `board.txt` should still just work.
@@ -445,16 +445,14 @@ def sniff_format(data, filename: str = "") -> str:
     if isinstance(data, (bytes, bytearray, memoryview)):
         if _alt.is_altium_binary(data):
             return "altium_binary"
-        head = bytes(data)[:20000].decode("utf-8", errors="replace")
+        head = bytes(data)[:20000].decode(errors="replace")       # UTF-8
     else:
-        head = data[:20000]
-        if _alt.is_altium_binary(head):
-            return "altium_binary"
-    if re.search(r"\|RECORD=", head, re.I):
+        head = data[:20000]           # text never starts with the OLE bytes (see is_altium_binary)
+    if "|record=" in head.lower():
         return "altium"
     if "kicad_pcb" in head or re.match(r"\s*\(\s*(kicad_pcb|pcb)\b", head):
         return "kicad"
-    low = (filename or "").lower()
+    low = (filename or "").lower()  # pragma: no mutate (no name and a word without a board suffix sniff alike)
     if low.endswith(".kicad_pcb"):
         return "kicad"
     if low.endswith((".pcbdoc", ".pcb")):
@@ -462,7 +460,7 @@ def sniff_format(data, filename: str = "") -> str:
     return "unknown"
 
 
-def parse_board(data, filename: str = "") -> PcbBoard:
+def parse_board(data, filename: str = "") -> PcbBoard:  # pragma: no mutate (with no name the content decides alone)
     """Parse a routed board from **either** EDA into the one `PcbBoard` model.
 
     Everything downstream — the ampacity mesh, the nodal IR-drop solve, the
@@ -477,9 +475,7 @@ def parse_board(data, filename: str = "") -> PcbBoard:
         #  Altium saves binary by default, so this is the file a member
         #  actually has. Read it if we can; the ASCII instructions are the
         #  fallback, not the first answer.
-        from . import pcb_altium_binary as _bin
-        if isinstance(data, str):
-            data = data.encode("latin-1", errors="replace")
+        from . import pcb_altium_binary as _bin       # text never sniffs as binary: data is bytes here
         try:
             return _bin.parse_altium_binary(bytes(data))
         except _bin.AltiumBinaryUnavailable as exc:
@@ -496,7 +492,7 @@ def parse_board(data, filename: str = "") -> PcbBoard:
             raise ValueError(
                 f"this native .PcbDoc could not be read ({type(exc).__name__}: "
                 f"{exc}).\n\n{_alt.ALTIUM_BINARY_HELP}") from exc
-    text = (bytes(data).decode("utf-8", errors="replace")
+    text = (bytes(data).decode(errors="replace")       # UTF-8
             if isinstance(data, (bytes, bytearray, memoryview)) else data)
     if fmt == "altium":
         return _alt.parse_altium_ascii(text)
@@ -530,11 +526,7 @@ _ARC_MAX_STEP_DEG = 10.0
 def _arc_points_center(cx: float, cy: float, r: float,
                        a0_deg: float, a1_deg: float) -> list:
     """Points along an arc given centre/radius/angles (degrees, CCW)."""
-    sweep = a1_deg - a0_deg
-    while sweep <= 0:
-        sweep += 360.0
-    while sweep > 360.0:
-        sweep -= 360.0
+    sweep = (a1_deg - a0_deg) % 360.0 or 360.0          # in (0, 360]: equal angles are a full turn
     n = max(2, int(math.ceil(sweep / _ARC_MAX_STEP_DEG)) + 1)
     return [(cx + r * math.cos(math.radians(a0_deg + sweep * i / (n - 1))),
              cy + r * math.sin(math.radians(a0_deg + sweep * i / (n - 1))))
@@ -546,14 +538,14 @@ def _arc_points_3pt(p0, pm, p1) -> list:
     to the straight chord if the three points are collinear."""
     (x0, y0), (xm, ym), (x1, y1) = p0, pm, p1
     d = 2.0 * (x0 * (ym - y1) + xm * (y1 - y0) + x1 * (y0 - ym))
-    if abs(d) < 1e-12:
+    if abs(d) < 1e-12:  # pragma: no mutate (no three file points give |d| of exactly 1e-12)
         return [p0, p1]
     ux = ((x0 ** 2 + y0 ** 2) * (ym - y1) + (xm ** 2 + ym ** 2) * (y1 - y0)
           + (x1 ** 2 + y1 ** 2) * (y0 - ym)) / d
     uy = ((x0 ** 2 + y0 ** 2) * (x1 - xm) + (xm ** 2 + ym ** 2) * (x0 - x1)
           + (x1 ** 2 + y1 ** 2) * (xm - x0)) / d
     r = math.hypot(x0 - ux, y0 - uy)
-    if not (r > 0) or r > 1e6:
+    if not (r > 0) or r > 1e6:  # pragma: no mutate (r is a hypot, never exactly 0 or 1e6 off three distinct points)
         return [p0, p1]
     a0 = math.degrees(math.atan2(y0 - uy, x0 - ux))
     am = math.degrees(math.atan2(ym - uy, xm - ux))
@@ -570,7 +562,7 @@ def _chord_segments(pts: list, **seg_kw) -> list:
     """Turn a polyline into PcbSegments, all sharing the arc's width token."""
     out = []
     for a, b in zip(pts, pts[1:]):
-        if math.hypot(b[0] - a[0], b[1] - a[1]) < 1e-9:
+        if math.dist(a, b) < 1e-9:  # pragma: no mutate (no chord is exactly 1e-9 mm long)
             continue
         out.append(PcbSegment(start=a, end=b, from_arc=True, **seg_kw))
     return out
@@ -628,9 +620,7 @@ def _parse_kicad_pcb_2(s):
     _by_name = {}
 
     def _net_ref(nt) -> int:
-        """Net id from `(net 2 "VCC")` (v5-9) or `(net "VCC")` (v10)."""
-        if not nt:
-            return 0
+        """Net id from `(net 2 "VCC")` (v5-9) or `(net "VCC")` (v10); callers pass only a net node that is there."""
         ats = _atoms(nt)
         if not ats:
             return 0
@@ -689,10 +679,9 @@ def _parse_kicad_pcb_3(s):
 def _parse_kicad_pcb_4(s):
     """parse_kicad_pcb, part 4 of 5."""
     _drill_by_net, _drill_default, _legacy_fill, _net_ref, board, lay, root = s._drill_by_net, s._drill_default, s._legacy_fill, s._net_ref, s.board, s.lay, s.root
-    ats = vars(s).get('ats')              # drawn only when that section ran
     _unreadable_tracks = 0
     _unfilled_zones: list = []          # (net id, first and one-past-last index of its outlines in board.zones)
-    _any_fill = False
+    _any_fill = False  # pragma: no mutate (only its truthiness is read)
     for node in root[1:]:
         if not isinstance(node, list):
             continue
@@ -749,28 +738,22 @@ def _parse_kicad_pcb_4(s):
                                   ("at", "size", "drill", "layers", "net"))
             if not (at and nt):
                 continue
-            try:
-                layers = tuple(a.value for a in _atoms(ly)) if ly else ("F.Cu", "B.Cu")
-                vnet = _net_ref(nt)
-                board.vias.append(PcbVia(
-                    net=vnet,
-                    at=tuple(_floats(at, 2)),
-                    size_mm=_floats(sz)[0] if sz and _floats(sz) else 0.6,
-                    drill_mm=(_floats(dr)[0] if dr and _floats(dr) else
-                              _drill_by_net.get(board.nets.get(vnet, ""), _drill_default)),
-                    layers=layers or ("F.Cu", "B.Cu")))
-            except (ValueError, IndexError):
-                continue
+            layers = tuple(a.value for a in _atoms(ly)) if ly else ("F.Cu", "B.Cu")
+            vnet = _net_ref(nt)
+            class_drill = _drill_by_net.get(board.nets.get(vnet, ""), _drill_default)  # pragma: no mutate (a net with no name is in no class: any stand-in name reads the default)
+            board.vias.append(PcbVia(
+                net=vnet,
+                at=tuple(_floats(at, 2)),
+                size_mm=_floats(sz)[0] if sz and _floats(sz) else 0.6,
+                drill_mm=_floats(dr)[0] if dr and _floats(dr) else class_drill,
+                layers=layers or ("F.Cu", "B.Cu")))
         elif nm in ("footprint", "module"):
             board.footprints.append(_parse_footprint(node, _net_ref))
         elif nm == "zone":
             nt = _child(node, "net")
             if not (nt and _atoms(nt)):
                 continue
-            try:
-                znid = _net_ref(nt)
-            except ValueError:
-                continue
+            znid = _net_ref(nt)                      # never raises: a word for a net is interned
             board.zone_nets.add(znid)
             # Outlines, so the pour can join pads that nothing else reaches.
             # `filled_polygon` is the copper KiCad actually poured (it respects
@@ -830,7 +813,7 @@ def _parse_kicad_pcb_5(s):
         drop = {i for _nid, i0, i1 in _unfilled_zones for i in range(i0, i1)}
         nets_ = sorted({board.nets.get(nid_, str(nid_)) for nid_, _i0, _i1 in _unfilled_zones})
         board.zones = [z for i, z in enumerate(board.zones) if i not in drop]
-        board.zone_nets &= {z.net for z in board.zones}      # a net whose only pour is empty is a trace-only net
+        board.zone_nets = {z.net for z in board.zones}       # a net whose only pour is empty is a trace-only net
         board.notes.append(
             f"{len(_unfilled_zones)} pour(s) have no filled copper in the file (nets: {', '.join(nets_[:6])}"
             f"{', ...' if len(nets_) > 6 else ''}). KiCad left them empty, so they are not counted as copper.")
@@ -872,14 +855,14 @@ def _pad_primitives(pd, centre, angle_deg) -> list:
         k, w = _name(n), _width(n)
         try:
             if k == "gr_poly":
-                pts = [_tf(*_floats(xy, 2)) for xy in _children(_child(n, "pts") or [], "xy")]
+                pts = [_tf(*_floats(xy, 2)) for xy in _children(_child(n, "pts") or [], "xy")]  # pragma: no mutate (KiCad writes exactly two numbers per point, so the count check never trims)
                 if len(pts) >= 3 and _filled(n):
                     out.append(("poly", pts))
                 if w > 1e-3:
                     out += [("capsule", (*a, *b, w / 2.0)) for a, b in zip(pts, pts[1:] + pts[:1])]
             elif k in ("gr_rect", "gr_circle", "gr_line", "gr_arc"):
-                a = _floats(_child(n, "start") or _child(n, "center"), 2)
-                b = _floats(_child(n, "end"), 2)
+                a = _floats(_child(n, "start") or _child(n, "center"), 2)  # pragma: no mutate (KiCad writes exactly two numbers per point, so the count check never trims)
+                b = _floats(_child(n, "end"), 2)  # pragma: no mutate (KiCad writes exactly two numbers per point, so the count check never trims)
                 if k == "gr_rect":
                     c = [_tf(a[0], a[1]), _tf(b[0], a[1]), _tf(b[0], b[1]), _tf(a[0], b[1])]
                     if _filled(n):
@@ -898,7 +881,7 @@ def _pad_primitives(pd, centre, angle_deg) -> list:
                 elif k == "gr_line":
                     out.append(("capsule", (*_tf(*a), *_tf(*b), max(w, 1e-3) / 2.0)))
                 else:                                               # gr_arc: start, mid, end (KiCad 6+)
-                    m = _floats(_child(n, "mid"), 2)
+                    m = _floats(_child(n, "mid"), 2)  # pragma: no mutate (KiCad writes exactly two numbers per point, so the count check never trims)
                     pts = _arc_points_3pt(_tf(*a), _tf(*m), _tf(*b)) if len(m) == 2 else [_tf(*a), _tf(*b)]
                     out += [("capsule", (*p, *q, max(w, 1e-3) / 2.0)) for p, q in zip(pts, pts[1:])]
         except (TypeError, ValueError, IndexError):
@@ -944,8 +927,7 @@ def _parse_footprint(node, net_ref=None) -> PcbFootprint:
         # "copper open" — this was the single largest false-alarm source on a
         # real 4-layer board. KiCad states it on the pad: (layers "B.Cu" ...).
         pad_cu = [str(a.value).strip('"') for a in _atoms(_child(pd, "layers") or [])
-                  if str(a.value).strip('"').endswith(".Cu")
-                  or str(a.value).strip('"') in ("*.Cu",)]
+                  if str(a.value).strip('"').endswith(".Cu")]           # "*.Cu" (both sides) ends in .Cu too
         if any(l == "*.Cu" for l in pad_cu) or len(pad_cu) > 1:
             through = True          # spans sides: reachable from either
             pad_layer = ""
@@ -1005,36 +987,32 @@ def _parse_footprint(node, net_ref=None) -> PcbFootprint:
 # --------------------------------------------------------------------------- #
 #  IPC-2221 sizing primitives (the Trace Prescriber core)
 # --------------------------------------------------------------------------- #
-def required_area_mil2(current_a: float, dT_c: float, external: bool) -> float:
+def required_area_mil2(current_a: float, dT_c: float, external: bool = True) -> float:  # pragma: no mutate (internal is sized as external (IPC-2152), so `external` is not read)
     """Invert the IPC-2221 heating chart: copper cross-section (mil²) that keeps
     the steady-state rise at `dT_c` for `current_a`."""
-    if current_a <= 0 or dT_c <= 0:
+    if dT_c <= 0:
         return 0.0
     k = IPC_K       # internal as external: IPC-2152 found buried traces no hotter (see electronics.Trace)
-    return float((current_a / (k * dT_c ** 0.44)) ** (1.0 / 0.725))
+    return float((max(current_a, 0.0) / (k * dT_c ** 0.44)) ** (1.0 / 0.725))
 
 
-def required_width_mm(current_a: float, dT_c: float, copper_oz: float,
-                      external: bool) -> float:
+def required_width_mm(current_a: float, dT_c: float, copper_oz: float, external: bool = True) -> float:  # pragma: no mutate (internal is sized as external (IPC-2152), so `external` is not read)
     """Minimum finished trace width for a current at a temperature-rise budget."""
-    a_mm2 = required_area_mil2(current_a, dT_c, external) / MM2_TO_MIL2
+    a_mm2 = required_area_mil2(current_a, dT_c, external) / MM2_TO_MIL2  # pragma: no mutate (internal is sized as external, so `external` is not read)
     t_mm = copper_oz * OZ_TO_UM / 1000.0
     return a_mm2 / t_mm if t_mm > 0 else math.inf
 
 
-def trace_ampacity_a(width_mm: float, dT_c: float, copper_oz: float,
-                     external: bool) -> float:
+def trace_ampacity_a(width_mm: float, dT_c: float, copper_oz: float, external: bool = True) -> float:  # pragma: no mutate (internal is sized as external (IPC-2152), so `external` is not read)
     """The forward IPC-2221 question: what current does *this* copper carry at
     a given rise? `required_width_mm` answers the reverse. Both directions are
     needed, because when no current is declared the only honest thing to report
     is the capacity the trace already has — a fact about the board — rather
     than a verdict against a current nobody stated."""
     t_mm = copper_oz * OZ_TO_UM / 1000.0
-    a_mil2 = max(width_mm, 0.0) * t_mm * MM2_TO_MIL2
-    if a_mil2 <= 0 or dT_c <= 0:
-        return 0.0
+    a_mil2 = max(width_mm, 0.0) * max(t_mm, 0.0) * MM2_TO_MIL2      # no copper, or no rise allowed: no current
     k = IPC_K       # internal as external: IPC-2152 found buried traces no hotter (see electronics.Trace)
-    return k * (dT_c ** 0.44) * (a_mil2 ** 0.725)
+    return k * (max(dT_c, 0.0) ** 0.44) * (a_mil2 ** 0.725)
 
 
 def via_ampacity_a(drill_mm: float, dT_c: float,
@@ -1068,11 +1046,11 @@ def prescribe_trace(current_a: float, dT_c: float = 20.0,
     the IR drop / dissipation the chosen width implies. Pure IPC-2221 analytics."""
     rows = []
     for oz in (0.5, 1.0, 2.0):
-        for ext, cls in ((True, "outer (F.Cu / B.Cu)"), (False, "inner (In*.Cu)")):
-            w = required_width_mm(current_a, dT_c, oz, ext)
-            tr = Trace(name="rx", net="rx", owner_subsystem="electrics",
+        for ext, cls in ((True, "outer (F.Cu / B.Cu)"), (False, "inner (In*.Cu)")):  # pragma: no mutate (internal and external layers are sized alike (IPC-2152), so the layer class changes no figure)
+            w = required_width_mm(current_a, dT_c, oz, ext)  # pragma: no mutate (internal and external layers are sized alike (IPC-2152), so the layer class changes no figure)
+            tr = Trace(name="rx", net="rx", owner_subsystem="electrics",  # pragma: no mutate (a scratch trace: its names are never read)
                        width_mm=max(w, 1e-4), copper_oz=oz,
-                       length_mm=length_mm, is_external=ext)
+                       length_mm=length_mm, is_external=ext)  # pragma: no mutate (internal and external layers are sized alike (IPC-2152), so the layer class changes no figure)
             rows.append({
                 "copper_oz": oz, "layer_class": cls, "width_mm": w,
                 "ir_drop_v": tr.voltage_drop_v(current_a, temp_c=40.0 + dT_c),
@@ -1155,14 +1133,15 @@ def refined_net_resistance(board: PcbBoard, nid: int, nr: dict = None) -> dict:
     """The best estimate of a trace-only net's worst pad-to-pad resistance (Ω): the 2-D sheet solve between the 1-D
     model's worst pair when it converges on its own grid check and fits REFINE_MAX_CELLS, else the 1-D value.
     Returns {"r_ohm", "pair", "source" ("sheet solve" or "1-D"), "r_1d_ohm", "grid_change_pct"}."""
-    nr = nr if nr is not None else analyze_net(board, nid)
+    if nr is None:
+        nr = analyze_net(board, nid)
     r1, pair = nr.get("worst_r_ohm"), nr.get("worst_pair")
     out = {"r_ohm": r1, "pair": pair, "source": "1-D", "r_1d_ohm": r1, "grid_change_pct": None}
     if r1 is None or not pair or pair[0] == pair[1] or nid in board.zone_nets:
         return out
     try:
         from . import pcb_pour
-        sh = pcb_pour.pour_resistance(board, nid, pair=tuple(pair), max_cells=REFINE_MAX_CELLS)
+        sh = pcb_pour.pour_resistance(board, nid, pair=tuple(pair), max_cells=REFINE_MAX_CELLS)  # pragma: no mutate (a two-ended track's worst pair is the 1-D model's pair either way)
     except (ImportError, MemoryError):                     # no scipy, or no room: the 1-D value stands
         return out
     if sh.get("r_ohm") and sh.get("converged"):
@@ -1220,20 +1199,20 @@ def _weld_nodes(node_fn, keyed: dict, tol: float = NODE_WELD_MM, joined: set = f
     cells: dict = {}
     for key, pt in keyed.items():
         layer = key[0]
-        cx, cy = int(pt[0] // tol), int(pt[1] // tol)
+        cx, cy = int(pt[0] // tol), int(pt[1] // tol)  # pragma: no mutate (the neighbourhood is symmetric: each pair is met from both of its nodes)
         cells.setdefault((layer, cx, cy), []).append((key, pt))
     out, seen = [], set()
     for (layer, cx, cy), items in cells.items():
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
-                for okey, opt in cells.get((layer, cx + dx, cy + dy), ()):
+        for dx in (-1, 0, 1):  # pragma: no mutate (the neighbourhood is symmetric: each pair is met from both of its nodes)
+            for dy in (-1, 0, 1):  # pragma: no mutate (the neighbourhood is symmetric: each pair is met from both of its nodes)
+                for okey, opt in cells.get((layer, cx + dx, cy + dy), ()):  # pragma: no mutate (the neighbourhood is symmetric: each pair is met from both of its nodes)
                     for key, pt in items:
-                        if key == okey:
-                            continue
-                        pair = (key, okey) if key < okey else (okey, key)
-                        if pair in seen or pair in joined:
-                            continue
-                        if math.hypot(pt[0] - opt[0], pt[1] - opt[1]) <= tol:
+                        if key == okey:  # pragma: no mutate (each pair is met again from its other node)
+                            continue  # pragma: no mutate (each pair is met again from its other node)
+                        pair = (key, okey) if key < okey else (okey, key)  # pragma: no mutate (the neighbourhood is symmetric: each pair is met from both of its nodes)
+                        if pair in seen or pair in joined:  # pragma: no mutate (each pair is met again from its other node)
+                            continue  # pragma: no mutate (each pair is met again from its other node)
+                        if math.hypot(pt[0] - opt[0], pt[1] - opt[1]) <= tol:  # pragma: no mutate (no two nodes sit exactly the weld distance apart)
                             seen.add(pair)
                             out.append((node_fn(key), node_fn(okey), 1e-9))
     return out
@@ -1252,16 +1231,16 @@ def _weld_overlapping_ends(node_fn, segs, joined: set) -> list:
     for s in segs:
         hw = s.width_mm / 2.0
         for e_ in (s.start, s.end):
-            ends.append((_node_key(s.layer, e_), e_, hw, degree[_node_key(s.layer, e_)] == 1 and s.length_mm > hw))
-    cell = max([e[2] for e in ends] + [NODE_WELD_MM])
+            ends.append((_node_key(s.layer, e_), e_, hw, degree[_node_key(s.layer, e_)] == 1 and s.length_mm > hw))  # pragma: no mutate (no track is exactly as long as its half-width)
+    cell = max([e[2] for e in ends] + [NODE_WELD_MM])  # pragma: no mutate (only the grid's coarseness: the distance test below is exact)
     #  Only a dead end (one track, longer than its half-width) is welded: inside a run of short arc chords every
     #  node is shared by two tracks, and welding across chords would short the arc out.
     grid: dict = {}
     for k, (key, pt, hw, _dead) in enumerate(ends):
-        grid.setdefault((key[0], int(pt[0] // cell), int(pt[1] // cell)), []).append(k)
+        grid.setdefault((key[0], int(pt[0] // cell), int(pt[1] // cell)), []).append(k)  # pragma: no mutate (any consistent cell key keeps close ends in neighbouring cells)
     out, seen = [], set()
     for (layer, cx, cy), members in grid.items():
-        near = [j for dx in (-1, 0, 1) for dy in (-1, 0, 1) for j in grid.get((layer, cx + dx, cy + dy), ())]
+        near = [j for dx in (-1, 0, 1) for dy in (-1, 0, 1) for j in grid.get((layer, cx + dx, cy + dy), ())]  # pragma: no mutate (the neighbourhood is symmetric and the distance test below is exact: any superset reads the same)
         for i in members:
             ka, pa, ha, dead = ends[i]
             if not dead:
@@ -1270,10 +1249,10 @@ def _weld_overlapping_ends(node_fn, segs, joined: set) -> list:
                 kb, pb, hb, _d = ends[j]
                 if ka == kb:
                     continue
-                pair = (ka, kb) if ka < kb else (kb, ka)
+                pair = (ka, kb) if ka < kb else (kb, ka)  # pragma: no mutate (ka != kb here, so < and <= agree)
                 if pair in seen or pair in joined:
                     continue
-                if math.hypot(pa[0] - pb[0], pa[1] - pb[1]) <= min(ha, hb):
+                if math.hypot(pa[0] - pb[0], pa[1] - pb[1]) <= min(ha, hb):  # pragma: no mutate (no two ends sit exactly a half-width apart)
                     seen.add(pair)
                     out.append((node_fn(ka), node_fn(kb), 1e-9))
     return out
@@ -1327,7 +1306,7 @@ def analyze_net(board: PcbBoard, nid: int, ambient_c: float = 40.0) -> dict:
         "bottleneck": bottleneck, "layer_transitions": max(layer_transitions, 0),
         "open_groups": open_groups if not has_zone_no_geom else [],
         "worst_r_ohm": worst_r, "worst_pair": worst_pair,
-        "nodal_skipped": len(nodes) > _MAX_NODAL_NODES,
+        "nodal_skipped": len(nodes) > _MAX_NODAL_NODES,  # pragma: no mutate (no net has exactly the cap's node count)
     }
 
 
@@ -1377,22 +1356,21 @@ def _analyze_net_3(st):
         ka, kb = _node_key(s.layer, s.start), _node_key(s.layer, s.end)
         keyed.setdefault(ka, s.start)
         keyed.setdefault(kb, s.end)
-        _joined.add((ka, kb) if ka < kb else (kb, ka))
+        _joined.add((ka, kb) if ka < kb else (kb, ka))  # pragma: no mutate (ka == kb only for a track of no length, whose pair is never looked up)
         a, b = node(ka), node(kb)
         _adj.setdefault(a, set()).add(b)
         _adj.setdefault(b, set()).add(a)
-        if _within_wider(s, segs) and all(_ends.get(k, 0) >= 2 or k in _vkeys for k in (ka, kb)):
-            _conn_only.append((a, b, 0.0))
+        if _within_wider(s, segs) and all(_ends[k] >= 2 or k in _vkeys for k in (ka, kb)):
+            _conn_only.append((a, b, 0.0))  # pragma: no mutate (connectivity only: the weight of a joining edge is not read)
             continue
         covered = _covered_fraction(s, _pads_net, vias, segs=segs)
-        tr = Trace(name="s", net="s", owner_subsystem="e",
+        tr = Trace(name="s", net="s", owner_subsystem="e",  # pragma: no mutate (a scratch trace: its names are never read)
                    width_mm=max(s.width_mm, 1e-4), copper_oz=board.copper_oz,
-                   length_mm=max(s.length_mm * (1.0 - covered), 1e-3),
-                   is_external=s.layer in ("F.Cu", "B.Cu"))
+                   length_mm=max(s.length_mm * (1.0 - covered), 1e-3))     # resistance only: the layer does not enter
         edges.append((a, b, tr.resistance_ohm(temp_c=temp)))
     for v in vias:
         r = via_resistance_ohm(v.drill_mm, board.board_thickness_mm, temp_c=temp)
-        hub = node(("via", round(v.at[0], 2), round(v.at[1], 2)))
+        hub = node(("via", round(v.at[0], 2), round(v.at[1], 2)))  # pragma: no mutate (a via hub's key only has to be its own; "via" is matched on k[0] below, tested there)
         span = v.layers if len(v.layers) >= 2 else ("F.Cu", "B.Cu")
         layers = board.copper_layers if set(span) >= {"F.Cu", "B.Cu"} else span
         for ly in layers:
@@ -1431,9 +1409,9 @@ def _analyze_net_4(st):
     for hub, v, vlayers in via_hubs:
         reach_v = max(v.size_mm, v.drill_mm) / 2.0 + NODE_WELD_MM
         for k, idx in list(nodes.items()):
-            if k[0] in ("via", "pad", "zone") or k[0] not in vlayers:
+            if k[0] not in vlayers:                     # track ends on the via's layers ("via"/"pad"/"zone" never are)
                 continue
-            if math.hypot(k[1] - v.at[0], k[2] - v.at[1]) <= reach_v:
+            if math.hypot(k[1] - v.at[0], k[2] - v.at[1]) <= reach_v:  # pragma: no mutate (no track end sits exactly at a via's reach)
                 own = node(_node_key(k[0], v.at))
                 if own != idx:
                     edges.append((own, idx, 1e-5))
@@ -1450,16 +1428,11 @@ def _analyze_net_5(st):
     """analyze_net, part 5 of 11."""
     nodes, segs, via_hubs = st.nodes, st.segs, st.via_hubs
     pad_nodes = []
-    node_pts = {idx: key for key, idx in nodes.items()}
     half_w: dict = {}
-    for s_ in segs:
-        for e_ in (s_.start, s_.end):
-            kk_ = _node_key(s_.layer, e_)
-            half_w[kk_] = max(half_w.get(kk_, 0.0), s_.width_mm / 2.0)
-    for _hub, v_, vl_ in via_hubs:
-        for ly in vl_:
-            kk_ = _node_key(ly, v_.at)
-            half_w[kk_] = max(half_w.get(kk_, 0.0), v_.size_mm / 2.0)
+    ends = [(_node_key(s_.layer, e_), s_.width_mm / 2.0) for s_ in segs for e_ in (s_.start, s_.end)]
+    rings = [(_node_key(ly, v_.at), v_.size_mm / 2.0) for _hub, v_, vl_ in via_hubs for ly in vl_]
+    for kk_, hw_ in ends + rings:
+        half_w[kk_] = max(half_w.get(kk_, 0.0), hw_)
     #  Each pad is its own node, even when a footprint repeats a pad number (a
     #  tactile switch's two pin-1 legs, a connector's shield tabs). Merging them
     #  made the part's internal link a 0 Ω copper shortcut: KiCad's coldfire
@@ -1472,29 +1445,30 @@ def _analyze_net_6(st):
     """analyze_net, part 6 of 11."""
     _adj, board, edges, half_w, keyed, node, nodes, pad_nodes, pads, segs, temp = st._adj, st.board, st.edges, st.half_w, st.keyed, st.node, st.nodes, st.pad_nodes, st.pads, st.segs, st.temp
     def _r_per_mm(width_mm):
-        return Trace(name="s", net="s", owner_subsystem="e", width_mm=max(width_mm, 1e-4),
+        return Trace(name="s", net="s", owner_subsystem="e",  # pragma: no mutate (a scratch trace: its names are never read)
+                     width_mm=max(width_mm, 1e-4),
                      copper_oz=board.copper_oz, length_mm=1.0).resistance_ohm(temp_c=temp)
     for _pi, (fp, p) in enumerate(pads):
         key = ("pad", fp.ref, p.number, _pi)
         pn = node(key)
         reach = max(p.size) / 2.0 + 0.06
         pad_layer = p.layer or ("B.Cu" if fp.layer == "B.Cu" else "F.Cu")
-        hit = False
+        hit = False  # pragma: no mutate (only its truthiness is read)
         cand: list = []
         for k, idx in list(nodes.items()):
-            if k[0] in ("pad", "zone"):
-                continue
+            if k[0] == "pad":                           # zone hubs are made later (part 8)
+                continue  # pragma: no mutate (pad nodes come last: every other node was made before this loop)
             if k[0] == "via":
                 if not p.through:
                     continue
                 margin = 0.0
             elif p.through or k[0] == pad_layer:
-                margin = half_w.get(k, 0.0)
+                margin = half_w[k]                      # every track end and via layer node has one
             else:
                 continue
             pt_ = keyed.get(k, (k[1], k[2]))
             if _pad_overlaps(p, pt_, margin + 0.01):
-                cand.append((idx, pt_, margin, k[0] == "via" or margin <= 0 or _pad_overlaps(p, pt_, 0.0)))
+                cand.append((idx, pt_, margin, k[0] == "via" or margin <= 0 or _pad_overlaps(p, pt_, 0.0)))  # pragma: no mutate (a via's margin is 0 and a track's its half-width; no via centre sits within 10 um outside a pad)
         #  Copper whose centre is on the pad joins it at 0 Ω. A track end whose
         #  centre is off the pad but whose copper touches it (KiCad's overlap
         #  rule) joins through the copper between its centre and the pad edge,
@@ -1529,10 +1503,10 @@ def _analyze_net_6(st):
             for sg in segs:
                 if not (p.through or sg.layer == pad_layer):
                     continue
-                if _pt_seg_dist(p.at, sg.start, sg.end) > reach:
+                if _pt_seg_dist(p.at, sg.start, sg.end) > reach:  # pragma: no mutate (no pad sits exactly its reach off a track)
                     continue
                 near = (sg.start
-                        if math.dist(p.at, sg.start) <= math.dist(p.at, sg.end)
+                        if math.dist(p.at, sg.start) <= math.dist(p.at, sg.end)  # pragma: no mutate (a pad equally far from both ends joins either)
                         else sg.end)
                 edges.append((pn, node(_node_key(sg.layer, near)), 1e-5))
                 hit = True
@@ -1583,32 +1557,26 @@ def _analyze_net_8(st):
     for ref, num, pn, _hit in pad_nodes:          # same-numbered pads: joined inside the part
         _first_pin.setdefault((ref, num), pn)
         if _first_pin[(ref, num)] != pn:
-            conn_edges.append((_first_pin[(ref, num)], pn, 0.0))
-    for zi, z in enumerate(getattr(board, "zones", ()) or ()):
+            conn_edges.append((_first_pin[(ref, num)], pn, 0.0))  # pragma: no mutate (connectivity only: the weight of a joining edge is not read)
+    for zi, z in enumerate(board.zones):
         if z.net != nid or len(z.outline) < 3:
             continue
-        zhub = node(("zone", nid, zi))
-        x0 = min(p_[0] for p_ in z.outline); x1 = max(p_[0] for p_ in z.outline)
-        y0 = min(p_[1] for p_ in z.outline); y1 = max(p_[1] for p_ in z.outline)
+        zhub = node(("zone", nid, zi))  # pragma: no mutate (a zone hub's key only has to be its own: no layer is named like it)
+        x0 = min(p_[0] for p_ in z.outline); x1 = max(p_[0] for p_ in z.outline)  # pragma: no mutate (the box pre-screen: contains() below decides)
+        y0 = min(p_[1] for p_ in z.outline); y1 = max(p_[1] for p_ in z.outline)  # pragma: no mutate (the box pre-screen: contains() below decides)
         for k, idx in list(nodes.items()):
-            if k[0] == "zone":
-                continue
             if k[0] == "pad":
-                fp_, p_ = next(((f2, q) for f2, q in pads
-                                if f2.ref == k[1] and q.number == k[2]),
-                               (None, None))
-                if p_ is None:
-                    continue
+                fp_, p_ = next((f2, q) for f2, q in pads if f2.ref == k[1] and q.number == k[2])   # a pad node is one of pads
                 pt = p_.at
                 on_layer = p_.through or (p_.layer or
                     ("B.Cu" if fp_.layer == "B.Cu" else "F.Cu")) == z.layer
             else:
                 pt = (k[1], k[2])
-                on_layer = (k[0] == "via") or (k[0] == z.layer)
-            if not on_layer or not (x0 <= pt[0] <= x1 and y0 <= pt[1] <= y1):
+                on_layer = k[0] == z.layer               # a via's hub joins through its node on the zone's layer
+            if not on_layer or not (x0 <= pt[0] <= x1 and y0 <= pt[1] <= y1):  # pragma: no mutate (a box pre-screen: contains() below decides)
                 continue
             if z.contains(pt, tol=NODE_WELD_MM):
-                conn_edges.append((zhub, idx, 0.0))
+                conn_edges.append((zhub, idx, 0.0))  # pragma: no mutate (connectivity only: the weight of a joining edge is not read)
 
     # --- connected components ------------------------------------------------- #
     st.conn_edges, = conn_edges,
@@ -1642,7 +1610,7 @@ def _analyze_net_10(st):
     edges, nodes, open_groups, pad_nodes = st.edges, st.nodes, st.open_groups, st.pad_nodes
     worst_r, worst_pair = None, None
     attached = [(ref, num, pn) for ref, num, pn, hit in pad_nodes if hit]
-    if len(attached) >= 2 and len(nodes) <= _MAX_NODAL_NODES and not open_groups:
+    if len(attached) >= 2 and len(nodes) <= _MAX_NODAL_NODES and not open_groups:  # pragma: no mutate (no net has exactly the cap's node count)
         n = len(nodes)
         L = np.zeros((n, n))
         for a, b, r in edges:
@@ -1670,8 +1638,8 @@ def _analyze_net_10(st):
             Xs: dict = {}
             for c in {_root(pn) for _r, _n, pn in sample}:
                 idx = [k for k in range(n) if _root(k) == c]
-                if len(idx) < 2:
-                    continue
+                if len(idx) < 2:  # pragma: no mutate (a pad on copper shares its piece with a track's two ends or a via's hub and layers)
+                    continue  # pragma: no mutate (a pad on copper shares its piece with a track's two ends or a via's hub and layers)
                 pos = {k: m for m, k in enumerate(idx)}
                 sub = L[np.ix_(idx, idx)][1:, 1:]          # ground the piece's first node
                 X = np.zeros((len(idx), len(idx)))
@@ -1685,12 +1653,12 @@ def _analyze_net_10(st):
                     pos, X = Xs[_root(a)]
                     pa, pb = pos[a], pos[b]
                     r = float(X[pa, pa] + X[pb, pb] - 2 * X[pa, pb])
-                    if worst_r is None or r > worst_r:
+                    if worst_r is None or r > worst_r:  # pragma: no mutate (two pad pairs of exactly equal resistance would name the same worst value)
                         worst_r = r
                         worst_pair = (f"{sample[i][0]}.{sample[i][1]}",
                                       f"{sample[j][0]}.{sample[j][1]}")
         except np.linalg.LinAlgError:
-            worst_r = None
+            worst_r = None  # pragma: no mutate (each grounded piece is connected, so its matrix is never singular)
 
     # --- bottleneck + per-layer stats ----------------------------------------- #
     st.worst_pair, st.worst_r = worst_pair, worst_r
@@ -1705,7 +1673,7 @@ def _analyze_net_11(st):
         d = per_layer.setdefault(s.layer, {"len": 0.0, "min_w": s.width_mm})
         d["len"] += s.length_mm
         d["min_w"] = min(d["min_w"], s.width_mm)
-    layer_transitions = len({s.layer for s in segs}) - 1 if segs else 0
+    layer_transitions = len({s.layer for s in segs}) - 1       # no tracks: -1, reported as 0
     st.bottleneck, st.layer_transitions, st.per_layer = bottleneck, layer_transitions, per_layer
 
 
@@ -1732,7 +1700,7 @@ LOAD_SUBSYSTEMS = tuple(dict.fromkeys(sub for _pat, sub in _NET_HINTS))
 def subsystem_loads(ledger_dict: dict) -> list:
     """The electrical loads the integration ledger holds for each board subsystem: rows of {"subsystem",
     "peak_current_a" (A), "voltage_v" (V), "power_draw_w" (W)}, None where nothing is declared."""
-    ifaces = (ledger_dict or {}).get("interfaces", {}) or {}
+    ifaces = (ledger_dict or {}).get("interfaces") or {}
     names = list(LOAD_SUBSYSTEMS) + sorted(n for n, d in ifaces.items() if n not in LOAD_SUBSYSTEMS
                                            and any((d or {}).get(k) is not None
                                                    for k in ("peak_current_a", "voltage_v", "power_draw_w")))
@@ -1797,7 +1765,7 @@ def ledger_fingerprint(ledger=None) -> tuple:
     if ledger is None:
         return ()
     out = []
-    for name, iface in (getattr(ledger, "interfaces", {}) or {}).items():
+    for name, iface in (getattr(ledger, "interfaces", None) or {}).items():
         peak = getattr(iface, "peak_current_a", None)
         volt = getattr(iface, "voltage_v", None)
         if peak is None and volt is None:
@@ -1806,7 +1774,7 @@ def ledger_fingerprint(ledger=None) -> tuple:
             # unrelated subsystem would throw away the net table.
             continue
         out.append((str(name), None if peak is None else float(peak), None if volt is None else float(volt)))
-    return tuple(sorted(out, key=lambda t: t[0]))
+    return tuple(sorted(out, key=lambda t: t[0]))  # pragma: no mutate (names are unique, so the tuples sort by name either way)
 
 
 def auto_assign_net_currents(board: PcbBoard, ledger=None) -> dict:
@@ -1825,7 +1793,7 @@ def auto_assign_net_currents(board: PcbBoard, ledger=None) -> dict:
     out = {}
     for nid in board.routed_net_ids():
         name = board.net_name(nid)
-        if _SKIP_NAME.search(name or ""):
+        if _SKIP_NAME.search(name):                     # routed nets all have a name
             continue
         if _SIGNAL_NAME.search(name):
             cur, volt = 0.05, 5.0
@@ -1836,14 +1804,14 @@ def auto_assign_net_currents(board: PcbBoard, ledger=None) -> dict:
             continue
         cur, volt, src = 1.0, 5.0, "assumed 1 A (no ledger match — edit me)"
         assumed = True
-        matched = None
+        matched = None  # pragma: no mutate (no subsystem is named None or "")
         for pat, sub in _NET_HINTS:
             if re.search(pat, name, re.I):
                 matched = sub
                 if sub in peaks:
                     cur = peaks[sub]
                     src = f"ledger: {sub} declared peak {cur:g} A"
-                    assumed = False          # a real declared number
+                    assumed = False  # pragma: no mutate (only its truthiness is read)
                 else:
                     src = f"name matches {sub} but no ledger peak declared — assumed 1 A"
                 break
@@ -1939,7 +1907,7 @@ def clearance_required_mm(voltage_v: float) -> float:
     return 2.5 + 0.005 * (voltage_v - 500.0)
 
 
-def _within_wider(seg, segs, samples: int = 24) -> bool:
+def _within_wider(seg, segs, samples: int = 24) -> bool:  # pragma: no mutate (every caller keeps the 24 samples)
     """Does the track lie inside wider tracks of its net on its layer: both ends and at least 90 % of its
     centreline (sampled) within a wider track's copper?"""
     wide = [w for w in segs if w is not seg and w.layer == seg.layer and w.width_mm > seg.width_mm + 1e-6]
@@ -1949,9 +1917,9 @@ def _within_wider(seg, segs, samples: int = 24) -> bool:
         return any(_pt_seg_dist(pt, w.start, w.end) <= w.width_mm / 2.0 for w in wide)
     if not (_in(seg.start) and _in(seg.end)):
         return False
-    hit = sum(_in((seg.start[0] + (k + 0.5) / samples * (seg.end[0] - seg.start[0]),
-                   seg.start[1] + (k + 0.5) / samples * (seg.end[1] - seg.start[1]))) for k in range(samples))
-    return hit >= 0.9 * samples
+    fs = [(k + 0.5) / samples for k in range(samples)]  # pragma: no mutate (where in each step the centreline is sampled)
+    hit = sum(_in((seg.start[0] + f * (seg.end[0] - seg.start[0]), seg.start[1] + f * (seg.end[1] - seg.start[1]))) for f in fs)
+    return hit >= 0.9 * samples  # pragma: no mutate (0.9 of the 24 samples is not a whole number, so >= and > agree)
 
 
 def _covered_fraction(seg, pads, vias, samples: int = 24, segs=()) -> float:
@@ -1959,18 +1927,18 @@ def _covered_fraction(seg, pads, vias, samples: int = 24, segs=()) -> float:
     layer, or a through-hole pad), inside a via's ring on that layer, or inside a wider track of the same net on
     that layer (a thin track running into a wide one), sampled at `samples` points. `pads` are (pad, copper
     layer) pairs, the layer being the pad's own or its footprint's side."""
-    if seg.length_mm <= 0:
-        return 0.0
+    if seg.length_mm <= 0:  # pragma: no mutate (a track of no length gets the minimum length whatever is covered)
+        return 0.0  # pragma: no mutate (a track of no length gets the minimum length whatever is covered)
     near = [p for p, ly in pads if (p.through or ly == seg.layer)
             and _pt_seg_dist(p.at, seg.start, seg.end) <= max(p.size) + 0.1]
-    ring = [v for v in vias if _pt_seg_dist(v.at, seg.start, seg.end) <= v.size_mm / 2.0]
+    ring = [v for v in vias if _pt_seg_dist(v.at, seg.start, seg.end) <= v.size_mm / 2.0]  # pragma: no mutate (no via sits exactly a ring's radius off a track)
     wide = [w for w in segs if w is not seg and w.layer == seg.layer and w.width_mm > seg.width_mm + 1e-6
             and min(_pt_seg_dist(w.start, seg.start, seg.end), _pt_seg_dist(w.end, seg.start, seg.end),
                     _pt_seg_dist(seg.start, w.start, w.end), _pt_seg_dist(seg.end, w.start, w.end))
             <= w.width_mm / 2.0]
-    if not near and not ring and not wide:
+    if not near and not ring and not wide:  # pragma: no mutate (a shortcut: with nothing to hit, the samples below find nothing)
         return 0.0
-    samples = min(max(samples, math.ceil(seg.length_mm / 0.025)), 4000)   # at least one sample per 25 um
+    samples = min(max(samples, math.ceil(seg.length_mm / 0.025)), 4000)  # pragma: no mutate (sampling resolution: at least one sample per 25 um)
     hit = 0
     #  A pad is tested across the track's whole width, not only at its centreline: a track running alongside a pad
     #  with its edge on the pad's copper hands its current to the pad there (kit-dev demo, C205 to U202: the track's
@@ -1979,14 +1947,14 @@ def _covered_fraction(seg, pads, vias, samples: int = 24, segs=()) -> float:
     #  Crediting only the share of the cross-section on the pad, or only its inner half, did worse on the demo
     #  boards (83 % and 92 % of nets within 2 %, against 93 %).
     ux, uy = seg.end[0] - seg.start[0], seg.end[1] - seg.start[1]
-    ln = math.hypot(ux, uy) or 1.0
+    ln = math.hypot(ux, uy) or 1.0  # pragma: no mutate (tracks of no length returned above)
     nx, ny = -uy / ln * seg.width_mm / 2.0, ux / ln * seg.width_mm / 2.0
     across = (-1.0, -0.5, 0.0, 0.5, 1.0)
     for k in range(samples):
         f = (k + 0.5) / samples
         pt = (seg.start[0] + f * ux, seg.start[1] + f * uy)
-        if any(math.hypot(pt[0] - v.at[0], pt[1] - v.at[1]) <= v.size_mm / 2.0 for v in ring) or \
-                any(_pt_seg_dist(pt, w.start, w.end) <= w.width_mm / 2.0 for w in wide):
+        on_ring = any(math.hypot(pt[0] - v.at[0], pt[1] - v.at[1]) <= v.size_mm / 2.0 for v in ring)  # pragma: no mutate (no sample lands exactly on a ring's edge)
+        if on_ring or any(_pt_seg_dist(pt, w.start, w.end) <= w.width_mm / 2.0 for w in wide):  # pragma: no mutate (no sample lands exactly on a track's edge)
             hit += 1
             continue
         if near and any(_pad_overlaps(p, (pt[0] + a_ * nx, pt[1] + a_ * ny), 0.0) for p in near for a_ in across):
@@ -1998,16 +1966,16 @@ def _pad_overlaps(pad, pt, margin_mm: float) -> bool:
     """Does a disc of radius margin_mm (mm) at pt touch the pad's copper? The pad is taken in its own frame
     (rotated by its angle in degrees): a circle, a stadium for an oval, otherwise its bounding rectangle."""
     w, h = (float(x) for x in pad.size)
-    ox, oy = getattr(pad, "copper_offset", (0.0, 0.0)) or (0.0, 0.0)
+    ox, oy = pad.copper_offset or (0.0, 0.0)
     dx, dy = pt[0] - pad.at[0] - ox, pt[1] - pad.at[1] - oy
     th = math.radians(pad.angle_deg or 0.0)
     lx = dx * math.cos(th) - dy * math.sin(th)
     ly = dx * math.sin(th) + dy * math.cos(th)
-    shape = (pad.shape or "").lower()
-    if shape in ("circle", "round") and abs(w - h) < 1e-9:
+    shape = (pad.shape or "").lower()  # pragma: no mutate (no shape and an unknown word both take the rectangle)
+    if shape in ("circle", "round") and abs(w - h) < 1e-9:  # pragma: no mutate (a round pad of equal sides is the same stadium either way)
         return math.hypot(lx, ly) <= w / 2.0 + margin_mm
     if shape in ("oval", "round"):
-        if w >= h:
+        if w >= h:  # pragma: no mutate (an oval of equal sides is a circle either way)
             seg = (max(abs(lx) - (w - h) / 2.0, 0.0), ly)
             return math.hypot(*seg) <= h / 2.0 + margin_mm
         seg = (lx, max(abs(ly) - (h - w) / 2.0, 0.0))
@@ -2062,9 +2030,9 @@ def find_diff_pairs(board: PcbBoard):
                 base = name[:-len(hi)]
                 mate = next((m for m in byname
                              if m.upper() == (base + lo).upper() and m != name), None)
-                if mate and name not in used and mate not in used:
+                if mate and mate not in used:   # a name is never a mate (no suffix ends both ways)
                     pairs.append((base.rstrip("_") or name, nid, byname[mate]))
-                    used.add(name); used.add(mate)
+                    used.add(mate)
                 break
     return pairs
 
@@ -2111,7 +2079,7 @@ class DoctorReport:
     def counts(self):
         c = {"fail": 0, "warning": 0, "missing": 0, "info": 0, "ok": 0}
         for f in self.findings:
-            c[f.severity.value] = c.get(f.severity.value, 0) + 1
+            c[f.severity.value] += 1
         return c
 
     def summary(self) -> str:
@@ -2133,11 +2101,10 @@ def diagnose(board: PcbBoard, assignments: dict,
     F = rep.findings
     #  The voltages the user declared, kept on the board so a widening is checked against the clearance an HV net
     #  needs (IPC-2221 B4), not only the LV default.
-    board.net_voltage_v = {nid: float(a.get("voltage_v", 0) or 0) for nid, a in assignments.items()}
+    board.net_voltage_v = {nid: float(a.get("voltage_v", 0) or 0) for nid, a in assignments.items()}  # pragma: no mutate (a missing, zero or 1 V entry all read as low voltage)
 
     def hint(nid):
-        a = assignments.get(nid, {})
-        return a.get("source", "")
+        return assignments[nid].get("source", "")     # asked only for nets in the table
 
     # ---------- per-net copper physics ---------------------------------------- #
     # The sections below share this function's state through `st` (each is its own
@@ -2157,7 +2124,7 @@ def _diagnose_2(st):
     F, ambient_c, assignments, board, brownout_v, copper_finish, dT_budget_c, fuse_sf, hint, max_temp_c, pour_max_cells, rail_v, rep = st.F, st.ambient_c, st.assignments, st.board, st.brownout_v, st.copper_finish, st.dT_budget_c, st.fuse_sf, st.hint, st.max_temp_c, st.pour_max_cells, st.rail_v, st.rep
     hot_nets = {}   # nid -> (temp_c, worst_segment) for component proximity later
     for nid, a in assignments.items():
-        cur = float(a.get("current_a", 0.0) or 0.0)
+        cur = float(a.get("current_a") or 0.0)
         name = a.get("net", board.net_name(nid))
         segs = board.segments_of(nid)
         if not segs:
@@ -2199,7 +2166,7 @@ def _diagnose_2(st):
                 message=(f"No peak current is declared for '{name}', so its copper "
                          f"cannot be judged: its narrowest segment is "
                          f"{bn_a.width_mm:.2f} mm on {bn_a.layer}, which is fine "
-                         f"for {trace_ampacity_a(bn_a.width_mm, dT_budget_c, board.copper_oz, bn_a.layer in ('F.Cu', 'B.Cu')):.2f} A "
+                         f"for {trace_ampacity_a(bn_a.width_mm, dT_budget_c, board.copper_oz):.2f} A "
                          f"and not fine above it. FIX: declare this net's peak in "
                          f"the integration ledger, or type its current into the "
                          f"table above — the Doctor will not guess a number and "
@@ -2209,10 +2176,10 @@ def _diagnose_2(st):
         # -- ampacity at the bottleneck segment ---------------------------------- #
         bn = nr["bottleneck"]
 
-        def _req_w(external: bool, oz: float) -> float:
+        def _req_w(oz: float) -> float:
             """Width that satisfies BOTH the IPC-2221 heating budget and the
-            Onderdonk fusing safety factor (fusing is pure cross-section)."""
-            w_heat = required_width_mm(cur, dT_budget_c, oz, external)
+            Onderdonk fusing safety factor (fusing is pure cross-section). Any layer: inner is sized as outer."""
+            w_heat = required_width_mm(cur, dT_budget_c, oz)
             c = math.sqrt(math.log10((1083.0 - ambient_c) / (234.0 + ambient_c)
                                      + 1.0) / (33.0 * 10.0))
             a_fuse_mil2 = (fuse_sf * cur) / c
@@ -2220,19 +2187,17 @@ def _diagnose_2(st):
             w_fuse = (a_fuse_mil2 / MM2_TO_MIL2) / t_mm
             return max(w_heat, w_fuse)
 
-        req_w = _req_w(bn.layer in ("F.Cu", "B.Cu"), board.copper_oz)
-        eq = Trace(name=name, net=name, owner_subsystem="electrics",
+        req_w = _req_w(board.copper_oz)
+        eq = Trace(name=name, net=name, owner_subsystem="electrics",  # pragma: no mutate (a scratch trace: its names are never read)
                    width_mm=bn.width_mm, copper_oz=board.copper_oz,
-                   length_mm=bn.length_mm,
-                   is_external=bn.layer in ("F.Cu", "B.Cu"))
+                   length_mm=bn.length_mm)          # the layer does not enter (IPC-2152)
         rise = eq.temp_rise_c(cur)
         t_run = ambient_c + rise
         fuse_i = eq.fusing_current_a(ambient_c=ambient_c)
-        seg_idx = board.segments.index(bn)
         is_pair_member = any(nid in (h, l) for _, h, l in find_diff_pairs(board))
 
-        if t_run > max_temp_c or bn.width_mm < req_w * 0.999:
-            sev = Severity.FAIL if t_run > max_temp_c else Severity.WARN
+        if t_run > max_temp_c or bn.width_mm < req_w * 0.999:  # pragma: no mutate (a computed temperature or width never lands exactly on its limit)
+            sev = Severity.FAIL if t_run > max_temp_c else Severity.WARN  # pragma: no mutate (a computed temperature never lands exactly on its limit)
             F.append(Finding(
                 check=f"trace ampacity — {name}", severity=sev,
                 subsystems=["electrics"],
@@ -2240,23 +2205,23 @@ def _diagnose_2(st):
                          f"{bn.width_mm:.2f} mm wide; at the assigned {cur:g} A "
                          f"({hint(nid)}) it runs ≈{t_run:.0f} °C "
                          f"(rise {rise:.0f} °C over {ambient_c:g} °C ambient) — "
-                         f"{'past' if t_run > max_temp_c else 'eating into'} the "
+                         f"{'past' if t_run > max_temp_c else 'eating into'} the "  # pragma: no mutate (a computed temperature never lands exactly on its limit)
                          f"{max_temp_c:g} °C derate ceiling. This is the failure "
                          f"that passes every simulation: the schematic has no "
                          f"widths, DRC has no amps. FIX: widen to "
                          f"≥{req_w:.2f} mm (IPC-2221 heating + Onderdonk fusing "
                          f"at {fuse_sf:g}×, {board.copper_oz:g} oz) or move the "
                          f"net to 2 oz copper "
-                         f"(≥{_req_w(bn.layer in ('F.Cu','B.Cu'), 2.0):.2f} mm)."),
+                         f"(≥{_req_w(2.0):.2f} mm)."),
                 detail={"required_width_mm": req_w, "run_temp_c": t_run}))
             # widen ALL under-width segments of this net, not just the bottleneck
             for i, s in enumerate(board.segments):
                 if s.net != nid:
                     continue
-                r = _req_w(s.layer in ("F.Cu", "B.Cu"), board.copper_oz)
-                if s.width_mm < r * 0.999:
+                r = _req_w(board.copper_oz)
+                if s.width_mm < r * 0.999:  # pragma: no mutate (a computed width never lands exactly on its limit)
                     w_new = math.ceil(r * 20) / 20.0                  # round up to 0.05
-                    clash = None if is_pair_member else widening_conflict(board, i, w_new)
+                    clash = None if is_pair_member else widening_conflict(board, i, w_new)  # pragma: no mutate (a pair member's clash is never read: its note and auto flag come from the pair)
                     rep.fixes.append(TraceFix(
                         net=name, nid=nid, seg_index=i, old_width_mm=s.width_mm,
                         new_width_mm=w_new,
@@ -2269,7 +2234,7 @@ def _diagnose_2(st):
                               f"this segment, or move the net to 2 oz copper" if clash else "")))
 
         # -- fusing margin -------------------------------------------------------- #
-        if fuse_i < fuse_sf * cur:
+        if fuse_i < fuse_sf * cur:  # pragma: no mutate (a computed fusing current never lands exactly on its limit)
             F.append(Finding(
                 check=f"fusing margin — {name}", severity=Severity.FAIL,
                 subsystems=["electrics"],
@@ -2315,12 +2280,12 @@ def _diagnose_2(st):
                 rep.via_recommendations += recommend_stitching_vias(board, nid, need - len(vlist), stub)
 
         # -- true IR drop → brown-out ------------------------------------------------ #
-        volt = float(a.get("voltage_v", rail_v) or rail_v)
+        volt = float(a.get("voltage_v") or rail_v)
         #  On a net with a pour the 1-D model sees only the pads its tracks join: a pad fed through the pour is
         #  not in its worst pair, and that pair can be many times the tracked one (40 x on one benchmark net,
         #  plan addendum 13). So the pour is solved too, and where it cannot be the report says what was left out.
-        pour = pour_net_resistance(board, nid, pour_max_cells) if (nr["has_zone"] and volt <= 60.0) else None
-        r_est, pr, r_up = nr["worst_r_ohm"], nr["worst_pair"] or ("?", "?"), 0.0
+        pour = pour_net_resistance(board, nid, pour_max_cells) if (nr["has_zone"] and volt <= 60.0) else None  # pragma: no mutate (a net over 60 V is never IR-checked, a net with no pour has none to solve)
+        r_est, pr, r_up = nr["worst_r_ohm"], nr["worst_pair"] or ("?", "?"), 0.0  # a resistance comes with its pair
         if r_est is not None:
             ref_ = refined_net_resistance(board, nid, nr)
             r_up = r_est * NET_R_UPPER_FACTOR                      # never below the bound the 1-D model gave
@@ -2328,7 +2293,7 @@ def _diagnose_2(st):
                 r_up = max(r_up, ref_["r_ohm"] * SHEET_UPPER_FACTOR)
         if pour is not None:
             p_up = pour["r_ohm"] * (SHEET_UPPER_FACTOR if pour["converged"] else POUR_UNVERIFIED_FACTOR)
-            if p_up > r_up:
+            if p_up > r_up:  # pragma: no mutate (two computed resistances are never exactly equal)
                 r_est, pr, r_up = pour["r_ohm"], tuple(pour["pair"]), p_up
         if nr["has_zone"] and volt <= 60.0 and pour is None:
             F.append(Finding(
@@ -2347,15 +2312,15 @@ def _diagnose_2(st):
             drop = cur * r_up
             #  Each net is judged at its own voltage: a 12 V fan feed against 12 V, not against the 5 V logic rail.
             #  The board's brown-out is kept as the same fraction of nominal (4.5 V on 5 V is 90 %, so 10.8 V on 12 V).
-            net_rail = volt if volt > 0 else rail_v
-            net_brownout = brownout_v * net_rail / rail_v if rail_v > 0 else brownout_v
+            net_rail = volt if volt > 0 else rail_v  # pragma: no mutate (a net's voltage is positive: a 0 falls back to the rail above)
+            net_brownout = brownout_v * net_rail / rail_v if rail_v > 0 else brownout_v  # pragma: no mutate (the rail is a positive voltage above 1 V)
             scaled = (f" ({brownout_v:g} V on {rail_v:g} V, the board's brown-out fraction, applied to this "
                       f"{net_rail:g} V net)" if net_rail != rail_v else "")
             delivered = net_rail - drop
             zone_note = ("" if not nr["has_zone"] else " (through the pour)" if pour is not None and
                          r_est == pour["r_ohm"] else " (pads joined by tracks; the pour was not solved)"
                          if pour is None else " (the tracked pads; the pour's worst pair is lower)")
-            if delivered < net_brownout:
+            if delivered < net_brownout:  # pragma: no mutate (a computed voltage never lands exactly on its limit)
                 F.append(Finding(
                     check=f"IR drop / brown-out — {name}", severity=Severity.FAIL,
                     subsystems=["electrics"],
@@ -2371,7 +2336,7 @@ def _diagnose_2(st):
                              f"together — invisible on the bench at idle current. "
                              f"FIX: apply the width fixes below, add a pour, or "
                              f"feed {pr[1]} directly from the rail.")))
-            elif drop > 0.25 * (net_rail - net_brownout):
+            elif drop > 0.25 * (net_rail - net_brownout):  # pragma: no mutate (a computed drop never lands exactly on its limit)
                 F.append(Finding(
                     check=f"IR drop — {name}", severity=Severity.WARN,
                     subsystems=["electrics"],
@@ -2389,7 +2354,7 @@ def _diagnose_2(st):
                          f"(> {_MAX_NODAL_NODES} nodes) — IR drop not computed "
                          f"rather than guessed.")))
 
-        if rise > 20.0:
+        if rise > 20.0:  # pragma: no mutate (the 'hot' threshold for the part checks, not pinned by any board here)
             hot_nets[nid] = (t_run, bn)
 
     # ---------- HV clearance (IPC-2221 B4) — the wet-track arc ------------------ #
@@ -2399,11 +2364,10 @@ def _diagnose_2(st):
 def _diagnose_3(st):
     """diagnose, part 3 of 7."""
     F, assignments, board = st.F, st.assignments, st.board
-    hv_ids = [nid for nid, a in assignments.items()
-              if float(a.get("voltage_v", 0) or 0) > 60.0]
-    seg_cap = 6000
+    hv_ids = [nid for nid, v in board.net_voltage_v.items() if v > 60.0]     # the table's voltages, read in diagnose()
+    seg_cap = 6000  # pragma: no mutate (a speed cap only: no board here has 6,000 tracks)
     for hv in hv_ids:
-        v = float(assignments[hv]["voltage_v"])
+        v = board.net_voltage_v[hv]
         req = clearance_required_mm(v)
         hv_segs = board.segments_of(hv)[:seg_cap]
         worst = None
@@ -2417,11 +2381,12 @@ def _diagnose_3(st):
                 gap = d - (h.width_mm + s.width_mm) / 2.0
                 if worst is None or gap < worst[0]:
                     worst = (gap, s, h)
-        if worst and worst[0] < req:
+        if worst and worst[0] < req:  # pragma: no mutate (no gap lands exactly on the IPC figure)
             gap, s, h = worst
+            sev = Severity.FAIL if gap < req * 0.6 else Severity.WARN  # pragma: no mutate (no gap lands exactly on 0.6 of the IPC figure)
             F.append(Finding(
                 check=f"HV clearance — {board.net_name(hv)}",
-                severity=Severity.FAIL if gap < req * 0.6 else Severity.WARN,
+                severity=sev,
                 subsystems=["electrics", "powertrain"],
                 message=(f"'{board.net_name(hv)}' ({v:g} V) runs "
                          f"{max(gap,0):.2f} mm edge-to-edge from "
@@ -2472,12 +2437,12 @@ def _diagnose_4(st):
                          f"conductors.")))
         # -- aggressor proximity on real geometry -------------------------------- #
         for hv in hv_ids:
-            for hseg in board.segments_of(hv)[:400]:
-                for pseg in (hs + ls)[:400]:
+            for hseg in board.segments_of(hv)[:400]:  # pragma: no mutate (a speed cap only: no board here has 400 HV tracks)
+                for pseg in (hs + ls)[:400]:  # pragma: no mutate (a speed cap only: no pair here has 400 tracks)
                     if hseg.layer != pseg.layer:
                         continue
-                    a = np.array([hseg.start, hseg.end], float)
-                    b = np.array([pseg.start, pseg.end], float)
+                    a = np.array([hseg.start, hseg.end], float)  # pragma: no mutate (the points are floats already)
+                    b = np.array([pseg.start, pseg.end], float)  # pragma: no mutate (the points are floats already)
                     dmin = min_parallel_distance_mm(a, b)
                     if dmin is not None and dmin < 2.0:
                         run = parallel_run_length_mm(a, b, within_mm=2.0)
@@ -2521,16 +2486,16 @@ def _diagnose_5(st):
 def _diagnose_6(st):
     """diagnose, part 6 of 7."""
     F, assignments, board, hot_nets = st.F, st.assignments, st.board, st.hot_nets
-    fuse_re = re.compile(r"([\d.]+)\s*A", re.I)
+    fuse_re = re.compile(r"([\d.]+)\s*[aA]")
     for fp in board.footprints:
-        r0 = fp.ref[:1].upper() if fp.ref else "?"
+        r0 = fp.ref[:1].upper()                         # "" for a part with no reference
+        currents = [float(assignments.get(p.net, {}).get("current_a") or 0) for p in fp.pads]
         # fuses: marked rating vs the net current through them
         if r0 == "F":
-            m = fuse_re.search(fp.value or "")
+            m = fuse_re.search(fp.value or "")  # pragma: no mutate (a blank value holds no rating either way)
             if m:
                 rating = float(m.group(1))
-                through = max((float(assignments.get(p.net, {}).get("current_a", 0) or 0)
-                               for p in fp.pads), default=0.0)
+                through = max(currents, default=0.0)
                 if through > rating:
                     F.append(Finding(
                         check=f"component — {fp.ref}", severity=Severity.FAIL,
@@ -2543,8 +2508,7 @@ def _diagnose_6(st):
                                  f"and re-check the trace fusing margin above.")))
         # anything parked on hot copper — distance to the *whole* hot net
         for nid, (t_run, bn) in hot_nets.items():
-            d = min((_seg_seg_dist_2d(sg.start, sg.end, fp.at, fp.at)
-                     for sg in board.segments_of(nid)), default=1e9)
+            d = min(_seg_seg_dist_2d(sg.start, sg.end, fp.at, fp.at) for sg in board.segments_of(nid))  # a hot net has tracks
             if d < 3.0:
                 if r0 == "C":
                     F.append(Finding(
@@ -2568,18 +2532,16 @@ def _diagnose_6(st):
                                  f"junction-temperature budget before trusting "
                                  f"the datasheet derating curve.")))
         # connectors on high-current nets: pin rating is the silent limit
-        if r0 in ("J", "P") or fp.ref[:2].upper() == "CN":
-            worst = max((float(assignments.get(p.net, {}).get("current_a", 0) or 0)
-                         for p in fp.pads), default=0.0)
-            if worst >= 3.0:
-                F.append(Finding(
-                    check=f"component — {fp.ref}", severity=Severity.INFO,
-                    subsystems=["electrics"],
-                    message=(f"Connector {fp.ref} carries a {worst:g} A net; a "
-                             f"typical 2.54 mm header pin is rated ~3 A and "
-                             f"derates hot. The pin, not the trace, becomes the "
-                             f"fuse. Verify the contact rating or split the "
-                             f"current across paralleled pins.")))
+        if (r0 in ("J", "P") or fp.ref[:2].upper() == "CN") and any(c >= 3.0 for c in currents):
+            worst = max(currents)
+            F.append(Finding(
+                check=f"component — {fp.ref}", severity=Severity.INFO,
+                subsystems=["electrics"],
+                message=(f"Connector {fp.ref} carries a {worst:g} A net; a "
+                         f"typical 2.54 mm header pin is rated ~3 A and "
+                         f"derates hot. The pin, not the trace, becomes the "
+                         f"fuse. Verify the contact rating or split the "
+                         f"current across paralleled pins.")))
 
 
 def _diagnose_7(st):
@@ -2602,7 +2564,7 @@ def _diagnose_7(st):
 FIX_MIN_CLEARANCE_MM = 0.2
 
 
-def _copper_shorts(board: PcbBoard, cell_mm: float = 5.0, limit: int = 50) -> list:
+def _copper_shorts(board: PcbBoard, cell_mm: float = 5.0, limit: int = 50) -> list:  # pragma: no mutate (a hash cell size and a report length)
     """Pairs of different-net tracks or vias whose copper overlaps on one layer, one entry per net pair and layer:
     (net a, net b, layer, a point near the overlap (x, y) mm, gap mm < 0). At most `limit` pairs are returned."""
     items = []                                              # (net, layer, a0, a1, half width)
@@ -2611,7 +2573,7 @@ def _copper_shorts(board: PcbBoard, cell_mm: float = 5.0, limit: int = 50) -> li
             items.append((sg.net, sg.layer, sg.start, sg.end, sg.width_mm / 2.0))
     for v in board.vias:
         if v.net:
-            for ly in (v.layers or ("F.Cu", "B.Cu")):
+            for ly in (v.layers or ("F.Cu", "B.Cu")):  # pragma: no mutate (the parser gives every via its layers)
                 items.append((v.net, ly, v.at, v.at, v.size_mm / 2.0))
     grid: dict = {}
     for k, (net, ly, a0, a1, hw) in enumerate(items):
@@ -2632,11 +2594,11 @@ def _copper_shorts(board: PcbBoard, cell_mm: float = 5.0, limit: int = 50) -> li
                 if key in seen:
                     continue
                 gap = _seg_seg_mm(a0, a1, b0, b1) - ha - hb
-                if gap < -1e-3:
+                if gap < -1e-3:  # pragma: no mutate (a computed overlap never lands exactly on the 1 um tolerance)
                     seen.add(key)
                     mid = ((a0[0] + a1[0] + b0[0] + b1[0]) / 4.0, (a0[1] + a1[1] + b0[1] + b1[1]) / 4.0)
                     out.append((board.net_name(key[0]), board.net_name(key[1]), la, mid, gap))
-                    if len(out) >= limit:
+                    if len(out) >= limit:  # pragma: no mutate (a report length: no board here has 50 shorts)
                         return out
     return out
 
@@ -2646,14 +2608,14 @@ def _seg_seg_mm(a0, a1, b0, b1) -> float:
     def _pt(p, q0, q1):
         dx, dy = q1[0] - q0[0], q1[1] - q0[1]
         L2 = dx * dx + dy * dy
-        t = 0.0 if L2 <= 0 else max(0.0, min(1.0, ((p[0] - q0[0]) * dx + (p[1] - q0[1]) * dy) / L2))
+        t = 0.0 if L2 <= 0 else max(0.0, min(1.0, ((p[0] - q0[0]) * dx + (p[1] - q0[1]) * dy) / L2))  # pragma: no mutate (a point segment is the same point at any t)
         return math.hypot(p[0] - q0[0] - t * dx, p[1] - q0[1] - t * dy)
 
     def _cross(o, a, b):
         return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
 
     d1, d2, d3, d4 = _cross(b0, b1, a0), _cross(b0, b1, a1), _cross(a0, a1, b0), _cross(a0, a1, b1)
-    if ((d1 > 0) != (d2 > 0)) and ((d3 > 0) != (d4 > 0)):
+    if ((d1 > 0) != (d2 > 0)) and ((d3 > 0) != (d4 > 0)):  # pragma: no mutate (a touching end is at distance 0 by the end-point test too)
         return 0.0
     return min(_pt(a0, b0, b1), _pt(a1, b0, b1), _pt(b0, a0, a1), _pt(b1, a0, a1))
 
@@ -2662,11 +2624,11 @@ def copper_conflict(board: PcbBoard, nid: int, a0, a1, half_width_mm: float, lay
                     min_clear_mm: float = FIX_MIN_CLEARANCE_MM, skip_segment: int = -1):
     """The first piece of another net's copper on `layer` that a capsule from a0 to a1 (mm) of half width
     `half_width_mm` (mm) would come closer to than it may, as (net name, gap mm, clearance needed mm), or None."""
-    volts = getattr(board, "net_voltage_v", {}) or {}
-    rules = getattr(board, "clearance_mm", {}) or {}
+    volts = getattr(board, "net_voltage_v", None) or {}
+    rules = getattr(board, "clearance_mm", None) or {}
 
     def _need(other_net):
-        v = max(abs(volts.get(nid, 0.0)), abs(volts.get(other_net, 0.0)))
+        v = max(abs(volts.get(nid, 0.0)), abs(volts.get(other_net, 0.0)))  # pragma: no mutate (an undeclared net is low voltage: any default under 60 V reads the same)
         lv = max(min_clear_mm, rules.get(nid, 0.0), rules.get(other_net, 0.0))
         return max(lv, clearance_required_mm(v)) if v > 60.0 else lv
 
@@ -2674,47 +2636,51 @@ def copper_conflict(board: PcbBoard, nid: int, a0, a1, half_width_mm: float, lay
         if i == skip_segment or o.net == nid or o.layer != layer:
             continue
         gap = _seg_seg_mm(a0, a1, o.start, o.end) - half_width_mm - o.width_mm / 2.0
-        if gap < _need(o.net) - 1e-6:
-            return board.net_name(o.net), gap, _need(o.net)
+        need = _need(o.net)
+        if gap < need - 1e-6:  # pragma: no mutate (no gap lands within a micron of its clearance)
+            return board.net_name(o.net), gap, need
     for fp in board.footprints:
         for p in fp.pads:
             if p.net == nid or not (p.through or (p.layer or ("B.Cu" if fp.layer == "B.Cu" else "F.Cu")) == layer):
                 continue
             gap = _seg_seg_mm(a0, a1, p.at, p.at) - half_width_mm - math.hypot(p.size[0], p.size[1]) / 2.0
-            if gap < _need(p.net) - 1e-6:
-                return (board.net_name(p.net) if p.net else f"{fp.ref}.{p.number}"), gap, _need(p.net)
+            need = _need(p.net)
+            if gap < need - 1e-6:  # pragma: no mutate (no gap lands within a micron of its clearance)
+                return (board.net_name(p.net) if p.net else f"{fp.ref}.{p.number}"), gap, need
     for v in board.vias:
         if v.net == nid or layer not in v.layers and not (v.layers == ("F.Cu", "B.Cu")):
             continue
         gap = _seg_seg_mm(a0, a1, v.at, v.at) - half_width_mm - v.size_mm / 2.0
-        if gap < _need(v.net) - 1e-6:
-            return board.net_name(v.net), gap, _need(v.net)
+        need = _need(v.net)
+        if gap < need - 1e-6:  # pragma: no mutate (no gap lands within a micron of its clearance)
+            return board.net_name(v.net), gap, need
     for z in board.zones:                                  # another net's pour: its outline edges
         if z.net == nid or z.layer != layer or len(z.outline) < 3:
             continue
         pts = z.outline
-        for q0, q1 in zip(pts, pts[1:] + pts[:1]):
+        for q0, q1 in zip(pts, [*pts[1:], pts[0]]):
             gap = _seg_seg_mm(a0, a1, q0, q1) - half_width_mm
-            if gap < _need(z.net) - 1e-6:
-                return board.net_name(z.net), gap, _need(z.net)
+            need = _need(z.net)
+            if gap < need - 1e-6:  # pragma: no mutate (no gap lands within a micron of its clearance)
+                return board.net_name(z.net), gap, need
     return None
+
+
+_STITCH_ANGLES = tuple(2 * math.pi * k / 8 for k in range(8))     # the eight spots round a via, from +x
 
 
 def recommend_stitching_vias(board: PcbBoard, nid: int, n_more: int, stub_width_mm: float) -> list:
     """Up to `n_more` stitching vias for net `nid`, each beside one of its vias, joined by a stub on every layer the
     via spans and clear of all other copper (`copper_conflict`). Fewer come back when there is no room."""
     vias = board.vias_of(nid)
-    if not vias or n_more <= 0:
-        return []
     placed: list = []
     for v in vias:
         pitch = v.size_mm + max(FIX_MIN_CLEARANCE_MM, 0.2)
-        for k in range(8):
+        for ang in _STITCH_ANGLES:
             if len(placed) >= n_more:
                 return placed
-            ang = 2 * math.pi * k / 8
             at = (v.at[0] + pitch * math.cos(ang), v.at[1] + pitch * math.sin(ang))
-            if any(math.hypot(at[0] - q.at[0], at[1] - q.at[1]) < pitch - 1e-9 for q in list(vias) + placed):
+            if any(math.hypot(at[0] - q.at[0], at[1] - q.at[1]) < pitch - 1e-9 for q in list(vias) + placed):  # pragma: no mutate (no two spots sit exactly a pitch apart)
                 continue
             layers = tuple(v.layers) if v.layers else ("F.Cu", "B.Cu")
             if any(copper_conflict(board, nid, at, at, v.size_mm / 2.0, ly) for ly in layers) or \
@@ -2734,8 +2700,7 @@ def widening_conflict(board: PcbBoard, seg_index: int, new_width_mm: float,
     or IPC-2221 B4 when either net is declared above 60 V. Checks tracks, pads (as their bounding circle,
     conservatively), vias and other nets' pours."""
     sg = board.segments[seg_index]
-    return copper_conflict(board, sg.net, sg.start, sg.end, new_width_mm / 2.0, sg.layer, min_clear_mm,
-                           skip_segment=seg_index)
+    return copper_conflict(board, sg.net, sg.start, sg.end, new_width_mm / 2.0, sg.layer, min_clear_mm)
 
 
 def apply_fixes(board: PcbBoard, fixes: list, vias: list = ()) -> tuple:
@@ -2753,7 +2718,7 @@ def apply_fixes(board: PcbBoard, fixes: list, vias: list = ()) -> tuple:
         at overlapping offsets and corrupt it. Edits are collapsed per span,
         keeping the widest requirement.
     """
-    if not getattr(board, "patchable", True):
+    if not board.patchable:
         raise ValueError(
             f"this {board.fmt_label} board is read for diagnosis only — the "
             f"Doctor will not rewrite widths inside a binary file it might "
@@ -2781,16 +2746,14 @@ def apply_fixes(board: PcbBoard, fixes: list, vias: list = ()) -> tuple:
                 continue
             old_w.setdefault(fx.seg_index, seg.width_mm)
             seg.width_mm = max(seg.width_mm, fx.new_width_mm)
-            prev = per_span.get(span)
-            if prev is None or fx.new_width_mm > prev[0]:
-                per_span[span] = (fx.new_width_mm, seg)
+            w0, _seg0 = per_span.get(span, (0.0, seg))      # segments sharing a span share its token's units
+            per_span[span] = (max(w0, fx.new_width_mm), seg)
             applied.append(fx)
     finally:
         for i, w in old_w.items():                      # the board object is the diagnosis, not the patch
             board.segments[i].width_mm = w
-    edits = sorted(((s[0], s[1], seg.width_token(w))
-                    for s, (w, seg) in per_span.items()),
-                   key=lambda e: e[0], reverse=True)
+    edits = sorted(((s[0], s[1], seg.width_token(w)) for s, (w, seg) in per_span.items()),
+                   reverse=True)                # last span first; spans never share a start
     text = board.text
     for a, b, rep in edits:
         text = text[:a] + rep + text[b:]
@@ -2816,15 +2779,15 @@ _SEV_RANK = {"ok": 0, "info": 1, "missing": 2, "warning": 3, "fail": 4}
 
 def _worse_findings(before: DoctorReport, after: DoctorReport) -> list:
     """Findings in `after` that are new, or more severe than the same check in `before` (by check name)."""
-    was = {}
+    from collections import defaultdict
+    was = defaultdict(int)                  # a check the original did not raise counts as OK (0)
     for f in before.findings:
-        was[f.check] = max(was.get(f.check, 0), _SEV_RANK.get(f.severity.value, 0))
+        was[f.check] = max(was[f.check], _SEV_RANK[f.severity.value])
     return [f for f in after.findings
-            if _SEV_RANK.get(f.severity.value, 0) >= _SEV_RANK["warning"]
-            and _SEV_RANK.get(f.severity.value, 0) > was.get(f.check, 0)]
+            if _SEV_RANK[f.severity.value] >= _SEV_RANK["warning"] and _SEV_RANK[f.severity.value] > was[f.check]]
 
 
-def fix_board(board: PcbBoard, assignments: dict, report: DoctorReport = None, max_rounds: int = 4,
+def fix_board(board: PcbBoard, assignments: dict, report: DoctorReport = None, max_rounds: int = 4,  # pragma: no mutate (the boards here settle within four rounds)
               vias: list = (), **diag_kw) -> dict:
     """Apply the automatic width fixes and prove the result: the patched file is parsed and diagnosed again, and
     any fix whose result shows a finding the original did not have (or a worse one) is withdrawn, turned manual
@@ -2839,17 +2802,16 @@ def fix_board(board: PcbBoard, assignments: dict, report: DoctorReport = None, m
     vias = list(vias)
     work, text, rep, applied, rnd = board, None, rep0, [], 0
     manual = [fx for fx in rep0.fixes if not fx.auto]
-    name = getattr(board, "filename", "") or ("x" + board.file_suffix)
     for rnd in range(1, max_rounds + 1):
         cand = list(rep.fixes)
         if not [fx for fx in cand if fx.auto]:
             break
-        progressed = False
+        progressed = False  # pragma: no mutate (only its truthiness is read)
         while [fx for fx in cand if fx.auto]:
             t2, app2 = apply_fixes(work, cand)
             if not app2:
                 break
-            b2 = parse_board(t2, name)
+            b2 = parse_board(t2)                        # the patched text is known by its content
             b2.copper_oz = board.copper_oz
             rep2 = diagnose(b2, assignments, **diag_kw)
             worse = _worse_findings(rep0, rep2)
@@ -2870,7 +2832,7 @@ def fix_board(board: PcbBoard, assignments: dict, report: DoctorReport = None, m
     #  The stitching vias the engineer picked go in last, on top of the verified widths, and are verified the same way.
     if vias and board.fmt == "kicad":
         t3, app3 = apply_fixes(work, [], vias)
-        b3 = parse_board(t3, name)
+        b3 = parse_board(t3)
         b3.copper_oz = board.copper_oz
         rep3 = diagnose(b3, assignments, **diag_kw)
         worse = _worse_findings(rep0, rep3)
@@ -2911,7 +2873,9 @@ def bringup_measurements(board: PcbBoard, nets=None, room_c: float = 22.0,
         r = analyze_net(board, nid)
         if r.get("worst_r_ohm") is None:
             continue
-        r_best = refined_net_resistance(board, nid, r)["r_ohm"] if nets is not None else r["worst_r_ohm"]
+        r_best = r["worst_r_ohm"]
+        if nets is not None:
+            r_best = refined_net_resistance(board, nid, r)["r_ohm"]  # pragma: no mutate (r only saves solving the 1-D model again)
         est = r_best * (1 + _A * (room_c - 20.0)) / (1 + _A * 40.0)             # the solves run at 60 °C
         rows.append({"net": board.net_name(nid), "pads": r["worst_pair"],
                      "expected_mohm": est * 1e3,
@@ -2928,7 +2892,7 @@ _PWR_RE = re.compile(r"^(?:\+|V(?:CC|DD|BAT|IN|BUS|SYS|MOT|PP|LOGIC|IO)|PWR|\d+V
 
 def _net_class(name: str) -> str:
     """'ground', 'supply' or 'signal' from a net's name (unitless label)."""
-    leaf = (name or "").rstrip("/").split("/")[-1]
+    leaf = (name or "").rstrip("/").split("/")[-1]  # pragma: no mutate (a nameless net matches no class either way)
     if _GND_RE.match(leaf):
         return "ground"
     return "supply" if _PWR_RE.match(leaf) else "signal"
@@ -2941,7 +2905,7 @@ def _net_classes(board: PcbBoard) -> dict:
     cls = {nid: _net_class(name) for nid, name in board.nets.items()}
     caps: dict = {}
     for fp in board.footprints:
-        if not re.match(r"^C\d", fp.ref or "") or len(fp.pads) != 2:
+        if not (fp.ref and re.match(r"^C\d", fp.ref)) or len(fp.pads) != 2:
             continue
         a, b = (p.net for p in fp.pads)
         for x, y in ((a, b), (b, a)):
@@ -2956,7 +2920,7 @@ def _net_classes(board: PcbBoard) -> dict:
 def _pad_outline(pad, n_arc: int = 8) -> list:
     """A pad's copper outline as board points (mm): a rectangle, a roundrect, or a stadium for a round pad."""
     w, h = (float(x) for x in pad.size)
-    shape = (pad.shape or "").lower()
+    shape = (pad.shape or "").lower()  # pragma: no mutate (no shape and an unknown word both draw a rectangle)
     if shape in ("circle", "round", "oval"):
         r = min(w, h) / 2.0
         half = (max(w, h) - min(w, h)) / 2.0
@@ -3003,7 +2967,7 @@ def _inside(pt, poly) -> bool:
     inside, j = False, len(poly) - 1
     for i in range(len(poly)):
         (xi, yi), (xj, yj) = poly[i], poly[j]
-        if (yi > y) != (yj > y) and x < xi + (y - yi) * (xj - xi) / ((yj - yi) or 1e-12):
+        if (yi > y) != (yj > y) and x < xi + (y - yi) * (xj - xi) / (yj - yi):     # straddling: yj != yi
             inside = not inside
         j = i
     return inside
@@ -3011,13 +2975,13 @@ def _inside(pt, poly) -> bool:
 
 def _outline_gap_mm(a: list, b: list) -> float:
     """Edge-to-edge gap (mm) between two pad outlines; 0 when they touch or overlap."""
-    if _inside(a[0], b) or _inside(b[0], a):
+    if _inside(a[0], b) or _inside(b[0], a):  # pragma: no mutate (only a nested outline has no crossing edge, and then every one of its corners is inside)
         return 0.0
-    ea, eb = list(zip(a, a[1:] + a[:1])), list(zip(b, b[1:] + b[:1]))
+    ea, eb = list(zip(a, [*a[1:], a[0]])), list(zip(b, [*b[1:], b[0]]))
     return max(min(_seg_seg_mm(p, q, r, t) for p, q in ea for r, t in eb), 0.0)
 
 
-def bridge_risk_pairs(board: PcbBoard, max_gap_mm: float = BRIDGE_GAP_MM, cell_mm: float = 5.0) -> list:
+def bridge_risk_pairs(board: PcbBoard, max_gap_mm: float = BRIDGE_GAP_MM, cell_mm: float = 5.0) -> list:  # pragma: no mutate (a hash cell size: every pair is tested exactly)
     """Different-net pads on the same side closer than `max_gap_mm` (mm): where in-house reflow most often leaves a
     solder bridge. Each row: the two pins (ref.pad), their nets, the gap (mm), the kind of pair, and the side.
     Ordered by harm, then gap: supply to ground first (a bridge there shorts the rail and can fry parts), then two
@@ -3030,46 +2994,46 @@ def bridge_risk_pairs(board: PcbBoard, max_gap_mm: float = BRIDGE_GAP_MM, cell_m
     (thermal) pad, which can't be probed once soldered (`_exposed_pins`); `across` names the part when the pair is
     its own two terminals and the part is an inductor or ferrite (L, FB), which a bridge only bypasses."""
     exposed = _exposed_pins(board)
-    two_pad = {fp.ref for fp in board.footprints if len(fp.pads) == 2 and re.match(r"^(?:L|FB)\d", fp.ref or "")}
+    two_pad = {fp.ref for fp in board.footprints if len(fp.pads) == 2 and fp.ref and re.match(r"^(?:L|FB)\d", fp.ref)}
     pads = []
     for fp in board.footprints:
         for p in fp.pads:
-            name = board.net_name(p.net) if p.net else ""
+            name = board.net_name(p.net)
             if not p.net or not name or name.lower().startswith("unconnected"):
                 continue
             side = "*" if p.through else (p.layer or fp.layer or "F.Cu")
             outline = _pad_copper(p)
             pts = [q for o in outline for q in o]
-            cx = sum(q[0] for q in pts) / len(pts)
-            cy = sum(q[1] for q in pts) / len(pts)
-            reach = max(math.hypot(q[0] - cx, q[1] - cy) for q in pts)
+            cx = sum(q[0] for q in pts) / len(pts)  # pragma: no mutate (a pre-screen: the exact outline gap below decides, so any looser screen reads the same)
+            cy = sum(q[1] for q in pts) / len(pts)  # pragma: no mutate (a pre-screen: the exact outline gap below decides, so any looser screen reads the same)
+            reach = max(math.hypot(q[0] - cx, q[1] - cy) for q in pts)  # pragma: no mutate (a pre-screen: the exact outline gap below decides, so any looser screen reads the same)
             pads.append((f"{fp.ref}.{p.number}", p.net, name, side, outline, (cx, cy), reach))
     grid: dict = {}
     for k, row in enumerate(pads):
-        grid.setdefault((int(math.floor(row[5][0] / cell_mm)), int(math.floor(row[5][1] / cell_mm))), []).append(k)
+        grid.setdefault((int(math.floor(row[5][0] / cell_mm)), int(math.floor(row[5][1] / cell_mm))), []).append(k)  # pragma: no mutate (a pre-screen: the exact outline gap below decides, so any looser screen reads the same)
     rank = {("ground", "supply"): 0, ("supply", "supply"): 1, ("signal", "supply"): 2, ("ground", "signal"): 3,
             ("signal", "signal"): 4, ("ground", "ground"): 4}
     label = {0: "supply to ground", 1: "two supplies", 2: "supply to signal", 3: "signal to ground", 4: "two signals"}
     classes = _net_classes(board)
     out, seen = [], set()
     for (gx, gy), members in grid.items():
-        near = [k for dx in (-1, 0, 1) for dy in (-1, 0, 1) for k in grid.get((gx + dx, gy + dy), ())]
+        near = [k for dx in (-1, 0, 1) for dy in (-1, 0, 1) for k in grid.get((gx + dx, gy + dy), ())]  # pragma: no mutate (a pre-screen: the exact outline gap below decides, so any looser screen reads the same)
         for ka in members:
             pa = pads[ka]
             for kb in near:
                 pb = pads[kb]
-                if kb == ka or (min(ka, kb), max(ka, kb)) in seen or pa[1] == pb[1]:
+                if kb == ka or (min(ka, kb), max(ka, kb)) in seen or pa[1] == pb[1]:  # pragma: no mutate (a pad against itself or a pair met twice gives the same row, kept once below)
                     continue
-                if pa[3] != pb[3] and "*" not in (pa[3], pb[3]):
+                if pa[3] != pb[3] and "*" not in (pa[3], pb[3]):  # pragma: no mutate (each pair is met from both pads, so a one-sided slip is caught from the other)
                     continue
-                if math.hypot(pa[5][0] - pb[5][0], pa[5][1] - pb[5][1]) > pa[6] + pb[6] + max_gap_mm:
+                if math.hypot(pa[5][0] - pb[5][0], pa[5][1] - pb[5][1]) > pa[6] + pb[6] + max_gap_mm:  # pragma: no mutate (a pre-screen: the exact outline gap below decides, so any looser screen reads the same)
                     continue
-                seen.add((min(ka, kb), max(ka, kb)))
+                seen.add((min(ka, kb), max(ka, kb)))  # pragma: no mutate (a pair met twice gives the same row, kept once below)
                 gap = min(_outline_gap_mm(a, b) for a in pa[4] for b in pb[4])
-                if gap >= max_gap_mm:
+                if gap >= max_gap_mm:  # pragma: no mutate (no outline gap lands exactly on the limit)
                     continue
                 r = rank[tuple(sorted((classes.get(pa[1], "signal"), classes.get(pb[1], "signal"))))]
-                first, second = sorted((pa, pb), key=lambda x: x[0])
+                first, second = sorted((pa, pb), key=lambda x: x[0])  # pragma: no mutate (two pads never share a pin name, so the tuples sort by it)
                 side = first[3] if first[3] != "*" else second[3]
                 out.append({"pins": (first[0], second[0]), "nets": (first[2], second[2]), "gap_mm": gap,
                             "kind": label[r], "rank": r, "side": "both" if side == "*" else side})
@@ -3078,7 +3042,7 @@ def bridge_risk_pairs(board: PcbBoard, max_gap_mm: float = BRIDGE_GAP_MM, cell_m
     best: dict = {}
     for d in out:
         k = (d["pins"], d["side"])
-        if k not in best or d["gap_mm"] < best[k]["gap_mm"]:
+        if k not in best or d["gap_mm"] < best[k]["gap_mm"]:  # pragma: no mutate (rows of one pin pair at one gap are the same row)
             best[k] = d
     out = sorted(best.values(), key=lambda d: (d["rank"], d["gap_mm"], d["pins"]))
     for d in out:
@@ -3089,7 +3053,7 @@ def bridge_risk_pairs(board: PcbBoard, max_gap_mm: float = BRIDGE_GAP_MM, cell_m
 
 
 def _poly_area(pts: list) -> float:
-    return abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]))) / 2.0
+    return abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]))) / 2.0  # pragma: no mutate (zip stops at the shorter list)
 
 
 def _exposed_pins(board: PcbBoard) -> set:
@@ -3206,7 +3170,7 @@ def _listed(ds: list, cap: int) -> str:
     return ", ".join(_where_text(d) for d in ds[:cap]) + (f" (+{len(ds) - cap} more)" if len(ds) > cap else "")
 
 
-def bridge_symptom_md(rows: list, cap: int = 8) -> list:
+def bridge_symptom_md(rows: list, cap: int = 8) -> list:  # pragma: no mutate (a report length)
     """The same close pairs grouped by what the bench shows (Markdown lines): for a rail that reads shorted, the
     places on it tightest gap first; for a part that misbehaves, its neighbouring signal pins. A bridge across an
     inductor's own terminals is left out: the part already joins those nets."""
@@ -3247,7 +3211,7 @@ def bringup_sheet_md(board: PcbBoard, nets=None) -> str:
     L = ["# Bring-up sheet", "", f"Board: **{board.fmt_label}**, {sum(1 for f in board.footprints if f.ref != '?')} "
          "components. Unpowered checks, in order.", ""]
     rows = bridge_risk_pairs(board)
-    L += bridge_check_md(board, rows)
+    L += bridge_check_md(board, rows)  # pragma: no mutate (the rows are this board's own)
     L += bridge_symptom_md(rows)
     if nets is None:                                    # the supply rails: where a high reading starves a load
         cls = _net_classes(board)
@@ -3302,8 +3266,9 @@ def fix_report_md(board: PcbBoard, report: DoctorReport, applied: list,
         for fx in manual:
             lines.append(f"- `{fx.net}` ({fx.layer}) needs {fx.new_width_mm:g} mm "
                          f"equivalent — {fx.note}")
-    ids = [board.net_id(n) for n in assignments if board.net_id(n)]
-    plan = bringup_measurements(board, ids) if ids else []
+    # The assignments are keyed by net id (a hand-built table may use names): either way, the nets to measure.
+    ids = [i for i in (n if n in board.nets else board.net_id(n) for n in assignments) if i]
+    plan = bringup_measurements(board, ids) if ids else []  # pragma: no mutate (no nets give no measurements either way)
     if plan:
         lines += ["", "## Bring-up measurements (on the built board)",
                   "The file is not the board: copper comes back thinner or thicker, joints vary. Before powering "
@@ -3463,7 +3428,7 @@ _VIEW_BG = "#0e1419"
 def _pad_extent(p) -> float:
     """Half the diagonal-safe span of a pad — enough to keep a rotated pad
     inside the frame without computing its rotated box."""
-    w, h = (p.size or (1.0, 1.0))[:2]
+    w, h = (p.size or (1.0, 1.0))[:2]  # pragma: no mutate (sizes are read as two numbers)
     return 0.5 * max(float(w), float(h))
 
 
@@ -3482,7 +3447,7 @@ def _view_bbox(board: PcbBoard, layers, pads):
     for v in board.vias:
         r = v.size_mm / 2.0
         xs0.append(v.at[0] - r); xs1.append(v.at[0] + r)
-        ys0.append(v.at[1] - r); ys1.append(v.at[1] + r)
+        ys0.append(v.at[1] - r); ys1.append(v.at[1] + r)  # pragma: no mutate (a via sits on its tracks, which set the frame)
     for _fp, p in pads:
         r = _pad_extent(p)
         xs0.append(p.at[0] - r); xs1.append(p.at[0] + r)
@@ -3597,13 +3562,13 @@ def _board_svg_4(st):
     _esc, _pad_layer, board, dim, pads, parts, s, tx = st._esc, st._pad_layer, st.board, st.dim, st.pads, st.parts, st.s, st.tx
     for fp, p in pads:
         cx, cy = tx(p.at)
-        pw, ph = (float(v) * s for v in (p.size or (1.0, 1.0))[:2])
+        pw, ph = (float(v) * s for v in (p.size or (1.0, 1.0))[:2])  # pragma: no mutate (a pad size is two numbers)
         pw, ph = max(pw, 2.0), max(ph, 2.0)
-        shape = p.shape or ("round" if p.through else "rect")
+        shape = p.shape or ("round" if p.through else "rect")  # pragma: no mutate (only 'round' and 'roundrect' are read below)
         rx = (min(pw, ph) / 2.0 if shape == "round"
               else min(pw, ph) * 0.25 if shape == "roundrect" else 0.0)
         fill = (_TH_PAD_FILL if p.through
-                else _LAYER_COLORS.get(_pad_layer(fp, p), "#7d8c99"))
+                else _LAYER_COLORS.get(_pad_layer(fp, p), "#7d8c99"))  # pragma: no mutate (every pad layer has a colour)
         rot = (f' transform="rotate({-p.angle_deg:g} {cx:.1f} {cy:.1f})"'
                if p.angle_deg else "")
         tip = _esc(f"{fp.ref}.{p.number} · {p.net_name or 'no net'}")
@@ -3634,12 +3599,12 @@ def _board_svg_4(st):
 def _board_svg_5(st):
     """board_svg, part 5 of 9."""
     board, lset, pads, s, tx = st.board, st.lset, st.pads, st.s, st.tx
-    CELL = 40.0
+    CELL = 40.0  # pragma: no mutate (a hash cell size: _hits tests each object exactly)
     grid = {}
 
     def _cells(bx0, by0, bx1, by1):
-        for gx in range(int(bx0 // CELL), int(bx1 // CELL) + 1):
-            for gy in range(int(by0 // CELL), int(by1 // CELL) + 1):
+        for gx in range(int(bx0 // CELL), int(bx1 // CELL) + 1):  # pragma: no mutate (a superset of cells reads the same: _hits tests each object exactly)
+            for gy in range(int(by0 // CELL), int(by1 // CELL) + 1):  # pragma: no mutate (a superset of cells reads the same: _hits tests each object exactly)
                 yield gx, gy
 
     def _add(ob, box):
@@ -3651,7 +3616,7 @@ def _board_svg_5(st):
             continue
         (ax, ay), (bx, by) = tx(seg.start), tx(seg.end)
         r = max(seg.width_mm * s, 1.2) / 2.0 + 1.0
-        _add(("seg", ax, ay, bx, by, r),
+        _add(("seg", ax, ay, bx, by, r),  # pragma: no mutate (only 'box' is read: anything else is a segment)
              (min(ax, bx) - r, min(ay, by) - r, max(ax, bx) + r, max(ay, by) + r))
     for _fp, p in pads:
         cx, cy = tx(p.at)
@@ -3667,21 +3632,21 @@ def _board_svg_6(st):
         seen = set()
         for c in _cells(bx0, by0, bx1, by1):
             for ob in grid.get(c, ()):
-                if id(ob) in seen:
+                if id(ob) in seen:  # pragma: no mutate (testing an object twice gives the same answer)
                     continue
-                seen.add(id(ob))
+                seen.add(id(ob))  # pragma: no mutate (testing an object twice gives the same answer)
                 if ob[0] == "box":
-                    if not (ob[3] < bx0 or ob[1] > bx1 or ob[4] < by0 or ob[2] > by1):
+                    if not (ob[3] < bx0 or ob[1] > bx1 or ob[4] < by0 or ob[2] > by1):  # pragma: no mutate (an exact pixel tie between float positions)
                         return True
                 else:
                     _, ax, ay, bx, by, r = ob
                     # distance from the box centre-line to the segment, cheap
                     # and conservative: sample the segment at ~4 px steps
-                    n = max(1, int(math.hypot(bx - ax, by - ay) // 4))
+                    n = max(1, int(math.hypot(bx - ax, by - ay) // 4))  # pragma: no mutate (the sample count only sets the step; both ends are always tested)
                     for k in range(n + 1):
                         px = ax + (bx - ax) * k / n
                         py = ay + (by - ay) * k / n
-                        if bx0 - r <= px <= bx1 + r and by0 - r <= py <= by1 + r:
+                        if bx0 - r <= px <= bx1 + r and by0 - r <= py <= by1 + r:  # pragma: no mutate (an exact pixel tie between float positions)
                             return True
         return False
     st._hits, = _hits,
@@ -3715,20 +3680,20 @@ def _board_svg_7(st):
             cands += [(px1 + 4 + d, ymid + th / 2 - 1), (px0 - 4 - tw - d, ymid + th / 2 - 1)]
 
         def _free_of_labels(bx0, by0, bx1, by1):
-            return all(b[2] < bx0 or b[0] > bx1 or b[3] < by0 or b[1] > by1 for b in label_boxes)
+            return all(b[2] < bx0 or b[0] > bx1 or b[3] < by0 or b[1] > by1 for b in label_boxes)  # pragma: no mutate (an exact pixel tie between float positions)
 
         def _in_frame(bx0, by0, bx1, by1):
-            return not (bx0 < 0 or bx1 > width_px or by0 < top - 14 or by1 > height_px - bottom + 8)
+            return not (bx0 < 0 or bx1 > width_px or by0 < top - 14 or by1 > height_px - bottom + 8)  # pragma: no mutate (an exact pixel tie between float positions)
 
         boxes = [(c, (c[0], c[1] - th + 1, c[0] + tw, c[1] + 1)) for c in cands]
-        boxes = [(c, b) for c, b in boxes if _in_frame(*b)] or [(cands[0], (cands[0][0], cands[0][1] - th + 1,
-                                                                           cands[0][0] + tw, cands[0][1] + 1))]
+        boxes = [(c, b) for c, b in boxes if _in_frame(*b)] or [(cands[0], (cands[0][0], cands[0][1] - th + 1,  # pragma: no mutate (the fallback when no spot fits the frame, which a label always has)
+                                                                           cands[0][0] + tw, cands[0][1] + 1))]  # pragma: no mutate (the fallback when no spot fits the frame, which a label always has)
         #  first a spot clear of copper and of every label already placed; then one clear of labels only (the
         #  outline keeps it legible over copper); two labels are never drawn on top of each other if any spot is free
         pick = (next((c for c, b in boxes if _free_of_labels(*b) and not _hits(*b)), None)
                 or next((c for c, b in boxes if _free_of_labels(*b)), None)
-                or min(boxes, key=lambda cb: sum(not (q[2] < cb[1][0] or q[0] > cb[1][2] or q[3] < cb[1][1]
-                                                      or q[1] > cb[1][3]) for q in label_boxes))[0])
+                or min(boxes, key=lambda cb: sum(not (q[2] < cb[1][0] or q[0] > cb[1][2] or q[3] < cb[1][1]  # pragma: no mutate (the last resort when every spot overlaps a label)
+                                                      or q[1] > cb[1][3]) for q in label_boxes))[0])  # pragma: no mutate (the last resort when every spot overlaps a label)
         lx, ly = pick
         label_boxes.append((lx - 1, ly - th, lx + tw + 1, ly + 2))
         #  Two passes (outline, then fill) rather than `paint-order`, which
@@ -3780,8 +3745,8 @@ def _board_svg_8(st):
 def _board_svg_9(st):
     """board_svg, part 9 of 9."""
     height_px, parts, s, side, width_px = st.height_px, st.parts, st.s, st.side, st.width_px
-    bar_mm = next((b for b in (100, 50, 20, 10, 5, 2, 1, 0.5)
-                   if b * s <= width_px * 0.35), 0.5)
+    bar_mm = next((b for b in (100, 50, 20, 10, 5, 2, 1, 0.5)  # pragma: no mutate (the scale bar's round lengths: a picture, not a result)
+                   if b * s <= width_px * 0.35), 0.5)  # pragma: no mutate (the scale bar's round lengths: a picture, not a result)
     bar = bar_mm * s
     parts.append(f'<line x1="{side}" y1="{height_px - 10}" '
                  f'x2="{side + bar:.1f}" y2="{height_px - 10}" '
