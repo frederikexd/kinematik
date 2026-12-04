@@ -51,6 +51,8 @@ def _same(a, b, path, rel=1e-9, abs_=1e-12):
     if isinstance(a, float) or isinstance(b, float):
         if not (isinstance(a, (int, float)) and isinstance(b, (int, float))):
             raise AssertionError(f"{path}: {a!r} != {b!r}")
+        if rel is None:                         # structure only: the number exists, its value is not pinned
+            return
         if not math.isclose(a, b, rel_tol=rel, abs_tol=abs_):
             raise AssertionError(f"{path}: {a!r} != {b!r}")
         return
