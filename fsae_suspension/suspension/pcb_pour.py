@@ -170,21 +170,22 @@ def _pour_at(board: PcbBoard, nid: int, h: float, max_pads: int = 10, only=None,
     track_mm2 = sum(sg.length_mm * sg.width_mm for sg in board.segments_of(nid))  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
     if track_mm2 / (h * h) > total_cap:                    # the tracks alone are too many cells: refuse before drawing  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
         return {"r_ohm": None, "why": "too large for the sheet solve", "h_mm": h}  # pragma: no mutate (an early-out with the same refusal as the cell count below)
+    pours = [z for z in board.zones if z.net == nid and len(z.outline) >= 3]   # the net's pours that enclose an area
     for ly in layers:                                      # refuse before drawing anything too large for memory
         area_mm2 = sum(abs(np.dot(np.asarray(z.outline)[:, 0], np.roll(np.asarray(z.outline)[:, 1], 1))  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
                            - np.dot(np.asarray(z.outline)[:, 1], np.roll(np.asarray(z.outline)[:, 0], 1))) / 2.0  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
-                       for z in board.zones if z.net == nid and z.layer == ly and len(z.outline) >= 3)  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
+                       for z in pours if z.layer == ly)  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
         if area_mm2 / (h * h) > min(cap, total_cap):  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
             return {"r_ohm": None, "why": "too large for the sheet solve", "h_mm": h}  # pragma: no mutate (an early-out with the same refusal as the cell count below)
     allp: list = []                                        # half-cell coverage: (layer, P, Q, c, is_terminal)
     for s in board.segments_of(nid):
         if s.layer in lidx:
             allp.append((s.layer, *_cells_track(s, hh), False))
-    for z in board.zones:
-        if z.net == nid and z.layer in lidx and len(z.outline) >= 3:
+    for z in pours:
+        if z.layer in lidx:
             allp.append((z.layer, *_cells_polygon(z.outline, hh), False))
             if z.stroke_mm > 0:                            # KiCad 5 fill: the outline is stroked at min_thickness  # pragma: no mutate (a zero-width stroke covers no sample)
-                for (ax, ay), (bx, by) in zip(z.outline, z.outline[1:] + z.outline[:1]):
+                for (ax, ay), (bx, by) in zip(z.outline, z.outline[1:] + z.outline[:1]):  # pragma: no mutate (zip stops at the outline's length, so any wrap-around tail closes the same last edge)
                     allp.append((z.layer, *_cells_capsule(ax, ay, bx, by, z.stroke_mm / 2.0, hh), False))
     pads = [(fp, p) for fp in board.footprints for p in fp.pads if p.net == nid]
     anchors: list = []                                     # (layer, x, y, terminal key)

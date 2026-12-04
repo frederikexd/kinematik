@@ -122,6 +122,27 @@ def _cases():
     for name, b in _variants().items():
         yield f"variant.{name}", [plain(P._pour_at(b, nid, 0.25, max_cells=400_000)) for nid in (1, 2, 3, 4, 5)]
     yield "default_cap", _default_cap(_boards()["hand"])
+    many = _many()
+    yield "many.r", _pr(P.pour_resistance(many, 3, max_cells=60_000))
+    yield "many.at", plain(P._pour_at(many, 3, 0.5, max_cells=60_000))
+    keep = P.GRID_TOL_PCT
+    P.GRID_TOL_PCT = -1.0                                  # never converged: every refinement pass runs
+    try:
+        yield "unconverged", _pr(P.pour_resistance(_boards()["hand"], 1, max_cells=400_000))
+    finally:
+        P.GRID_TOL_PCT = keep
+
+
+def _many():
+    """A 24 mm strip pour with twelve pads in a row, more than the default ten the solve takes, and a thirteenth pad
+    on a copper layer the board does not have, so it never reaches the sheet."""
+    pads = "".join(f"|RECORD=Pad|NAME={i + 1}|COMPONENT=0|LAYER=TOP|NET=3|X={1 + 2 * i}mm|Y=41.5mm|XSIZE=1mm|YSIZE=1mm|"
+                   f"SHAPE=ROUND|\n" for i in range(13))
+    b = parse_altium_ascii(HAND + "|RECORD=Net|ID=3|NAME=MANY|\n" + pads
+                           + "|RECORD=Polygon|LAYER=TOP|NET=3|VX0=0mm|VY0=40mm|VX1=24mm|VY1=40mm|VX2=24mm|VY2=43mm|"
+                             "VX3=0mm|VY3=43mm|\n")
+    b.footprints[0].pads[-1].layer = "In9.Cu"
+    return b
 
 
 def _default_cap(b):
