@@ -1076,6 +1076,12 @@ tests = [
 deselect = []
 
 [[group]]
+name = "pcb_altium_binary"
+files = ["suspension/pcb_altium_binary.py"]
+tests = ["tests/test_mutation_pcb_altium_binary.py"]
+deselect = []
+
+[[group]]
 name = "risk_propagation"
 files = ["suspension/risk_propagation.py"]
 tests = [

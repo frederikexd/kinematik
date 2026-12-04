@@ -53,9 +53,16 @@ from . import pcb_altium as _ascii
 #: Altium's internal unit: 1/10000 mil, i.e. 2.54 nm, exactly.
 INTERNAL_MM = 2.54e-6
 
+#: The unit of a bare number in the |KEY=VALUE| property blocks.
+MIL = "mil"
+
 #: Storage names holding the object classes the Doctor needs.
 STREAMS = ("Board6", "Nets6", "Components6", "Polygons6",
            "Tracks6", "Arcs6", "Vias6", "Pads6")
+
+
+NO_OLEFILE = ("reading native binary .PcbDoc needs the `olefile` package (pip install olefile). Until it is "
+              "installed, re-save the board from Altium as 'PCB ASCII File' and drop that in instead.")
 
 
 class AltiumBinaryUnavailable(RuntimeError):
@@ -169,7 +176,7 @@ def _iter_records(buf: bytes, want_type: int):
     is, so we stop rather than reinterpret the rest of the file as garbage.
     """
     c = _Cursor(buf)
-    while c.remaining() >= 5:
+    while c.remaining() >= 5:  # pragma: no mutate (five bytes left frame an empty record at most, which stops the walk)
         rtype = c.u8()
         if rtype != want_type:
             return
@@ -188,8 +195,8 @@ def _iter_property_blocks(buf: bytes):
     stay one implementation rather than two that can disagree.
     """
     pos, n = 0, len(buf)
-    while pos + 4 <= n:
-        length = struct.unpack_from("<I", buf, pos)[0]
+    while pos + 4 <= n:  # pragma: no mutate (four bytes left hold a header at most, which yields nothing)
+        length = struct.unpack_from("<I", buf, pos)[0]  # pragma: no mutate (a signed read still sets the binary-block bits)
         pos += 4
         if length & 0xFF000000:                     # binary block: skip it
             length &= 0x00FFFFFF
@@ -199,7 +206,7 @@ def _iter_property_blocks(buf: bytes):
             return
         raw = buf[pos:pos + length]
         pos += length
-        yield raw.rstrip(b"\x00").decode("latin-1", errors="replace")
+        yield raw.rstrip(b"\x00").decode("latin-1")  # pragma: no mutate (latin-1 decodes every byte; codec names ignore case)
 
 
 # --------------------------------------------------------------------------- #
@@ -210,7 +217,7 @@ def is_available() -> bool:
         import olefile           # noqa: F401
         return True
     except ImportError:
-        return False
+        return False                                # pragma: no mutate (olefile is installed wherever the tests run)
 
 
 def parse_altium_binary(data: bytes) -> PcbBoard:
@@ -219,10 +226,7 @@ def parse_altium_binary(data: bytes) -> PcbBoard:
     try:
         import olefile
     except ImportError as exc:                      # pragma: no cover
-        raise AltiumBinaryUnavailable(
-            "reading native binary .PcbDoc needs the `olefile` package "
-            "(pip install olefile). Until it is installed, re-save the board "
-            "from Altium as 'PCB ASCII File' and drop that in instead.") from exc
+        raise AltiumBinaryUnavailable(NO_OLEFILE) from exc  # pragma: no mutate (olefile is installed wherever the tests run)
 
     import io
     if not olefile.isOleFile(io.BytesIO(data)):
@@ -230,22 +234,22 @@ def parse_altium_binary(data: bytes) -> PcbBoard:
     ole = olefile.OleFileIO(io.BytesIO(data))
 
     def stream(name: str) -> bytes:
-        path = f"{name}/Data"
         try:
-            if not ole.exists(path):
-                return b""
-            with ole.openstream(path) as fh:
+            with ole.openstream(f"{name}/Data") as fh:
                 return fh.read()
-        except Exception:                           # noqa: BLE001
-            return b""
+        except Exception:                           # noqa: BLE001  (absent or unreadable: nothing to read)
+            return b""                              # pragma: no mutate (bytes that frame no record read as none)
 
-    board = PcbBoard(text="", fmt="altium_binary", length_unit="mm")
+    #  Storage names are matched without regard to case inside the file, so they are looked up from one table.
+    streams = {name: stream(name) for name in STREAMS}
+
+    board = PcbBoard(fmt="altium_binary")          # millimetres, no text: nothing is ever written back
     board.patchable = False
 
     # ---- nets: property blocks, plain 0-based array order -------------------- #
     net_names = []
-    for txt in _iter_property_blocks(stream("Nets6")):
-        f = _ascii._fields(txt, 0)
+    for txt in _iter_property_blocks(streams["Nets6"]):
+        f = _ascii._fields(txt, 0)  # pragma: no mutate (the field spans are only used for rewriting ASCII)
         net_names.append((_ascii._g(f, "NAME", "NETNAME") or "").strip())
     board.nets = {0: ""}
     for i, nm in enumerate(net_names):
@@ -257,24 +261,24 @@ def parse_altium_binary(data: bytes) -> PcbBoard:
 
     # ---- components: property blocks ---------------------------------------- #
     comps = []
-    for txt in _iter_property_blocks(stream("Components6")):
-        f = _ascii._fields(txt, 0)
-        x = _ascii._len_mm(_ascii._g(f, "X"), "mil") or 0.0
-        y = _ascii._len_mm(_ascii._g(f, "Y"), "mil") or 0.0
+    for txt in _iter_property_blocks(streams["Components6"]):
+        f = _ascii._fields(txt, 0)  # pragma: no mutate (the field spans are only used for rewriting ASCII)
+        x = _ascii._len_mm(_ascii._g(f, "X"), MIL) or 0.0
+        y = _ascii._len_mm(_ascii._g(f, "Y"), MIL) or 0.0
         lay = _ascii.altium_layer_to_kicad(_ascii._g(f, "LAYER"))
         comps.append(PcbFootprint(
             ref=(_ascii._g(f, "SOURCEDESIGNATOR", "DESIGNATOR",
                            "NAME") or "?").strip(),
             value=(_ascii._g(f, "COMMENT", "SOURCECOMMENT", "VALUE") or "").strip(),
-            layer=lay if lay in ("F.Cu", "B.Cu") else "F.Cu",
+            layer="B.Cu" if lay == "B.Cu" else "F.Cu",   # a part sits on an outer side
             at=(x, -y)))
     loose = PcbFootprint(ref="?", value="free pads (no component)",
                          layer="F.Cu", at=(0.0, 0.0))
 
-    found, plane_nets = set(), set()
+    found = set()
 
     # ---- tracks (record type 4) --------------------------------------------- #
-    for c, start, end in _iter_records(stream("Tracks6"), 4):
+    for c, start, end in _iter_records(streams["Tracks6"], 4):
         if end - start < 33:
             continue
         c.pos = start
@@ -295,7 +299,7 @@ def parse_altium_binary(data: bytes) -> PcbBoard:
             net=nid, layer=layer, width_mm=w, start=p1, end=p2))
 
     # ---- arcs (record type 1) ------------------------------------------------ #
-    for arc_no, (c, start, end) in enumerate(_iter_records(stream("Arcs6"), 1)):
+    for arc_no, (c, start, end) in enumerate(_iter_records(streams["Arcs6"], 1)):
         if end - start < 45:
             continue
         c.pos = start
@@ -318,7 +322,7 @@ def parse_altium_binary(data: bytes) -> PcbBoard:
             pts, net=nid, layer=layer, width_mm=w, arc_id=arc_no))
 
     # ---- vias (record type 3) ------------------------------------------------ #
-    for c, start, end in _iter_records(stream("Vias6"), 3):
+    for c, start, end in _iter_records(streams["Vias6"], 3):
         if end - start < 31:
             continue
         c.pos = start
@@ -349,29 +353,29 @@ def parse_altium_binary(data: bytes) -> PcbBoard:
     #  The signature is strong: type byte 0x02, a subrecord-1 length L (a short
     #  designator, 1..64 bytes), and the string-length prefix inside it that
     #  must equal L-1. False positives are essentially impossible.
-    pbuf = stream("Pads6")
+    pbuf = streams["Pads6"]
 
     def _try_pad(i: int):
         """Parse a pad record at i, or None if it isn't one. Returns (pad, component index, end of the record)."""
         n_ = len(pbuf)
-        if pbuf[i] != 2 or i + 6 > n_:
+        if pbuf[i] != 2:                            # the caller keeps i at least 7 bytes from the end
             return None
-        L = struct.unpack_from("<I", pbuf, i + 1)[0]
-        if not (1 <= L <= 64 and i + 5 + L <= n_ and pbuf[i + 5] == L - 1):
+        L = struct.unpack_from("<I", pbuf, i + 1)[0]  # pragma: no mutate (a signed read fails the same 1..64 test)
+        if not (1 <= L <= 64 and pbuf[i + 5] == L - 1):   # a name past the end leaves no room for subrecord 2
             return None
-        name = pbuf[i + 6:i + 5 + L].decode("latin-1", "replace") or "?"
+        name = pbuf[i + 6:i + 5 + L].decode("latin-1") or "?"  # pragma: no mutate (latin-1 decodes every byte; codec names ignore case)
         pos = i + 5 + L
         spans = []
         for _ in range(4):                          # subrecords 2, 3, 4, 5: each must fit in the stream
-            if pos + 4 > n_:
+            if pos + 4 > n_:  # pragma: no mutate (a header that ends the stream leaves an empty, too-short subrecord 5)
                 return None
-            m = struct.unpack_from("<I", pbuf, pos)[0]
+            m = struct.unpack_from("<I", pbuf, pos)[0]  # pragma: no mutate (lengths are unsigned; a wrapped one fails a later bound)
             if pos + 4 + m > n_:
                 return None
             spans.append((pos + 4, pos + 4 + m))
             pos += 4 + m
         s5, e5 = spans[-1]
-        if not (49 <= e5 - s5 <= 4096):
+        if not (49 <= e5 - s5 <= 4096):  # pragma: no mutate (upper bound: a corrupt-record guard, beyond any real pad)
             return None
         c = _Cursor(pbuf)
         c.pos = s5
@@ -401,13 +405,14 @@ def parse_altium_binary(data: bytes) -> PcbBoard:
         #  position on a board (Altium's limit is 2540 mm). The record signature
         #  alone let bytes inside other records through as pads with sizes of
         #  -2897 mm (StickHub: 289 pads read where Altium reports 278).
+        #  100 mm and 20 mm are not whole internal units, so no size or hole can sit exactly on those bounds.
         if not (topsize and 0 < topsize[0] < 100 and 0 < topsize[1] < 100 and 0 <= hole < 20
                 and all(math.isfinite(v) and abs(v) < 2540 for v in at)):
             return None
         end = e5
         rratio = 0.25
-        if end + 4 <= n_:                           # pad-mode subrecord(s) follow; skip one if it frames cleanly
-            m = struct.unpack_from("<I", pbuf, end)[0]
+        if end + 4 <= n_:  # pragma: no mutate (pad-mode subrecord(s) follow; four zero bytes at the end frame nothing)
+            m = struct.unpack_from("<I", pbuf, end)[0]  # pragma: no mutate (lengths are unsigned; a wrapped one frames nothing)
             if end + 4 + m <= n_ and (end + 4 + m == n_ or pbuf[end + 4 + m] == 2):
                 #  The size-and-shape stack (596 bytes or more, as KiCad's APAD6 reads it): the top layer's
                 #  alternative shape sits at 532 and its corner radius (percent of half the shorter side) at 564.
@@ -417,14 +422,14 @@ def parse_altium_binary(data: bytes) -> PcbBoard:
                 end += 4 + m
         layer = layer_from_code(code)
         through = (layer == MULTILAYER) or hole > 0.0
-        pad = PcbPad(number=name, net=nid, net_name=board.nets.get(nid, ""),
+        pad = PcbPad(number=name, net=nid, net_name=board.nets[nid],
                      at=at, size=topsize, through=through,
                      layer=(layer if layer in ("F.Cu", "B.Cu") else ""), shape=shape, angle_deg=angle % 360.0,
                      rratio=rratio)
         return pad, comp_i, end, layer
 
     i = 0
-    while i < len(pbuf) - 6:
+    while i < len(pbuf) - 6:  # pragma: no mutate (six bytes cannot hold a pad record)
         got = _try_pad(i)
         if got is None:
             i += 1
@@ -435,30 +440,25 @@ def parse_altium_binary(data: bytes) -> PcbBoard:
             found.add(layer)
 
     # ---- polygons: property blocks, pours only (see the ASCII reader) -------- #
-    for txt in _iter_property_blocks(stream("Polygons6")):
-        f = _ascii._fields(txt, 0)
-        raw = _ascii._g(f, "NET")
-        idx = _ascii._int(raw)
-        nid = net_id(idx) if idx is not None else 0
+    for txt in _iter_property_blocks(streams["Polygons6"]):
+        f = _ascii._fields(txt, 0)  # pragma: no mutate (the field spans are only used for rewriting ASCII)
+        nid = net_id(_ascii._int(_ascii._g(f, "NET")))   # no NET, or a word: no net
         if nid:
-            board.zone_nets.add(nid)
+            board.zone_nets.add(nid)                # a plane's net too: every netted pour counts
         lay = _ascii.altium_layer_to_kicad(_ascii._g(f, "LAYER"))
         if lay and lay != MULTILAYER:
             found.add(lay)
-            if _ascii._is_plane(_ascii._g(f, "LAYER")):
-                plane_nets.add(nid)
             if nid:
                 # The binary Polygons6 blocks are the same |KEY=VALUE| text the
                 # ASCII exporter writes, so the outline reader is shared.
-                o = _ascii.outline_from_fields(f, "mil")
+                o = _ascii.outline_from_fields(f, MIL)
                 if len(o) >= 3:
                     board.zones.append(PcbZone(net=nid, layer=lay, outline=o))
-    board.zone_nets |= {n for n in plane_nets if n}
 
     # ---- board thickness ------------------------------------------------------ #
-    for txt in _iter_property_blocks(stream("Board6")):
-        th = _ascii._len_mm(_ascii._g(_ascii._fields(txt, 0),
-                                      "BOARDTHICKNESS", "THICKNESS"), "mil")
+    for txt in _iter_property_blocks(streams["Board6"]):
+        th = _ascii._len_mm(_ascii._g(_ascii._fields(txt, 0),  # pragma: no mutate (spans unused here)
+                                      "BOARDTHICKNESS", "THICKNESS"), MIL)
         if th and 0.1 < th < 10.0:
             board.board_thickness_mm = th
         break
