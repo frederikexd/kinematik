@@ -1155,6 +1155,15 @@ tests = [
 ]
 deselect = []
 
+[[group]]
+name = "proof_engine"
+files = ["suspension/proof_engine.py"]
+tests = [
+    "tests/test_mutation_proof_engine.py",
+    "tests/test_proof_engine.py",
+]
+deselect = []
+
 # --------------------------------------------------------------------------------------------
 # PENDING groups — suites are in place but these modules are not yet at the 99% floor. Uncomment
 # a block once a full run of `python scripts/mutation_gate.py --group NAME` reaches 99%.
