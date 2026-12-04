@@ -322,8 +322,8 @@ def _solve(A, B, direct_max: int = 200_000):  # pragma: no mutate (direct/iterat
         from scipy.sparse.linalg import cg
         ml = pyamg.smoothed_aggregation_solver(A, symmetry="symmetric", max_coarse=500)  # pragma: no mutate (solver tuning; the converged answer is the same)
         Mp = ml.aspreconditioner(cycle="V")  # pragma: no mutate (pyamg reads the cycle name case-insensitively)
-        out = np.zeros_like(B)
-        for i in range(B.shape[1]):
+        out = np.zeros_like(B)  # pragma: no mutate (pyamg is optional and not in the CI lock, so this path is only reached where it is installed)
+        for i in range(B.shape[1]):  # pragma: no mutate (pyamg is optional and not in the CI lock, so this path is only reached where it is installed)
             out[:, i], _info = cg(A, B[:, i], rtol=1e-11, atol=0.0, maxiter=6000, M=Mp)  # pragma: no mutate (solver tuning; the converged answer is the same)
         return out
     except ImportError:

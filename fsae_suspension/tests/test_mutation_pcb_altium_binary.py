@@ -23,6 +23,8 @@ from pathlib import Path
 
 import pytest
 
+from tests._golden import _same
+
 from suspension import pcb_altium_binary as pb
 from suspension.pcb_doctor import PcbBoard, PcbSegment, PcbVia, PcbFootprint
 
@@ -372,7 +374,7 @@ def test_the_golden_names_every_case():
 def test_every_board_word_for_word(case):
     want = _want()[case]
     got = json.loads(json.dumps(_CASES[case](), ensure_ascii=False))
-    assert got == want, case
+    _same(got, want, case, rel=1e-9, abs_=2e-8)
 
 
 def test_the_writer_round_trips():

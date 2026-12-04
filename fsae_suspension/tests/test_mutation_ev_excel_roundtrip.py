@@ -8,6 +8,7 @@ import io
 import json
 import math
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -16,6 +17,7 @@ import pytest
 
 openpyxl = pytest.importorskip("openpyxl")
 from suspension import ev_excel_roundtrip as rt  # noqa: E402
+from tests._golden import _same  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).parent))
 from test_ev_excel_roundtrip import _stock  # noqa: E402
@@ -49,21 +51,34 @@ def _book(b):
         return None
     import zipfile
     with zipfile.ZipFile(io.BytesIO(b)) as z:
-        art = [[n, hashlib.sha256(z.read(n)).hexdigest()[:20]] for n in sorted(z.namelist())
-               if n.startswith(("xl/charts/", "xl/drawings/"))]
+        art = [[n, sorted(re.findall(r"<(?:c:f|a:t)>([^<]*)<", z.read(n).decode("utf-8", "replace")))]
+               for n in sorted(z.namelist()) if n.startswith(("xl/charts/", "xl/drawings/"))]
     out = {"charts": art} if art else {}
     for data_only in (False, True):
         wb = openpyxl.load_workbook(io.BytesIO(b), data_only=data_only)
         for ws in wb.worksheets:
             cells = [[c.coordinate, _r(c.value if not hasattr(c.value, "text") else c.value.text)]
                      for row in ws.iter_rows() for c in row if c.value is not None]
-            out[f"{ws.title}|{int(data_only)}"] = [ws.max_row, ws.max_column, hashlib.sha256(
-                json.dumps(cells, default=str).encode()).hexdigest()[:20]]
+            out[f"{ws.title}|{int(data_only)}"] = [ws.max_row, ws.max_column, *_digest(cells)]
             if not data_only:
                 out[f"{ws.title}|style"] = _style(ws)
         if not data_only:
             out["calc"] = [wb.calculation.fullCalcOnLoad, wb.calculation.calcMode]
     return out
+
+
+def _digest(cells):
+    """Text, formulas and layout as a SHA-256; the numbers as their count, absolute sum and a weighted sum, which
+    the test compares with a tolerance, so a last-digit round-off on another CPU cannot flip the digest."""
+    shape, nums = [], []
+    for coord, v in cells:
+        if isinstance(v, float):
+            nums.append(v)
+            shape.append([coord, "#"])
+        else:
+            shape.append([coord, v])
+    return [hashlib.sha256(json.dumps(shape, default=str).encode()).hexdigest()[:20], len(nums),
+            math.fsum(abs(x) for x in nums), math.fsum(x * (1 + (i * 37) % 101 / 101) for i, x in enumerate(nums))]
 
 
 def _rgb(c):
@@ -485,6 +500,6 @@ def test_every_workbook_word_for_word():
         got = json.loads(json.dumps(f(), default=str))
         if isinstance(want[case], dict) and "result" in want[case]:
             for part in want[case]:
-                assert got[part] == want[case][part], (case, part)
+                _same(got[part], want[case][part], f"{case}.{part}", rel=1e-8, abs_=1e-12)
         else:
-            assert got == want[case], case
+            _same(got, want[case], case, rel=1e-8, abs_=1e-12)

@@ -577,49 +577,73 @@
 "SpeedVsTime|0": [
 43,
 2,
-"6ca2ac0aac60c158c890"
+"e61a2ab1ffc7e6131c36",
+60,
+1631.6416,
+2449.795922772277
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"a7ecd0616c38cc2b6930"
+"dc495d8bb819d39a3895",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"a8d816105ff8b7d77f65"
+"a8d816105ff8b7d77f65",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 40,
 2,
-"bb8188488559e3d57819"
+"bb8188488559e3d57819",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "6269b708d6b48e5fbb6e",
 "BearingBlowOut|0": [
 40,
 7,
-"717e737e66cec7178127"
+"2fde4f269d3c683c38fb",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 38,
 2,
-"e8311aea42e4af70506d"
+"48cbec6558a4c70aacd2",
+21,
+582.2874,
+774.5777841584159
 ],
 "Battery Pack Calcs|style": "bf5105c8c15443e27e2e",
 "KX_RoadLoad|0": [
 41,
 11,
-"fd9a28a7d4a0067de785"
+"ca73b9e1bc17fb8a42b4",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_RoadLoad|style": "1b29bbacea08e1f204c9",
 "KX_Corrections|0": [
 14,
 5,
-"102be91dc0ffc0a5557b"
+"102be91dc0ffc0a5557b",
+0,
+0.0,
+0.0
 ],
 "KX_Corrections|style": "b9fc683e522828f3f681",
 "calc": [
@@ -629,42 +653,66 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"9a2d40831ffb1a0c9636"
+"a7809db3f6d30223ca98",
+60,
+1631.6416,
+2449.795922772277
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"47f30e1b37e0ad58b46e"
+"96387340bc823b41ee84",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"5a240690f7dfee64c17b"
+"5a240690f7dfee64c17b",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 40,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 38,
 2,
-"8fb4eaf154c8c0c0f8d9"
+"44563be72b74461829b0",
+21,
+582.2874,
+774.5777841584159
 ],
 "KX_RoadLoad|1": [
 41,
 11,
-"5545c335e218913bfb29"
+"30d526f1322c28199090",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_Corrections|1": [
 14,
 5,
-"102be91dc0ffc0a5557b"
+"102be91dc0ffc0a5557b",
+0,
+0.0,
+0.0
 ]
 },
 "params": {
@@ -1342,69 +1390,100 @@ null
 "charts": [
 [
 "xl/charts/chart1.xml",
-"6e7327444ed032579609"
+[
+"SoC (%)",
+"State of Charge over Lap",
+"Time (s)"
+]
 ],
 [
 "xl/drawings/_rels/drawing1.xml.rels",
-"74667459a717caf5ced7"
+[]
 ],
 [
 "xl/drawings/drawing1.xml",
-"a1d0817ce77bbb1ecf1d"
+[]
 ]
 ],
 "SpeedVsTime|0": [
 43,
 2,
-"f5dc9b6ca77ffc9e6955"
+"bae6ed341c3d142750b2",
+20,
+200.0,
+305.65346534653463
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"6368acd11170334f1a2c"
+"54574e3a060eab8a34eb",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"65b0036749c8555fbf51"
+"65b0036749c8555fbf51",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 1,
 2,
-"15ab83d672b2e6c76419"
+"15ab83d672b2e6c76419",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "fd8d7ab0c536a71a044d",
 "BearingBlowOut|0": [
 40,
 7,
-"5625d7a9f1e5848ae136"
+"a5914e8729d12c50c402",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "Battery Pack Calcs|style": "2ff64a55dd4c09f08985",
 "PackHeatmap|0": [
 221,
 8,
-"1f89cd2b2e68ce5ba176"
+"d68023aa59df28c87563",
+756,
+18521.9039,
+27647.579967326732
 ],
 "PackHeatmap|style": "8f31a94d240b0f87f4c1",
 "LapEnergy|0": [
 45,
 7,
-"d40aa6271c78286ee88c"
+"d79cb3b31da50c3144d6",
+175,
+6831.0537,
+10573.459826732673
 ],
 "LapEnergy|style": "07ae5554f1a9a0165f84",
 "FeasiblePack|0": [
 24,
 5,
-"baf615229ac3322f4b29"
+"981dbc26cea14ca42158",
+38,
+152687.9364,
+239605.14781782177
 ],
 "FeasiblePack|style": "5e3d31d76b3a871ee6e5",
 "calc": [
@@ -1414,47 +1493,74 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"71bb8e09d0f97ff97f2d"
+"70034a67dbb19a4cbb7c",
+20,
+200.0,
+305.65346534653463
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"5bc089646e2962e9dc21"
+"bd59f87bd0883b268d0b",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"c93c74aa56cd38ea4a9a"
+"c93c74aa56cd38ea4a9a",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 1,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "PackHeatmap|1": [
 221,
 8,
-"1f89cd2b2e68ce5ba176"
+"d68023aa59df28c87563",
+756,
+18521.9039,
+27647.579967326732
 ],
 "LapEnergy|1": [
 45,
 7,
-"d40aa6271c78286ee88c"
+"d79cb3b31da50c3144d6",
+175,
+6831.0537,
+10573.459826732673
 ],
 "FeasiblePack|1": [
 24,
 5,
-"baf615229ac3322f4b29"
+"981dbc26cea14ca42158",
+38,
+152687.9364,
+239605.14781782177
 ]
 },
 "raw": {
@@ -2908,69 +3014,100 @@ null
 "charts": [
 [
 "xl/charts/chart1.xml",
-"6e7327444ed032579609"
+[
+"SoC (%)",
+"State of Charge over Lap",
+"Time (s)"
+]
 ],
 [
 "xl/drawings/_rels/drawing1.xml.rels",
-"74667459a717caf5ced7"
+[]
 ],
 [
 "xl/drawings/drawing1.xml",
-"a1d0817ce77bbb1ecf1d"
+[]
 ]
 ],
 "SpeedVsTime|0": [
 43,
 2,
-"f5dc9b6ca77ffc9e6955"
+"bae6ed341c3d142750b2",
+20,
+200.0,
+305.65346534653463
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"6368acd11170334f1a2c"
+"54574e3a060eab8a34eb",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"65b0036749c8555fbf51"
+"65b0036749c8555fbf51",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 1,
 2,
-"15ab83d672b2e6c76419"
+"15ab83d672b2e6c76419",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "fd8d7ab0c536a71a044d",
 "BearingBlowOut|0": [
 40,
 7,
-"5625d7a9f1e5848ae136"
+"a5914e8729d12c50c402",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "Battery Pack Calcs|style": "2ff64a55dd4c09f08985",
 "PackHeatmap|0": [
 221,
 8,
-"77d44774e8e201116fda"
+"5d196a6511c3b6b20fe2",
+755,
+27389.8839,
+40852.48223564357
 ],
 "PackHeatmap|style": "ed1897d742e3a792cb3a",
 "LapEnergy|0": [
 45,
 7,
-"6895a260bdbd201b7a5d"
+"3abacc00e06bbe87fd4f",
+154,
+4638.002,
+6707.177542574257
 ],
 "LapEnergy|style": "5d8f6a25aaf945497635",
 "FeasiblePack|0": [
 24,
 5,
-"dbbbb85675aa14f2b71b"
+"55a956281fd0706e5c7a",
+28,
+513.0992,
+758.1296435643565
 ],
 "FeasiblePack|style": "d3b03a586db31a8e2263",
 "calc": [
@@ -2980,47 +3117,74 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"71bb8e09d0f97ff97f2d"
+"70034a67dbb19a4cbb7c",
+20,
+200.0,
+305.65346534653463
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"5bc089646e2962e9dc21"
+"bd59f87bd0883b268d0b",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"c93c74aa56cd38ea4a9a"
+"c93c74aa56cd38ea4a9a",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 1,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "PackHeatmap|1": [
 221,
 8,
-"77d44774e8e201116fda"
+"5d196a6511c3b6b20fe2",
+755,
+27389.8839,
+40852.48223564357
 ],
 "LapEnergy|1": [
 45,
 7,
-"6895a260bdbd201b7a5d"
+"3abacc00e06bbe87fd4f",
+154,
+4638.002,
+6707.177542574257
 ],
 "FeasiblePack|1": [
 24,
 5,
-"dbbbb85675aa14f2b71b"
+"55a956281fd0706e5c7a",
+28,
+513.0992,
+758.1296435643565
 ]
 }
 },
@@ -3581,49 +3745,73 @@ null
 "SpeedVsTime|0": [
 43,
 2,
-"6ca2ac0aac60c158c890"
+"e61a2ab1ffc7e6131c36",
+60,
+1631.6416,
+2449.795922772277
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"28fe1e30542aab23551e"
+"bab683566db25a0399b5",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"a8d816105ff8b7d77f65"
+"a8d816105ff8b7d77f65",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 40,
 2,
-"bb8188488559e3d57819"
+"bb8188488559e3d57819",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "6269b708d6b48e5fbb6e",
 "BearingBlowOut|0": [
 40,
 7,
-"717e737e66cec7178127"
+"2fde4f269d3c683c38fb",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 38,
 2,
-"e8311aea42e4af70506d"
+"48cbec6558a4c70aacd2",
+21,
+582.2874,
+774.5777841584159
 ],
 "Battery Pack Calcs|style": "bf5105c8c15443e27e2e",
 "KX_RoadLoad|0": [
 41,
 11,
-"fd9a28a7d4a0067de785"
+"ca73b9e1bc17fb8a42b4",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_RoadLoad|style": "1b29bbacea08e1f204c9",
 "KX_Corrections|0": [
 11,
 5,
-"f85025a7946f84a7f752"
+"f85025a7946f84a7f752",
+0,
+0.0,
+0.0
 ],
 "KX_Corrections|style": "2c9ac7a312d3122a9f53",
 "calc": [
@@ -3633,42 +3821,66 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"9a2d40831ffb1a0c9636"
+"a7809db3f6d30223ca98",
+60,
+1631.6416,
+2449.795922772277
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"47f30e1b37e0ad58b46e"
+"96387340bc823b41ee84",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"5a240690f7dfee64c17b"
+"5a240690f7dfee64c17b",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 40,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 38,
 2,
-"8fb4eaf154c8c0c0f8d9"
+"44563be72b74461829b0",
+21,
+582.2874,
+774.5777841584159
 ],
 "KX_RoadLoad|1": [
 41,
 11,
-"5545c335e218913bfb29"
+"30d526f1322c28199090",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_Corrections|1": [
 11,
 5,
-"f85025a7946f84a7f752"
+"f85025a7946f84a7f752",
+0,
+0.0,
+0.0
 ]
 },
 "params": {
@@ -4346,69 +4558,100 @@ null
 "charts": [
 [
 "xl/charts/chart1.xml",
-"6e7327444ed032579609"
+[
+"SoC (%)",
+"State of Charge over Lap",
+"Time (s)"
+]
 ],
 [
 "xl/drawings/_rels/drawing1.xml.rels",
-"74667459a717caf5ced7"
+[]
 ],
 [
 "xl/drawings/drawing1.xml",
-"a1d0817ce77bbb1ecf1d"
+[]
 ]
 ],
 "SpeedVsTime|0": [
 43,
 2,
-"f5dc9b6ca77ffc9e6955"
+"bae6ed341c3d142750b2",
+20,
+200.0,
+305.65346534653463
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 41,
 22,
-"1bbad4d7e38005071e83"
+"370a99b78b4df8f5f7af",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "0b2738c053c2bcd2dd84",
 "ThermalLoad|0": [
 40,
 6,
-"65b0036749c8555fbf51"
+"65b0036749c8555fbf51",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 1,
 2,
-"15ab83d672b2e6c76419"
+"15ab83d672b2e6c76419",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "fd8d7ab0c536a71a044d",
 "BearingBlowOut|0": [
 40,
 7,
-"5625d7a9f1e5848ae136"
+"a5914e8729d12c50c402",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "Battery Pack Calcs|style": "2ff64a55dd4c09f08985",
 "PackHeatmap|0": [
 221,
 8,
-"1f89cd2b2e68ce5ba176"
+"d68023aa59df28c87563",
+756,
+18521.9039,
+27647.579967326732
 ],
 "PackHeatmap|style": "8f31a94d240b0f87f4c1",
 "LapEnergy|0": [
 45,
 7,
-"d40aa6271c78286ee88c"
+"d79cb3b31da50c3144d6",
+175,
+6831.0537,
+10573.459826732673
 ],
 "LapEnergy|style": "07ae5554f1a9a0165f84",
 "FeasiblePack|0": [
 24,
 5,
-"baf615229ac3322f4b29"
+"981dbc26cea14ca42158",
+38,
+152687.9364,
+239605.14781782177
 ],
 "FeasiblePack|style": "5e3d31d76b3a871ee6e5",
 "calc": [
@@ -4418,47 +4661,74 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"71bb8e09d0f97ff97f2d"
+"70034a67dbb19a4cbb7c",
+20,
+200.0,
+305.65346534653463
 ],
 "ElecPropulsion|1": [
 41,
 22,
-"6ffe4a40ffd50da9ec2f"
+"8ffe308ca4f91583a1d0",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"c93c74aa56cd38ea4a9a"
+"c93c74aa56cd38ea4a9a",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 1,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "PackHeatmap|1": [
 221,
 8,
-"1f89cd2b2e68ce5ba176"
+"d68023aa59df28c87563",
+756,
+18521.9039,
+27647.579967326732
 ],
 "LapEnergy|1": [
 45,
 7,
-"d40aa6271c78286ee88c"
+"d79cb3b31da50c3144d6",
+175,
+6831.0537,
+10573.459826732673
 ],
 "FeasiblePack|1": [
 24,
 5,
-"baf615229ac3322f4b29"
+"981dbc26cea14ca42158",
+38,
+152687.9364,
+239605.14781782177
 ]
 },
 "raw": {
@@ -7165,31 +7435,46 @@ null
 "SpeedVsTime|0": [
 43,
 2,
-"6ca2ac0aac60c158c890"
+"e61a2ab1ffc7e6131c36",
+60,
+1631.6416,
+2449.795922772277
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"a7ecd0616c38cc2b6930"
+"dc495d8bb819d39a3895",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "Battery Pack Calcs|0": [
 38,
 2,
-"f89ddc170b71fab1b94f"
+"f2c69fd504b12b98bc7b",
+22,
+1142.3174,
+1635.9266534653466
 ],
 "Battery Pack Calcs|style": "bf5105c8c15443e27e2e",
 "KX_RoadLoad|0": [
 41,
 11,
-"fd9a28a7d4a0067de785"
+"ca73b9e1bc17fb8a42b4",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_RoadLoad|style": "1b29bbacea08e1f204c9",
 "KX_Corrections|0": [
 8,
 5,
-"cd44931c8d5c68364788"
+"cd44931c8d5c68364788",
+0,
+0.0,
+0.0
 ],
 "KX_Corrections|style": "a35e83af06920f46c3f9",
 "calc": [
@@ -7199,27 +7484,42 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"9a2d40831ffb1a0c9636"
+"a7809db3f6d30223ca98",
+60,
+1631.6416,
+2449.795922772277
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"47f30e1b37e0ad58b46e"
+"96387340bc823b41ee84",
+2,
+1.9045,
+2.2525198019801977
 ],
 "Battery Pack Calcs|1": [
 38,
 2,
-"98621cf914215da87d71"
+"3732b0fa2bd6a3712ecf",
+22,
+1142.3174,
+1635.9266534653466
 ],
 "KX_RoadLoad|1": [
 41,
 11,
-"5545c335e218913bfb29"
+"30d526f1322c28199090",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_Corrections|1": [
 8,
 5,
-"cd44931c8d5c68364788"
+"cd44931c8d5c68364788",
+0,
+0.0,
+0.0
 ]
 },
 "params": {
@@ -7897,51 +8197,73 @@ null
 "charts": [
 [
 "xl/charts/chart1.xml",
-"6e7327444ed032579609"
+[
+"SoC (%)",
+"State of Charge over Lap",
+"Time (s)"
+]
 ],
 [
 "xl/drawings/_rels/drawing1.xml.rels",
-"74667459a717caf5ced7"
+[]
 ],
 [
 "xl/drawings/drawing1.xml",
-"a1d0817ce77bbb1ecf1d"
+[]
 ]
 ],
 "SpeedVsTime|0": [
 43,
 2,
-"f5dc9b6ca77ffc9e6955"
+"bae6ed341c3d142750b2",
+20,
+200.0,
+305.65346534653463
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"6368acd11170334f1a2c"
+"54574e3a060eab8a34eb",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "Battery Pack Calcs|0": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "Battery Pack Calcs|style": "2ff64a55dd4c09f08985",
 "PackHeatmap|0": [
 221,
 8,
-"1f89cd2b2e68ce5ba176"
+"d68023aa59df28c87563",
+756,
+18521.9039,
+27647.579967326732
 ],
 "PackHeatmap|style": "8f31a94d240b0f87f4c1",
 "LapEnergy|0": [
 45,
 7,
-"d40aa6271c78286ee88c"
+"d79cb3b31da50c3144d6",
+175,
+6831.0537,
+10573.459826732673
 ],
 "LapEnergy|style": "07ae5554f1a9a0165f84",
 "FeasiblePack|0": [
 24,
 5,
-"baf615229ac3322f4b29"
+"981dbc26cea14ca42158",
+38,
+152687.9364,
+239605.14781782177
 ],
 "FeasiblePack|style": "5e3d31d76b3a871ee6e5",
 "calc": [
@@ -7951,32 +8273,50 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"71bb8e09d0f97ff97f2d"
+"70034a67dbb19a4cbb7c",
+20,
+200.0,
+305.65346534653463
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"5bc089646e2962e9dc21"
+"bd59f87bd0883b268d0b",
+2,
+1.9045,
+2.2525198019801977
 ],
 "Battery Pack Calcs|1": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "PackHeatmap|1": [
 221,
 8,
-"1f89cd2b2e68ce5ba176"
+"d68023aa59df28c87563",
+756,
+18521.9039,
+27647.579967326732
 ],
 "LapEnergy|1": [
 45,
 7,
-"d40aa6271c78286ee88c"
+"d79cb3b31da50c3144d6",
+175,
+6831.0537,
+10573.459826732673
 ],
 "FeasiblePack|1": [
 24,
 5,
-"baf615229ac3322f4b29"
+"981dbc26cea14ca42158",
+38,
+152687.9364,
+239605.14781782177
 ]
 },
 "raw": {
@@ -9966,43 +10306,64 @@ null
 "SpeedVsTime|0": [
 43,
 2,
-"6ca2ac0aac60c158c890"
+"e61a2ab1ffc7e6131c36",
+60,
+1631.6416,
+2449.795922772277
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"a7ecd0616c38cc2b6930"
+"dc495d8bb819d39a3895",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"a8d816105ff8b7d77f65"
+"a8d816105ff8b7d77f65",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 1,
 2,
-"1e4a12cbd4d767e39f47"
+"1e4a12cbd4d767e39f47",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "fd8d7ab0c536a71a044d",
 "BearingBlowOut|0": [
 40,
 7,
-"717e737e66cec7178127"
+"2fde4f269d3c683c38fb",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "KX_RoadLoad|0": [
 41,
 11,
-"fd9a28a7d4a0067de785"
+"ca73b9e1bc17fb8a42b4",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_RoadLoad|style": "1b29bbacea08e1f204c9",
 "KX_Corrections|0": [
 14,
 5,
-"9833730bc5559c72a1e0"
+"9833730bc5559c72a1e0",
+0,
+0.0,
+0.0
 ],
 "KX_Corrections|style": "b9fc683e522828f3f681",
 "calc": [
@@ -10012,37 +10373,58 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"9a2d40831ffb1a0c9636"
+"a7809db3f6d30223ca98",
+60,
+1631.6416,
+2449.795922772277
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"47f30e1b37e0ad58b46e"
+"96387340bc823b41ee84",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"5a240690f7dfee64c17b"
+"5a240690f7dfee64c17b",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 1,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "KX_RoadLoad|1": [
 41,
 11,
-"5545c335e218913bfb29"
+"30d526f1322c28199090",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_Corrections|1": [
 14,
 5,
-"9833730bc5559c72a1e0"
+"9833730bc5559c72a1e0",
+0,
+0.0,
+0.0
 ]
 },
 "params": {
@@ -10701,63 +11083,91 @@ null
 "charts": [
 [
 "xl/charts/chart1.xml",
-"6e7327444ed032579609"
+[
+"SoC (%)",
+"State of Charge over Lap",
+"Time (s)"
+]
 ],
 [
 "xl/drawings/_rels/drawing1.xml.rels",
-"74667459a717caf5ced7"
+[]
 ],
 [
 "xl/drawings/drawing1.xml",
-"a1d0817ce77bbb1ecf1d"
+[]
 ]
 ],
 "SpeedVsTime|0": [
 43,
 2,
-"f5dc9b6ca77ffc9e6955"
+"bae6ed341c3d142750b2",
+20,
+200.0,
+305.65346534653463
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"6368acd11170334f1a2c"
+"54574e3a060eab8a34eb",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"65b0036749c8555fbf51"
+"65b0036749c8555fbf51",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 1,
 2,
-"15ab83d672b2e6c76419"
+"15ab83d672b2e6c76419",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "fd8d7ab0c536a71a044d",
 "BearingBlowOut|0": [
 40,
 7,
-"5625d7a9f1e5848ae136"
+"a5914e8729d12c50c402",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "PackHeatmap|0": [
 82,
 8,
-"8f81fe93fd3114891115"
+"e00c31cdebdaecc37ed7",
+199,
+5768.5172,
+8647.406832673267
 ],
 "PackHeatmap|style": "dd5db1c1961f77e2897b",
 "LapEnergy|0": [
 45,
 7,
-"25b1b34e584fec65f8d9"
+"68a37233eb8273c034a7",
+175,
+6830.4537,
+10572.429133663367
 ],
 "LapEnergy|style": "aa249d697806a9cdf990",
 "FeasiblePack|0": [
 24,
 5,
-"1fe32351ed38d9118b41"
+"1c7bb8be407e077de929",
+37,
+152705.3018,
+208754.3550693069
 ],
 "FeasiblePack|style": "5e3d31d76b3a871ee6e5",
 "calc": [
@@ -10767,42 +11177,66 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"71bb8e09d0f97ff97f2d"
+"70034a67dbb19a4cbb7c",
+20,
+200.0,
+305.65346534653463
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"5bc089646e2962e9dc21"
+"bd59f87bd0883b268d0b",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"c93c74aa56cd38ea4a9a"
+"c93c74aa56cd38ea4a9a",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 1,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "PackHeatmap|1": [
 82,
 8,
-"8f81fe93fd3114891115"
+"e00c31cdebdaecc37ed7",
+199,
+5768.5172,
+8647.406832673267
 ],
 "LapEnergy|1": [
 45,
 7,
-"25b1b34e584fec65f8d9"
+"68a37233eb8273c034a7",
+175,
+6830.4537,
+10572.429133663367
 ],
 "FeasiblePack|1": [
 24,
 5,
-"1fe32351ed38d9118b41"
+"1c7bb8be407e077de929",
+37,
+152705.3018,
+208754.3550693069
 ]
 },
 "raw": {
@@ -12283,49 +12717,73 @@ null
 "Speed Vs Time|0": [
 45,
 2,
-"84b32b6da916fcbbb477"
+"b18fc13e1d3fc96e9f72",
+60,
+1631.6416,
+2449.795922772277
 ],
 "Speed Vs Time|style": "e5f3a3bfbf4239db1521",
 "ElecPropulsion|0": [
 129,
 22,
-"a9eef611daaaec9caf8c"
+"f7832f0802e2a26f23a9",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"a8d816105ff8b7d77f65"
+"a8d816105ff8b7d77f65",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 40,
 2,
-"bb8188488559e3d57819"
+"bb8188488559e3d57819",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "6269b708d6b48e5fbb6e",
 "BearingBlowOut|0": [
 40,
 7,
-"717e737e66cec7178127"
+"2fde4f269d3c683c38fb",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 38,
 2,
-"e8311aea42e4af70506d"
+"48cbec6558a4c70aacd2",
+21,
+582.2874,
+774.5777841584159
 ],
 "Battery Pack Calcs|style": "bf5105c8c15443e27e2e",
 "KX_RoadLoad|0": [
 41,
 11,
-"d624717f4e42d6bee2f1"
+"6890d6572364d28c6be1",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_RoadLoad|style": "1b29bbacea08e1f204c9",
 "KX_Corrections|0": [
 14,
 5,
-"c38d8e3c13e45c78c816"
+"c38d8e3c13e45c78c816",
+0,
+0.0,
+0.0
 ],
 "KX_Corrections|style": "b9fc683e522828f3f681",
 "calc": [
@@ -12335,42 +12793,66 @@ null
 "Speed Vs Time|1": [
 45,
 2,
-"92cc3f33f64fe909e78b"
+"d5896de0c0758f093ee2",
+60,
+1631.6416,
+2449.795922772277
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"47f30e1b37e0ad58b46e"
+"96387340bc823b41ee84",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"5a240690f7dfee64c17b"
+"5a240690f7dfee64c17b",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 40,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 38,
 2,
-"8fb4eaf154c8c0c0f8d9"
+"44563be72b74461829b0",
+21,
+582.2874,
+774.5777841584159
 ],
 "KX_RoadLoad|1": [
 41,
 11,
-"5545c335e218913bfb29"
+"30d526f1322c28199090",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_Corrections|1": [
 14,
 5,
-"c38d8e3c13e45c78c816"
+"c38d8e3c13e45c78c816",
+0,
+0.0,
+0.0
 ]
 },
 "params": {
@@ -13048,69 +13530,100 @@ null
 "charts": [
 [
 "xl/charts/chart1.xml",
-"6e7327444ed032579609"
+[
+"SoC (%)",
+"State of Charge over Lap",
+"Time (s)"
+]
 ],
 [
 "xl/drawings/_rels/drawing1.xml.rels",
-"74667459a717caf5ced7"
+[]
 ],
 [
 "xl/drawings/drawing1.xml",
-"a1d0817ce77bbb1ecf1d"
+[]
 ]
 ],
 "Speed Vs Time|0": [
 45,
 2,
-"a48c70539a13fd2e7579"
+"40c5b042f45e78d1716e",
+20,
+200.0,
+305.65346534653463
 ],
 "Speed Vs Time|style": "e5f3a3bfbf4239db1521",
 "ElecPropulsion|0": [
 129,
 22,
-"07d2e40f94ca17f11552"
+"e15bfd560e20f8436f23",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"65b0036749c8555fbf51"
+"65b0036749c8555fbf51",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 1,
 2,
-"15ab83d672b2e6c76419"
+"15ab83d672b2e6c76419",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "fd8d7ab0c536a71a044d",
 "BearingBlowOut|0": [
 40,
 7,
-"5625d7a9f1e5848ae136"
+"a5914e8729d12c50c402",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "Battery Pack Calcs|style": "2ff64a55dd4c09f08985",
 "PackHeatmap|0": [
 221,
 8,
-"1f89cd2b2e68ce5ba176"
+"d68023aa59df28c87563",
+756,
+18521.9039,
+27647.579967326732
 ],
 "PackHeatmap|style": "8f31a94d240b0f87f4c1",
 "LapEnergy|0": [
 45,
 7,
-"d40aa6271c78286ee88c"
+"d79cb3b31da50c3144d6",
+175,
+6831.0537,
+10573.459826732673
 ],
 "LapEnergy|style": "07ae5554f1a9a0165f84",
 "FeasiblePack|0": [
 24,
 5,
-"baf615229ac3322f4b29"
+"981dbc26cea14ca42158",
+38,
+152687.9364,
+239605.14781782177
 ],
 "FeasiblePack|style": "5e3d31d76b3a871ee6e5",
 "calc": [
@@ -13120,47 +13633,74 @@ null
 "Speed Vs Time|1": [
 45,
 2,
-"a46ac75974079b549559"
+"83c7f5d7948549aa5c77",
+20,
+200.0,
+305.65346534653463
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"5bc089646e2962e9dc21"
+"bd59f87bd0883b268d0b",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"c93c74aa56cd38ea4a9a"
+"c93c74aa56cd38ea4a9a",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 1,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "PackHeatmap|1": [
 221,
 8,
-"1f89cd2b2e68ce5ba176"
+"d68023aa59df28c87563",
+756,
+18521.9039,
+27647.579967326732
 ],
 "LapEnergy|1": [
 45,
 7,
-"d40aa6271c78286ee88c"
+"d79cb3b31da50c3144d6",
+175,
+6831.0537,
+10573.459826732673
 ],
 "FeasiblePack|1": [
 24,
 5,
-"baf615229ac3322f4b29"
+"981dbc26cea14ca42158",
+38,
+152687.9364,
+239605.14781782177
 ]
 },
 "raw": {
@@ -15188,49 +15728,73 @@ null
 "SpeedVsTime|0": [
 43,
 2,
-"6ca2ac0aac60c158c890"
+"e61a2ab1ffc7e6131c36",
+60,
+1631.6416,
+2449.795922772277
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"0f2baea603d4c3d921a1"
+"5b529e67714d8d14483b",
+16,
+4.2227289932,
+5.681544354484158
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"c7f14b097f8ce96ad5e9"
+"c7f14b097f8ce96ad5e9",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 40,
 2,
-"f5edc5d081ed93fee737"
+"f5edc5d081ed93fee737",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "6269b708d6b48e5fbb6e",
 "BearingBlowOut|0": [
 40,
 7,
-"717e737e66cec7178127"
+"2fde4f269d3c683c38fb",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "BatteryPackConfig|0": [
 38,
 2,
-"e8311aea42e4af70506d"
+"48cbec6558a4c70aacd2",
+21,
+582.2874,
+774.5777841584159
 ],
 "BatteryPackConfig|style": "bf5105c8c15443e27e2e",
 "KX_RoadLoad|0": [
 41,
 11,
-"fd9a28a7d4a0067de785"
+"ca73b9e1bc17fb8a42b4",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_RoadLoad|style": "1b29bbacea08e1f204c9",
 "KX_Corrections|0": [
 14,
 5,
-"3577ac7227a7c6a13771"
+"3577ac7227a7c6a13771",
+0,
+0.0,
+0.0
 ],
 "KX_Corrections|style": "b9fc683e522828f3f681",
 "calc": [
@@ -15240,42 +15804,66 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"9a2d40831ffb1a0c9636"
+"a7809db3f6d30223ca98",
+60,
+1631.6416,
+2449.795922772277
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"5e827283c36a6ed90e05"
+"7909add36d3bdcf93d20",
+16,
+4.2227289932,
+5.681544354484158
 ],
 "ThermalLoad|1": [
 40,
 6,
-"5a240690f7dfee64c17b"
+"5a240690f7dfee64c17b",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 40,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "BatteryPackConfig|1": [
 38,
 2,
-"8fb4eaf154c8c0c0f8d9"
+"44563be72b74461829b0",
+21,
+582.2874,
+774.5777841584159
 ],
 "KX_RoadLoad|1": [
 41,
 11,
-"5545c335e218913bfb29"
+"30d526f1322c28199090",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_Corrections|1": [
 14,
 5,
-"3577ac7227a7c6a13771"
+"3577ac7227a7c6a13771",
+0,
+0.0,
+0.0
 ]
 },
 "params": {
@@ -15923,69 +16511,100 @@ null
 "charts": [
 [
 "xl/charts/chart1.xml",
-"6e7327444ed032579609"
+[
+"SoC (%)",
+"State of Charge over Lap",
+"Time (s)"
+]
 ],
 [
 "xl/drawings/_rels/drawing1.xml.rels",
-"74667459a717caf5ced7"
+[]
 ],
 [
 "xl/drawings/drawing1.xml",
-"a1d0817ce77bbb1ecf1d"
+[]
 ]
 ],
 "SpeedVsTime|0": [
 43,
 2,
-"f5dc9b6ca77ffc9e6955"
+"bae6ed341c3d142750b2",
+20,
+200.0,
+305.65346534653463
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"1605c33214535a43f979"
+"5593e51e7c9b3312c50c",
+16,
+4.2227289932,
+5.681544354484158
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"630b3f18d2da463a55a6"
+"630b3f18d2da463a55a6",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 1,
 2,
-"ad766f364ace10f046f4"
+"ad766f364ace10f046f4",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "fd8d7ab0c536a71a044d",
 "BearingBlowOut|0": [
 40,
 7,
-"5625d7a9f1e5848ae136"
+"a5914e8729d12c50c402",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "BatteryPackConfig|0": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "BatteryPackConfig|style": "2ff64a55dd4c09f08985",
 "PackHeatmap|0": [
 221,
 8,
-"1f89cd2b2e68ce5ba176"
+"d68023aa59df28c87563",
+756,
+18521.9039,
+27647.579967326732
 ],
 "PackHeatmap|style": "8f31a94d240b0f87f4c1",
 "LapEnergy|0": [
 45,
 7,
-"d40aa6271c78286ee88c"
+"d79cb3b31da50c3144d6",
+175,
+6831.0537,
+10573.459826732673
 ],
 "LapEnergy|style": "07ae5554f1a9a0165f84",
 "FeasiblePack|0": [
 24,
 5,
-"baf615229ac3322f4b29"
+"981dbc26cea14ca42158",
+38,
+152687.9364,
+239605.14781782177
 ],
 "FeasiblePack|style": "5e3d31d76b3a871ee6e5",
 "calc": [
@@ -15995,47 +16614,74 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"71bb8e09d0f97ff97f2d"
+"70034a67dbb19a4cbb7c",
+20,
+200.0,
+305.65346534653463
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"1ea481bc763439cc479a"
+"9bd10b3d429cab1a54b7",
+16,
+4.2227289932,
+5.681544354484158
 ],
 "ThermalLoad|1": [
 40,
 6,
-"c93c74aa56cd38ea4a9a"
+"c93c74aa56cd38ea4a9a",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 1,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "BatteryPackConfig|1": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "PackHeatmap|1": [
 221,
 8,
-"1f89cd2b2e68ce5ba176"
+"d68023aa59df28c87563",
+756,
+18521.9039,
+27647.579967326732
 ],
 "LapEnergy|1": [
 45,
 7,
-"d40aa6271c78286ee88c"
+"d79cb3b31da50c3144d6",
+175,
+6831.0537,
+10573.459826732673
 ],
 "FeasiblePack|1": [
 24,
 5,
-"baf615229ac3322f4b29"
+"981dbc26cea14ca42158",
+38,
+152687.9364,
+239605.14781782177
 ]
 },
 "raw": {
@@ -18082,49 +18728,73 @@ null
 "SpeedVsTime|0": [
 43,
 2,
-"6ca2ac0aac60c158c890"
+"e61a2ab1ffc7e6131c36",
+60,
+1631.6416,
+2449.795922772277
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 23,
-"d8f146fdb48095cf3040"
+"cae078a513d0d8af72b7",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "ee1175b70ef8583159a7",
 "ThermalLoad|0": [
 40,
 6,
-"05dcdd865fbd398845b0"
+"05dcdd865fbd398845b0",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 40,
 2,
-"7920c82f95d93e1ee2dd"
+"7920c82f95d93e1ee2dd",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "6269b708d6b48e5fbb6e",
 "BearingBlowOut|0": [
 40,
 7,
-"717e737e66cec7178127"
+"2fde4f269d3c683c38fb",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 38,
 2,
-"d97189dc33140396f6a2"
+"bb317de212be6eae78fc",
+18,
+361.2574,
+451.5105069306931
 ],
 "Battery Pack Calcs|style": "bf5105c8c15443e27e2e",
 "KX_RoadLoad|0": [
 41,
 11,
-"fd9a28a7d4a0067de785"
+"ca73b9e1bc17fb8a42b4",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_RoadLoad|style": "1b29bbacea08e1f204c9",
 "KX_Corrections|0": [
 15,
 5,
-"7ce9314dbbddb4bdeb6f"
+"7ce9314dbbddb4bdeb6f",
+0,
+0.0,
+0.0
 ],
 "KX_Corrections|style": "93a738600a47ca14d104",
 "calc": [
@@ -18134,42 +18804,66 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"9a2d40831ffb1a0c9636"
+"a7809db3f6d30223ca98",
+60,
+1631.6416,
+2449.795922772277
 ],
 "ElecPropulsion|1": [
 129,
 23,
-"16eee45cd364d08e1956"
+"5cbc31537cd61072e88b",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"5e94f53772037d0de65f"
+"5e94f53772037d0de65f",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 40,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 38,
 2,
-"306940a363a634a1c386"
+"2cccc513dedd19b5c79c",
+18,
+361.2574,
+451.5105069306931
 ],
 "KX_RoadLoad|1": [
 41,
 11,
-"5545c335e218913bfb29"
+"30d526f1322c28199090",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_Corrections|1": [
 15,
 5,
-"7ce9314dbbddb4bdeb6f"
+"7ce9314dbbddb4bdeb6f",
+0,
+0.0,
+0.0
 ]
 }
 },
@@ -18744,49 +19438,73 @@ null
 "SpeedVsTime|0": [
 43,
 2,
-"6ca2ac0aac60c158c890"
+"e61a2ab1ffc7e6131c36",
+60,
+1631.6416,
+2449.795922772277
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"a7ecd0616c38cc2b6930"
+"dc495d8bb819d39a3895",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"35e92b4be8d04e39faeb"
+"35e92b4be8d04e39faeb",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 1,
 5,
-"683a843be5d31672ff90"
+"683a843be5d31672ff90",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "8231228632634704166d",
 "BearingBlowOut|0": [
 40,
 7,
-"84b42aab527a5c4706fa"
+"3c39b8d8bf20b5525db5",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 38,
 2,
-"f18e419cb991ff260bab"
+"c56bf582ecddea475779",
+18,
+361.2574,
+454.5592297029703
 ],
 "Battery Pack Calcs|style": "bf5105c8c15443e27e2e",
 "KX_RoadLoad|0": [
 41,
 11,
-"fd9a28a7d4a0067de785"
+"ca73b9e1bc17fb8a42b4",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_RoadLoad|style": "1b29bbacea08e1f204c9",
 "KX_Corrections|0": [
 13,
 5,
-"4c49e3ea47e941d59dd6"
+"4c49e3ea47e941d59dd6",
+0,
+0.0,
+0.0
 ],
 "KX_Corrections|style": "8a10a5ce3c8ca16b2864",
 "calc": [
@@ -18796,42 +19514,66 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"9a2d40831ffb1a0c9636"
+"a7809db3f6d30223ca98",
+60,
+1631.6416,
+2449.795922772277
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"47f30e1b37e0ad58b46e"
+"96387340bc823b41ee84",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"14033921aad91df65bad"
+"14033921aad91df65bad",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 1,
 5,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"3f6ef39f34db80c632c3"
+"a2f1177aa085baf6b3fa",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 38,
 2,
-"22a361e96dee5ef9d842"
+"db65a976c29510170c39",
+18,
+361.2574,
+454.5592297029703
 ],
 "KX_RoadLoad|1": [
 41,
 11,
-"5545c335e218913bfb29"
+"30d526f1322c28199090",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_Corrections|1": [
 13,
 5,
-"4c49e3ea47e941d59dd6"
+"4c49e3ea47e941d59dd6",
+0,
+0.0,
+0.0
 ]
 }
 },
@@ -19417,49 +20159,73 @@ null
 "SpeedVsTime|0": [
 46,
 2,
-"7550aefd52c53dbad91c"
+"d96831b130be02827437",
+60,
+1631.6416,
+2449.795922772277
 ],
 "SpeedVsTime|style": "58bca498489e54d000bb",
 "ElecPropulsion|0": [
 129,
 22,
-"01e150824cb113e1c79f"
+"95355db95d0726ed3398",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"a8d816105ff8b7d77f65"
+"a8d816105ff8b7d77f65",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 40,
 2,
-"6eeef476b3a96594f9c9"
+"6eeef476b3a96594f9c9",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "6269b708d6b48e5fbb6e",
 "BearingBlowOut|0": [
 40,
 7,
-"717e737e66cec7178127"
+"2fde4f269d3c683c38fb",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 39,
 3,
-"5463e69a3e832c7e2f4b"
+"969ec24e68b5c0e231d1",
+17,
+344.4574,
+484.1162178217822
 ],
 "Battery Pack Calcs|style": "a553de2e55d3361eebc5",
 "KX_RoadLoad|0": [
 41,
 11,
-"fd9a28a7d4a0067de785"
+"ca73b9e1bc17fb8a42b4",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_RoadLoad|style": "1b29bbacea08e1f204c9",
 "KX_Corrections|0": [
 14,
 5,
-"9014b5b28de3ab435f4f"
+"9014b5b28de3ab435f4f",
+0,
+0.0,
+0.0
 ],
 "KX_Corrections|style": "b9fc683e522828f3f681",
 "calc": [
@@ -19469,42 +20235,66 @@ null
 "SpeedVsTime|1": [
 46,
 2,
-"32c3b8100b34994b7950"
+"21b01912f281a991701b",
+60,
+1631.6416,
+2449.795922772277
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"258c1bac1e7bea2f8542"
+"4553a6ad754058ce7ab3",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"5a240690f7dfee64c17b"
+"5a240690f7dfee64c17b",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 40,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 39,
 3,
-"fe4859e4031889a61679"
+"db1667cf0ce3edf06841",
+17,
+344.4574,
+484.1162178217822
 ],
 "KX_RoadLoad|1": [
 41,
 11,
-"5545c335e218913bfb29"
+"30d526f1322c28199090",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_Corrections|1": [
 14,
 5,
-"9014b5b28de3ab435f4f"
+"9014b5b28de3ab435f4f",
+0,
+0.0,
+0.0
 ]
 }
 },
@@ -20044,31 +20834,46 @@ null
 "SpeedVsTime|0": [
 46,
 2,
-"7550aefd52c53dbad91c"
+"d96831b130be02827437",
+60,
+1631.6416,
+2449.795922772277
 ],
 "SpeedVsTime|style": "58bca498489e54d000bb",
 "ElecPropulsion|0": [
 129,
 22,
-"a7ecd0616c38cc2b6930"
+"dc495d8bb819d39a3895",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "Battery Pack Calcs|0": [
 38,
 2,
-"0593e2d387bee592d7a3"
+"8b4d6a513890556f41d8",
+19,
+921.2873999999999,
+1260.4595841584157
 ],
 "Battery Pack Calcs|style": "bf5105c8c15443e27e2e",
 "KX_RoadLoad|0": [
 41,
 11,
-"fd9a28a7d4a0067de785"
+"ca73b9e1bc17fb8a42b4",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_RoadLoad|style": "1b29bbacea08e1f204c9",
 "KX_Corrections|0": [
 8,
 5,
-"cd44931c8d5c68364788"
+"cd44931c8d5c68364788",
+0,
+0.0,
+0.0
 ],
 "KX_Corrections|style": "a35e83af06920f46c3f9",
 "calc": [
@@ -20078,27 +20883,42 @@ null
 "SpeedVsTime|1": [
 46,
 2,
-"32c3b8100b34994b7950"
+"21b01912f281a991701b",
+60,
+1631.6416,
+2449.795922772277
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"47f30e1b37e0ad58b46e"
+"96387340bc823b41ee84",
+2,
+1.9045,
+2.2525198019801977
 ],
 "Battery Pack Calcs|1": [
 38,
 2,
-"94d1d825e9aacf25d032"
+"0aa17d7004ab9b9341d0",
+19,
+921.2873999999999,
+1260.4595841584157
 ],
 "KX_RoadLoad|1": [
 41,
 11,
-"5545c335e218913bfb29"
+"30d526f1322c28199090",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_Corrections|1": [
 8,
 5,
-"cd44931c8d5c68364788"
+"cd44931c8d5c68364788",
+0,
+0.0,
+0.0
 ]
 },
 "extent": [
@@ -22175,49 +22995,73 @@ null
 "SpeedVsTime|0": [
 43,
 2,
-"6ca2ac0aac60c158c890"
+"e61a2ab1ffc7e6131c36",
+60,
+1631.6416,
+2449.795922772277
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"e07d7c91f23b67dc3bbb"
+"ba99eaf15602a1d52392",
+2,
+1.83,
+2.1597029702970296
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"a8d816105ff8b7d77f65"
+"a8d816105ff8b7d77f65",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 40,
 2,
-"bb8188488559e3d57819"
+"bb8188488559e3d57819",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "6269b708d6b48e5fbb6e",
 "BearingBlowOut|0": [
 40,
 7,
-"717e737e66cec7178127"
+"2fde4f269d3c683c38fb",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 38,
 2,
-"2e7fa9294da9c9fad727"
+"01cc7fc000ae1be29aa3",
+19,
+428.92740000000003,
+573.1055247524753
 ],
 "Battery Pack Calcs|style": "bf5105c8c15443e27e2e",
 "KX_RoadLoad|0": [
 41,
 11,
-"fd9a28a7d4a0067de785"
+"ca73b9e1bc17fb8a42b4",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_RoadLoad|style": "1b29bbacea08e1f204c9",
 "KX_Corrections|0": [
 11,
 5,
-"f85025a7946f84a7f752"
+"f85025a7946f84a7f752",
+0,
+0.0,
+0.0
 ],
 "KX_Corrections|style": "2c9ac7a312d3122a9f53",
 "calc": [
@@ -22227,42 +23071,66 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"9a2d40831ffb1a0c9636"
+"a7809db3f6d30223ca98",
+60,
+1631.6416,
+2449.795922772277
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"485843b192a84f10bb70"
+"efefca7bb54571416243",
+2,
+1.83,
+2.1597029702970296
 ],
 "ThermalLoad|1": [
 40,
 6,
-"5a240690f7dfee64c17b"
+"5a240690f7dfee64c17b",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 40,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 38,
 2,
-"a41feeea0da169f95ed4"
+"44cb72c1a2a35a0fb207",
+19,
+428.92740000000003,
+573.1055247524753
 ],
 "KX_RoadLoad|1": [
 41,
 11,
-"5545c335e218913bfb29"
+"30d526f1322c28199090",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_Corrections|1": [
 11,
 5,
-"f85025a7946f84a7f752"
+"f85025a7946f84a7f752",
+0,
+0.0,
+0.0
 ]
 }
 },
@@ -24540,49 +25408,73 @@ null
 "SpeedVsTime|0": [
 43,
 2,
-"6ca2ac0aac60c158c890"
+"e61a2ab1ffc7e6131c36",
+60,
+1631.6416,
+2449.795922772277
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"a7ecd0616c38cc2b6930"
+"dc495d8bb819d39a3895",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"a8d816105ff8b7d77f65"
+"a8d816105ff8b7d77f65",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 40,
 2,
-"bb8188488559e3d57819"
+"bb8188488559e3d57819",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "6269b708d6b48e5fbb6e",
 "BearingBlowOut|0": [
 40,
 7,
-"717e737e66cec7178127"
+"2fde4f269d3c683c38fb",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 38,
 2,
-"b4e5f28fcc47bc8d0e55"
+"ea02f592130ed772c8f9",
+17,
+341.7574,
+479.32970297029703
 ],
 "Battery Pack Calcs|style": "bf5105c8c15443e27e2e",
 "KX_RoadLoad|0": [
 41,
 11,
-"fd9a28a7d4a0067de785"
+"ca73b9e1bc17fb8a42b4",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_RoadLoad|style": "1b29bbacea08e1f204c9",
 "KX_Corrections|0": [
 14,
 5,
-"102be91dc0ffc0a5557b"
+"102be91dc0ffc0a5557b",
+0,
+0.0,
+0.0
 ],
 "KX_Corrections|style": "b9fc683e522828f3f681",
 "calc": [
@@ -24592,42 +25484,66 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"9a2d40831ffb1a0c9636"
+"a7809db3f6d30223ca98",
+60,
+1631.6416,
+2449.795922772277
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"47f30e1b37e0ad58b46e"
+"96387340bc823b41ee84",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"5a240690f7dfee64c17b"
+"5a240690f7dfee64c17b",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 40,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 38,
 2,
-"f5c618d49ee155e85272"
+"7983bafb2257ec2a42c4",
+17,
+341.7574,
+479.32970297029703
 ],
 "KX_RoadLoad|1": [
 41,
 11,
-"5545c335e218913bfb29"
+"30d526f1322c28199090",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_Corrections|1": [
 14,
 5,
-"102be91dc0ffc0a5557b"
+"102be91dc0ffc0a5557b",
+0,
+0.0,
+0.0
 ]
 }
 }
@@ -25440,49 +26356,73 @@ null
 "SpeedVsTime|0": [
 43,
 2,
-"6ca2ac0aac60c158c890"
+"e61a2ab1ffc7e6131c36",
+60,
+1631.6416,
+2449.795922772277
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"a7ecd0616c38cc2b6930"
+"dc495d8bb819d39a3895",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"a8d816105ff8b7d77f65"
+"a8d816105ff8b7d77f65",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 40,
 2,
-"bb8188488559e3d57819"
+"bb8188488559e3d57819",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "6269b708d6b48e5fbb6e",
 "BearingBlowOut|0": [
 40,
 7,
-"717e737e66cec7178127"
+"2fde4f269d3c683c38fb",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 38,
 2,
-"e4e252eb3b79478011e8"
+"48cbec6558a4c70aacd2",
+21,
+569.1644,
+759.011596039604
 ],
 "Battery Pack Calcs|style": "bf5105c8c15443e27e2e",
 "KX_RoadLoad|0": [
 41,
 11,
-"fd9a28a7d4a0067de785"
+"ca73b9e1bc17fb8a42b4",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_RoadLoad|style": "1b29bbacea08e1f204c9",
 "KX_Corrections|0": [
 14,
 5,
-"102be91dc0ffc0a5557b"
+"102be91dc0ffc0a5557b",
+0,
+0.0,
+0.0
 ],
 "KX_Corrections|style": "b9fc683e522828f3f681",
 "calc": [
@@ -25492,42 +26432,66 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"9a2d40831ffb1a0c9636"
+"a7809db3f6d30223ca98",
+60,
+1631.6416,
+2449.795922772277
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"47f30e1b37e0ad58b46e"
+"96387340bc823b41ee84",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"5a240690f7dfee64c17b"
+"5a240690f7dfee64c17b",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 40,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 38,
 2,
-"ba0f97bafd0a91dac5e8"
+"44563be72b74461829b0",
+21,
+569.1644,
+759.011596039604
 ],
 "KX_RoadLoad|1": [
 41,
 11,
-"5545c335e218913bfb29"
+"30d526f1322c28199090",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_Corrections|1": [
 14,
 5,
-"102be91dc0ffc0a5557b"
+"102be91dc0ffc0a5557b",
+0,
+0.0,
+0.0
 ]
 }
 },
@@ -26109,49 +27073,73 @@ null
 "SpeedVsTime|0": [
 43,
 2,
-"6ca2ac0aac60c158c890"
+"e61a2ab1ffc7e6131c36",
+60,
+1631.6416,
+2449.795922772277
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"a7ecd0616c38cc2b6930"
+"dc495d8bb819d39a3895",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"a8d816105ff8b7d77f65"
+"a8d816105ff8b7d77f65",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 40,
 2,
-"bb8188488559e3d57819"
+"bb8188488559e3d57819",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "6269b708d6b48e5fbb6e",
 "BearingBlowOut|0": [
 40,
 7,
-"717e737e66cec7178127"
+"2fde4f269d3c683c38fb",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 38,
 2,
-"0c5ca3c3b038fc151978"
+"ea02f592130ed772c8f9",
+17,
+350.9597,
+485.83296435643564
 ],
 "Battery Pack Calcs|style": "bf5105c8c15443e27e2e",
 "KX_RoadLoad|0": [
 41,
 11,
-"3e64859293872c33b880"
+"123870e1f8032fef1b70",
+3,
+1.9180000000000001,
+2.5107326732673267
 ],
 "KX_RoadLoad|style": "1b29bbacea08e1f204c9",
 "KX_Corrections|0": [
 14,
 5,
-"102be91dc0ffc0a5557b"
+"102be91dc0ffc0a5557b",
+0,
+0.0,
+0.0
 ],
 "KX_Corrections|style": "b9fc683e522828f3f681",
 "calc": [
@@ -26161,42 +27149,66 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"9a2d40831ffb1a0c9636"
+"a7809db3f6d30223ca98",
+60,
+1631.6416,
+2449.795922772277
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"47f30e1b37e0ad58b46e"
+"96387340bc823b41ee84",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"5a240690f7dfee64c17b"
+"5a240690f7dfee64c17b",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 40,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 38,
 2,
-"2cf2c4907de93150059e"
+"7983bafb2257ec2a42c4",
+17,
+350.9597,
+485.83296435643564
 ],
 "KX_RoadLoad|1": [
 41,
 11,
-"ed22d161d2f1d2d0c653"
+"312758b776fd7a17a6a7",
+3,
+1.9180000000000001,
+2.5107326732673267
 ],
 "KX_Corrections|1": [
 14,
 5,
-"102be91dc0ffc0a5557b"
+"102be91dc0ffc0a5557b",
+0,
+0.0,
+0.0
 ]
 }
 },
@@ -26204,69 +27216,100 @@ null
 "charts": [
 [
 "xl/charts/chart1.xml",
-"6e7327444ed032579609"
+[
+"SoC (%)",
+"State of Charge over Lap",
+"Time (s)"
+]
 ],
 [
 "xl/drawings/_rels/drawing1.xml.rels",
-"74667459a717caf5ced7"
+[]
 ],
 [
 "xl/drawings/drawing1.xml",
-"a1d0817ce77bbb1ecf1d"
+[]
 ]
 ],
 "SpeedVsTime|0": [
 43,
 2,
-"f5dc9b6ca77ffc9e6955"
+"bae6ed341c3d142750b2",
+20,
+200.0,
+305.65346534653463
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"6368acd11170334f1a2c"
+"54574e3a060eab8a34eb",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"65b0036749c8555fbf51"
+"65b0036749c8555fbf51",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 1,
 2,
-"15ab83d672b2e6c76419"
+"15ab83d672b2e6c76419",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "fd8d7ab0c536a71a044d",
 "BearingBlowOut|0": [
 40,
 7,
-"5625d7a9f1e5848ae136"
+"a5914e8729d12c50c402",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "Battery Pack Calcs|style": "2ff64a55dd4c09f08985",
 "PackHeatmap|0": [
 221,
 8,
-"1f89cd2b2e68ce5ba176"
+"d68023aa59df28c87563",
+756,
+18521.9039,
+27647.579967326732
 ],
 "PackHeatmap|style": "8f31a94d240b0f87f4c1",
 "LapEnergy|0": [
 45,
 7,
-"d40aa6271c78286ee88c"
+"d79cb3b31da50c3144d6",
+175,
+6831.0537,
+10573.459826732673
 ],
 "LapEnergy|style": "07ae5554f1a9a0165f84",
 "FeasiblePack|0": [
 24,
 5,
-"baf615229ac3322f4b29"
+"981dbc26cea14ca42158",
+38,
+152687.9364,
+239605.14781782177
 ],
 "FeasiblePack|style": "5e3d31d76b3a871ee6e5",
 "calc": [
@@ -26276,47 +27319,74 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"71bb8e09d0f97ff97f2d"
+"70034a67dbb19a4cbb7c",
+20,
+200.0,
+305.65346534653463
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"5bc089646e2962e9dc21"
+"bd59f87bd0883b268d0b",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"c93c74aa56cd38ea4a9a"
+"c93c74aa56cd38ea4a9a",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 1,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "PackHeatmap|1": [
 221,
 8,
-"1f89cd2b2e68ce5ba176"
+"d68023aa59df28c87563",
+756,
+18521.9039,
+27647.579967326732
 ],
 "LapEnergy|1": [
 45,
 7,
-"d40aa6271c78286ee88c"
+"d79cb3b31da50c3144d6",
+175,
+6831.0537,
+10573.459826732673
 ],
 "FeasiblePack|1": [
 24,
 5,
-"baf615229ac3322f4b29"
+"981dbc26cea14ca42158",
+38,
+152687.9364,
+239605.14781782177
 ]
 },
 "fuse_at_peak": {
@@ -27765,37 +28835,55 @@ null
 "SpeedVsTime|0": [
 43,
 2,
-"6ca2ac0aac60c158c890"
+"e61a2ab1ffc7e6131c36",
+60,
+1631.6416,
+2449.795922772277
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"7e6629764712e3600a34"
+"bd3e017abc1b3f3c5ae9",
+1802,
+148080.966396,
+220296.80312063367
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"65b0036749c8555fbf51"
+"65b0036749c8555fbf51",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 1,
 2,
-"15ab83d672b2e6c76419"
+"15ab83d672b2e6c76419",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "fd8d7ab0c536a71a044d",
 "BearingBlowOut|0": [
 40,
 7,
-"5625d7a9f1e5848ae136"
+"a5914e8729d12c50c402",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 38,
 2,
-"08049fb361fcf5f42a9a"
+"6235a86c08c8a4f80320",
+19,
+411.10740000000004,
+535.2656138613862
 ],
 "Battery Pack Calcs|style": "bf5105c8c15443e27e2e",
 "calc": [
@@ -27805,32 +28893,50 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"9a2d40831ffb1a0c9636"
+"a7809db3f6d30223ca98",
+60,
+1631.6416,
+2449.795922772277
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"bb38d9fb81e886791dbd"
+"2001096f8b42d396d262",
+1802,
+148080.966396,
+220296.80312063367
 ],
 "ThermalLoad|1": [
 40,
 6,
-"c93c74aa56cd38ea4a9a"
+"c93c74aa56cd38ea4a9a",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 1,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 38,
 2,
-"08049fb361fcf5f42a9a"
+"6235a86c08c8a4f80320",
+19,
+411.10740000000004,
+535.2656138613862
 ]
 }
 }
@@ -31536,49 +32642,73 @@ true,
 "SpeedVsTime|0": [
 43,
 2,
-"41f308e3d79b518490ab"
+"e61a2ab1ffc7e6131c36",
+60,
+1810.596,
+2683.0193693069305
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"a7ecd0616c38cc2b6930"
+"dc495d8bb819d39a3895",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"a8d816105ff8b7d77f65"
+"a8d816105ff8b7d77f65",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 40,
 2,
-"bb8188488559e3d57819"
+"bb8188488559e3d57819",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "6269b708d6b48e5fbb6e",
 "BearingBlowOut|0": [
 40,
 7,
-"717e737e66cec7178127"
+"2fde4f269d3c683c38fb",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 38,
 2,
-"bbda02e92fbb2f10197a"
+"4017be540df097ecd75d",
+22,
+559.7718,
+828.0895089108911
 ],
 "Battery Pack Calcs|style": "bf5105c8c15443e27e2e",
 "KX_RoadLoad|0": [
 41,
 11,
-"fd9a28a7d4a0067de785"
+"ca73b9e1bc17fb8a42b4",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_RoadLoad|style": "1b29bbacea08e1f204c9",
 "KX_Corrections|0": [
 14,
 5,
-"102be91dc0ffc0a5557b"
+"102be91dc0ffc0a5557b",
+0,
+0.0,
+0.0
 ],
 "KX_Corrections|style": "b9fc683e522828f3f681",
 "calc": [
@@ -31588,42 +32718,66 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"4f2df74d21dbe822d19f"
+"a7809db3f6d30223ca98",
+60,
+1810.596,
+2683.0193693069305
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"47f30e1b37e0ad58b46e"
+"96387340bc823b41ee84",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"5a240690f7dfee64c17b"
+"5a240690f7dfee64c17b",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 40,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 38,
 2,
-"a537ceb2fa2c15dac1a4"
+"8133e2c9a5c3496df3cb",
+22,
+559.7718,
+828.0895089108911
 ],
 "KX_RoadLoad|1": [
 41,
 11,
-"5545c335e218913bfb29"
+"30d526f1322c28199090",
+4,
+3.2430000000000003,
+4.236227722772278
 ],
 "KX_Corrections|1": [
 14,
 5,
-"102be91dc0ffc0a5557b"
+"102be91dc0ffc0a5557b",
+0,
+0.0,
+0.0
 ]
 },
 "params": {
@@ -32301,69 +33455,100 @@ null
 "charts": [
 [
 "xl/charts/chart1.xml",
-"6e7327444ed032579609"
+[
+"SoC (%)",
+"State of Charge over Lap",
+"Time (s)"
+]
 ],
 [
 "xl/drawings/_rels/drawing1.xml.rels",
-"74667459a717caf5ced7"
+[]
 ],
 [
 "xl/drawings/drawing1.xml",
-"a1d0817ce77bbb1ecf1d"
+[]
 ]
 ],
 "SpeedVsTime|0": [
 43,
 2,
-"f5dc9b6ca77ffc9e6955"
+"bae6ed341c3d142750b2",
+20,
+200.0,
+305.65346534653463
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"6368acd11170334f1a2c"
+"54574e3a060eab8a34eb",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"65b0036749c8555fbf51"
+"65b0036749c8555fbf51",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 1,
 2,
-"15ab83d672b2e6c76419"
+"15ab83d672b2e6c76419",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "fd8d7ab0c536a71a044d",
 "BearingBlowOut|0": [
 40,
 7,
-"5625d7a9f1e5848ae136"
+"a5914e8729d12c50c402",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "Battery Pack Calcs|style": "2ff64a55dd4c09f08985",
 "PackHeatmap|0": [
 221,
 8,
-"7abafbae66cfe7541cb2"
+"c37e543dd3a7831ebf1d",
+253,
+4190.528,
+6271.006465346534
 ],
 "PackHeatmap|style": "8bbe7064c49494ac2260",
 "LapEnergy|0": [
 45,
 7,
-"11533875044a61b42545"
+"29e8572078ea75dbfbd7",
+213,
+6803.3809,
+10460.853961386138
 ],
 "LapEnergy|style": "50d471335ebbf19d294f",
 "FeasiblePack|0": [
 24,
 5,
-"ecff300c19adff41a33a"
+"4435298d89d7972df2fb",
+39,
+238022.89370000002,
+391678.5300425743
 ],
 "FeasiblePack|style": "f3eed9b1425246ba3892",
 "calc": [
@@ -32373,47 +33558,74 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"71bb8e09d0f97ff97f2d"
+"70034a67dbb19a4cbb7c",
+20,
+200.0,
+305.65346534653463
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"5bc089646e2962e9dc21"
+"bd59f87bd0883b268d0b",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"c93c74aa56cd38ea4a9a"
+"c93c74aa56cd38ea4a9a",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 1,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "PackHeatmap|1": [
 221,
 8,
-"7abafbae66cfe7541cb2"
+"c37e543dd3a7831ebf1d",
+253,
+4190.528,
+6271.006465346534
 ],
 "LapEnergy|1": [
 45,
 7,
-"11533875044a61b42545"
+"29e8572078ea75dbfbd7",
+213,
+6803.3809,
+10460.853961386138
 ],
 "FeasiblePack|1": [
 24,
 5,
-"ecff300c19adff41a33a"
+"4435298d89d7972df2fb",
+39,
+238022.89370000002,
+391678.5300425743
 ]
 },
 "raw": {
@@ -34350,37 +35562,55 @@ null
 "SpeedVsTime|0": [
 43,
 2,
-"41f308e3d79b518490ab"
+"e61a2ab1ffc7e6131c36",
+60,
+1810.596,
+2683.0193693069305
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"306dc9bd382cff0a386c"
+"619101f1d892ad30cc92",
+1802,
+185412.62394,
+275708.90448137623
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"65b0036749c8555fbf51"
+"65b0036749c8555fbf51",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 1,
 2,
-"15ab83d672b2e6c76419"
+"15ab83d672b2e6c76419",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "fd8d7ab0c536a71a044d",
 "BearingBlowOut|0": [
 40,
 7,
-"5625d7a9f1e5848ae136"
+"a5914e8729d12c50c402",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 38,
 2,
-"2295852053b0bb126374"
+"640ab2d8cbe5aad3fd7b",
+23,
+492.8718,
+699.3042396039604
 ],
 "Battery Pack Calcs|style": "bf5105c8c15443e27e2e",
 "calc": [
@@ -34390,32 +35620,50 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"4f2df74d21dbe822d19f"
+"a7809db3f6d30223ca98",
+60,
+1810.596,
+2683.0193693069305
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"14f92ca9e3fbefc4ed3e"
+"379c20b23533bf7b898b",
+1802,
+185412.62394,
+275708.90448137623
 ],
 "ThermalLoad|1": [
 40,
 6,
-"c93c74aa56cd38ea4a9a"
+"c93c74aa56cd38ea4a9a",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 1,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 38,
 2,
-"2295852053b0bb126374"
+"640ab2d8cbe5aad3fd7b",
+23,
+492.8718,
+699.3042396039604
 ]
 },
 "params": {
@@ -35093,69 +36341,100 @@ null
 "charts": [
 [
 "xl/charts/chart1.xml",
-"6e7327444ed032579609"
+[
+"SoC (%)",
+"State of Charge over Lap",
+"Time (s)"
+]
 ],
 [
 "xl/drawings/_rels/drawing1.xml.rels",
-"74667459a717caf5ced7"
+[]
 ],
 [
 "xl/drawings/drawing1.xml",
-"a1d0817ce77bbb1ecf1d"
+[]
 ]
 ],
 "SpeedVsTime|0": [
 43,
 2,
-"f5dc9b6ca77ffc9e6955"
+"bae6ed341c3d142750b2",
+20,
+200.0,
+305.65346534653463
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 41,
 22,
-"1bbad4d7e38005071e83"
+"370a99b78b4df8f5f7af",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "0b2738c053c2bcd2dd84",
 "ThermalLoad|0": [
 40,
 6,
-"65b0036749c8555fbf51"
+"65b0036749c8555fbf51",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 1,
 2,
-"15ab83d672b2e6c76419"
+"15ab83d672b2e6c76419",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "fd8d7ab0c536a71a044d",
 "BearingBlowOut|0": [
 40,
 7,
-"5625d7a9f1e5848ae136"
+"a5914e8729d12c50c402",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "Battery Pack Calcs|style": "2ff64a55dd4c09f08985",
 "PackHeatmap|0": [
 221,
 8,
-"7abafbae66cfe7541cb2"
+"c37e543dd3a7831ebf1d",
+253,
+4190.528,
+6271.006465346534
 ],
 "PackHeatmap|style": "8bbe7064c49494ac2260",
 "LapEnergy|0": [
 45,
 7,
-"11533875044a61b42545"
+"29e8572078ea75dbfbd7",
+213,
+6803.3809,
+10460.853961386138
 ],
 "LapEnergy|style": "50d471335ebbf19d294f",
 "FeasiblePack|0": [
 24,
 5,
-"ecff300c19adff41a33a"
+"4435298d89d7972df2fb",
+39,
+238022.89370000002,
+391678.5300425743
 ],
 "FeasiblePack|style": "f3eed9b1425246ba3892",
 "calc": [
@@ -35165,47 +36444,74 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"71bb8e09d0f97ff97f2d"
+"70034a67dbb19a4cbb7c",
+20,
+200.0,
+305.65346534653463
 ],
 "ElecPropulsion|1": [
 41,
 22,
-"6ffe4a40ffd50da9ec2f"
+"8ffe308ca4f91583a1d0",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"c93c74aa56cd38ea4a9a"
+"c93c74aa56cd38ea4a9a",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 1,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "PackHeatmap|1": [
 221,
 8,
-"7abafbae66cfe7541cb2"
+"c37e543dd3a7831ebf1d",
+253,
+4190.528,
+6271.006465346534
 ],
 "LapEnergy|1": [
 45,
 7,
-"11533875044a61b42545"
+"29e8572078ea75dbfbd7",
+213,
+6803.3809,
+10460.853961386138
 ],
 "FeasiblePack|1": [
 24,
 5,
-"ecff300c19adff41a33a"
+"4435298d89d7972df2fb",
+39,
+238022.89370000002,
+391678.5300425743
 ]
 },
 "raw": {
@@ -37954,49 +39260,73 @@ null
 "SpeedVsTime|0": [
 43,
 2,
-"6ca2ac0aac60c158c890"
+"e61a2ab1ffc7e6131c36",
+60,
+1631.6416,
+2449.795922772277
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"a7ecd0616c38cc2b6930"
+"dc495d8bb819d39a3895",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"a8d816105ff8b7d77f65"
+"a8d816105ff8b7d77f65",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 40,
 2,
-"bb8188488559e3d57819"
+"bb8188488559e3d57819",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "6269b708d6b48e5fbb6e",
 "BearingBlowOut|0": [
 40,
 7,
-"717e737e66cec7178127"
+"2fde4f269d3c683c38fb",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 38,
 2,
-"d71316c9b607f1a14403"
+"48cbec6558a4c70aacd2",
+21,
+582.8176,
+774.4580297029703
 ],
 "Battery Pack Calcs|style": "bf5105c8c15443e27e2e",
 "KX_RoadLoad|0": [
 41,
 11,
-"1e92ea47114744d3be03"
+"ca73b9e1bc17fb8a42b4",
+4,
+3.245,
+4.238960396039604
 ],
 "KX_RoadLoad|style": "1b29bbacea08e1f204c9",
 "KX_Corrections|0": [
 14,
 5,
-"102be91dc0ffc0a5557b"
+"102be91dc0ffc0a5557b",
+0,
+0.0,
+0.0
 ],
 "KX_Corrections|style": "b9fc683e522828f3f681",
 "calc": [
@@ -38006,42 +39336,66 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"9a2d40831ffb1a0c9636"
+"a7809db3f6d30223ca98",
+60,
+1631.6416,
+2449.795922772277
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"47f30e1b37e0ad58b46e"
+"96387340bc823b41ee84",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"5a240690f7dfee64c17b"
+"5a240690f7dfee64c17b",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 40,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 38,
 2,
-"1d27855e1cda26cf427b"
+"44563be72b74461829b0",
+21,
+582.8176,
+774.4580297029703
 ],
 "KX_RoadLoad|1": [
 41,
 11,
-"25285fb735f971e47ccf"
+"30d526f1322c28199090",
+4,
+3.245,
+4.238960396039604
 ],
 "KX_Corrections|1": [
 14,
 5,
-"102be91dc0ffc0a5557b"
+"102be91dc0ffc0a5557b",
+0,
+0.0,
+0.0
 ]
 },
 "params": {
@@ -38719,69 +40073,100 @@ null
 "charts": [
 [
 "xl/charts/chart1.xml",
-"6e7327444ed032579609"
+[
+"SoC (%)",
+"State of Charge over Lap",
+"Time (s)"
+]
 ],
 [
 "xl/drawings/_rels/drawing1.xml.rels",
-"74667459a717caf5ced7"
+[]
 ],
 [
 "xl/drawings/drawing1.xml",
-"a1d0817ce77bbb1ecf1d"
+[]
 ]
 ],
 "SpeedVsTime|0": [
 43,
 2,
-"f5dc9b6ca77ffc9e6955"
+"bae6ed341c3d142750b2",
+20,
+200.0,
+305.65346534653463
 ],
 "SpeedVsTime|style": "a82730eb4a49f8bb631e",
 "ElecPropulsion|0": [
 129,
 22,
-"6368acd11170334f1a2c"
+"54574e3a060eab8a34eb",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ElecPropulsion|style": "2458771d7cfbdcee2188",
 "ThermalLoad|0": [
 40,
 6,
-"65b0036749c8555fbf51"
+"65b0036749c8555fbf51",
+0,
+0.0,
+0.0
 ],
 "ThermalLoad|style": "bfa6b210fa7280dc4a2e",
 "EMFs|0": [
 1,
 2,
-"15ab83d672b2e6c76419"
+"15ab83d672b2e6c76419",
+0,
+0.0,
+0.0
 ],
 "EMFs|style": "fd8d7ab0c536a71a044d",
 "BearingBlowOut|0": [
 40,
 7,
-"5625d7a9f1e5848ae136"
+"a5914e8729d12c50c402",
+1,
+0.05,
+0.05
 ],
 "BearingBlowOut|style": "2840414f191656e59db6",
 "Battery Pack Calcs|0": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "Battery Pack Calcs|style": "2ff64a55dd4c09f08985",
 "PackHeatmap|0": [
 221,
 8,
-"9731be7f473953b2694d"
+"8dc2269c3bbdca622c6c",
+756,
+18528.6822,
+27657.590263366335
 ],
 "PackHeatmap|style": "57e10106ad11d390ba3f",
 "LapEnergy|0": [
 45,
 7,
-"788f38b9d0e61a306d77"
+"d79cb3b31da50c3144d6",
+175,
+6835.97,
+10579.7026990099
 ],
 "LapEnergy|style": "07ae5554f1a9a0165f84",
 "FeasiblePack|0": [
 24,
 5,
-"c9da7ed20807f2f7a066"
+"f2ab03b20e85835b98ba",
+39,
+152212.3268,
+250442.79774455447
 ],
 "FeasiblePack|style": "5e3d31d76b3a871ee6e5",
 "calc": [
@@ -38791,47 +40176,74 @@ null
 "SpeedVsTime|1": [
 43,
 2,
-"71bb8e09d0f97ff97f2d"
+"70034a67dbb19a4cbb7c",
+20,
+200.0,
+305.65346534653463
 ],
 "ElecPropulsion|1": [
 129,
 22,
-"5bc089646e2962e9dc21"
+"bd59f87bd0883b268d0b",
+2,
+1.9045,
+2.2525198019801977
 ],
 "ThermalLoad|1": [
 40,
 6,
-"c93c74aa56cd38ea4a9a"
+"c93c74aa56cd38ea4a9a",
+0,
+0.0,
+0.0
 ],
 "EMFs|1": [
 1,
 2,
-"4f53cda18c2baa0c0354"
+"4f53cda18c2baa0c0354",
+0,
+0.0,
+0.0
 ],
 "BearingBlowOut|1": [
 40,
 7,
-"cf8892a131ce0633d1ba"
+"629c28d8a8c1e6c156c4",
+1,
+0.05,
+0.05
 ],
 "Battery Pack Calcs|1": [
 17,
 2,
-"6770c3e91adc6abeec85"
+"50d241891cbc9a1b3c96",
+9,
+48.154,
+69.7799108910891
 ],
 "PackHeatmap|1": [
 221,
 8,
-"9731be7f473953b2694d"
+"8dc2269c3bbdca622c6c",
+756,
+18528.6822,
+27657.590263366335
 ],
 "LapEnergy|1": [
 45,
 7,
-"788f38b9d0e61a306d77"
+"d79cb3b31da50c3144d6",
+175,
+6835.97,
+10579.7026990099
 ],
 "FeasiblePack|1": [
 24,
 5,
-"c9da7ed20807f2f7a066"
+"f2ab03b20e85835b98ba",
+39,
+152212.3268,
+250442.79774455447
 ]
 },
 "raw": {

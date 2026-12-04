@@ -21,6 +21,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from tests._golden import _same
+
 from suspension.aero import panel2d as p2
 
 GOLD = Path(__file__).parent / "golden" / "panel2d.json"
@@ -99,4 +101,4 @@ def test_the_golden_names_every_case():
 
 @pytest.mark.parametrize("case", sorted(_CASES))
 def test_every_section_word_for_word(case):
-    assert json.loads(json.dumps(_CASES[case]())) == _want()[case], case
+    _same(json.loads(json.dumps(_CASES[case]())), _want()[case], case, rel=1e-9, abs_=2e-8)

@@ -1623,6 +1623,32 @@
   2.0,
   10000.0
  ],
+ "default_cap": [
+  "too large for the sheet solve",
+  "too large for the sheet solve",
+  "too large for the sheet solve",
+  "too large for the sheet solve",
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
  "hand.1.at": {
   "h_mm": 0.5,
   "pair": [
@@ -1640,7 +1666,7 @@
    "J1.3",
    "J1.2"
   ],
-  "r_ohm": 0.012736874496327755
+  "r_ohm": 0.012736874499746744
  },
  "hand.1.r2": {
   "converged": true,
@@ -1650,7 +1676,7 @@
    "J1.2",
    "J1.1"
   ],
-  "r_ohm": 0.003172053095576881
+  "r_ohm": 0.003172053092693225
  },
  "hand.1.tiny": {
   "h_mm": 0.03333333333333333,
@@ -1674,7 +1700,7 @@
    "J1.5",
    "J1.4"
   ],
-  "r_ohm": 0.002306022074619412
+  "r_ohm": 0.00230602207470881
  },
  "hand.2.r2": {
   "converged": false,
@@ -1684,7 +1710,7 @@
    "J1.5",
    "J1.4"
   ],
-  "r_ohm": 0.0023060220747973784
+  "r_ohm": 0.0023060220748035887
  },
  "hand.2.tiny": {
   "h_mm": 0.016666666666666666,

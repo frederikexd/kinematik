@@ -91,18 +91,18 @@
 }
 ],
 "estimates|car": {
-"cooling_airflow_cms": 0.14,
 "peak_power_kw": 68.0,
+"cooling_airflow_cms": 0.14,
+"heat_reject_w": 3200.0,
 "mass_kg": 111.0,
-"cg_z_mm": 311.4285714,
-"heat_reject_w": 3200.0
+"cg_z_mm": 311.4285714
 },
 "estimates|grades": {
-"cooling_airflow_cms": "modelled",
 "peak_power_kw": "estimate",
+"cooling_airflow_cms": "modelled",
+"heat_reject_w": "estimate",
 "mass_kg": "estimate",
-"cg_z_mm": "estimate",
-"heat_reject_w": "estimate"
+"cg_z_mm": "estimate"
 },
 "estimates|total_mass_kg": {
 "obj": [
@@ -326,7 +326,7 @@
 "s",
 "coupled",
 "lower",
-"\nEndurance-lap surrogate around a 75 s F"
+"Endurance-lap surrogate around a 75 s FS"
 ],
 "report": {
 "objective_key": "laptime_s",
@@ -569,7 +569,7 @@
 "kWh",
 "coupled",
 "lower",
-"\nEndurance energy surrogate, kWh for a 2"
+"Endurance energy surrogate, kWh for a 22"
 ],
 "report": {
 "objective_key": "endurance_kwh",
@@ -784,7 +784,7 @@
 "°C",
 "coupled",
 "higher",
-"\nCooling margin surrogate, °C below the "
+"Cooling margin surrogate, °C below the 6"
 ],
 "report": {
 "objective_key": "cooling_margin_c",
@@ -1196,30 +1196,30 @@
 }
 ],
 "mixed|car": {
-"cooling_airflow_cms": 0.05,
-"peak_power_kw": 85.0,
-"cg_x_mm": 1054.545455,
-"power_draw_w": 550.0,
-"mass_kg": 130.0,
+"peak_current_a": 300.0,
 "mount_load_n": 900.0,
+"cg_x_mm": 1054.545455,
+"peak_power_kw": 85.0,
 "brake_torque_nm": 600.0,
+"cooling_airflow_cms": 0.05,
 "peak_torque_nm": 230.0,
-"cg_z_mm": 315.4545455,
+"power_draw_w": 550.0,
 "heat_reject_w": 5000.0,
-"peak_current_a": 300.0
+"mass_kg": 130.0,
+"cg_z_mm": 315.4545455
 },
 "mixed|grades": {
-"cooling_airflow_cms": "modelled",
-"peak_power_kw": "estimate",
-"cg_x_mm": "estimate",
-"power_draw_w": "estimate",
-"mass_kg": "estimate",
+"peak_current_a": "estimate",
 "mount_load_n": "estimate",
+"cg_x_mm": "estimate",
+"peak_power_kw": "estimate",
 "brake_torque_nm": "estimate",
+"cooling_airflow_cms": "modelled",
 "peak_torque_nm": "estimate",
-"cg_z_mm": "guess",
+"power_draw_w": "estimate",
 "heat_reject_w": "estimate",
-"peak_current_a": "estimate"
+"mass_kg": "estimate",
+"cg_z_mm": "guess"
 },
 "mixed|total_mass_kg": {
 "obj": [
@@ -1522,7 +1522,7 @@
 "s",
 "coupled",
 "lower",
-"\nEndurance-lap surrogate around a 75 s F"
+"Endurance-lap surrogate around a 75 s FS"
 ],
 "report": {
 "objective_key": "laptime_s",
@@ -1840,7 +1840,7 @@
 "kWh",
 "coupled",
 "lower",
-"\nEndurance energy surrogate, kWh for a 2"
+"Endurance energy surrogate, kWh for a 22"
 ],
 "report": {
 "objective_key": "endurance_kwh",
@@ -2152,7 +2152,7 @@
 "°C",
 "coupled",
 "higher",
-"\nCooling margin surrogate, °C below the "
+"Cooling margin surrogate, °C below the 6"
 ],
 "report": {
 "objective_key": "cooling_margin_c",
@@ -2538,7 +2538,7 @@
 "s",
 "coupled",
 "lower",
-"\nEndurance-lap surrogate around a 75 s F"
+"Endurance-lap surrogate around a 75 s FS"
 ],
 "report": {
 "objective_key": "laptime_s",
@@ -2616,7 +2616,7 @@
 "kWh",
 "coupled",
 "lower",
-"\nEndurance energy surrogate, kWh for a 2"
+"Endurance energy surrogate, kWh for a 22"
 ],
 "report": {
 "objective_key": "endurance_kwh",
@@ -2703,7 +2703,7 @@
 "°C",
 "coupled",
 "higher",
-"\nCooling margin surrogate, °C below the "
+"Cooling margin surrogate, °C below the 6"
 ],
 "report": {
 "objective_key": "cooling_margin_c",
@@ -3135,24 +3135,24 @@
 ],
 "minmax": [
 {
-"cooling_airflow_cms": 0.1,
-"peak_power_kw": 70,
-"power_draw_w": 7,
+"peak_current_a": 2,
 "mount_load_n": 4,
+"peak_power_kw": 70,
 "brake_torque_nm": 9,
+"cooling_airflow_cms": 0.1,
 "peak_torque_nm": 1,
-"heat_reject_w": 300,
-"peak_current_a": 2
+"power_draw_w": 7,
+"heat_reject_w": 300
 },
 {
-"cooling_airflow_cms": "guess",
-"peak_power_kw": "estimate",
-"power_draw_w": "estimate",
+"peak_current_a": "estimate",
 "mount_load_n": "estimate",
+"peak_power_kw": "estimate",
 "brake_torque_nm": "estimate",
+"cooling_airflow_cms": "guess",
 "peak_torque_nm": "estimate",
-"heat_reject_w": "estimate",
-"peak_current_a": "estimate"
+"power_draw_w": "estimate",
+"heat_reject_w": "estimate"
 }
 ],
 "empty": [
@@ -3619,7 +3619,7 @@
 "s",
 "coupled",
 "lower",
-"\nEndurance-lap surrogate around a 75 s FSAE reference lap at 230 kg all-up.\nMechanisms and sensitivities (all named, all challengeable):\n  * mass:      +0.030 s/lap per kg — the number KinematiK's own coupling\n               graph already uses for the chassis-mass edge.\n  * CG height: lateral load transfer ∝ h; grip loss ≈ 0.5·ΔW/W of lateral\n               capacity; at ~40 % of the lap cornering that lands near\n               +0.011 s/lap per mm above the 280 mm reference.\n  * power:     laps are traction/corner-limited below ~60 kW but power\n               still buys straights: −0.15 s/lap per kW above 60, saturated.\nThis is a COUPLED surrogate for planning, not a lap sim; the UI swaps in\nthe real lap sim where one is configured.\n"
+"Endurance-lap surrogate around a 75 s FSAE reference lap at 230 kg all-up.\nMechanisms and sensitivities (all named, all challengeable):\n  * mass:      +0.030 s/lap per kg — the number KinematiK's own coupling\n               graph already uses for the chassis-mass edge.\n  * CG height: lateral load transfer ∝ h; grip loss ≈ 0.5·ΔW/W of lateral\n               capacity; at ~40 % of the lap cornering that lands near\n               +0.011 s/lap per mm above the 280 mm reference.\n  * power:     laps are traction/corner-limited below ~60 kW but power\n               still buys straights: −0.15 s/lap per kW above 60, saturated.\nThis is a COUPLED surrogate for planning, not a lap sim; the UI swaps in\nthe real lap sim where one is configured."
 ],
 [
 "endurance_kwh",
@@ -3627,7 +3627,7 @@
 "kWh",
 "coupled",
 "lower",
-"\nEndurance energy surrogate, kWh for a 22 km FSAE endurance:\n  * baseline 6.0 kWh at 230 kg (rolling + aero + accel cycles),\n  * +0.012 kWh per kg (rolling resistance + kinetic energy per stop-start),\n  * continuous LV draw over ~25 min adds power_draw_w · 25/60 /1000.\nCOUPLED surrogate; the EV tab's energy budget replaces it when present.\n"
+"Endurance energy surrogate, kWh for a 22 km FSAE endurance:\n  * baseline 6.0 kWh at 230 kg (rolling + aero + accel cycles),\n  * +0.012 kWh per kg (rolling resistance + kinetic energy per stop-start),\n  * continuous LV draw over ~25 min adds power_draw_w · 25/60 /1000.\nCOUPLED surrogate; the EV tab's energy budget replaces it when present."
 ],
 [
 "cooling_margin_c",
@@ -3635,7 +3635,7 @@
 "°C",
 "coupled",
 "higher",
-"\nCooling margin surrogate, °C below the 60 °C pack ceiling:\nair-side capacity ≈ ρ·cp·V̇·ΔT_air with ρcp ≈ 1200 J/(m³·K) and 20 °C\nallowable air rise ⇒ capacity_W ≈ 24 000 · airflow. Pack temperature rise\nover ambient ≈ 25 · (heat / capacity) °C. Margin = 60 − 25 − rise.\nCOUPLED surrogate; pack_thermal's transient result replaces it when run.\n"
+"Cooling margin surrogate, °C below the 60 °C pack ceiling:\nair-side capacity ≈ ρ·cp·V̇·ΔT_air with ρcp ≈ 1200 J/(m³·K) and 20 °C\nallowable air rise ⇒ capacity_W ≈ 24 000 · airflow. Pack temperature rise\nover ambient ≈ 25 · (heat / capacity) °C. Margin = 60 − 25 − rise.\nCOUPLED surrogate; pack_thermal's transient result replaces it when run."
 ]
 ],
 "meta": [

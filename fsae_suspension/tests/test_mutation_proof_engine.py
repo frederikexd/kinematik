@@ -16,6 +16,7 @@ Regenerate after a deliberate change: KINEMATIK_REGOLD=1 pytest tests/test_mutat
 from __future__ import annotations
 
 import datetime as dt
+import inspect
 import json
 import math
 import os
@@ -23,6 +24,8 @@ from dataclasses import asdict
 from pathlib import Path
 
 import pytest
+
+from tests._golden import _same
 
 from suspension import proof_engine as pe
 from suspension.interfaces import SubsystemInterface, blank_ledger
@@ -95,7 +98,7 @@ def _objectives() -> dict:
             plan = pe.plan_proofs(o, qs, today=TODAY)
             plan2 = pe.plan_proofs(o, qs, ACTIONS, today=TODAY)
             out[f"{ln}|{o.key}"] = {
-                "obj": [o.key, o.label, o.unit, o.confidence, o.better, o.doc[:40]],
+                "obj": [o.key, o.label, o.unit, o.confidence, o.better, inspect.cleandoc(o.doc)[:40]],
                 "report": _rep(rep), "plan": _r(asdict(plan)), "plan2": _r(asdict(plan2)),
                 "grade": [_r(list(pe.objective_grade(o, qs, today=TODAY))),
                           _r(list(pe.objective_grade(o, qs, rep, share_floor=0.5, today=TODAY))),
@@ -170,7 +173,7 @@ def _parts() -> dict:
                                                       share_floor=mrep.attributions[0].share, today=TODAY)))]
     out["actions"] = [[a.key, a.label, a.tool, a.hours, a.channels, a.resulting_grade.value, a.brief[:30]]
                       for a in pe.DEFAULT_ACTIONS]
-    out["objectives"] = [[o.key, o.label, o.unit, o.confidence, o.better, o.doc] for o in pe.DEFAULT_OBJECTIVES]
+    out["objectives"] = [[o.key, o.label, o.unit, o.confidence, o.better, inspect.cleandoc(o.doc)] for o in pe.DEFAULT_OBJECTIVES]
     out["meta"] = [pe._PLAUSIBILITY_SIGMA, [v.value for v in pe.Verdict], dict(pe._CHANNEL_META)]
     return out
 
@@ -231,4 +234,4 @@ def test_the_golden_names_every_case():
 
 @pytest.mark.parametrize("case", sorted(_CASES))
 def test_every_case_word_for_word(case):
-    assert json.loads(json.dumps(_CASES[case](), ensure_ascii=False, default=str)) == _want()[case], case
+    _same(json.loads(json.dumps(_CASES[case](), ensure_ascii=False, default=str)), _want()[case], case, rel=1e-9, abs_=2e-8)

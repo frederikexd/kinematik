@@ -121,6 +121,20 @@ def _cases():
     yield "consts", [P.POUR_TEMP_C, P.MAX_CELLS_PER_LAYER, P.GRID_TOL_PCT, P.K_TERM]
     for name, b in _variants().items():
         yield f"variant.{name}", [plain(P._pour_at(b, nid, 0.25, max_cells=400_000)) for nid in (1, 2, 3, 4, 5)]
+    yield "default_cap", _default_cap(_boards()["hand"])
+
+
+def _default_cap(b):
+    """Without max_cells the cap is MAX_CELLS_PER_LAYER on each copper layer: swept across the hand board's size, the
+    two-layer board must be refused below one layer's worth of cells and solved above it."""
+    row, keep = [], P.MAX_CELLS_PER_LAYER
+    for m in range(150, 1301, 50):
+        P.MAX_CELLS_PER_LAYER = m
+        try:
+            row.append(P._pour_at(b, 1, 0.5).get("why"))
+        finally:
+            P.MAX_CELLS_PER_LAYER = keep
+    return row
 
 
 def test_every_net_through_the_sheet_solve():
