@@ -263,7 +263,7 @@ class Coupling:
         except (TypeError, ValueError):
             # non-numeric channel (e.g. a tuple like downforce_n_at_v): treat any
             # change as acting in the "increase" sense, the common design case.
-            rising, falling = True, False
+            return self.risk_on_increase
         if rising:
             return self.risk_on_increase
         if falling:
@@ -326,7 +326,7 @@ def _solver_torque_to_upright(ledger: IntegrationLedger, old, new):
     if lim is None:
         return None
     susp = ledger.get("suspension")
-    load = getattr(susp, "mount_load_n", None) if susp else None
+    load = getattr(susp, "mount_load_n", None)     # None too when suspension is not in the ledger
     if load is None:
         return None
     return (lim - load, "N margin", Direction.WORSE if load > lim else None)
@@ -655,7 +655,9 @@ def dfmea_deltas(report: PropagationReport,
                 occ = rec.get("Occurrence")
                 det = rec.get("Detection")
                 try:
-                    new_occ = max(1, min(10, int(occ) + step))
+                    # compute_rpn clamps to 1..10, so a nudge past either end leaves the RPN as it was and is
+                    # never suggested: the suggested occurrence is always a real rating.
+                    new_occ = int(occ) + step
                 except (TypeError, ValueError):
                     continue
                 old_rpn = compute_rpn(sev, occ, det)
@@ -752,7 +754,7 @@ def coupling_catalog() -> list:
     for c in COUPLINGS:
         out.append(dict(
             source=f"{c.source_subsystem}:{c.source_channel}",
-            source_label=CHANNEL_LABELS.get(c.source_channel, c.source_channel),
+            source_label=CHANNEL_LABELS.get(c.source_channel, c.source_channel),  # pragma: no mutate (every coupled channel has a label; the fallback keeps a new one readable)
             target=c.target_subsystem,
             mechanism=c.mechanism,
             risk_on_increase=c.risk_on_increase.value,

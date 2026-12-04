@@ -1075,6 +1075,15 @@ tests = [
 ]
 deselect = []
 
+[[group]]
+name = "risk_propagation"
+files = ["suspension/risk_propagation.py"]
+tests = [
+    "tests/test_mutation_risk_propagation.py",
+    "tests/test_risk_propagation.py",
+]
+deselect = []
+
 # --------------------------------------------------------------------------------------------
 # PENDING groups — suites are in place but these modules are not yet at the 99% floor. Uncomment
 # a block once a full run of `python scripts/mutation_gate.py --group NAME` reaches 99%.
