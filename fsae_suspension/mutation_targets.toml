@@ -1110,6 +1110,16 @@ tests = [
 deselect = []
 
 [[group]]
+name = "mythbuster"
+files = ["suspension/mythbuster.py"]
+tests = [
+    "tests/test_mutation_mythbuster.py",
+    "tests/test_mythbuster.py",
+    "tests/test_myth_general.py",
+]
+deselect = []
+
+[[group]]
 name = "myth_coupling"
 files = ["suspension/myth_coupling.py"]
 tests = [
