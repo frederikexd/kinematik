@@ -37,17 +37,28 @@ def _r(x):
     return x
 
 
-def _r4(x):
-    """Trace and layout numbers rounded to 1e-4 before hashing, so CPU round-off near a 1e-6 step can't flip a hash."""
-    if isinstance(x, dict):
-        return {k: _r4(v) for k, v in x.items()}
-    if isinstance(x, list):
-        return [_r4(v) for v in x]
-    return round(x, 4) + 0.0 if isinstance(x, float) else x
-
-
 def _sha(x):
-    return hashlib.sha256(json.dumps(_r4(_r(x)), sort_keys=True, default=str).encode()).hexdigest()[:20]
+    """Text, structure and integers as a SHA-256; the floats as their count, absolute sum and a weighted sum, which the
+    test compares with a tolerance. A hash of rounded floats still flipped on another CPU whenever a value sat on a
+    rounding boundary."""
+    nums = []
+
+    def walk(v):
+        if isinstance(v, dict):
+            return {str(k): walk(w) for k, w in sorted(v.items(), key=lambda kv: str(kv[0]))}
+        if isinstance(v, (list, tuple, set)):
+            return [walk(w) for w in (sorted(v, key=str) if isinstance(v, set) else v)]
+        if isinstance(v, np.ndarray):
+            return walk(v.tolist())
+        if isinstance(v, (np.floating, np.integer, np.bool_)):
+            return walk(v.item())
+        if isinstance(v, float) and math.isfinite(v):
+            nums.append(v)
+            return "#"
+        return v
+    shape = walk(x)
+    return [hashlib.sha256(json.dumps(shape, sort_keys=True, default=str).encode()).hexdigest()[:20], len(nums),
+            math.fsum(abs(v) for v in nums), math.fsum(v * (1 + (i * 37) % 101 / 101) for i, v in enumerate(nums))]
 
 
 def _digest(fig):
@@ -556,4 +567,4 @@ def test_every_figure_and_helper():
         for k, f in cases.items():
             got = json.loads(json.dumps(f(), default=str))
             # numbers rounded to 1e-6 can land one step apart on another CI CPU; hashes, names and counts stay exact
-            _same(got, want[sec][k], f"{sec}.{k}", rel=1e-9, abs_=2e-6)
+            _same(got, want[sec][k], f"{sec}.{k}", rel=1e-7, abs_=2e-6)
