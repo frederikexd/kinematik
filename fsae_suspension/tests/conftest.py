@@ -24,6 +24,16 @@ import sys
 
 import pytest
 
+if os.path.basename(os.getcwd()) == "mutants":
+    # mutmut runs the suite in its mutants/ copy, several mutants at once. A mutant that allocates without bound (a
+    # grid step flipped, a loop that never ends) then raises MemoryError and counts as caught, instead of exhausting the
+    # CI runner's 7 GB and getting the whole job cancelled. 4 GB is several times what any test needs.
+    import resource
+    _cap = 4 * 1024 ** 3
+    _soft, _hard = resource.getrlimit(resource.RLIMIT_AS)
+    if _soft == resource.RLIM_INFINITY or _soft > _cap:
+        resource.setrlimit(resource.RLIMIT_AS, (_cap, _hard))
+
 def _find_root():
     """Walk up from this file until the directory holding `suspension/` is found.
 
