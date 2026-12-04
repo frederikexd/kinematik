@@ -1524,6 +1524,17 @@ def _cases():
     return out
 
 
+def _gc(x):
+    """The sheet solve's resistances match across CPUs to about 1e-9, so they compare at rel 1e-7; a grid change is
+    the difference of two near-equal resistances, which multiplies that by a few hundred, so it is kept to 0.01 %
+    (as in test_mutation_pcb_pour)."""
+    if isinstance(x, dict):
+        return {k: round(v, 2) if k == "grid_change_pct" and isinstance(v, float) else _gc(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_gc(v) for v in x]
+    return x
+
+
 def _want():
     return json.loads(GOLD.read_text(encoding="utf-8"))
 
@@ -1542,4 +1553,4 @@ def test_every_board_word_for_word(case):
     want = _want()[case]
     got = json.loads(json.dumps(_cases()[case](), ensure_ascii=False))
     for part in want:
-        _same(got[part], want[part], f"{case}.{part}", rel=1e-9, abs_=2e-8)
+        _same(_gc(got[part]), _gc(want[part]), f"{case}.{part}", rel=1e-7, abs_=2e-8)
