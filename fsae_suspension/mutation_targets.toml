@@ -1119,6 +1119,15 @@ tests = [
 deselect = []
 
 [[group]]
+name = "throttle_return_ingest"
+files = ["suspension/throttle_return_ingest.py"]
+tests = [
+    "tests/test_mutation_throttle_return_ingest.py",
+    "tests/test_throttle_return_ingest.py",
+]
+deselect = []
+
+[[group]]
 name = "panel2d"
 files = ["suspension/aero/panel2d.py"]
 tests = [

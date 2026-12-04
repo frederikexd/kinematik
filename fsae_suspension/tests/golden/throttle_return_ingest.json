@@ -1,0 +1,5384 @@
+{
+"logs": {
+"mm_header": {
+"k_N_per_m": 10165.9751037,
+"preload_N": -0.414937759336,
+"r_squared": 0.996265560166,
+"n_points": 4,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10166 N/m (10.17 N/mm) fitted from 4 measured points, R²=0.9963. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10165.9751037,
+"r_squared": 0.996265560166,
+"n_points": 4
+}
+}
+]
+},
+"m_header": {
+"k_N_per_m": 9516.6163142,
+"preload_N": 0.649546827795,
+"r_squared": 0.999244712991,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 9517 N/m (9.52 N/mm) fitted from 3 measured points, R²=0.9992. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 9516.6163142,
+"r_squared": 0.999244712991,
+"n_points": 3
+}
+}
+]
+},
+"reversed": {
+"k_N_per_m": 9800.0,
+"preload_N": 0.5,
+"r_squared": 0.996265560166,
+"n_points": 4,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 9800 N/m (9.80 N/mm) fitted from 4 measured points, R²=0.9963. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 9800.0,
+"r_squared": 0.996265560166,
+"n_points": 4
+}
+}
+]
+},
+"no_header": {
+"k_N_per_m": 10000.0,
+"preload_N": 3.5527136788e-15,
+"r_squared": 1.0,
+"n_points": 4,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10000 N/m (10.00 N/mm) fitted from 4 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10000.0,
+"r_squared": 1.0,
+"n_points": 4
+}
+}
+]
+},
+"one_col": {
+"k_N_per_m": 0.0,
+"preload_N": 0.0,
+"r_squared": 0.0,
+"n_points": 0,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "missing",
+"message": "Bench log needs a force column and a deflection column; couldn't find them. Add headers like 'force_N' and 'deflection_mm'.",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+}
+]
+},
+"one_col_noheader": {
+"k_N_per_m": 0.0,
+"preload_N": 0.0,
+"r_squared": 0.0,
+"n_points": 0,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "missing",
+"message": "Bench log needs a force column and a deflection column; couldn't find them. Add headers like 'force_N' and 'deflection_mm'.",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+}
+]
+},
+"unknown_header": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"bom": {
+"k_N_per_m": 2.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 2 N/m (0.00 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 2.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"latin1": {
+"k_N_per_m": 2.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 2 N/m (0.00 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 2.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"blank_rows": {
+"k_N_per_m": 5.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 5 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 5.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"empty": {
+"k_N_per_m": 0.0,
+"preload_N": 0.0,
+"r_squared": 0.0,
+"n_points": 0,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "missing",
+"message": "Bench log is empty.",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+}
+]
+},
+"spaces": {
+"k_N_per_m": 0.0,
+"preload_N": 0.0,
+"r_squared": 0.0,
+"n_points": 0,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "missing",
+"message": "Bench log is empty.",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+}
+]
+},
+"flat": {
+"k_N_per_m": 0.0,
+"preload_N": 0.0,
+"r_squared": 0.0,
+"n_points": 3,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "missing",
+"message": "All deflection values are identical — can't fit a rate. Vary the load.",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+}
+]
+},
+"falling": {
+"k_N_per_m": -10.0,
+"preload_N": 40.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "fail",
+"message": "Fitted a non-positive spring rate — the log's force/deflection sign or column mapping is wrong. Check the columns.",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+}
+]
+},
+"curved": {
+"k_N_per_m": 16.1428571429,
+"preload_N": -30.6666666667,
+"r_squared": 0.653830267322,
+"n_points": 6,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 16 N/m but R²=0.6538 over 6 points is below the 0.98 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 16.1428571429,
+"r_squared": 0.653830267322,
+"n_points": 6
+}
+}
+]
+},
+"two": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 2,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Only 2 usable point(s) in the bench log — need >= 3 to trust a fitted rate. Take more (hang several known loads, record the deflection at each).",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+},
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 10 N/m but R²=1.0000 over 2 points is below the 0.98 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 2
+}
+}
+]
+},
+"one": {
+"k_N_per_m": 5.0,
+"preload_N": 0.0,
+"r_squared": 0.0,
+"n_points": 1,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Only 1 usable point(s) in the bench log — need >= 3 to trust a fitted rate. Take more (hang several known loads, record the deflection at each).",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+},
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 5 N/m but R²=0.0000 over 1 points is below the 0.98 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 5.0,
+"r_squared": 0.0,
+"n_points": 1
+}
+}
+]
+},
+"one_zero": {
+"k_N_per_m": 0.0,
+"preload_N": 0.0,
+"r_squared": 0.0,
+"n_points": 1,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Only 1 usable point(s) in the bench log — need >= 3 to trust a fitted rate. Take more (hang several known loads, record the deflection at each).",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+},
+{
+"check": "throttle-bench-fit",
+"severity": "fail",
+"message": "Fitted a non-positive spring rate — the log's force/deflection sign or column mapping is wrong. Check the columns.",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+}
+]
+},
+"junk_rows": {
+"k_N_per_m": 10.0,
+"preload_N": 3.5527136788e-15,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"no_usable": {
+"k_N_per_m": 0.0,
+"preload_N": 0.0,
+"r_squared": 0.0,
+"n_points": 0,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "missing",
+"message": "The bench log has no row with a usable force and deflection.",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+}
+]
+},
+"inf_rate": {
+"k_N_per_m": 0.0,
+"preload_N": 0.0,
+"r_squared": 0.0,
+"n_points": 3,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "missing",
+"message": "All deflection values are identical — can't fit a rate. Vary the load.",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+}
+]
+},
+"same_force": {
+"k_N_per_m": 0.0,
+"preload_N": 5.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "fail",
+"message": "Fitted a non-positive spring rate — the log's force/deflection sign or column mapping is wrong. Check the columns.",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+}
+]
+},
+"kgf": {
+"k_N_per_m": 500.0,
+"preload_N": -4.4408920985e-16,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 500 N/m (0.50 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 500.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"linear": {
+"k_N_per_m": 2.5,
+"preload_N": 1.0,
+"r_squared": 1.0,
+"n_points": 5,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 2 N/m (0.00 N/mm) fitted from 5 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 2.5,
+"r_squared": 1.0,
+"n_points": 5
+}
+}
+]
+},
+"huge_field": {
+"k_N_per_m": 0.0,
+"preload_N": 0.0,
+"r_squared": 0.0,
+"n_points": 0,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "missing",
+"message": "Could not read the bench log as CSV.",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+}
+]
+},
+"ragged": {
+"k_N_per_m": 10.0,
+"preload_N": -3.5527136788e-15,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"numeric_header": {
+"k_N_per_m": 0.15,
+"preload_N": -1.16666666667,
+"r_squared": 0.964285714286,
+"n_points": 3,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 0 N/m but R²=0.9643 over 3 points is below the 0.98 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 0.15,
+"r_squared": 0.964285714286,
+"n_points": 3
+}
+}
+]
+},
+"header_only": {
+"k_N_per_m": 0.0,
+"preload_N": 0.0,
+"r_squared": 0.0,
+"n_points": 0,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "missing",
+"message": "Bench log needs a force column and a deflection column; couldn't find them. Add headers like 'force_N' and 'deflection_mm'.",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+}
+]
+},
+"known_header_only": {
+"k_N_per_m": 0.0,
+"preload_N": 0.0,
+"r_squared": 0.0,
+"n_points": 0,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "missing",
+"message": "The bench log has no row with a usable force and deflection.",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+}
+]
+},
+"overflow": {
+"k_N_per_m": 0.0,
+"preload_N": 0.0,
+"r_squared": 0.0,
+"n_points": 3,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "missing",
+"message": "The bench log's numbers do not give a finite spring rate (a deflection that is zero or vanishingly small, or a value far out of range).",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+}
+]
+},
+"small_forces": {
+"k_N_per_m": 105.0,
+"preload_N": -0.00666666666667,
+"r_squared": 0.999244712991,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 105 N/m (0.11 N/mm) fitted from 3 measured points, R²=0.9992. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 105.0,
+"r_squared": 0.999244712991,
+"n_points": 3
+}
+}
+]
+},
+"not_utf8": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"fkey_force": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"fkey_load": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"fkey_f": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"fkey_force_n": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"fkey_load_n": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"fkey_newtons": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"fkey_n": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"fkey_weight": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"fkey_weight_n": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dkey_deflection": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dkey_deflect": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dkey_displacement": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dkey_disp": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dkey_travel": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dkey_stretch": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dkey_x": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dkey_extension": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dkey_defl_mm": {
+"k_N_per_m": 0.1,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 0 N/m (0.00 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 0.1,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dkey_x_mm": {
+"k_N_per_m": 0.1,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 0 N/m (0.00 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 0.1,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dkey_mm": {
+"k_N_per_m": 10000.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10000 N/m (10.00 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10000.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"ftok_Newtons Applied": {
+"k_N_per_m": 10000.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10000 N/m (10.00 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10000.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"ftok_Load (N)": {
+"k_N_per_m": 10000.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10000 N/m (10.00 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10000.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"ftok_Weight_kg": {
+"k_N_per_m": 10000.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10000 N/m (10.00 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10000.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"ftok_FORCE": {
+"k_N_per_m": 10000.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10000 N/m (10.00 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10000.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"ftok_spring force": {
+"k_N_per_m": 10000.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10000 N/m (10.00 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10000.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dtok_Deflection (mm)": {
+"k_N_per_m": 10000.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10000 N/m (10.00 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10000.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dtok_displacement_m": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dtok_Total Travel": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dtok_Stretch mm": {
+"k_N_per_m": 10000.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10000 N/m (10.00 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10000.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dtok_Extension": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dtok_disp-mm": {
+"k_N_per_m": 10000.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10000 N/m (10.00 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10000.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"dtok_x [mm]": {
+"k_N_per_m": 0.1,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 0 N/m (0.00 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 0.1,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"mm_header|m": {
+"k_N_per_m": 10.1659751037,
+"preload_N": -0.414937759336,
+"r_squared": 0.996265560166,
+"n_points": 4,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 4 measured points, R²=0.9963. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.1659751037,
+"r_squared": 0.996265560166,
+"n_points": 4
+}
+}
+]
+},
+"mm_header|mm": {
+"k_N_per_m": 10165.9751037,
+"preload_N": -0.414937759336,
+"r_squared": 0.996265560166,
+"n_points": 4,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10166 N/m (10.17 N/mm) fitted from 4 measured points, R²=0.9963. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10165.9751037,
+"r_squared": 0.996265560166,
+"n_points": 4
+}
+}
+]
+},
+"mm_header|kgf": {
+"k_N_per_m": 99694.159751,
+"preload_N": -4.06914937759,
+"r_squared": 0.996265560166,
+"n_points": 4,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 99694 N/m (99.69 N/mm) fitted from 4 measured points, R²=0.9963. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 99694.159751,
+"r_squared": 0.996265560166,
+"n_points": 4
+}
+}
+]
+},
+"mm_header|min2": {
+"k_N_per_m": 10165.9751037,
+"preload_N": -0.414937759336,
+"r_squared": 0.996265560166,
+"n_points": 4,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10166 N/m (10.17 N/mm) fitted from 4 measured points, R²=0.9963. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10165.9751037,
+"r_squared": 0.996265560166,
+"n_points": 4
+}
+}
+]
+},
+"mm_header|min5": {
+"k_N_per_m": 10165.9751037,
+"preload_N": -0.414937759336,
+"r_squared": 0.996265560166,
+"n_points": 4,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Only 4 usable point(s) in the bench log — need >= 5 to trust a fitted rate. Take more (hang several known loads, record the deflection at each).",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+},
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 10166 N/m but R²=0.9963 over 4 points is below the 0.98 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10165.9751037,
+"r_squared": 0.996265560166,
+"n_points": 4
+}
+}
+]
+},
+"mm_header|r2": {
+"k_N_per_m": 10165.9751037,
+"preload_N": -0.414937759336,
+"r_squared": 0.996265560166,
+"n_points": 4,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10166 N/m (10.17 N/mm) fitted from 4 measured points, R²=0.9963. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10165.9751037,
+"r_squared": 0.996265560166,
+"n_points": 4
+}
+}
+]
+},
+"mm_header|r2hi": {
+"k_N_per_m": 10165.9751037,
+"preload_N": -0.414937759336,
+"r_squared": 0.996265560166,
+"n_points": 4,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 10166 N/m but R²=0.9963 over 4 points is below the 1.00 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10165.9751037,
+"r_squared": 0.996265560166,
+"n_points": 4
+}
+}
+]
+},
+"mm_header|r2one": {
+"k_N_per_m": 10165.9751037,
+"preload_N": -0.414937759336,
+"r_squared": 0.996265560166,
+"n_points": 4,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 10166 N/m but R²=0.9963 over 4 points is below the 1.00 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10165.9751037,
+"r_squared": 0.996265560166,
+"n_points": 4
+}
+}
+]
+},
+"no_header|m": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 4,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 4 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 4
+}
+}
+]
+},
+"no_header|mm": {
+"k_N_per_m": 10000.0,
+"preload_N": 3.5527136788e-15,
+"r_squared": 1.0,
+"n_points": 4,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10000 N/m (10.00 N/mm) fitted from 4 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10000.0,
+"r_squared": 1.0,
+"n_points": 4
+}
+}
+]
+},
+"no_header|kgf": {
+"k_N_per_m": 98066.5,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 4,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 98066 N/m (98.07 N/mm) fitted from 4 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 98066.5,
+"r_squared": 1.0,
+"n_points": 4
+}
+}
+]
+},
+"no_header|min2": {
+"k_N_per_m": 10000.0,
+"preload_N": 3.5527136788e-15,
+"r_squared": 1.0,
+"n_points": 4,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10000 N/m (10.00 N/mm) fitted from 4 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10000.0,
+"r_squared": 1.0,
+"n_points": 4
+}
+}
+]
+},
+"no_header|min5": {
+"k_N_per_m": 10000.0,
+"preload_N": 3.5527136788e-15,
+"r_squared": 1.0,
+"n_points": 4,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Only 4 usable point(s) in the bench log — need >= 5 to trust a fitted rate. Take more (hang several known loads, record the deflection at each).",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+},
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 10000 N/m but R²=1.0000 over 4 points is below the 0.98 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10000.0,
+"r_squared": 1.0,
+"n_points": 4
+}
+}
+]
+},
+"no_header|r2": {
+"k_N_per_m": 10000.0,
+"preload_N": 3.5527136788e-15,
+"r_squared": 1.0,
+"n_points": 4,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10000 N/m (10.00 N/mm) fitted from 4 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10000.0,
+"r_squared": 1.0,
+"n_points": 4
+}
+}
+]
+},
+"no_header|r2hi": {
+"k_N_per_m": 10000.0,
+"preload_N": 3.5527136788e-15,
+"r_squared": 1.0,
+"n_points": 4,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10000 N/m (10.00 N/mm) fitted from 4 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10000.0,
+"r_squared": 1.0,
+"n_points": 4
+}
+}
+]
+},
+"no_header|r2one": {
+"k_N_per_m": 10000.0,
+"preload_N": 3.5527136788e-15,
+"r_squared": 1.0,
+"n_points": 4,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10000 N/m (10.00 N/mm) fitted from 4 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10000.0,
+"r_squared": 1.0,
+"n_points": 4
+}
+}
+]
+},
+"m_header|m": {
+"k_N_per_m": 9516.6163142,
+"preload_N": 0.649546827795,
+"r_squared": 0.999244712991,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 9517 N/m (9.52 N/mm) fitted from 3 measured points, R²=0.9992. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 9516.6163142,
+"r_squared": 0.999244712991,
+"n_points": 3
+}
+}
+]
+},
+"m_header|mm": {
+"k_N_per_m": 9516616.3142,
+"preload_N": 0.649546827795,
+"r_squared": 0.999244712991,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 9516616 N/m (9516.62 N/mm) fitted from 3 measured points, R²=0.9992. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 9516616.3142,
+"r_squared": 0.999244712991,
+"n_points": 3
+}
+}
+]
+},
+"m_header|kgf": {
+"k_N_per_m": 93326.1253776,
+"preload_N": 6.36987839879,
+"r_squared": 0.999244712991,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 93326 N/m (93.33 N/mm) fitted from 3 measured points, R²=0.9992. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 93326.1253776,
+"r_squared": 0.999244712991,
+"n_points": 3
+}
+}
+]
+},
+"m_header|min2": {
+"k_N_per_m": 9516.6163142,
+"preload_N": 0.649546827795,
+"r_squared": 0.999244712991,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 9517 N/m (9.52 N/mm) fitted from 3 measured points, R²=0.9992. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 9516.6163142,
+"r_squared": 0.999244712991,
+"n_points": 3
+}
+}
+]
+},
+"m_header|min5": {
+"k_N_per_m": 9516.6163142,
+"preload_N": 0.649546827795,
+"r_squared": 0.999244712991,
+"n_points": 3,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Only 3 usable point(s) in the bench log — need >= 5 to trust a fitted rate. Take more (hang several known loads, record the deflection at each).",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+},
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 9517 N/m but R²=0.9992 over 3 points is below the 0.98 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 9516.6163142,
+"r_squared": 0.999244712991,
+"n_points": 3
+}
+}
+]
+},
+"m_header|r2": {
+"k_N_per_m": 9516.6163142,
+"preload_N": 0.649546827795,
+"r_squared": 0.999244712991,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 9517 N/m (9.52 N/mm) fitted from 3 measured points, R²=0.9992. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 9516.6163142,
+"r_squared": 0.999244712991,
+"n_points": 3
+}
+}
+]
+},
+"m_header|r2hi": {
+"k_N_per_m": 9516.6163142,
+"preload_N": 0.649546827795,
+"r_squared": 0.999244712991,
+"n_points": 3,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 9517 N/m but R²=0.9992 over 3 points is below the 1.00 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 9516.6163142,
+"r_squared": 0.999244712991,
+"n_points": 3
+}
+}
+]
+},
+"m_header|r2one": {
+"k_N_per_m": 9516.6163142,
+"preload_N": 0.649546827795,
+"r_squared": 0.999244712991,
+"n_points": 3,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 9517 N/m but R²=0.9992 over 3 points is below the 1.00 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 9516.6163142,
+"r_squared": 0.999244712991,
+"n_points": 3
+}
+}
+]
+},
+"kgf|m": {
+"k_N_per_m": 0.5,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 0 N/m (0.00 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 0.5,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"kgf|mm": {
+"k_N_per_m": 500.0,
+"preload_N": -4.4408920985e-16,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 500 N/m (0.50 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 500.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"kgf|kgf": {
+"k_N_per_m": 4903.325,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 4903 N/m (4.90 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 4903.325,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"kgf|min2": {
+"k_N_per_m": 500.0,
+"preload_N": -4.4408920985e-16,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 500 N/m (0.50 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 500.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"kgf|min5": {
+"k_N_per_m": 500.0,
+"preload_N": -4.4408920985e-16,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Only 3 usable point(s) in the bench log — need >= 5 to trust a fitted rate. Take more (hang several known loads, record the deflection at each).",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+},
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 500 N/m but R²=1.0000 over 3 points is below the 0.98 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 500.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"kgf|r2": {
+"k_N_per_m": 500.0,
+"preload_N": -4.4408920985e-16,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 500 N/m (0.50 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 500.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"kgf|r2hi": {
+"k_N_per_m": 500.0,
+"preload_N": -4.4408920985e-16,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 500 N/m (0.50 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 500.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"kgf|r2one": {
+"k_N_per_m": 500.0,
+"preload_N": -4.4408920985e-16,
+"r_squared": 1.0,
+"n_points": 3,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 500 N/m (0.50 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 500.0,
+"r_squared": 1.0,
+"n_points": 3
+}
+}
+]
+},
+"curved|m": {
+"k_N_per_m": 16.1428571429,
+"preload_N": -30.6666666667,
+"r_squared": 0.653830267322,
+"n_points": 6,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 16 N/m but R²=0.6538 over 6 points is below the 0.98 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 16.1428571429,
+"r_squared": 0.653830267322,
+"n_points": 6
+}
+}
+]
+},
+"curved|mm": {
+"k_N_per_m": 16142.8571429,
+"preload_N": -30.6666666667,
+"r_squared": 0.653830267322,
+"n_points": 6,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 16143 N/m but R²=0.6538 over 6 points is below the 0.98 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 16142.8571429,
+"r_squared": 0.653830267322,
+"n_points": 6
+}
+}
+]
+},
+"curved|kgf": {
+"k_N_per_m": 158.30735,
+"preload_N": -300.737266667,
+"r_squared": 0.653830267322,
+"n_points": 6,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 158 N/m but R²=0.6538 over 6 points is below the 0.98 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 158.30735,
+"r_squared": 0.653830267322,
+"n_points": 6
+}
+}
+]
+},
+"curved|min2": {
+"k_N_per_m": 16.1428571429,
+"preload_N": -30.6666666667,
+"r_squared": 0.653830267322,
+"n_points": 6,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 16 N/m but R²=0.6538 over 6 points is below the 0.98 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 16.1428571429,
+"r_squared": 0.653830267322,
+"n_points": 6
+}
+}
+]
+},
+"curved|min5": {
+"k_N_per_m": 16.1428571429,
+"preload_N": -30.6666666667,
+"r_squared": 0.653830267322,
+"n_points": 6,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 16 N/m but R²=0.6538 over 6 points is below the 0.98 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 16.1428571429,
+"r_squared": 0.653830267322,
+"n_points": 6
+}
+}
+]
+},
+"curved|r2": {
+"k_N_per_m": 16.1428571429,
+"preload_N": -30.6666666667,
+"r_squared": 0.653830267322,
+"n_points": 6,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 16 N/m (0.02 N/mm) fitted from 6 measured points, R²=0.6538. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 16.1428571429,
+"r_squared": 0.653830267322,
+"n_points": 6
+}
+}
+]
+},
+"curved|r2hi": {
+"k_N_per_m": 16.1428571429,
+"preload_N": -30.6666666667,
+"r_squared": 0.653830267322,
+"n_points": 6,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 16 N/m but R²=0.6538 over 6 points is below the 1.00 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 16.1428571429,
+"r_squared": 0.653830267322,
+"n_points": 6
+}
+}
+]
+},
+"curved|r2one": {
+"k_N_per_m": 16.1428571429,
+"preload_N": -30.6666666667,
+"r_squared": 0.653830267322,
+"n_points": 6,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 16 N/m but R²=0.6538 over 6 points is below the 1.00 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 16.1428571429,
+"r_squared": 0.653830267322,
+"n_points": 6
+}
+}
+]
+},
+"two|m": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 2,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Only 2 usable point(s) in the bench log — need >= 3 to trust a fitted rate. Take more (hang several known loads, record the deflection at each).",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+},
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 10 N/m but R²=1.0000 over 2 points is below the 0.98 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 2
+}
+}
+]
+},
+"two|mm": {
+"k_N_per_m": 10000.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 2,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Only 2 usable point(s) in the bench log — need >= 3 to trust a fitted rate. Take more (hang several known loads, record the deflection at each).",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+},
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 10000 N/m but R²=1.0000 over 2 points is below the 0.98 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10000.0,
+"r_squared": 1.0,
+"n_points": 2
+}
+}
+]
+},
+"two|kgf": {
+"k_N_per_m": 98.0665,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 2,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Only 2 usable point(s) in the bench log — need >= 3 to trust a fitted rate. Take more (hang several known loads, record the deflection at each).",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+},
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 98 N/m but R²=1.0000 over 2 points is below the 0.98 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 98.0665,
+"r_squared": 1.0,
+"n_points": 2
+}
+}
+]
+},
+"two|min2": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 2,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 10 N/m (0.01 N/mm) fitted from 2 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 2
+}
+}
+]
+},
+"two|min5": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 2,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Only 2 usable point(s) in the bench log — need >= 5 to trust a fitted rate. Take more (hang several known loads, record the deflection at each).",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+},
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 10 N/m but R²=1.0000 over 2 points is below the 0.98 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 2
+}
+}
+]
+},
+"two|r2": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 2,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Only 2 usable point(s) in the bench log — need >= 3 to trust a fitted rate. Take more (hang several known loads, record the deflection at each).",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+},
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 10 N/m but R²=1.0000 over 2 points is below the 0.50 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 2
+}
+}
+]
+},
+"two|r2hi": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 2,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Only 2 usable point(s) in the bench log — need >= 3 to trust a fitted rate. Take more (hang several known loads, record the deflection at each).",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+},
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 10 N/m but R²=1.0000 over 2 points is below the 1.00 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 2
+}
+}
+]
+},
+"two|r2one": {
+"k_N_per_m": 10.0,
+"preload_N": 0.0,
+"r_squared": 1.0,
+"n_points": 2,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Only 2 usable point(s) in the bench log — need >= 3 to trust a fitted rate. Take more (hang several known loads, record the deflection at each).",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+},
+{
+"check": "throttle-bench-fit",
+"severity": "warning",
+"message": "Fitted 10 N/m but R²=1.0000 over 2 points is below the 1.00 linearity floor — the spring isn't linear over this range, so a single k is a poor description. Test over the ACTUAL working travel, or model it as nonlinear.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 10.0,
+"r_squared": 1.0,
+"n_points": 2
+}
+}
+]
+},
+"linear|m": {
+"k_N_per_m": 2.5,
+"preload_N": 1.0,
+"r_squared": 1.0,
+"n_points": 5,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 2 N/m (0.00 N/mm) fitted from 5 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 2.5,
+"r_squared": 1.0,
+"n_points": 5
+}
+}
+]
+},
+"linear|mm": {
+"k_N_per_m": 2500.0,
+"preload_N": 1.0,
+"r_squared": 1.0,
+"n_points": 5,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 2500 N/m (2.50 N/mm) fitted from 5 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 2500.0,
+"r_squared": 1.0,
+"n_points": 5
+}
+}
+]
+},
+"linear|kgf": {
+"k_N_per_m": 24.516625,
+"preload_N": 9.80665,
+"r_squared": 1.0,
+"n_points": 5,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 25 N/m (0.02 N/mm) fitted from 5 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 24.516625,
+"r_squared": 1.0,
+"n_points": 5
+}
+}
+]
+},
+"linear|min2": {
+"k_N_per_m": 2.5,
+"preload_N": 1.0,
+"r_squared": 1.0,
+"n_points": 5,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 2 N/m (0.00 N/mm) fitted from 5 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 2.5,
+"r_squared": 1.0,
+"n_points": 5
+}
+}
+]
+},
+"linear|min5": {
+"k_N_per_m": 2.5,
+"preload_N": 1.0,
+"r_squared": 1.0,
+"n_points": 5,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 2 N/m (0.00 N/mm) fitted from 5 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 2.5,
+"r_squared": 1.0,
+"n_points": 5
+}
+}
+]
+},
+"linear|r2": {
+"k_N_per_m": 2.5,
+"preload_N": 1.0,
+"r_squared": 1.0,
+"n_points": 5,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 2 N/m (0.00 N/mm) fitted from 5 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 2.5,
+"r_squared": 1.0,
+"n_points": 5
+}
+}
+]
+},
+"linear|r2hi": {
+"k_N_per_m": 2.5,
+"preload_N": 1.0,
+"r_squared": 1.0,
+"n_points": 5,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 2 N/m (0.00 N/mm) fitted from 5 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 2.5,
+"r_squared": 1.0,
+"n_points": 5
+}
+}
+]
+},
+"linear|r2one": {
+"k_N_per_m": 2.5,
+"preload_N": 1.0,
+"r_squared": 1.0,
+"n_points": 5,
+"is_trustworthy": true,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "ok",
+"message": "Spring rate 2 N/m (0.00 N/mm) fitted from 5 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping. (Assumed column order deflection,force — confirm.)",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"k_N_per_m": 2.5,
+"r_squared": 1.0,
+"n_points": 5
+}
+}
+]
+},
+"not_bytes": {
+"k_N_per_m": 0.0,
+"preload_N": 0.0,
+"r_squared": 0.0,
+"n_points": 0,
+"is_trustworthy": false,
+"findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "missing",
+"message": "Could not decode the bench log as text/CSV.",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+}
+]
+}
+},
+"helpers": {
+"pick": [
+[
+0,
+1,
+false
+],
+[
+1,
+0,
+false
+],
+[
+1,
+0,
+false
+],
+[
+0,
+1,
+true
+],
+[
+1,
+0,
+true
+],
+[
+null,
+null,
+false
+],
+[
+null,
+0,
+true
+],
+[
+0,
+null,
+false
+],
+[
+2,
+0,
+false
+],
+[
+0,
+1,
+false
+],
+[
+1,
+null,
+false
+],
+[
+null,
+null,
+false
+],
+[
+0,
+null,
+false
+],
+[
+0,
+1,
+false
+],
+[
+null,
+1,
+false
+]
+],
+"norm": [
+"forcen",
+"",
+"",
+"xmm",
+"bc"
+],
+"to_mm": [
+2.0,
+2.0,
+2.0,
+2.0,
+2.0,
+2000.0,
+2000.0,
+2000.0,
+2000.0,
+2000.0,
+20.0,
+20.0,
+20.0,
+50.8,
+50.8,
+50.8,
+609.6,
+609.6,
+609.6,
+2.0,
+50.8,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+]
+},
+"cad": {
+"none|(20, 8, 150)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"none|(20, 8, 210)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"none|(20, 8, 211)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"none|(1, 1, 2)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"none|(1, 1, 5)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"none|(-300, 1, 1)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"none|(4, 4, 4)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"none|(1, 300, 1)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"none|(1, -3, 1)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"empty|(20, 8, 150)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"empty|(20, 8, 210)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"empty|(20, 8, 211)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"empty|(1, 1, 2)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"empty|(1, 1, 5)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"empty|(-300, 1, 1)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"empty|(4, 4, 4)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"empty|(1, 300, 1)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"empty|(1, -3, 1)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"prov_none|(20, 8, 150)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"prov_none|(20, 8, 210)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"prov_none|(20, 8, 211)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"prov_none|(1, 1, 2)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"prov_none|(1, 1, 5)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"prov_none|(-300, 1, 1)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"prov_none|(4, 4, 4)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"prov_none|(1, 300, 1)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"prov_none|(1, -3, 1)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": null
+}
+}
+]
+},
+"no_coord|(20, 8, 150)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": null
+}
+}
+]
+},
+"no_coord|(20, 8, 210)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": null
+}
+}
+]
+},
+"no_coord|(20, 8, 211)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": null
+}
+}
+]
+},
+"no_coord|(1, 1, 2)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": null
+}
+}
+]
+},
+"no_coord|(1, 1, 5)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": null
+}
+}
+]
+},
+"no_coord|(-300, 1, 1)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": null
+}
+}
+]
+},
+"no_coord|(4, 4, 4)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": null
+}
+}
+]
+},
+"no_coord|(1, 300, 1)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": null
+}
+}
+]
+},
+"no_coord|(1, -3, 1)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": null
+}
+}
+]
+},
+"bad_coord|(20, 8, 150)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": "x"
+}
+}
+]
+},
+"bad_coord|(20, 8, 210)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": "x"
+}
+}
+]
+},
+"bad_coord|(20, 8, 211)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": "x"
+}
+}
+]
+},
+"bad_coord|(1, 1, 2)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": "x"
+}
+}
+]
+},
+"bad_coord|(1, 1, 5)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": "x"
+}
+}
+]
+},
+"bad_coord|(-300, 1, 1)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": "x"
+}
+}
+]
+},
+"bad_coord|(4, 4, 4)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": "x"
+}
+}
+]
+},
+"bad_coord|(1, 300, 1)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": "x"
+}
+}
+]
+},
+"bad_coord|(1, -3, 1)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "mm",
+"max_coord": "x"
+}
+}
+]
+},
+"unknown_unit|(20, 8, 150)": {
+"ok": true,
+"cad_units": "yard",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "yard",
+"max_coord": 10
+}
+}
+]
+},
+"unknown_unit|(20, 8, 210)": {
+"ok": true,
+"cad_units": "yard",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "yard",
+"max_coord": 10
+}
+}
+]
+},
+"unknown_unit|(20, 8, 211)": {
+"ok": true,
+"cad_units": "yard",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "yard",
+"max_coord": 10
+}
+}
+]
+},
+"unknown_unit|(1, 1, 2)": {
+"ok": true,
+"cad_units": "yard",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "yard",
+"max_coord": 10
+}
+}
+]
+},
+"unknown_unit|(1, 1, 5)": {
+"ok": true,
+"cad_units": "yard",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "yard",
+"max_coord": 10
+}
+}
+]
+},
+"unknown_unit|(-300, 1, 1)": {
+"ok": true,
+"cad_units": "yard",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "yard",
+"max_coord": 10
+}
+}
+]
+},
+"unknown_unit|(4, 4, 4)": {
+"ok": true,
+"cad_units": "yard",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "yard",
+"max_coord": 10
+}
+}
+]
+},
+"unknown_unit|(1, 300, 1)": {
+"ok": true,
+"cad_units": "yard",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "yard",
+"max_coord": 10
+}
+}
+]
+},
+"unknown_unit|(1, -3, 1)": {
+"ok": true,
+"cad_units": "yard",
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": "yard",
+"max_coord": 10
+}
+}
+]
+},
+"mm|(20, 8, 150)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'mm'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 150,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"mm|(20, 8, 210)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'mm'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 210,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"mm|(20, 8, 211)": {
+"ok": false,
+"cad_units": "mm",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "fail",
+"message": "Typed pedal dimension 211 mm EXCEEDS the CAD model's overall envelope (~200 mm from the IGES bounds, units 'mm'). That's a transcription error — likely wrong units (inches vs mm) or an extra digit. Re-check the number against the model before trusting any pedal verdict.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 211,
+"cad_envelope_mm": 200.0,
+"cad_units": "mm"
+}
+}
+]
+},
+"mm|(1, 1, 2)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "Typed pedal dimensions are small (max 2 mm) versus a CAD envelope of ~200 mm — fine if this IGES is a whole assembly, but confirm you exported the pedal, not the pedal box.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 2,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"mm|(1, 1, 5)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'mm'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 5,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"mm|(-300, 1, 1)": {
+"ok": false,
+"cad_units": "mm",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "fail",
+"message": "Typed pedal dimension 300 mm EXCEEDS the CAD model's overall envelope (~200 mm from the IGES bounds, units 'mm'). That's a transcription error — likely wrong units (inches vs mm) or an extra digit. Re-check the number against the model before trusting any pedal verdict.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 300,
+"cad_envelope_mm": 200.0,
+"cad_units": "mm"
+}
+}
+]
+},
+"mm|(4, 4, 4)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'mm'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 4,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"mm|(1, 300, 1)": {
+"ok": false,
+"cad_units": "mm",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "fail",
+"message": "Typed pedal dimension 300 mm EXCEEDS the CAD model's overall envelope (~200 mm from the IGES bounds, units 'mm'). That's a transcription error — likely wrong units (inches vs mm) or an extra digit. Re-check the number against the model before trusting any pedal verdict.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 300,
+"cad_envelope_mm": 200.0,
+"cad_units": "mm"
+}
+}
+]
+},
+"mm|(1, -3, 1)": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "Typed pedal dimensions are small (max 3 mm) versus a CAD envelope of ~200 mm — fine if this IGES is a whole assembly, but confirm you exported the pedal, not the pedal box.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 3,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"MM|(20, 8, 150)": {
+"ok": true,
+"cad_units": "MM",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'MM'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 150,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"MM|(20, 8, 210)": {
+"ok": true,
+"cad_units": "MM",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'MM'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 210,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"MM|(20, 8, 211)": {
+"ok": false,
+"cad_units": "MM",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "fail",
+"message": "Typed pedal dimension 211 mm EXCEEDS the CAD model's overall envelope (~200 mm from the IGES bounds, units 'MM'). That's a transcription error — likely wrong units (inches vs mm) or an extra digit. Re-check the number against the model before trusting any pedal verdict.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 211,
+"cad_envelope_mm": 200.0,
+"cad_units": "MM"
+}
+}
+]
+},
+"MM|(1, 1, 2)": {
+"ok": true,
+"cad_units": "MM",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "Typed pedal dimensions are small (max 2 mm) versus a CAD envelope of ~200 mm — fine if this IGES is a whole assembly, but confirm you exported the pedal, not the pedal box.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 2,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"MM|(1, 1, 5)": {
+"ok": true,
+"cad_units": "MM",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'MM'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 5,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"MM|(-300, 1, 1)": {
+"ok": false,
+"cad_units": "MM",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "fail",
+"message": "Typed pedal dimension 300 mm EXCEEDS the CAD model's overall envelope (~200 mm from the IGES bounds, units 'MM'). That's a transcription error — likely wrong units (inches vs mm) or an extra digit. Re-check the number against the model before trusting any pedal verdict.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 300,
+"cad_envelope_mm": 200.0,
+"cad_units": "MM"
+}
+}
+]
+},
+"MM|(4, 4, 4)": {
+"ok": true,
+"cad_units": "MM",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'MM'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 4,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"MM|(1, 300, 1)": {
+"ok": false,
+"cad_units": "MM",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "fail",
+"message": "Typed pedal dimension 300 mm EXCEEDS the CAD model's overall envelope (~200 mm from the IGES bounds, units 'MM'). That's a transcription error — likely wrong units (inches vs mm) or an extra digit. Re-check the number against the model before trusting any pedal verdict.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 300,
+"cad_envelope_mm": 200.0,
+"cad_units": "MM"
+}
+}
+]
+},
+"MM|(1, -3, 1)": {
+"ok": true,
+"cad_units": "MM",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "Typed pedal dimensions are small (max 3 mm) versus a CAD envelope of ~200 mm — fine if this IGES is a whole assembly, but confirm you exported the pedal, not the pedal box.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 3,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"millimetre|(20, 8, 150)": {
+"ok": true,
+"cad_units": "millimetre",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'millimetre'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 150,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"millimetre|(20, 8, 210)": {
+"ok": true,
+"cad_units": "millimetre",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'millimetre'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 210,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"millimetre|(20, 8, 211)": {
+"ok": false,
+"cad_units": "millimetre",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "fail",
+"message": "Typed pedal dimension 211 mm EXCEEDS the CAD model's overall envelope (~200 mm from the IGES bounds, units 'millimetre'). That's a transcription error — likely wrong units (inches vs mm) or an extra digit. Re-check the number against the model before trusting any pedal verdict.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 211,
+"cad_envelope_mm": 200.0,
+"cad_units": "millimetre"
+}
+}
+]
+},
+"millimetre|(1, 1, 2)": {
+"ok": true,
+"cad_units": "millimetre",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "Typed pedal dimensions are small (max 2 mm) versus a CAD envelope of ~200 mm — fine if this IGES is a whole assembly, but confirm you exported the pedal, not the pedal box.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 2,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"millimetre|(1, 1, 5)": {
+"ok": true,
+"cad_units": "millimetre",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'millimetre'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 5,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"millimetre|(-300, 1, 1)": {
+"ok": false,
+"cad_units": "millimetre",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "fail",
+"message": "Typed pedal dimension 300 mm EXCEEDS the CAD model's overall envelope (~200 mm from the IGES bounds, units 'millimetre'). That's a transcription error — likely wrong units (inches vs mm) or an extra digit. Re-check the number against the model before trusting any pedal verdict.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 300,
+"cad_envelope_mm": 200.0,
+"cad_units": "millimetre"
+}
+}
+]
+},
+"millimetre|(4, 4, 4)": {
+"ok": true,
+"cad_units": "millimetre",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'millimetre'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 4,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"millimetre|(1, 300, 1)": {
+"ok": false,
+"cad_units": "millimetre",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "fail",
+"message": "Typed pedal dimension 300 mm EXCEEDS the CAD model's overall envelope (~200 mm from the IGES bounds, units 'millimetre'). That's a transcription error — likely wrong units (inches vs mm) or an extra digit. Re-check the number against the model before trusting any pedal verdict.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 300,
+"cad_envelope_mm": 200.0,
+"cad_units": "millimetre"
+}
+}
+]
+},
+"millimetre|(1, -3, 1)": {
+"ok": true,
+"cad_units": "millimetre",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "Typed pedal dimensions are small (max 3 mm) versus a CAD envelope of ~200 mm — fine if this IGES is a whole assembly, but confirm you exported the pedal, not the pedal box.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 3,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"millimeter|(20, 8, 150)": {
+"ok": true,
+"cad_units": "millimeter",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'millimeter'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 150,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"millimeter|(20, 8, 210)": {
+"ok": true,
+"cad_units": "millimeter",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'millimeter'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 210,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"millimeter|(20, 8, 211)": {
+"ok": false,
+"cad_units": "millimeter",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "fail",
+"message": "Typed pedal dimension 211 mm EXCEEDS the CAD model's overall envelope (~200 mm from the IGES bounds, units 'millimeter'). That's a transcription error — likely wrong units (inches vs mm) or an extra digit. Re-check the number against the model before trusting any pedal verdict.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 211,
+"cad_envelope_mm": 200.0,
+"cad_units": "millimeter"
+}
+}
+]
+},
+"millimeter|(1, 1, 2)": {
+"ok": true,
+"cad_units": "millimeter",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "Typed pedal dimensions are small (max 2 mm) versus a CAD envelope of ~200 mm — fine if this IGES is a whole assembly, but confirm you exported the pedal, not the pedal box.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 2,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"millimeter|(1, 1, 5)": {
+"ok": true,
+"cad_units": "millimeter",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'millimeter'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 5,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"millimeter|(-300, 1, 1)": {
+"ok": false,
+"cad_units": "millimeter",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "fail",
+"message": "Typed pedal dimension 300 mm EXCEEDS the CAD model's overall envelope (~200 mm from the IGES bounds, units 'millimeter'). That's a transcription error — likely wrong units (inches vs mm) or an extra digit. Re-check the number against the model before trusting any pedal verdict.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 300,
+"cad_envelope_mm": 200.0,
+"cad_units": "millimeter"
+}
+}
+]
+},
+"millimeter|(4, 4, 4)": {
+"ok": true,
+"cad_units": "millimeter",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'millimeter'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 4,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"millimeter|(1, 300, 1)": {
+"ok": false,
+"cad_units": "millimeter",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "fail",
+"message": "Typed pedal dimension 300 mm EXCEEDS the CAD model's overall envelope (~200 mm from the IGES bounds, units 'millimeter'). That's a transcription error — likely wrong units (inches vs mm) or an extra digit. Re-check the number against the model before trusting any pedal verdict.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 300,
+"cad_envelope_mm": 200.0,
+"cad_units": "millimeter"
+}
+}
+]
+},
+"millimeter|(1, -3, 1)": {
+"ok": true,
+"cad_units": "millimeter",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "Typed pedal dimensions are small (max 3 mm) versus a CAD envelope of ~200 mm — fine if this IGES is a whole assembly, but confirm you exported the pedal, not the pedal box.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 3,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"inch|(20, 8, 150)": {
+"ok": true,
+"cad_units": "in",
+"cad_max_coord_mm": 101.6,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~203 mm, units 'in'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 150,
+"cad_envelope_mm": 203.2
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'in', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'in'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "in"
+}
+}
+]
+},
+"inch|(20, 8, 210)": {
+"ok": true,
+"cad_units": "in",
+"cad_max_coord_mm": 101.6,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~203 mm, units 'in'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 210,
+"cad_envelope_mm": 203.2
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'in', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'in'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "in"
+}
+}
+]
+},
+"inch|(20, 8, 211)": {
+"ok": true,
+"cad_units": "in",
+"cad_max_coord_mm": 101.6,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~203 mm, units 'in'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 211,
+"cad_envelope_mm": 203.2
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'in', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'in'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "in"
+}
+}
+]
+},
+"inch|(1, 1, 2)": {
+"ok": true,
+"cad_units": "in",
+"cad_max_coord_mm": 101.6,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "Typed pedal dimensions are small (max 2 mm) versus a CAD envelope of ~203 mm — fine if this IGES is a whole assembly, but confirm you exported the pedal, not the pedal box.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 2,
+"cad_envelope_mm": 203.2
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'in', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'in'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "in"
+}
+}
+]
+},
+"inch|(1, 1, 5)": {
+"ok": true,
+"cad_units": "in",
+"cad_max_coord_mm": 101.6,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~203 mm, units 'in'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 5,
+"cad_envelope_mm": 203.2
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'in', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'in'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "in"
+}
+}
+]
+},
+"inch|(-300, 1, 1)": {
+"ok": false,
+"cad_units": "in",
+"cad_max_coord_mm": 101.6,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "fail",
+"message": "Typed pedal dimension 300 mm EXCEEDS the CAD model's overall envelope (~203 mm from the IGES bounds, units 'in'). That's a transcription error — likely wrong units (inches vs mm) or an extra digit. Re-check the number against the model before trusting any pedal verdict.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 300,
+"cad_envelope_mm": 203.2,
+"cad_units": "in"
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'in', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'in'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "in"
+}
+}
+]
+},
+"inch|(4, 4, 4)": {
+"ok": true,
+"cad_units": "in",
+"cad_max_coord_mm": 101.6,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "Typed pedal dimensions are small (max 4 mm) versus a CAD envelope of ~203 mm — fine if this IGES is a whole assembly, but confirm you exported the pedal, not the pedal box.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 4,
+"cad_envelope_mm": 203.2
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'in', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'in'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "in"
+}
+}
+]
+},
+"inch|(1, 300, 1)": {
+"ok": false,
+"cad_units": "in",
+"cad_max_coord_mm": 101.6,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "fail",
+"message": "Typed pedal dimension 300 mm EXCEEDS the CAD model's overall envelope (~203 mm from the IGES bounds, units 'in'). That's a transcription error — likely wrong units (inches vs mm) or an extra digit. Re-check the number against the model before trusting any pedal verdict.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 300,
+"cad_envelope_mm": 203.2,
+"cad_units": "in"
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'in', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'in'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "in"
+}
+}
+]
+},
+"inch|(1, -3, 1)": {
+"ok": true,
+"cad_units": "in",
+"cad_max_coord_mm": 101.6,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "Typed pedal dimensions are small (max 3 mm) versus a CAD envelope of ~203 mm — fine if this IGES is a whole assembly, but confirm you exported the pedal, not the pedal box.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 3,
+"cad_envelope_mm": 203.2
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'in', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'in'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "in"
+}
+}
+]
+},
+"m|(20, 8, 150)": {
+"ok": true,
+"cad_units": "m",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'm'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 150,
+"cad_envelope_mm": 200.0
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'm', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'm'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "m"
+}
+}
+]
+},
+"m|(20, 8, 210)": {
+"ok": true,
+"cad_units": "m",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'm'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 210,
+"cad_envelope_mm": 200.0
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'm', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'm'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "m"
+}
+}
+]
+},
+"m|(20, 8, 211)": {
+"ok": false,
+"cad_units": "m",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "fail",
+"message": "Typed pedal dimension 211 mm EXCEEDS the CAD model's overall envelope (~200 mm from the IGES bounds, units 'm'). That's a transcription error — likely wrong units (inches vs mm) or an extra digit. Re-check the number against the model before trusting any pedal verdict.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 211,
+"cad_envelope_mm": 200.0,
+"cad_units": "m"
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'm', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'm'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "m"
+}
+}
+]
+},
+"m|(1, 1, 2)": {
+"ok": true,
+"cad_units": "m",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "Typed pedal dimensions are small (max 2 mm) versus a CAD envelope of ~200 mm — fine if this IGES is a whole assembly, but confirm you exported the pedal, not the pedal box.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 2,
+"cad_envelope_mm": 200.0
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'm', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'm'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "m"
+}
+}
+]
+},
+"m|(1, 1, 5)": {
+"ok": true,
+"cad_units": "m",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'm'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 5,
+"cad_envelope_mm": 200.0
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'm', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'm'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "m"
+}
+}
+]
+},
+"m|(-300, 1, 1)": {
+"ok": false,
+"cad_units": "m",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "fail",
+"message": "Typed pedal dimension 300 mm EXCEEDS the CAD model's overall envelope (~200 mm from the IGES bounds, units 'm'). That's a transcription error — likely wrong units (inches vs mm) or an extra digit. Re-check the number against the model before trusting any pedal verdict.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 300,
+"cad_envelope_mm": 200.0,
+"cad_units": "m"
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'm', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'm'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "m"
+}
+}
+]
+},
+"m|(4, 4, 4)": {
+"ok": true,
+"cad_units": "m",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'm'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 4,
+"cad_envelope_mm": 200.0
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'm', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'm'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "m"
+}
+}
+]
+},
+"m|(1, 300, 1)": {
+"ok": false,
+"cad_units": "m",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "fail",
+"message": "Typed pedal dimension 300 mm EXCEEDS the CAD model's overall envelope (~200 mm from the IGES bounds, units 'm'). That's a transcription error — likely wrong units (inches vs mm) or an extra digit. Re-check the number against the model before trusting any pedal verdict.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 300,
+"cad_envelope_mm": 200.0,
+"cad_units": "m"
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'm', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'm'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "m"
+}
+}
+]
+},
+"m|(1, -3, 1)": {
+"ok": true,
+"cad_units": "m",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "Typed pedal dimensions are small (max 3 mm) versus a CAD envelope of ~200 mm — fine if this IGES is a whole assembly, but confirm you exported the pedal, not the pedal box.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 3,
+"cad_envelope_mm": 200.0
+}
+},
+{
+"check": "throttle-pedal-cad",
+"severity": "warning",
+"message": "The CAD model's units are 'm', but the pedal view expects mm. Make sure the dimensions you typed are in mm, not 'm'.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"cad_units": "m"
+}
+}
+]
+},
+"no_units|(20, 8, 150)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": 100
+}
+}
+]
+},
+"no_units|(20, 8, 210)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": 100
+}
+}
+]
+},
+"no_units|(20, 8, 211)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": 100
+}
+}
+]
+},
+"no_units|(1, 1, 2)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": 100
+}
+}
+]
+},
+"no_units|(1, 1, 5)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": 100
+}
+}
+]
+},
+"no_units|(-300, 1, 1)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": 100
+}
+}
+]
+},
+"no_units|(4, 4, 4)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": 100
+}
+}
+]
+},
+"no_units|(1, 300, 1)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": 100
+}
+}
+]
+},
+"no_units|(1, -3, 1)": {
+"ok": true,
+"cad_units": null,
+"cad_max_coord_mm": null,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "missing",
+"message": "No usable CAD envelope in the upload (IGES max-coordinate/units not found or unit unknown), so the typed pedal dimensions can't be cross-checked against the model. The dims stand on your entry alone.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"units": null,
+"max_coord": 100
+}
+}
+]
+},
+"hi_edge": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'mm'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 210.0,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"lo_edge": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'mm'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 4.0,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"hi_in": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'mm'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 209.999999999,
+"cad_envelope_mm": 200.0
+}
+}
+]
+},
+"lo_in": {
+"ok": true,
+"cad_units": "mm",
+"cad_max_coord_mm": 100.0,
+"findings": [
+{
+"check": "throttle-pedal-cad",
+"severity": "ok",
+"message": "Typed pedal dimensions are consistent with the CAD envelope (~200 mm, units 'mm'). Transcription sanity-checked against the model.",
+"subsystems": [
+"brakes"
+],
+"detail": {
+"biggest_typed_mm": 4.000000001,
+"cad_envelope_mm": 200.0
+}
+}
+]
+}
+}
+}
