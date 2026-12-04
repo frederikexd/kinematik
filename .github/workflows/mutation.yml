@@ -15,6 +15,10 @@ on:
         description: 'Also measure every module in suspension/ and powertrain/ (one job each, report only)'
         type: boolean
         default: false
+      group:
+        description: 'Run only this group from mutation_targets.toml (empty: every group)'
+        type: string
+        default: ''
   schedule:
     - cron: '17 6 1 * *'
   push:
@@ -61,8 +65,11 @@ jobs:
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
           BASE: ${{ github.event.pull_request.base.sha }}
+          GROUP: ${{ inputs.group }}
         run: |
-          if [ "$EVENT" = schedule ] || [ "$EVENT" = workflow_dispatch ]; then
+          if [ "$EVENT" = workflow_dispatch ] && [ -n "$GROUP" ]; then
+            groups=$(python -c 'import json, sys; print(json.dumps([sys.argv[1]]))' "$GROUP")
+          elif [ "$EVENT" = schedule ] || [ "$EVENT" = workflow_dispatch ]; then
             groups=$(python scripts/mutation_gate.py --matrix)
           else
             base=${BASE:-$BEFORE}
