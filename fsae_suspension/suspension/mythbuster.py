@@ -171,12 +171,12 @@ class ParsedClaim:
     all_numbers: list[tuple[str, float]]
 
     def has(self, *phrases: str) -> bool:
-        """True if ANY of the phrases appears (case-insensitive substring)."""
-        return any(p.lower() in self.lower for p in phrases)
+        """True if ANY of the phrases appears in the lower-cased claim (phrases are written lower-case)."""
+        return any(p in self.lower for p in phrases)
 
     def has_all(self, *phrases: str) -> bool:
-        """True if ALL of the phrases appear."""
-        return all(p.lower() in self.lower for p in phrases)
+        """True if ALL of the phrases appear (phrases are written lower-case)."""
+        return all(p in self.lower for p in phrases)
 
     def num(self, key: str, default: float | None = None) -> float | None:
         return self.numbers.get(key, default)

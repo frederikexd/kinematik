@@ -1076,6 +1076,25 @@ tests = [
 deselect = []
 
 [[group]]
+name = "myth_rules"
+files = [
+    "suspension/myth_rules/aerodynamics.py",
+    "suspension/myth_rules/brakes.py",
+    "suspension/myth_rules/cooling.py",
+    "suspension/myth_rules/electrics.py",
+    "suspension/myth_rules/powertrain.py",
+    "suspension/myth_rules/structures.py",
+    "suspension/myth_rules/suspension_balance.py",
+    "suspension/myth_rules/tires.py",
+]
+tests = [
+    "tests/test_mutation_myth_rules.py",
+    "tests/test_mythbuster.py",
+    "tests/test_throttle_myth.py",
+]
+deselect = []
+
+[[group]]
 name = "pcb_altium_binary"
 files = ["suspension/pcb_altium_binary.py"]
 tests = ["tests/test_mutation_pcb_altium_binary.py"]

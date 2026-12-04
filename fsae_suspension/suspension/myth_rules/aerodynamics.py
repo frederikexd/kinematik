@@ -69,7 +69,7 @@ def _r_floor_vs_wing(claim: ParsedClaim, context: Any) -> CheckOutcome | None:
          "works by accelerating flow under a sealed undertray rather than turning "
          "air. Dismissing it gives up the best L/D device you have. Quantify it with "
          "a CFD run or wind-tunnel map before ruling it out."),
-        grounding="asserted",
+        grounding="asserted",  # pragma: no mutate (the default, written out: every answer states its grounding)
         sources=('Katz, Race Car Aerodynamics, ch. 7 (ground effect)', 'FSAE aero papers vary widely by package — verify on YOUR car',),
         provenance="floor L/D >> wing L/D; verify with CFD/tunnel")
 _r_floor_vs_wing.reference_claim = "The floor does nothing; only the wings make downforce."

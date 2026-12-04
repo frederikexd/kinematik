@@ -10,7 +10,7 @@ from ..mythbuster import CheckOutcome, ParsedClaim, Rule, Verdict, register
 
 # Higher voltage = more power (at fixed cap)
 def _r_voltage_power(claim: ParsedClaim, context: Any) -> CheckOutcome | None:
-    if not (claim.has("voltage", "higher voltage", "more volts", "raise voltage") and
+    if not (claim.has("voltage", "more volts") and
             claim.has("more power", "faster", "more kw", "higher power")):
         return None
     return CheckOutcome(
@@ -48,7 +48,7 @@ _r_thicker_wire.reference_claim = "A thicker wire is always safer."
 
 # Precharge: just close the contactor
 def _r_precharge(claim: ParsedClaim, context: Any) -> CheckOutcome | None:
-    if not (claim.has("precharge", "pre-charge", "contactor", "close the contactor") and
+    if not (claim.has("precharge", "pre-charge", "contactor") and
             claim.has("not needed", "skip", "just close", "don't need", "unnecessary",
                       "instant")):
         return None
@@ -61,7 +61,7 @@ def _r_precharge(claim: ParsedClaim, context: Any) -> CheckOutcome | None:
          "resistor limits that inrush until the link is charged (the 'R-C on a DC "
          "source, switch shorts R after ~2s' experiment). It's mandatory and rules-"
          "checked \u2014 validate it with the tractive-system precharge model."),
-        grounding="asserted",
+        grounding="asserted",  # pragma: no mutate (the default, written out: every answer states its grounding)
         sources=('FSAE Rules EV.5 (precharge & discharge circuits)',),
         provenance="capacitor inrush I=C\u00b7dV/dt; precharge required + rules-checked")
 _r_precharge.reference_claim = "We can just close the main contactor without precharge."

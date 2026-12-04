@@ -77,7 +77,7 @@ def _r_power_caps_rpm(claim: ParsedClaim, context: Any) -> CheckOutcome | None:
     if not (claim.has("cap", "limit", "restrict", "max", "ceiling", "cannot exceed",
                       "can't exceed", "can not exceed")
             and claim.has("rpm", "redline", "rev", "speed")
-            and claim.has("kw", "kilowatt", "power", "watt")):
+            and claim.has("kw", "power", "watt")):
         return None
     ctx = _as_ctx(context)
     if ctx is None:
@@ -304,7 +304,7 @@ def _r_torque_at_rpm(claim: ParsedClaim, context: Any) -> CheckOutcome | None:
              "number for your machine. Open the EV Powertrain tab so the "
              "envelope is loaded, then ask again and this will interpolate the "
              "real curve at that rpm and tell you the error."),
-            grounding="asserted",
+            grounding="asserted",  # pragma: no mutate (the default, written out: every answer states its grounding)
             sources=("your motor datasheet / dyno curve",),
             provenance="claim is machine-specific; no envelope in context")
     env = ctx.env

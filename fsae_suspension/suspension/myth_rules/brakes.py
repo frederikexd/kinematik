@@ -12,9 +12,9 @@ from ..mythbuster import CheckOutcome, ParsedClaim, Rule, Verdict, register
 
 # Bigger rotor = more braking force
 def _r_bigger_rotor_force(claim: ParsedClaim, context: Any) -> CheckOutcome | None:
-    if not (claim.has("bigger rotor", "larger rotor", "bigger disc", "bigger disk",
-                      "rotor size", "rotor")
-            and claim.has("more braking", "stops faster", "stop faster", "more force",
+    if not (claim.has("bigger disc", "bigger disk",
+                      "rotor")
+            and claim.has("more braking", "more force",
                           "shorter stop", "brake harder", "faster", "quicker")):
         return None
     return CheckOutcome(
@@ -56,7 +56,7 @@ _r_brake_energy.reference_claim = "Brake heat is about the same at any speed."
 
 # Brake bias
 def _r_brake_bias(claim: ParsedClaim, context: Any) -> CheckOutcome | None:
-    if not (claim.has("brake bias", "brake balance", "bias") and
+    if not (claim.has("brake balance", "bias") and
             claim.has("50", "even", "equal", "centre", "center", "middle")):
         return None
     return CheckOutcome(
@@ -119,7 +119,7 @@ def _r_throttle_sensor_is_spring(claim: ParsedClaim, context: Any) -> CheckOutco
          "redundancy rule exists so the throttle still closes with any single spring "
          "failed; only a device that produces closing torque on its own satisfies it. "
          "Fit two real springs and run check_return_redundancy with each one removed."),
-        grounding="asserted",
+        grounding="asserted",  # pragma: no mutate (the default, written out: every answer states its grounding)
         sources=('FSAE Rules T.8 / EV.4 (throttle actuation & return)',),
         provenance="sensor provides zero closing torque; may add detent drag")
 _r_throttle_sensor_is_spring.reference_claim = (
@@ -135,8 +135,8 @@ def _r_throttle_identical_backup(claim: ParsedClaim, context: Any) -> CheckOutco
 
     rr = _as_return_result(context)
     if rr is not None:
-        v = str(getattr(rr, "verdict", "")).upper()
-        worst = getattr(rr, "worst_case", "")
+        v = str(rr.verdict).upper()                 # _as_return_result only hands back an object with both
+        worst = rr.worst_case
         margin = getattr(rr, "worst_margin", math.nan)
         if v == "FAIL":
             return CheckOutcome(

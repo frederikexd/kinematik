@@ -11,8 +11,8 @@ from ..mythbuster import CheckOutcome, ParsedClaim, Rule, Verdict, register
 
 # Stronger = stiffer
 def _r_strong_vs_stiff(claim: ParsedClaim, context: Any) -> CheckOutcome | None:
-    if not (claim.has("strong", "stronger", "strength") and
-            claim.has("stiff", "stiffer", "stiffness", "rigid")):
+    if not (claim.has("strong", "strength") and
+            claim.has("stiff", "rigid")):
         return None
     return CheckOutcome(
         Verdict.MYTH,

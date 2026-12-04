@@ -21,8 +21,7 @@ def _vp(context: Any):
 
 # Stiffer is always better / faster
 def _r_stiffer_better(claim: ParsedClaim, context: Any) -> CheckOutcome | None:
-    if not (claim.has("stiff", "stiffer", "harder spring", "stiffer spring",
-                      "stiffer bar") and
+    if not (claim.has("stiff", "harder spring") and
             claim.has("faster", "better", "more grip", "always", "more responsive")):
         return None
     return CheckOutcome(
@@ -68,7 +67,7 @@ _r_lower_cg.reference_claim = "A lower centre of gravity helps almost everywhere
 # Anti-roll bar adds grip
 def _r_arb_adds_grip(claim: ParsedClaim, context: Any) -> CheckOutcome | None:
     if not (claim.has("anti-roll", "antiroll", "arb", "sway bar", "roll bar") and
-            claim.has("grip", "more grip", "adds grip", "increases grip")):
+            claim.has("grip")):
         return None
     return CheckOutcome(
         Verdict.MYTH,

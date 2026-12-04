@@ -10,7 +10,7 @@ from ..mythbuster import CheckOutcome, ParsedClaim, Rule, Verdict, register
 
 # Bigger radiator/fan always cools better
 def _r_bigger_rad(claim: ParsedClaim, context: Any) -> CheckOutcome | None:
-    if not (claim.has("bigger radiator", "larger radiator", "bigger fan",
+    if not (claim.has("larger radiator", "bigger fan",
                       "more airflow", "bigger rad") and
             claim.has("cooler", "better cooling", "always", "colder", "more cooling")):
         return None
@@ -51,8 +51,8 @@ _r_pcm_replaces_fan.reference_claim = "Phase-change wax means we don't need a co
 
 # Cells all cook evenly
 def _r_even_cells(claim: ParsedClaim, context: Any) -> CheckOutcome | None:
-    if not (claim.has("cell", "cells", "pack") and
-            claim.has("even", "uniform", "same temp", "all the same", "evenly")):
+    if not (claim.has("cell", "pack") and
+            claim.has("even", "uniform", "same temp", "all the same")):
         return None
     return CheckOutcome(
         Verdict.MYTH,
