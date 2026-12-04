@@ -122,15 +122,18 @@ def _cases():
     for name, b in _variants().items():
         yield f"variant.{name}", [plain(P._pour_at(b, nid, 0.25, max_cells=400_000)) for nid in (1, 2, 3, 4, 5)]
     yield "default_cap", _default_cap(_boards()["hand"])
+    four = _variants()["split"]
+    four.copper_layers = ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"]   # the split net's via now crosses three barrel segments
+    yield "four_layers", plain(P._pour_at(four, 3, 0.25, max_cells=400_000))
     many = _many()
     yield "many.r", _pr(P.pour_resistance(many, 3, max_cells=60_000))
     yield "many.at", plain(P._pour_at(many, 3, 0.5, max_cells=60_000))
-    keep = P.GRID_TOL_PCT
-    P.GRID_TOL_PCT = -1.0                                  # never converged: every refinement pass runs
+    keep = P.GRID_TOL_PCT, P.pour_grid_mm
+    P.GRID_TOL_PCT, P.pour_grid_mm = -1.0, (lambda b, nid: 1.0)   # never converged, from a coarse start: every pass runs
     try:
         yield "unconverged", _pr(P.pour_resistance(_boards()["hand"], 1, max_cells=400_000))
     finally:
-        P.GRID_TOL_PCT = keep
+        P.GRID_TOL_PCT, P.pour_grid_mm = keep
 
 
 def _many():

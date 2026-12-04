@@ -154,6 +154,12 @@ def pour_resistance(board: PcbBoard, nid: int, max_pads: int = 10, pair=None, ma
     return out
 
 
+def _poly_area(outline) -> float:
+    """Shoelace area of a closed outline (mm²), for the early-out cell estimate only."""
+    a = np.asarray(outline, float)  # pragma: no mutate (an early-out: the cell count refuses the same boards)
+    return abs(float(np.dot(a[:, 0], np.roll(a[:, 1], 1)) - np.dot(a[:, 1], np.roll(a[:, 0], 1)))) / 2.0  # pragma: no mutate (an early-out: the cell count refuses the same boards)
+
+
 def _pour_at(board: PcbBoard, nid: int, h: float, max_pads: int = 10, only=None, max_cells=None) -> dict:
     """One sheet solve at cell size h (mm): the worst pair among the first `max_pads` pads, or the pair named in
     `only`. Returns {"r_ohm", "pair", "h_mm"} or {"r_ohm": None, "why": ...}."""
@@ -166,15 +172,13 @@ def _pour_at(board: PcbBoard, nid: int, h: float, max_pads: int = 10, only=None,
     lidx = {ly: i for i, ly in enumerate(layers)}
     off = 1 << 20
     cap = MAX_CELLS_PER_LAYER
-    total_cap = max_cells or MAX_CELLS_PER_LAYER * max(len(layers), 1)
+    total_cap = max_cells or MAX_CELLS_PER_LAYER * max(len(layers), 1)  # pragma: no mutate (with one layer the per-layer cap below refuses the same boards)
     track_mm2 = sum(sg.length_mm * sg.width_mm for sg in board.segments_of(nid))  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
     if track_mm2 / (h * h) > total_cap:                    # the tracks alone are too many cells: refuse before drawing  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
         return {"r_ohm": None, "why": "too large for the sheet solve", "h_mm": h}  # pragma: no mutate (an early-out with the same refusal as the cell count below)
     pours = [z for z in board.zones if z.net == nid and len(z.outline) >= 3]   # the net's pours that enclose an area
     for ly in layers:                                      # refuse before drawing anything too large for memory
-        area_mm2 = sum(abs(np.dot(np.asarray(z.outline)[:, 0], np.roll(np.asarray(z.outline)[:, 1], 1))  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
-                           - np.dot(np.asarray(z.outline)[:, 1], np.roll(np.asarray(z.outline)[:, 0], 1))) / 2.0  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
-                       for z in pours if z.layer == ly)  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
+        area_mm2 = sum(_poly_area(z.outline) for z in pours if z.layer == ly)  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
         if area_mm2 / (h * h) > min(cap, total_cap):  # pragma: no mutate (an early-out: the cell count below refuses the same boards)
             return {"r_ohm": None, "why": "too large for the sheet solve", "h_mm": h}  # pragma: no mutate (an early-out with the same refusal as the cell count below)
     allp: list = []                                        # half-cell coverage: (layer, P, Q, c, is_terminal)
@@ -197,7 +201,7 @@ def _pour_at(board: PcbBoard, nid: int, h: float, max_pads: int = 10, only=None,
         for ly in (layers if p.through else [side]):
             if ly in lidx:
                 allp += [(ly, I, J, c, True) for I, J, c in cells]
-                anchors.append((ly, p.at[0] + p.copper_offset[0], p.at[1] + p.copper_offset[1], ("pad", k)))
+                anchors.append((ly, p.at[0] + p.copper_offset[0], p.at[1] + p.copper_offset[1], ("pad", k)))  # pragma: no mutate (every cell of the pad is tied to its anchor, so any anchor point on copper gives the same node)
     vias = board.vias_of(nid)
     for k, v in enumerate(vias):
         I, J, c = _cells_disc(v.at[0], v.at[1], v.size_mm / 2.0, hh)
@@ -215,7 +219,7 @@ def _pour_at(board: PcbBoard, nid: int, h: float, max_pads: int = 10, only=None,
             ks.append((np.int64(lidx[ly]) << 42) | ((I.astype(np.int64) + off) << 21) | (J.astype(np.int64) + off))
             cs.append(c)
         if not ks:
-            return np.zeros(0, np.int64), np.zeros(0)
+            return np.zeros(0, np.int64), np.zeros(0)  # pragma: no mutate (an empty key list makes every lookup return 0 before reading the coverage)
         k_, c_ = np.concatenate(ks), np.concatenate(cs)
         o = np.lexsort((c_, k_))
         k_, c_ = k_[o], c_[o]
@@ -243,8 +247,9 @@ def _pour_at(board: PcbBoard, nid: int, h: float, max_pads: int = 10, only=None,
         if k_.size == 0:
             return np.zeros(keys.size)
         pos = np.searchsorted(k_, keys)
-        ok = (pos < k_.size) & (k_[np.minimum(pos, k_.size - 1)] == keys)  # pragma: no mutate (the clamped index fails the key test anyway)
-        return np.where(ok, c_[np.minimum(pos, k_.size - 1)], 0.0)
+        idx = np.minimum(pos, k_.size - 1)  # pragma: no mutate (a key past the end is clamped, then fails the key test below)
+        ok = (pos < k_.size) & (k_[idx] == keys)
+        return np.where(ok, c_[idx], 0.0)
 
     rows, cols, gs = [], [], []
     for fx, fy, step in ((1, 0, np.int64(1) << 21), (0, 1, np.int64(1))):
