@@ -2,6 +2,7 @@
 every layer off, highlight, focus, heat map, part edits, custom parts, suppression), each trace digested by type,
 name, size and a SHA-256 of its rounded data, plus every helper's output for every part and subsystem. Regenerate
 with KINEMATIK_REGOLD=1 only after reading the diff."""
+import base64
 import hashlib
 import json
 import math
@@ -44,6 +45,8 @@ def _sha(x):
     nums = []
 
     def walk(v):
+        if isinstance(v, dict) and set(v) >= {"dtype", "bdata"}:      # plotly ships arrays as base64: decode them
+            return walk(np.frombuffer(base64.b64decode(v["bdata"]), dtype=v["dtype"]).tolist())
         if isinstance(v, dict):
             return {str(k): walk(w) for k, w in sorted(v.items(), key=lambda kv: str(kv[0]))}
         if isinstance(v, (list, tuple, set)):
