@@ -1146,6 +1146,15 @@ tests = [
 ]
 deselect = []
 
+[[group]]
+name = "myth_reasoner"
+files = ["suspension/myth_reasoner.py"]
+tests = [
+    "tests/test_mutation_myth_reasoner.py",
+    "tests/test_myth_general.py",
+]
+deselect = []
+
 # --------------------------------------------------------------------------------------------
 # PENDING groups — suites are in place but these modules are not yet at the 99% floor. Uncomment
 # a block once a full run of `python scripts/mutation_gate.py --group NAME` reaches 99%.

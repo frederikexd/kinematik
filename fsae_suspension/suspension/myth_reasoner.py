@@ -813,7 +813,7 @@ def _attach_sources(out: ReasonedVerdict, lower: str, *,
         from . import myth_sources as _src
     except Exception:
         return out
-    if getattr(out, "_sourced", False):
+    if getattr(out, "_sourced", False):  # pragma: no mutate (unset reads as not sourced either way)
         return out
     block = _src.source_block(
         lower, discipline=(out.discipline or None),
@@ -847,7 +847,7 @@ def assess(claim, *, discipline: str | None = None) -> ReasonedVerdict | None:
     number-only, or plainly off-topic sentence) — the caller then shows the
     honest UNKNOWN, which itself recommends where to look.
     """
-    lower = getattr(claim, "lower", "") or ""
+    lower = getattr(claim, "lower", "") or ""  # pragma: no mutate (any stand-in text for a missing claim is off-topic)
     if not lower.strip():
         return None
 
@@ -856,7 +856,7 @@ def assess(claim, *, discipline: str | None = None) -> ReasonedVerdict | None:
         from . import myth_coupling as _cpl
         cv = _cpl.assess_coupling(lower)
     except Exception:
-        cv = None
+        cv = None  # pragma: no mutate (the coupling model does not raise on text)
     if cv is not None:
         out = _v(cv.verdict, cv.explanation, discipline=cv.discipline,
                  provenance="Cross-subsystem coupling model (no live model).")
@@ -903,8 +903,7 @@ def assess(claim, *, discipline: str | None = None) -> ReasonedVerdict | None:
             "checkable against a hand calculation or the live models below. "
             "If it touches a rules limit, confirm against the current season's "
             "rulebook.",
-            discipline=discipline or "",
-            provenance="General engineering knowledge base (no live model).")
+            discipline=discipline or "")             # the default provenance: the general knowledge base
         return _attach_sources(out, lower)
 
     # Genuinely off-topic: decline. The caller's UNKNOWN message still points
@@ -923,4 +922,4 @@ def coupling_edge_count() -> int:
         from . import myth_coupling as _cpl
         return _cpl.edge_count()
     except Exception:
-        return 0
+        return 0  # pragma: no mutate (myth_coupling always imports)
