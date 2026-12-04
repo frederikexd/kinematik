@@ -277,7 +277,7 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
   Formula SAE), shared their PE3 tune and harness wiring tables, and Nicholas's feedback shaped the ECU pin check
   ([case study](docs/case-studies/calvin-harness-ecu.md)). Performance Electronics support confirmed how output names
   are read from the tune and recommended the Output Diagnostics step.
-- River Jones (Head of Chassis) and Keagan Watts (Technical Director), Edith Cowan University Racing (Edith Cowan University, Perth),
+- River Jones (Head of Chassis) and Keagan Watts (Technical Director), ECU Racing (Edith Cowan University, Perth),
   tested KinematiK's bump-steer check on their new car's data
   ([case study](docs/case-studies/ecu-bump-steer-before-the-plug.md)).
 
