@@ -1898,5 +1898,185 @@
    0.3125,
    0.4375
   ]
+ ],
+ "variant.custom": [
+  {
+   "h_mm": 0.25,
+   "pair": [
+    "J1.3",
+    "J1.2"
+   ],
+   "r_ohm": 0.009947384372826603
+  },
+  {
+   "h_mm": 0.25,
+   "pair": [
+    "J1.5",
+    "J1.4"
+   ],
+   "r_ohm": 0.0022266580768473803
+  },
+  {
+   "h_mm": 0.25,
+   "pair": [
+    "J1.6@19.00,-20.00",
+    "J1.6@1.00,-20.00"
+   ],
+   "r_ohm": 0.018288834965441262
+  },
+  {
+   "h_mm": 0.25,
+   "r_ohm": null,
+   "why": "pads not joined by copper"
+  },
+  {
+   "h_mm": 0.25,
+   "r_ohm": null,
+   "why": "fewer than two pads on copper"
+  }
+ ],
+ "variant.inherit": [
+  {
+   "h_mm": 0.25,
+   "pair": [
+    "J1.3",
+    "J1.2"
+   ],
+   "r_ohm": 0.013074909537650692
+  },
+  {
+   "h_mm": 0.25,
+   "pair": [
+    "J1.5",
+    "J1.4"
+   ],
+   "r_ohm": 0.0022266580768473803
+  },
+  {
+   "h_mm": 0.25,
+   "pair": [
+    "J1.6@19.00,-20.00",
+    "J1.6@1.00,-20.00"
+   ],
+   "r_ohm": 0.018288834965441262
+  },
+  {
+   "h_mm": 0.25,
+   "r_ohm": null,
+   "why": "pads not joined by copper"
+  },
+  {
+   "h_mm": 0.25,
+   "r_ohm": null,
+   "why": "fewer than two pads on copper"
+  }
+ ],
+ "variant.no_layers": [
+  {
+   "h_mm": 0.25,
+   "pair": [
+    "J1.3",
+    "J1.2"
+   ],
+   "r_ohm": 0.013074909537650692
+  },
+  {
+   "h_mm": 0.25,
+   "pair": [
+    "J1.5",
+    "J1.4"
+   ],
+   "r_ohm": 0.0022266580768473803
+  },
+  {
+   "h_mm": 0.25,
+   "pair": [
+    "J1.6@19.00,-20.00",
+    "J1.6@1.00,-20.00"
+   ],
+   "r_ohm": 0.018288834965441262
+  },
+  {
+   "h_mm": 0.25,
+   "r_ohm": null,
+   "why": "pads not joined by copper"
+  },
+  {
+   "h_mm": 0.25,
+   "r_ohm": null,
+   "why": "fewer than two pads on copper"
+  }
+ ],
+ "variant.split": [
+  {
+   "h_mm": 0.25,
+   "pair": [
+    "J1.3",
+    "J1.2"
+   ],
+   "r_ohm": 0.013074909537650692
+  },
+  {
+   "h_mm": 0.25,
+   "pair": [
+    "J1.5",
+    "J1.4"
+   ],
+   "r_ohm": 0.0022266580768473803
+  },
+  {
+   "h_mm": 0.25,
+   "pair": [
+    "J1.6@19.00,-20.00",
+    "J1.6@1.00,-20.00"
+   ],
+   "r_ohm": 0.018288834965441262
+  },
+  {
+   "h_mm": 0.25,
+   "r_ohm": null,
+   "why": "pads not joined by copper"
+  },
+  {
+   "h_mm": 0.25,
+   "r_ohm": null,
+   "why": "fewer than two pads on copper"
+  }
+ ],
+ "variant.stroked": [
+  {
+   "h_mm": 0.25,
+   "pair": [
+    "J1.3",
+    "J1.2"
+   ],
+   "r_ohm": 0.012724445660031471
+  },
+  {
+   "h_mm": 0.25,
+   "pair": [
+    "J1.5",
+    "J1.4"
+   ],
+   "r_ohm": 0.0022266580768473803
+  },
+  {
+   "h_mm": 0.25,
+   "pair": [
+    "J1.6@19.00,-20.00",
+    "J1.6@1.00,-20.00"
+   ],
+   "r_ohm": 0.018288834965441262
+  },
+  {
+   "h_mm": 0.25,
+   "r_ohm": null,
+   "why": "pads not joined by copper"
+  },
+  {
+   "h_mm": 0.25,
+   "r_ohm": null,
+   "why": "fewer than two pads on copper"
+  }
  ]
 }

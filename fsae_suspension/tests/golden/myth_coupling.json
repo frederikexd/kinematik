@@ -1,0 +1,2886 @@
+{
+"pairs": {
+"power|aero|neg": {
+"verdict": "depends",
+"explanation": "It's conditional. Power and aero mostly interact through drag: on the straights the engine has to overcome aero drag, so a draggier aero package needs more power to reach the same top speed (and downforce buys corner grip that lets you carry more speed). They're linked through the power-vs-drag balance rather than one directly changing the other.",
+"a": "power",
+"b": "aero",
+"discipline": "aerodynamics"
+},
+"power|aero|pos": {
+"verdict": "depends",
+"explanation": "It's conditional. Power and aero mostly interact through drag: on the straights the engine has to overcome aero drag, so a draggier aero package needs more power to reach the same top speed (and downforce buys corner grip that lets you carry more speed). They're linked through the power-vs-drag balance rather than one directly changing the other.",
+"a": "power",
+"b": "aero",
+"discipline": "aerodynamics"
+},
+"power|suspension|neg": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"power|suspension|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"power|tyres|neg": {
+"verdict": "myth",
+"explanation": "Not independent. Power and the tyres are directly coupled: at corner exit the tyre's friction circle sets how much drive you can lay down, and power beyond that limit just spins and heats the tyre. More power means more longitudinal energy into the contact patch — grip, temperature and wear all move with it.",
+"a": "power",
+"b": "tyres",
+"discipline": "suspension"
+},
+"power|tyres|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. Power and the tyres are directly coupled: at corner exit the tyre's friction circle sets how much drive you can lay down, and power beyond that limit just spins and heats the tyre. More power means more longitudinal energy into the contact patch — grip, temperature and wear all move with it.",
+"a": "power",
+"b": "tyres",
+"discipline": "suspension"
+},
+"power|brakes|neg": {
+"verdict": "depends",
+"explanation": "It's conditional. Power itself doesn't clamp the brakes, but the two interact: a faster car (more power on the straights) arrives at the braking zone quicker, so the brakes dump more kinetic energy and run hotter, and on an EV regen shifts the effective brake bias. First-order the brakes are sized by mass and speed, not engine output, so the link is real but secondary.",
+"a": "power",
+"b": "brakes",
+"discipline": "brakes"
+},
+"power|brakes|pos": {
+"verdict": "depends",
+"explanation": "It's conditional. Power itself doesn't clamp the brakes, but the two interact: a faster car (more power on the straights) arrives at the braking zone quicker, so the brakes dump more kinetic energy and run hotter, and on an EV regen shifts the effective brake bias. First-order the brakes are sized by mass and speed, not engine output, so the link is real but secondary.",
+"a": "power",
+"b": "brakes",
+"discipline": "brakes"
+},
+"power|cooling|neg": {
+"verdict": "myth",
+"explanation": "Not independent. More power means more waste heat — both from the motor/engine and, on an EV, from the pack and inverter under bigger currents. The cooling system is sized to the heat load, so raising power directly raises the cooling demand. They are coupled.",
+"a": "power",
+"b": "cooling",
+"discipline": "cooling"
+},
+"power|cooling|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. More power means more waste heat — both from the motor/engine and, on an EV, from the pack and inverter under bigger currents. The cooling system is sized to the heat load, so raising power directly raises the cooling demand. They are coupled.",
+"a": "power",
+"b": "cooling",
+"discipline": "cooling"
+},
+"power|electrics|neg": {
+"verdict": "depends",
+"explanation": "Whether power affects electrics depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the power→electrics link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "power",
+"b": "electrics",
+"discipline": ""
+},
+"power|electrics|pos": {
+"verdict": "depends",
+"explanation": "Whether power affects electrics depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the power→electrics link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "power",
+"b": "electrics",
+"discipline": ""
+},
+"power|chassis|neg": {
+"verdict": "depends",
+"explanation": "Whether power affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the power→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "power",
+"b": "chassis",
+"discipline": ""
+},
+"power|chassis|pos": {
+"verdict": "depends",
+"explanation": "Whether power affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the power→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "power",
+"b": "chassis",
+"discipline": ""
+},
+"power|mass|neg": {
+"verdict": "depends",
+"explanation": "Whether power affects mass depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the power→mass link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "power",
+"b": "mass",
+"discipline": ""
+},
+"power|mass|pos": {
+"verdict": "depends",
+"explanation": "Whether power affects mass depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the power→mass link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "power",
+"b": "mass",
+"discipline": ""
+},
+"power|cg|neg": {
+"verdict": "depends",
+"explanation": "Whether power affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the power→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "power",
+"b": "cg",
+"discipline": ""
+},
+"power|cg|pos": {
+"verdict": "depends",
+"explanation": "Whether power affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the power→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "power",
+"b": "cg",
+"discipline": ""
+},
+"power|handling|neg": {
+"verdict": "depends",
+"explanation": "Whether power affects handling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the power→handling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "power",
+"b": "handling",
+"discipline": ""
+},
+"power|handling|pos": {
+"verdict": "depends",
+"explanation": "Whether power affects handling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the power→handling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "power",
+"b": "handling",
+"discipline": ""
+},
+"aero|power|neg": {
+"verdict": "depends",
+"explanation": "It's conditional. Power and aero mostly interact through drag: on the straights the engine has to overcome aero drag, so a draggier aero package needs more power to reach the same top speed (and downforce buys corner grip that lets you carry more speed). They're linked through the power-vs-drag balance rather than one directly changing the other.",
+"a": "aero",
+"b": "power",
+"discipline": "aerodynamics"
+},
+"aero|power|pos": {
+"verdict": "depends",
+"explanation": "It's conditional. Power and aero mostly interact through drag: on the straights the engine has to overcome aero drag, so a draggier aero package needs more power to reach the same top speed (and downforce buys corner grip that lets you carry more speed). They're linked through the power-vs-drag balance rather than one directly changing the other.",
+"a": "aero",
+"b": "power",
+"discipline": "aerodynamics"
+},
+"aero|suspension|neg": {
+"verdict": "myth",
+"explanation": "Not independent. Aero loads the suspension: downforce is reacted through the springs, so the platform squashes with speed and the ride height, rake and wheel rates all interact with the aero map. Stiffer springs are often needed to hold an aero platform. They are coupled through vertical load.",
+"a": "aero",
+"b": "suspension",
+"discipline": "suspension"
+},
+"aero|suspension|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. Aero loads the suspension: downforce is reacted through the springs, so the platform squashes with speed and the ride height, rake and wheel rates all interact with the aero map. Stiffer springs are often needed to hold an aero platform. They are coupled through vertical load.",
+"a": "aero",
+"b": "suspension",
+"discipline": "suspension"
+},
+"aero|tyres|neg": {
+"verdict": "depends",
+"explanation": "Whether aero affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the aero→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "aero",
+"b": "tyres",
+"discipline": ""
+},
+"aero|tyres|pos": {
+"verdict": "depends",
+"explanation": "Whether aero affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the aero→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "aero",
+"b": "tyres",
+"discipline": ""
+},
+"aero|brakes|neg": {
+"verdict": "myth",
+"explanation": "Not independent. Aero and brakes are coupled: downforce presses the tyres down, raising the grip available for braking, so a car with more downforce can decelerate harder (and the bias may need retuning). Aero drag also helps slow the car. 'Aero doesn't affect the brakes' misses the downforce-into-grip path.",
+"a": "aero",
+"b": "brakes",
+"discipline": "brakes"
+},
+"aero|brakes|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. Aero and brakes are coupled: downforce presses the tyres down, raising the grip available for braking, so a car with more downforce can decelerate harder (and the bias may need retuning). Aero drag also helps slow the car. 'Aero doesn't affect the brakes' misses the downforce-into-grip path.",
+"a": "aero",
+"b": "brakes",
+"discipline": "brakes"
+},
+"aero|cooling|neg": {
+"verdict": "depends",
+"explanation": "It's conditional. Aero and cooling share the same air: ducts, inlets and the radiator steal flow and add drag, and bodywork shape sets what reaches the core. So they trade against each other — a cleaner aero body can starve the cooling, and a big inlet costs downforce/drag. Real but a packaging tradeoff, not a simple 'more of one, more of the other'.",
+"a": "aero",
+"b": "cooling",
+"discipline": "cooling"
+},
+"aero|cooling|pos": {
+"verdict": "depends",
+"explanation": "It's conditional. Aero and cooling share the same air: ducts, inlets and the radiator steal flow and add drag, and bodywork shape sets what reaches the core. So they trade against each other — a cleaner aero body can starve the cooling, and a big inlet costs downforce/drag. Real but a packaging tradeoff, not a simple 'more of one, more of the other'.",
+"a": "aero",
+"b": "cooling",
+"discipline": "cooling"
+},
+"aero|electrics|neg": {
+"verdict": "true",
+"explanation": "To first order, yes — aero and electrics are largely independent on an FSAE car, coupled only weakly through shared mass and packaging. Name a specific quantity if you suspect a second-order link and it becomes checkable.",
+"a": "aero",
+"b": "electrics",
+"discipline": ""
+},
+"aero|electrics|pos": {
+"verdict": "depends",
+"explanation": "Aero and electrics are only weakly linked on an FSAE car (mostly through shared mass and packaging). If you mean a specific mechanism, name the two quantities and it can be checked; as a broad 'affects', the first-order link is small.",
+"a": "aero",
+"b": "electrics",
+"discipline": ""
+},
+"aero|chassis|neg": {
+"verdict": "depends",
+"explanation": "Whether aero affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the aero→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "aero",
+"b": "chassis",
+"discipline": ""
+},
+"aero|chassis|pos": {
+"verdict": "depends",
+"explanation": "Whether aero affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the aero→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "aero",
+"b": "chassis",
+"discipline": ""
+},
+"aero|mass|neg": {
+"verdict": "depends",
+"explanation": "Whether aero affects mass depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the aero→mass link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "aero",
+"b": "mass",
+"discipline": ""
+},
+"aero|mass|pos": {
+"verdict": "depends",
+"explanation": "Whether aero affects mass depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the aero→mass link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "aero",
+"b": "mass",
+"discipline": ""
+},
+"aero|cg|neg": {
+"verdict": "depends",
+"explanation": "Whether aero affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the aero→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "aero",
+"b": "cg",
+"discipline": ""
+},
+"aero|cg|pos": {
+"verdict": "depends",
+"explanation": "Whether aero affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the aero→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "aero",
+"b": "cg",
+"discipline": ""
+},
+"aero|handling|neg": {
+"verdict": "myth",
+"explanation": "Not independent. Aero strongly affects handling: downforce adds grip that grows with speed, and the front/rear aero balance shifts the car's balance with speed too. A big front wing that out-loads the rear gives high-speed oversteer. Aero and handling are coupled.",
+"a": "aero",
+"b": "handling",
+"discipline": "aerodynamics"
+},
+"aero|handling|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. Aero strongly affects handling: downforce adds grip that grows with speed, and the front/rear aero balance shifts the car's balance with speed too. A big front wing that out-loads the rear gives high-speed oversteer. Aero and handling are coupled.",
+"a": "aero",
+"b": "handling",
+"discipline": "aerodynamics"
+},
+"suspension|power|neg": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "suspension",
+"b": "power",
+"discipline": "suspension"
+},
+"suspension|power|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "suspension",
+"b": "power",
+"discipline": "suspension"
+},
+"suspension|aero|neg": {
+"verdict": "myth",
+"explanation": "Not independent. Aero loads the suspension: downforce is reacted through the springs, so the platform squashes with speed and the ride height, rake and wheel rates all interact with the aero map. Stiffer springs are often needed to hold an aero platform. They are coupled through vertical load.",
+"a": "suspension",
+"b": "aero",
+"discipline": "suspension"
+},
+"suspension|aero|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. Aero loads the suspension: downforce is reacted through the springs, so the platform squashes with speed and the ride height, rake and wheel rates all interact with the aero map. Stiffer springs are often needed to hold an aero platform. They are coupled through vertical load.",
+"a": "suspension",
+"b": "aero",
+"discipline": "suspension"
+},
+"suspension|tyres|neg": {
+"verdict": "depends",
+"explanation": "Whether suspension affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the suspension→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "suspension",
+"b": "tyres",
+"discipline": ""
+},
+"suspension|tyres|pos": {
+"verdict": "depends",
+"explanation": "Whether suspension affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the suspension→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "suspension",
+"b": "tyres",
+"discipline": ""
+},
+"suspension|brakes|neg": {
+"verdict": "myth",
+"explanation": "Not independent. Braking loads the suspension: decel transfers weight forward (dive), loading the front springs and the anti-dive geometry, and the brake torque reacts through the uprights and links. Bias and suspension tuning interact. Coupled.",
+"a": "suspension",
+"b": "brakes",
+"discipline": "suspension"
+},
+"suspension|brakes|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. Braking loads the suspension: decel transfers weight forward (dive), loading the front springs and the anti-dive geometry, and the brake torque reacts through the uprights and links. Bias and suspension tuning interact. Coupled.",
+"a": "suspension",
+"b": "brakes",
+"discipline": "suspension"
+},
+"suspension|cooling|neg": {
+"verdict": "depends",
+"explanation": "Whether suspension affects cooling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the suspension→cooling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "suspension",
+"b": "cooling",
+"discipline": ""
+},
+"suspension|cooling|pos": {
+"verdict": "depends",
+"explanation": "Whether suspension affects cooling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the suspension→cooling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "suspension",
+"b": "cooling",
+"discipline": ""
+},
+"suspension|electrics|neg": {
+"verdict": "depends",
+"explanation": "Whether suspension affects electrics depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the suspension→electrics link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "suspension",
+"b": "electrics",
+"discipline": ""
+},
+"suspension|electrics|pos": {
+"verdict": "depends",
+"explanation": "Whether suspension affects electrics depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the suspension→electrics link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "suspension",
+"b": "electrics",
+"discipline": ""
+},
+"suspension|chassis|neg": {
+"verdict": "depends",
+"explanation": "Whether suspension affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the suspension→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "suspension",
+"b": "chassis",
+"discipline": ""
+},
+"suspension|chassis|pos": {
+"verdict": "depends",
+"explanation": "Whether suspension affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the suspension→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "suspension",
+"b": "chassis",
+"discipline": ""
+},
+"suspension|mass|neg": {
+"verdict": "myth",
+"explanation": "Not independent. Mass sets the loads the suspension carries: sprung mass fixes the spring/damper rates the car wants and the natural frequencies, and unsprung mass hurts the tyre's ability to follow the road. Change the mass and the suspension you want changes. Coupled.",
+"a": "suspension",
+"b": "mass",
+"discipline": "suspension"
+},
+"suspension|mass|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. Mass sets the loads the suspension carries: sprung mass fixes the spring/damper rates the car wants and the natural frequencies, and unsprung mass hurts the tyre's ability to follow the road. Change the mass and the suspension you want changes. Coupled.",
+"a": "suspension",
+"b": "mass",
+"discipline": "suspension"
+},
+"suspension|cg|neg": {
+"verdict": "depends",
+"explanation": "Whether suspension affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the suspension→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "suspension",
+"b": "cg",
+"discipline": ""
+},
+"suspension|cg|pos": {
+"verdict": "depends",
+"explanation": "Whether suspension affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the suspension→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "suspension",
+"b": "cg",
+"discipline": ""
+},
+"suspension|handling|neg": {
+"verdict": "depends",
+"explanation": "Whether suspension affects handling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the suspension→handling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "suspension",
+"b": "handling",
+"discipline": ""
+},
+"suspension|handling|pos": {
+"verdict": "depends",
+"explanation": "Whether suspension affects handling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the suspension→handling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "suspension",
+"b": "handling",
+"discipline": ""
+},
+"tyres|power|neg": {
+"verdict": "myth",
+"explanation": "Not independent. Power and the tyres are directly coupled: at corner exit the tyre's friction circle sets how much drive you can lay down, and power beyond that limit just spins and heats the tyre. More power means more longitudinal energy into the contact patch — grip, temperature and wear all move with it.",
+"a": "tyres",
+"b": "power",
+"discipline": "suspension"
+},
+"tyres|power|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. Power and the tyres are directly coupled: at corner exit the tyre's friction circle sets how much drive you can lay down, and power beyond that limit just spins and heats the tyre. More power means more longitudinal energy into the contact patch — grip, temperature and wear all move with it.",
+"a": "tyres",
+"b": "power",
+"discipline": "suspension"
+},
+"tyres|aero|neg": {
+"verdict": "depends",
+"explanation": "Whether tyres affects aero depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→aero link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "aero",
+"discipline": ""
+},
+"tyres|aero|pos": {
+"verdict": "depends",
+"explanation": "Whether tyres affects aero depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→aero link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "aero",
+"discipline": ""
+},
+"tyres|suspension|neg": {
+"verdict": "depends",
+"explanation": "Whether tyres affects suspension depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→suspension link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "suspension",
+"discipline": ""
+},
+"tyres|suspension|pos": {
+"verdict": "depends",
+"explanation": "Whether tyres affects suspension depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→suspension link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "suspension",
+"discipline": ""
+},
+"tyres|brakes|neg": {
+"verdict": "depends",
+"explanation": "Whether tyres affects brakes depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→brakes link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "brakes",
+"discipline": ""
+},
+"tyres|brakes|pos": {
+"verdict": "depends",
+"explanation": "Whether tyres affects brakes depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→brakes link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "brakes",
+"discipline": ""
+},
+"tyres|cooling|neg": {
+"verdict": "depends",
+"explanation": "Whether tyres affects cooling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→cooling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "cooling",
+"discipline": ""
+},
+"tyres|cooling|pos": {
+"verdict": "depends",
+"explanation": "Whether tyres affects cooling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→cooling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "cooling",
+"discipline": ""
+},
+"tyres|electrics|neg": {
+"verdict": "depends",
+"explanation": "Whether tyres affects electrics depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→electrics link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "electrics",
+"discipline": ""
+},
+"tyres|electrics|pos": {
+"verdict": "depends",
+"explanation": "Whether tyres affects electrics depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→electrics link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "electrics",
+"discipline": ""
+},
+"tyres|chassis|neg": {
+"verdict": "depends",
+"explanation": "Whether tyres affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "chassis",
+"discipline": ""
+},
+"tyres|chassis|pos": {
+"verdict": "depends",
+"explanation": "Whether tyres affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "chassis",
+"discipline": ""
+},
+"tyres|mass|neg": {
+"verdict": "depends",
+"explanation": "Whether tyres affects mass depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→mass link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "mass",
+"discipline": ""
+},
+"tyres|mass|pos": {
+"verdict": "depends",
+"explanation": "Whether tyres affects mass depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→mass link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "mass",
+"discipline": ""
+},
+"tyres|cg|neg": {
+"verdict": "depends",
+"explanation": "Whether tyres affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "cg",
+"discipline": ""
+},
+"tyres|cg|pos": {
+"verdict": "depends",
+"explanation": "Whether tyres affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "cg",
+"discipline": ""
+},
+"tyres|handling|neg": {
+"verdict": "depends",
+"explanation": "Whether tyres affects handling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→handling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "handling",
+"discipline": ""
+},
+"tyres|handling|pos": {
+"verdict": "depends",
+"explanation": "Whether tyres affects handling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→handling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "handling",
+"discipline": ""
+},
+"brakes|power|neg": {
+"verdict": "depends",
+"explanation": "It's conditional. Power itself doesn't clamp the brakes, but the two interact: a faster car (more power on the straights) arrives at the braking zone quicker, so the brakes dump more kinetic energy and run hotter, and on an EV regen shifts the effective brake bias. First-order the brakes are sized by mass and speed, not engine output, so the link is real but secondary.",
+"a": "brakes",
+"b": "power",
+"discipline": "brakes"
+},
+"brakes|power|pos": {
+"verdict": "depends",
+"explanation": "It's conditional. Power itself doesn't clamp the brakes, but the two interact: a faster car (more power on the straights) arrives at the braking zone quicker, so the brakes dump more kinetic energy and run hotter, and on an EV regen shifts the effective brake bias. First-order the brakes are sized by mass and speed, not engine output, so the link is real but secondary.",
+"a": "brakes",
+"b": "power",
+"discipline": "brakes"
+},
+"brakes|aero|neg": {
+"verdict": "myth",
+"explanation": "Not independent. Aero and brakes are coupled: downforce presses the tyres down, raising the grip available for braking, so a car with more downforce can decelerate harder (and the bias may need retuning). Aero drag also helps slow the car. 'Aero doesn't affect the brakes' misses the downforce-into-grip path.",
+"a": "brakes",
+"b": "aero",
+"discipline": "brakes"
+},
+"brakes|aero|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. Aero and brakes are coupled: downforce presses the tyres down, raising the grip available for braking, so a car with more downforce can decelerate harder (and the bias may need retuning). Aero drag also helps slow the car. 'Aero doesn't affect the brakes' misses the downforce-into-grip path.",
+"a": "brakes",
+"b": "aero",
+"discipline": "brakes"
+},
+"brakes|suspension|neg": {
+"verdict": "myth",
+"explanation": "Not independent. Braking loads the suspension: decel transfers weight forward (dive), loading the front springs and the anti-dive geometry, and the brake torque reacts through the uprights and links. Bias and suspension tuning interact. Coupled.",
+"a": "brakes",
+"b": "suspension",
+"discipline": "suspension"
+},
+"brakes|suspension|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. Braking loads the suspension: decel transfers weight forward (dive), loading the front springs and the anti-dive geometry, and the brake torque reacts through the uprights and links. Bias and suspension tuning interact. Coupled.",
+"a": "brakes",
+"b": "suspension",
+"discipline": "suspension"
+},
+"brakes|tyres|neg": {
+"verdict": "depends",
+"explanation": "Whether brakes affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the brakes→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "brakes",
+"b": "tyres",
+"discipline": ""
+},
+"brakes|tyres|pos": {
+"verdict": "depends",
+"explanation": "Whether brakes affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the brakes→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "brakes",
+"b": "tyres",
+"discipline": ""
+},
+"brakes|cooling|neg": {
+"verdict": "true",
+"explanation": "To first order, yes — brakes and cooling are largely independent on an FSAE car, coupled only weakly through shared mass and packaging. Name a specific quantity if you suspect a second-order link and it becomes checkable.",
+"a": "brakes",
+"b": "cooling",
+"discipline": ""
+},
+"brakes|cooling|pos": {
+"verdict": "depends",
+"explanation": "Brakes and cooling are only weakly linked on an FSAE car (mostly through shared mass and packaging). If you mean a specific mechanism, name the two quantities and it can be checked; as a broad 'affects', the first-order link is small.",
+"a": "brakes",
+"b": "cooling",
+"discipline": ""
+},
+"brakes|electrics|neg": {
+"verdict": "true",
+"explanation": "To first order, yes — brakes and electrics are largely independent on an FSAE car, coupled only weakly through shared mass and packaging. Name a specific quantity if you suspect a second-order link and it becomes checkable.",
+"a": "brakes",
+"b": "electrics",
+"discipline": ""
+},
+"brakes|electrics|pos": {
+"verdict": "depends",
+"explanation": "Brakes and electrics are only weakly linked on an FSAE car (mostly through shared mass and packaging). If you mean a specific mechanism, name the two quantities and it can be checked; as a broad 'affects', the first-order link is small.",
+"a": "brakes",
+"b": "electrics",
+"discipline": ""
+},
+"brakes|chassis|neg": {
+"verdict": "depends",
+"explanation": "Whether brakes affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the brakes→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "brakes",
+"b": "chassis",
+"discipline": ""
+},
+"brakes|chassis|pos": {
+"verdict": "depends",
+"explanation": "Whether brakes affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the brakes→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "brakes",
+"b": "chassis",
+"discipline": ""
+},
+"brakes|mass|neg": {
+"verdict": "depends",
+"explanation": "Whether brakes affects mass depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the brakes→mass link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "brakes",
+"b": "mass",
+"discipline": ""
+},
+"brakes|mass|pos": {
+"verdict": "depends",
+"explanation": "Whether brakes affects mass depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the brakes→mass link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "brakes",
+"b": "mass",
+"discipline": ""
+},
+"brakes|cg|neg": {
+"verdict": "depends",
+"explanation": "Whether brakes affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the brakes→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "brakes",
+"b": "cg",
+"discipline": ""
+},
+"brakes|cg|pos": {
+"verdict": "depends",
+"explanation": "Whether brakes affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the brakes→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "brakes",
+"b": "cg",
+"discipline": ""
+},
+"brakes|handling|neg": {
+"verdict": "depends",
+"explanation": "Whether brakes affects handling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the brakes→handling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "brakes",
+"b": "handling",
+"discipline": ""
+},
+"brakes|handling|pos": {
+"verdict": "depends",
+"explanation": "Whether brakes affects handling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the brakes→handling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "brakes",
+"b": "handling",
+"discipline": ""
+},
+"cooling|power|neg": {
+"verdict": "myth",
+"explanation": "Not independent. More power means more waste heat — both from the motor/engine and, on an EV, from the pack and inverter under bigger currents. The cooling system is sized to the heat load, so raising power directly raises the cooling demand. They are coupled.",
+"a": "cooling",
+"b": "power",
+"discipline": "cooling"
+},
+"cooling|power|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. More power means more waste heat — both from the motor/engine and, on an EV, from the pack and inverter under bigger currents. The cooling system is sized to the heat load, so raising power directly raises the cooling demand. They are coupled.",
+"a": "cooling",
+"b": "power",
+"discipline": "cooling"
+},
+"cooling|aero|neg": {
+"verdict": "depends",
+"explanation": "It's conditional. Aero and cooling share the same air: ducts, inlets and the radiator steal flow and add drag, and bodywork shape sets what reaches the core. So they trade against each other — a cleaner aero body can starve the cooling, and a big inlet costs downforce/drag. Real but a packaging tradeoff, not a simple 'more of one, more of the other'.",
+"a": "cooling",
+"b": "aero",
+"discipline": "cooling"
+},
+"cooling|aero|pos": {
+"verdict": "depends",
+"explanation": "It's conditional. Aero and cooling share the same air: ducts, inlets and the radiator steal flow and add drag, and bodywork shape sets what reaches the core. So they trade against each other — a cleaner aero body can starve the cooling, and a big inlet costs downforce/drag. Real but a packaging tradeoff, not a simple 'more of one, more of the other'.",
+"a": "cooling",
+"b": "aero",
+"discipline": "cooling"
+},
+"cooling|suspension|neg": {
+"verdict": "depends",
+"explanation": "Whether cooling affects suspension depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cooling→suspension link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cooling",
+"b": "suspension",
+"discipline": ""
+},
+"cooling|suspension|pos": {
+"verdict": "depends",
+"explanation": "Whether cooling affects suspension depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cooling→suspension link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cooling",
+"b": "suspension",
+"discipline": ""
+},
+"cooling|tyres|neg": {
+"verdict": "depends",
+"explanation": "Whether cooling affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cooling→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cooling",
+"b": "tyres",
+"discipline": ""
+},
+"cooling|tyres|pos": {
+"verdict": "depends",
+"explanation": "Whether cooling affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cooling→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cooling",
+"b": "tyres",
+"discipline": ""
+},
+"cooling|brakes|neg": {
+"verdict": "true",
+"explanation": "To first order, yes — cooling and brakes are largely independent on an FSAE car, coupled only weakly through shared mass and packaging. Name a specific quantity if you suspect a second-order link and it becomes checkable.",
+"a": "cooling",
+"b": "brakes",
+"discipline": ""
+},
+"cooling|brakes|pos": {
+"verdict": "depends",
+"explanation": "Cooling and brakes are only weakly linked on an FSAE car (mostly through shared mass and packaging). If you mean a specific mechanism, name the two quantities and it can be checked; as a broad 'affects', the first-order link is small.",
+"a": "cooling",
+"b": "brakes",
+"discipline": ""
+},
+"cooling|electrics|neg": {
+"verdict": "myth",
+"explanation": "Not independent. On an EV the electrics and cooling are coupled: the pack, inverter and motor all reject heat, and higher currents mean more I²R heating to carry away. The cooling loop is sized to that electrical heat load.",
+"a": "cooling",
+"b": "electrics",
+"discipline": "cooling"
+},
+"cooling|electrics|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. On an EV the electrics and cooling are coupled: the pack, inverter and motor all reject heat, and higher currents mean more I²R heating to carry away. The cooling loop is sized to that electrical heat load.",
+"a": "cooling",
+"b": "electrics",
+"discipline": "cooling"
+},
+"cooling|chassis|neg": {
+"verdict": "depends",
+"explanation": "Whether cooling affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cooling→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cooling",
+"b": "chassis",
+"discipline": ""
+},
+"cooling|chassis|pos": {
+"verdict": "depends",
+"explanation": "Whether cooling affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cooling→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cooling",
+"b": "chassis",
+"discipline": ""
+},
+"cooling|mass|neg": {
+"verdict": "depends",
+"explanation": "Whether cooling affects mass depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cooling→mass link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cooling",
+"b": "mass",
+"discipline": ""
+},
+"cooling|mass|pos": {
+"verdict": "depends",
+"explanation": "Whether cooling affects mass depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cooling→mass link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cooling",
+"b": "mass",
+"discipline": ""
+},
+"cooling|cg|neg": {
+"verdict": "depends",
+"explanation": "Whether cooling affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cooling→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cooling",
+"b": "cg",
+"discipline": ""
+},
+"cooling|cg|pos": {
+"verdict": "depends",
+"explanation": "Whether cooling affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cooling→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cooling",
+"b": "cg",
+"discipline": ""
+},
+"cooling|handling|neg": {
+"verdict": "true",
+"explanation": "Broadly right. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "cooling",
+"b": "handling",
+"discipline": "cooling"
+},
+"cooling|handling|pos": {
+"verdict": "myth",
+"explanation": "Overstated. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "cooling",
+"b": "handling",
+"discipline": "cooling"
+},
+"electrics|power|neg": {
+"verdict": "depends",
+"explanation": "Whether electrics affects power depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the electrics→power link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "electrics",
+"b": "power",
+"discipline": ""
+},
+"electrics|power|pos": {
+"verdict": "depends",
+"explanation": "Whether electrics affects power depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the electrics→power link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "electrics",
+"b": "power",
+"discipline": ""
+},
+"electrics|aero|neg": {
+"verdict": "true",
+"explanation": "To first order, yes — electrics and aero are largely independent on an FSAE car, coupled only weakly through shared mass and packaging. Name a specific quantity if you suspect a second-order link and it becomes checkable.",
+"a": "electrics",
+"b": "aero",
+"discipline": ""
+},
+"electrics|aero|pos": {
+"verdict": "depends",
+"explanation": "Electrics and aero are only weakly linked on an FSAE car (mostly through shared mass and packaging). If you mean a specific mechanism, name the two quantities and it can be checked; as a broad 'affects', the first-order link is small.",
+"a": "electrics",
+"b": "aero",
+"discipline": ""
+},
+"electrics|suspension|neg": {
+"verdict": "depends",
+"explanation": "Whether electrics affects suspension depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the electrics→suspension link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "electrics",
+"b": "suspension",
+"discipline": ""
+},
+"electrics|suspension|pos": {
+"verdict": "depends",
+"explanation": "Whether electrics affects suspension depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the electrics→suspension link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "electrics",
+"b": "suspension",
+"discipline": ""
+},
+"electrics|tyres|neg": {
+"verdict": "depends",
+"explanation": "Whether electrics affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the electrics→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "electrics",
+"b": "tyres",
+"discipline": ""
+},
+"electrics|tyres|pos": {
+"verdict": "depends",
+"explanation": "Whether electrics affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the electrics→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "electrics",
+"b": "tyres",
+"discipline": ""
+},
+"electrics|brakes|neg": {
+"verdict": "true",
+"explanation": "To first order, yes — electrics and brakes are largely independent on an FSAE car, coupled only weakly through shared mass and packaging. Name a specific quantity if you suspect a second-order link and it becomes checkable.",
+"a": "electrics",
+"b": "brakes",
+"discipline": ""
+},
+"electrics|brakes|pos": {
+"verdict": "depends",
+"explanation": "Electrics and brakes are only weakly linked on an FSAE car (mostly through shared mass and packaging). If you mean a specific mechanism, name the two quantities and it can be checked; as a broad 'affects', the first-order link is small.",
+"a": "electrics",
+"b": "brakes",
+"discipline": ""
+},
+"electrics|cooling|neg": {
+"verdict": "myth",
+"explanation": "Not independent. On an EV the electrics and cooling are coupled: the pack, inverter and motor all reject heat, and higher currents mean more I²R heating to carry away. The cooling loop is sized to that electrical heat load.",
+"a": "electrics",
+"b": "cooling",
+"discipline": "cooling"
+},
+"electrics|cooling|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. On an EV the electrics and cooling are coupled: the pack, inverter and motor all reject heat, and higher currents mean more I²R heating to carry away. The cooling loop is sized to that electrical heat load.",
+"a": "electrics",
+"b": "cooling",
+"discipline": "cooling"
+},
+"electrics|chassis|neg": {
+"verdict": "depends",
+"explanation": "Whether electrics affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the electrics→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "electrics",
+"b": "chassis",
+"discipline": ""
+},
+"electrics|chassis|pos": {
+"verdict": "depends",
+"explanation": "Whether electrics affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the electrics→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "electrics",
+"b": "chassis",
+"discipline": ""
+},
+"electrics|mass|neg": {
+"verdict": "depends",
+"explanation": "Whether electrics affects mass depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the electrics→mass link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "electrics",
+"b": "mass",
+"discipline": ""
+},
+"electrics|mass|pos": {
+"verdict": "depends",
+"explanation": "Whether electrics affects mass depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the electrics→mass link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "electrics",
+"b": "mass",
+"discipline": ""
+},
+"electrics|cg|neg": {
+"verdict": "depends",
+"explanation": "Whether electrics affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the electrics→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "electrics",
+"b": "cg",
+"discipline": ""
+},
+"electrics|cg|pos": {
+"verdict": "depends",
+"explanation": "Whether electrics affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the electrics→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "electrics",
+"b": "cg",
+"discipline": ""
+},
+"electrics|handling|neg": {
+"verdict": "depends",
+"explanation": "It's conditional. The electrics affect handling mainly through mass and its placement (the accumulator is heavy) and, if fitted, through torque-vectoring or traction control that shape the balance. The wiring itself doesn't, but pack mass/position and control strategy do — so it depends on what you mean by 'the electrics'.",
+"a": "electrics",
+"b": "handling",
+"discipline": "electrics"
+},
+"electrics|handling|pos": {
+"verdict": "depends",
+"explanation": "It's conditional. The electrics affect handling mainly through mass and its placement (the accumulator is heavy) and, if fitted, through torque-vectoring or traction control that shape the balance. The wiring itself doesn't, but pack mass/position and control strategy do — so it depends on what you mean by 'the electrics'.",
+"a": "electrics",
+"b": "handling",
+"discipline": "electrics"
+},
+"chassis|power|neg": {
+"verdict": "depends",
+"explanation": "Whether chassis affects power depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→power link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "power",
+"discipline": ""
+},
+"chassis|power|pos": {
+"verdict": "depends",
+"explanation": "Whether chassis affects power depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→power link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "power",
+"discipline": ""
+},
+"chassis|aero|neg": {
+"verdict": "depends",
+"explanation": "Whether chassis affects aero depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→aero link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "aero",
+"discipline": ""
+},
+"chassis|aero|pos": {
+"verdict": "depends",
+"explanation": "Whether chassis affects aero depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→aero link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "aero",
+"discipline": ""
+},
+"chassis|suspension|neg": {
+"verdict": "depends",
+"explanation": "Whether chassis affects suspension depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→suspension link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "suspension",
+"discipline": ""
+},
+"chassis|suspension|pos": {
+"verdict": "depends",
+"explanation": "Whether chassis affects suspension depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→suspension link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "suspension",
+"discipline": ""
+},
+"chassis|tyres|neg": {
+"verdict": "depends",
+"explanation": "Whether chassis affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "tyres",
+"discipline": ""
+},
+"chassis|tyres|pos": {
+"verdict": "depends",
+"explanation": "Whether chassis affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "tyres",
+"discipline": ""
+},
+"chassis|brakes|neg": {
+"verdict": "depends",
+"explanation": "Whether chassis affects brakes depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→brakes link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "brakes",
+"discipline": ""
+},
+"chassis|brakes|pos": {
+"verdict": "depends",
+"explanation": "Whether chassis affects brakes depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→brakes link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "brakes",
+"discipline": ""
+},
+"chassis|cooling|neg": {
+"verdict": "depends",
+"explanation": "Whether chassis affects cooling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→cooling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "cooling",
+"discipline": ""
+},
+"chassis|cooling|pos": {
+"verdict": "depends",
+"explanation": "Whether chassis affects cooling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→cooling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "cooling",
+"discipline": ""
+},
+"chassis|electrics|neg": {
+"verdict": "depends",
+"explanation": "Whether chassis affects electrics depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→electrics link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "electrics",
+"discipline": ""
+},
+"chassis|electrics|pos": {
+"verdict": "depends",
+"explanation": "Whether chassis affects electrics depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→electrics link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "electrics",
+"discipline": ""
+},
+"chassis|mass|neg": {
+"verdict": "depends",
+"explanation": "Whether chassis affects mass depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→mass link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "mass",
+"discipline": ""
+},
+"chassis|mass|pos": {
+"verdict": "depends",
+"explanation": "Whether chassis affects mass depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→mass link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "mass",
+"discipline": ""
+},
+"chassis|cg|neg": {
+"verdict": "depends",
+"explanation": "Whether chassis affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "cg",
+"discipline": ""
+},
+"chassis|cg|pos": {
+"verdict": "depends",
+"explanation": "Whether chassis affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "cg",
+"discipline": ""
+},
+"chassis|handling|neg": {
+"verdict": "depends",
+"explanation": "It's conditional. Chassis stiffness matters up to a point: it must be stiff enough that the springs and bars — not the frame — control roll stiffness distribution, so a floppy chassis blurs your balance tuning. Past 'stiff enough' extra stiffness buys little handling and costs weight. Real, but with diminishing returns.",
+"a": "chassis",
+"b": "handling",
+"discipline": "chassis"
+},
+"chassis|handling|pos": {
+"verdict": "depends",
+"explanation": "It's conditional. Chassis stiffness matters up to a point: it must be stiff enough that the springs and bars — not the frame — control roll stiffness distribution, so a floppy chassis blurs your balance tuning. Past 'stiff enough' extra stiffness buys little handling and costs weight. Real, but with diminishing returns.",
+"a": "chassis",
+"b": "handling",
+"discipline": "chassis"
+},
+"mass|power|neg": {
+"verdict": "depends",
+"explanation": "Whether mass affects power depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the mass→power link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "mass",
+"b": "power",
+"discipline": ""
+},
+"mass|power|pos": {
+"verdict": "depends",
+"explanation": "Whether mass affects power depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the mass→power link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "mass",
+"b": "power",
+"discipline": ""
+},
+"mass|aero|neg": {
+"verdict": "depends",
+"explanation": "Whether mass affects aero depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the mass→aero link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "mass",
+"b": "aero",
+"discipline": ""
+},
+"mass|aero|pos": {
+"verdict": "depends",
+"explanation": "Whether mass affects aero depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the mass→aero link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "mass",
+"b": "aero",
+"discipline": ""
+},
+"mass|suspension|neg": {
+"verdict": "myth",
+"explanation": "Not independent. Mass sets the loads the suspension carries: sprung mass fixes the spring/damper rates the car wants and the natural frequencies, and unsprung mass hurts the tyre's ability to follow the road. Change the mass and the suspension you want changes. Coupled.",
+"a": "mass",
+"b": "suspension",
+"discipline": "suspension"
+},
+"mass|suspension|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. Mass sets the loads the suspension carries: sprung mass fixes the spring/damper rates the car wants and the natural frequencies, and unsprung mass hurts the tyre's ability to follow the road. Change the mass and the suspension you want changes. Coupled.",
+"a": "mass",
+"b": "suspension",
+"discipline": "suspension"
+},
+"mass|tyres|neg": {
+"verdict": "depends",
+"explanation": "Whether mass affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the mass→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "mass",
+"b": "tyres",
+"discipline": ""
+},
+"mass|tyres|pos": {
+"verdict": "depends",
+"explanation": "Whether mass affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the mass→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "mass",
+"b": "tyres",
+"discipline": ""
+},
+"mass|brakes|neg": {
+"verdict": "depends",
+"explanation": "Whether mass affects brakes depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the mass→brakes link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "mass",
+"b": "brakes",
+"discipline": ""
+},
+"mass|brakes|pos": {
+"verdict": "depends",
+"explanation": "Whether mass affects brakes depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the mass→brakes link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "mass",
+"b": "brakes",
+"discipline": ""
+},
+"mass|cooling|neg": {
+"verdict": "depends",
+"explanation": "Whether mass affects cooling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the mass→cooling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "mass",
+"b": "cooling",
+"discipline": ""
+},
+"mass|cooling|pos": {
+"verdict": "depends",
+"explanation": "Whether mass affects cooling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the mass→cooling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "mass",
+"b": "cooling",
+"discipline": ""
+},
+"mass|electrics|neg": {
+"verdict": "depends",
+"explanation": "Whether mass affects electrics depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the mass→electrics link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "mass",
+"b": "electrics",
+"discipline": ""
+},
+"mass|electrics|pos": {
+"verdict": "depends",
+"explanation": "Whether mass affects electrics depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the mass→electrics link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "mass",
+"b": "electrics",
+"discipline": ""
+},
+"mass|chassis|neg": {
+"verdict": "depends",
+"explanation": "Whether mass affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the mass→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "mass",
+"b": "chassis",
+"discipline": ""
+},
+"mass|chassis|pos": {
+"verdict": "depends",
+"explanation": "Whether mass affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the mass→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "mass",
+"b": "chassis",
+"discipline": ""
+},
+"mass|cg|neg": {
+"verdict": "depends",
+"explanation": "Whether mass affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the mass→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "mass",
+"b": "cg",
+"discipline": ""
+},
+"mass|cg|pos": {
+"verdict": "depends",
+"explanation": "Whether mass affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the mass→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "mass",
+"b": "cg",
+"discipline": ""
+},
+"mass|handling|neg": {
+"verdict": "myth",
+"explanation": "Not independent. Mass affects handling directly: it sets the load transfer for a given corner and track width, and because tyres are load-sensitive, more mass gives less grip per kilo. It also blunts acceleration and braking. Where the mass sits matters as much as how much — but 'mass doesn't affect handling' is false.",
+"a": "mass",
+"b": "handling",
+"discipline": "chassis"
+},
+"mass|handling|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. Mass affects handling directly: it sets the load transfer for a given corner and track width, and because tyres are load-sensitive, more mass gives less grip per kilo. It also blunts acceleration and braking. Where the mass sits matters as much as how much — but 'mass doesn't affect handling' is false.",
+"a": "mass",
+"b": "handling",
+"discipline": "chassis"
+},
+"cg|power|neg": {
+"verdict": "depends",
+"explanation": "Whether cg affects power depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→power link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "power",
+"discipline": ""
+},
+"cg|power|pos": {
+"verdict": "depends",
+"explanation": "Whether cg affects power depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→power link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "power",
+"discipline": ""
+},
+"cg|aero|neg": {
+"verdict": "depends",
+"explanation": "Whether cg affects aero depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→aero link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "aero",
+"discipline": ""
+},
+"cg|aero|pos": {
+"verdict": "depends",
+"explanation": "Whether cg affects aero depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→aero link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "aero",
+"discipline": ""
+},
+"cg|suspension|neg": {
+"verdict": "depends",
+"explanation": "Whether cg affects suspension depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→suspension link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "suspension",
+"discipline": ""
+},
+"cg|suspension|pos": {
+"verdict": "depends",
+"explanation": "Whether cg affects suspension depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→suspension link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "suspension",
+"discipline": ""
+},
+"cg|tyres|neg": {
+"verdict": "depends",
+"explanation": "Whether cg affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "tyres",
+"discipline": ""
+},
+"cg|tyres|pos": {
+"verdict": "depends",
+"explanation": "Whether cg affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "tyres",
+"discipline": ""
+},
+"cg|brakes|neg": {
+"verdict": "depends",
+"explanation": "Whether cg affects brakes depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→brakes link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "brakes",
+"discipline": ""
+},
+"cg|brakes|pos": {
+"verdict": "depends",
+"explanation": "Whether cg affects brakes depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→brakes link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "brakes",
+"discipline": ""
+},
+"cg|cooling|neg": {
+"verdict": "depends",
+"explanation": "Whether cg affects cooling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→cooling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "cooling",
+"discipline": ""
+},
+"cg|cooling|pos": {
+"verdict": "depends",
+"explanation": "Whether cg affects cooling depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→cooling link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "cooling",
+"discipline": ""
+},
+"cg|electrics|neg": {
+"verdict": "depends",
+"explanation": "Whether cg affects electrics depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→electrics link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "electrics",
+"discipline": ""
+},
+"cg|electrics|pos": {
+"verdict": "depends",
+"explanation": "Whether cg affects electrics depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→electrics link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "electrics",
+"discipline": ""
+},
+"cg|chassis|neg": {
+"verdict": "depends",
+"explanation": "Whether cg affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "chassis",
+"discipline": ""
+},
+"cg|chassis|pos": {
+"verdict": "depends",
+"explanation": "Whether cg affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "chassis",
+"discipline": ""
+},
+"cg|mass|neg": {
+"verdict": "depends",
+"explanation": "Whether cg affects mass depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→mass link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "mass",
+"discipline": ""
+},
+"cg|mass|pos": {
+"verdict": "depends",
+"explanation": "Whether cg affects mass depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→mass link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "mass",
+"discipline": ""
+},
+"cg|handling|neg": {
+"verdict": "myth",
+"explanation": "Not independent. CG height is one of the strongest handling levers: it sets how much lateral load transfers in a corner, and lower is almost always better because it cuts that transfer and raises total axle grip. CG and handling are tightly coupled.",
+"a": "cg",
+"b": "handling",
+"discipline": "suspension"
+},
+"cg|handling|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. CG height is one of the strongest handling levers: it sets how much lateral load transfers in a corner, and lower is almost always better because it cuts that transfer and raises total axle grip. CG and handling are tightly coupled.",
+"a": "cg",
+"b": "handling",
+"discipline": "suspension"
+},
+"handling|power|neg": {
+"verdict": "depends",
+"explanation": "Whether handling affects power depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the handling→power link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "handling",
+"b": "power",
+"discipline": ""
+},
+"handling|power|pos": {
+"verdict": "depends",
+"explanation": "Whether handling affects power depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the handling→power link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "handling",
+"b": "power",
+"discipline": ""
+},
+"handling|aero|neg": {
+"verdict": "myth",
+"explanation": "Not independent. Aero strongly affects handling: downforce adds grip that grows with speed, and the front/rear aero balance shifts the car's balance with speed too. A big front wing that out-loads the rear gives high-speed oversteer. Aero and handling are coupled.",
+"a": "handling",
+"b": "aero",
+"discipline": "aerodynamics"
+},
+"handling|aero|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. Aero strongly affects handling: downforce adds grip that grows with speed, and the front/rear aero balance shifts the car's balance with speed too. A big front wing that out-loads the rear gives high-speed oversteer. Aero and handling are coupled.",
+"a": "handling",
+"b": "aero",
+"discipline": "aerodynamics"
+},
+"handling|suspension|neg": {
+"verdict": "depends",
+"explanation": "Whether handling affects suspension depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the handling→suspension link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "handling",
+"b": "suspension",
+"discipline": ""
+},
+"handling|suspension|pos": {
+"verdict": "depends",
+"explanation": "Whether handling affects suspension depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the handling→suspension link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "handling",
+"b": "suspension",
+"discipline": ""
+},
+"handling|tyres|neg": {
+"verdict": "depends",
+"explanation": "Whether handling affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the handling→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "handling",
+"b": "tyres",
+"discipline": ""
+},
+"handling|tyres|pos": {
+"verdict": "depends",
+"explanation": "Whether handling affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the handling→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "handling",
+"b": "tyres",
+"discipline": ""
+},
+"handling|brakes|neg": {
+"verdict": "depends",
+"explanation": "Whether handling affects brakes depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the handling→brakes link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "handling",
+"b": "brakes",
+"discipline": ""
+},
+"handling|brakes|pos": {
+"verdict": "depends",
+"explanation": "Whether handling affects brakes depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the handling→brakes link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "handling",
+"b": "brakes",
+"discipline": ""
+},
+"handling|cooling|neg": {
+"verdict": "true",
+"explanation": "Broadly right. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "handling",
+"b": "cooling",
+"discipline": "cooling"
+},
+"handling|cooling|pos": {
+"verdict": "myth",
+"explanation": "Overstated. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "handling",
+"b": "cooling",
+"discipline": "cooling"
+},
+"handling|electrics|neg": {
+"verdict": "depends",
+"explanation": "It's conditional. The electrics affect handling mainly through mass and its placement (the accumulator is heavy) and, if fitted, through torque-vectoring or traction control that shape the balance. The wiring itself doesn't, but pack mass/position and control strategy do — so it depends on what you mean by 'the electrics'.",
+"a": "handling",
+"b": "electrics",
+"discipline": "electrics"
+},
+"handling|electrics|pos": {
+"verdict": "depends",
+"explanation": "It's conditional. The electrics affect handling mainly through mass and its placement (the accumulator is heavy) and, if fitted, through torque-vectoring or traction control that shape the balance. The wiring itself doesn't, but pack mass/position and control strategy do — so it depends on what you mean by 'the electrics'.",
+"a": "handling",
+"b": "electrics",
+"discipline": "electrics"
+},
+"handling|chassis|neg": {
+"verdict": "depends",
+"explanation": "It's conditional. Chassis stiffness matters up to a point: it must be stiff enough that the springs and bars — not the frame — control roll stiffness distribution, so a floppy chassis blurs your balance tuning. Past 'stiff enough' extra stiffness buys little handling and costs weight. Real, but with diminishing returns.",
+"a": "handling",
+"b": "chassis",
+"discipline": "chassis"
+},
+"handling|chassis|pos": {
+"verdict": "depends",
+"explanation": "It's conditional. Chassis stiffness matters up to a point: it must be stiff enough that the springs and bars — not the frame — control roll stiffness distribution, so a floppy chassis blurs your balance tuning. Past 'stiff enough' extra stiffness buys little handling and costs weight. Real, but with diminishing returns.",
+"a": "handling",
+"b": "chassis",
+"discipline": "chassis"
+},
+"handling|mass|neg": {
+"verdict": "myth",
+"explanation": "Not independent. Mass affects handling directly: it sets the load transfer for a given corner and track width, and because tyres are load-sensitive, more mass gives less grip per kilo. It also blunts acceleration and braking. Where the mass sits matters as much as how much — but 'mass doesn't affect handling' is false.",
+"a": "handling",
+"b": "mass",
+"discipline": "chassis"
+},
+"handling|mass|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. Mass affects handling directly: it sets the load transfer for a given corner and track width, and because tyres are load-sensitive, more mass gives less grip per kilo. It also blunts acceleration and braking. Where the mass sits matters as much as how much — but 'mass doesn't affect handling' is false.",
+"a": "handling",
+"b": "mass",
+"discipline": "chassis"
+},
+"handling|cg|neg": {
+"verdict": "myth",
+"explanation": "Not independent. CG height is one of the strongest handling levers: it sets how much lateral load transfers in a corner, and lower is almost always better because it cuts that transfer and raises total axle grip. CG and handling are tightly coupled.",
+"a": "handling",
+"b": "cg",
+"discipline": "suspension"
+},
+"handling|cg|pos": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. CG height is one of the strongest handling levers: it sets how much lateral load transfers in a corner, and lower is almost always better because it cuts that transfer and raises total axle grip. CG and handling are tightly coupled.",
+"a": "handling",
+"b": "cg",
+"discipline": "suspension"
+}
+},
+"phrases": {
+"subjects": {
+"engine power": [
+"power",
+3
+],
+"motor power": [
+"power",
+3
+],
+"more power": [
+"power",
+3
+],
+"power output": [
+"power",
+3
+],
+"horsepower": [
+"power",
+3
+],
+"powertrain": [
+"power",
+3
+],
+"torque": [
+"power",
+3
+],
+"tractive": [
+"power",
+3
+],
+"the motor": [
+"power",
+3
+],
+"the engine": [
+"power",
+3
+],
+"drivetrain": [
+"power",
+3
+],
+"power": [
+"power",
+3
+],
+"downforce": [
+"aero",
+3
+],
+"aero package": [
+"aero",
+3
+],
+"aerodynamics": [
+"aero",
+3
+],
+"the wing": [
+"aero",
+3
+],
+"front wing": [
+"aero",
+3
+],
+"rear wing": [
+"aero",
+3
+],
+"diffuser": [
+"aero",
+3
+],
+"splitter": [
+"aero",
+3
+],
+"undertray": [
+"aero",
+3
+],
+"aero": [
+"aero",
+3
+],
+"drag": [
+"aero",
+3
+],
+"suspension geometry": [
+"suspension",
+3
+],
+"the suspension": [
+"suspension",
+3
+],
+"suspension": [
+"suspension",
+3
+],
+"spring rate": [
+"suspension",
+3
+],
+"springs": [
+"suspension",
+3
+],
+"the springs": [
+"suspension",
+7
+],
+"damper": [
+"suspension",
+3
+],
+"dampers": [
+"suspension",
+3
+],
+"shock": [
+"suspension",
+3
+],
+"shocks": [
+"suspension",
+3
+],
+"anti-roll bar": [
+"suspension",
+3
+],
+"arb": [
+"suspension",
+3
+],
+"roll stiffness": [
+"suspension",
+3
+],
+"camber": [
+"suspension",
+3
+],
+"caster": [
+"suspension",
+3
+],
+"toe": [
+"suspension",
+3
+],
+"ride height": [
+"suspension",
+3
+],
+"kinematics": [
+"suspension",
+3
+],
+"motion ratio": [
+"suspension",
+3
+],
+"wheel rate": [
+"suspension",
+3
+],
+"tyre temperature": [
+"tyres",
+3
+],
+"tire temperature": [
+"tyres",
+3
+],
+"tyre grip": [
+"tyres",
+3
+],
+"tyre wear": [
+"tyres",
+3
+],
+"the tyres": [
+"tyres",
+3
+],
+"the tires": [
+"tyres",
+3
+],
+"tyre": [
+"tyres",
+3
+],
+"tire": [
+"tyres",
+3
+],
+"grip": [
+"tyres",
+3
+],
+"contact patch": [
+"tyres",
+3
+],
+"the brakes": [
+"brakes",
+3
+],
+"braking": [
+"brakes",
+3
+],
+"brake bias": [
+"brakes",
+3
+],
+"brake balance": [
+"brakes",
+3
+],
+"rotor": [
+"brakes",
+3
+],
+"caliper": [
+"brakes",
+3
+],
+"calliper": [
+"brakes",
+3
+],
+"pedal": [
+"brakes",
+3
+],
+"brake": [
+"brakes",
+3
+],
+"stopping": [
+"brakes",
+3
+],
+"cooling": [
+"cooling",
+3
+],
+"radiator": [
+"cooling",
+3
+],
+"coolant": [
+"cooling",
+3
+],
+"the temperature": [
+"cooling",
+3
+],
+"operating temperature": [
+"cooling",
+3
+],
+"thermal": [
+"cooling",
+3
+],
+"overheat": [
+"cooling",
+3
+],
+"heat": [
+"cooling",
+3
+],
+"voltage": [
+"electrics",
+3
+],
+"the pack voltage": [
+"electrics",
+12
+],
+"current": [
+"electrics",
+3
+],
+"the bms": [
+"electrics",
+3
+],
+"isolation": [
+"electrics",
+3
+],
+"wiring": [
+"electrics",
+3
+],
+"harness": [
+"electrics",
+3
+],
+"electronics": [
+"electrics",
+3
+],
+"electrical": [
+"electrics",
+3
+],
+"chassis stiffness": [
+"chassis",
+3
+],
+"torsional stiffness": [
+"chassis",
+3
+],
+"the chassis": [
+"chassis",
+3
+],
+"chassis": [
+"chassis",
+3
+],
+"frame": [
+"chassis",
+3
+],
+"the frame": [
+"chassis",
+7
+],
+"stiffness": [
+"chassis",
+3
+],
+"structure": [
+"chassis",
+3
+],
+"total mass": [
+"mass",
+3
+],
+"vehicle mass": [
+"mass",
+3
+],
+"car weight": [
+"mass",
+3
+],
+"overall weight": [
+"mass",
+3
+],
+"battery mass": [
+"mass",
+3
+],
+"the weight": [
+"mass",
+3
+],
+"mass": [
+"mass",
+3
+],
+"weight": [
+"mass",
+3
+],
+"heavier": [
+"mass",
+3
+],
+"lighter": [
+"mass",
+3
+],
+"centre of gravity": [
+"cg",
+3
+],
+"center of gravity": [
+"cg",
+3
+],
+"cg height": [
+"cg",
+3
+],
+"cg": [
+"cg",
+3
+],
+"cog": [
+"cg",
+3
+],
+"the handling": [
+"handling",
+3
+],
+"handling": [
+"handling",
+3
+],
+"cornering": [
+"handling",
+3
+],
+"balance": [
+"handling",
+3
+],
+"how the car handles": [
+"handling",
+3
+],
+"lap time": [
+"handling",
+3
+],
+"laptime": [
+"handling",
+3
+],
+"the lap": [
+"handling",
+3
+]
+},
+"excluded": {
+"engine power": [
+"tyres",
+17
+],
+"motor power": [
+"tyres",
+16
+],
+"more power": [
+"tyres",
+15
+],
+"power output": [
+"tyres",
+17
+],
+"horsepower": [
+"tyres",
+15
+],
+"powertrain": [
+"tyres",
+15
+],
+"torque": [
+"tyres",
+11
+],
+"tractive": [
+"tyres",
+13
+],
+"the motor": [
+"tyres",
+14
+],
+"the engine": [
+"tyres",
+15
+],
+"drivetrain": [
+"tyres",
+15
+],
+"power": [
+"tyres",
+10
+],
+"downforce": [
+"tyres",
+14
+],
+"aero package": [
+"tyres",
+17
+],
+"aerodynamics": [
+"tyres",
+17
+],
+"the wing": [
+"tyres",
+13
+],
+"front wing": [
+"tyres",
+15
+],
+"rear wing": [
+"tyres",
+14
+],
+"diffuser": [
+"tyres",
+13
+],
+"splitter": [
+"tyres",
+13
+],
+"undertray": [
+"tyres",
+14
+],
+"aero": [
+"tyres",
+9
+],
+"drag": [
+"tyres",
+9
+],
+"suspension geometry": [
+"tyres",
+24
+],
+"the suspension": [
+"tyres",
+19
+],
+"suspension": [
+"tyres",
+15
+],
+"spring rate": [
+"tyres",
+16
+],
+"springs": [
+"tyres",
+12
+],
+"the springs": [
+"tyres",
+16
+],
+"damper": [
+"tyres",
+11
+],
+"dampers": [
+"tyres",
+12
+],
+"shock": [
+"tyres",
+10
+],
+"shocks": [
+"tyres",
+11
+],
+"anti-roll bar": [
+"tyres",
+18
+],
+"arb": [
+"tyres",
+8
+],
+"roll stiffness": [
+"chassis",
+5
+],
+"camber": [
+"tyres",
+11
+],
+"caster": [
+"tyres",
+11
+],
+"toe": [
+"tyres",
+8
+],
+"ride height": [
+"tyres",
+16
+],
+"kinematics": [
+"tyres",
+15
+],
+"motion ratio": [
+"tyres",
+17
+],
+"wheel rate": [
+"tyres",
+15
+],
+"tyre temperature": null,
+"tire temperature": null,
+"tyre grip": null,
+"tyre wear": null,
+"the tyres": null,
+"the tires": null,
+"tyre": null,
+"tire": null,
+"grip": null,
+"contact patch": null,
+"the brakes": [
+"tyres",
+15
+],
+"braking": [
+"tyres",
+12
+],
+"brake bias": [
+"tyres",
+15
+],
+"brake balance": [
+"handling",
+6
+],
+"rotor": [
+"tyres",
+10
+],
+"caliper": [
+"tyres",
+12
+],
+"calliper": [
+"tyres",
+13
+],
+"pedal": [
+"tyres",
+10
+],
+"brake": [
+"tyres",
+10
+],
+"stopping": [
+"tyres",
+13
+],
+"cooling": [
+"tyres",
+12
+],
+"radiator": [
+"tyres",
+13
+],
+"coolant": [
+"tyres",
+12
+],
+"the temperature": [
+"tyres",
+20
+],
+"operating temperature": [
+"tyres",
+26
+],
+"thermal": [
+"tyres",
+12
+],
+"overheat": [
+"tyres",
+13
+],
+"heat": [
+"tyres",
+9
+],
+"voltage": [
+"tyres",
+12
+],
+"the pack voltage": [
+"tyres",
+21
+],
+"current": [
+"tyres",
+12
+],
+"the bms": [
+"tyres",
+12
+],
+"isolation": [
+"tyres",
+14
+],
+"wiring": [
+"tyres",
+11
+],
+"harness": [
+"tyres",
+12
+],
+"electronics": [
+"tyres",
+16
+],
+"electrical": [
+"tyres",
+15
+],
+"chassis stiffness": [
+"tyres",
+22
+],
+"torsional stiffness": [
+"tyres",
+24
+],
+"the chassis": [
+"tyres",
+16
+],
+"chassis": [
+"tyres",
+12
+],
+"frame": [
+"tyres",
+10
+],
+"the frame": [
+"tyres",
+14
+],
+"stiffness": [
+"tyres",
+14
+],
+"structure": [
+"tyres",
+14
+],
+"total mass": [
+"tyres",
+15
+],
+"vehicle mass": [
+"tyres",
+17
+],
+"car weight": [
+"tyres",
+15
+],
+"overall weight": [
+"tyres",
+19
+],
+"battery mass": [
+"tyres",
+17
+],
+"the weight": [
+"tyres",
+15
+],
+"mass": [
+"tyres",
+9
+],
+"weight": [
+"tyres",
+11
+],
+"heavier": [
+"tyres",
+12
+],
+"lighter": [
+"tyres",
+12
+],
+"centre of gravity": [
+"tyres",
+22
+],
+"center of gravity": [
+"tyres",
+22
+],
+"cg height": [
+"tyres",
+14
+],
+"cg": [
+"tyres",
+7
+],
+"cog": [
+"tyres",
+8
+],
+"the handling": [
+"tyres",
+17
+],
+"handling": [
+"tyres",
+13
+],
+"cornering": [
+"tyres",
+14
+],
+"balance": [
+"tyres",
+12
+],
+"how the car handles": [
+"tyres",
+24
+],
+"lap time": [
+"tyres",
+13
+],
+"laptime": [
+"tyres",
+12
+],
+"the lap": [
+"tyres",
+12
+]
+},
+"neg": {
+"doesn't affect": "neg",
+"does not affect": "neg",
+"doesnt affect": "neg",
+"no effect on": "neg",
+"has no effect": "neg",
+"not affect": "neg",
+"won't affect": "neg",
+"wont affect": "neg",
+"will not affect": "neg",
+"doesn't change": "neg",
+"does not change": "neg",
+"doesnt change": "neg",
+"no impact on": "neg",
+"has no impact": "neg",
+"doesn't matter for": "neg",
+"doesnt matter for": "neg",
+"does not matter for": "neg",
+"doesn't touch": "neg",
+"won't touch": "neg",
+"wont touch": "neg",
+"independent of": "neg",
+"unrelated to": "neg",
+"nothing to do with": "neg",
+"irrelevant to": "neg",
+"doesn't influence": "neg",
+"does not influence": "neg"
+},
+"pos": {
+"affects": "pos",
+"affect": "pos",
+"changes": "pos",
+"influences": "pos",
+"impacts": "pos",
+"impact on": "pos",
+"matters for": "pos",
+"has an effect on": "pos",
+"drives": "pos",
+"determines": "pos",
+"couples with": "pos",
+"is coupled to": "pos",
+"changes the": "pos",
+"alters": "pos"
+},
+"neg_claims": {
+"doesn't affect": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"does not affect": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"doesnt affect": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"no effect on": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"has no effect": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"not affect": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"won't affect": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"wont affect": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"will not affect": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"doesn't change": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"does not change": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"doesnt change": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"no impact on": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"has no impact": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"doesn't matter for": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"doesnt matter for": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"does not matter for": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"doesn't touch": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"won't touch": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"wont touch": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"independent of": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"unrelated to": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"nothing to do with": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"irrelevant to": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"doesn't influence": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"does not influence": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+}
+},
+"pos_claims": {
+"affects": {
+"verdict": "myth",
+"explanation": "Overstated. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "cooling",
+"b": "handling",
+"discipline": "cooling"
+},
+"affect": {
+"verdict": "myth",
+"explanation": "Overstated. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "cooling",
+"b": "handling",
+"discipline": "cooling"
+},
+"changes": {
+"verdict": "myth",
+"explanation": "Overstated. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "cooling",
+"b": "handling",
+"discipline": "cooling"
+},
+"influences": {
+"verdict": "myth",
+"explanation": "Overstated. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "cooling",
+"b": "handling",
+"discipline": "cooling"
+},
+"impacts": {
+"verdict": "myth",
+"explanation": "Overstated. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "cooling",
+"b": "handling",
+"discipline": "cooling"
+},
+"impact on": {
+"verdict": "myth",
+"explanation": "Overstated. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "cooling",
+"b": "handling",
+"discipline": "cooling"
+},
+"matters for": {
+"verdict": "myth",
+"explanation": "Overstated. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "cooling",
+"b": "handling",
+"discipline": "cooling"
+},
+"has an effect on": {
+"verdict": "myth",
+"explanation": "Overstated. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "cooling",
+"b": "handling",
+"discipline": "cooling"
+},
+"drives": {
+"verdict": "myth",
+"explanation": "Overstated. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "cooling",
+"b": "handling",
+"discipline": "cooling"
+},
+"determines": {
+"verdict": "myth",
+"explanation": "Overstated. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "cooling",
+"b": "handling",
+"discipline": "cooling"
+},
+"couples with": {
+"verdict": "myth",
+"explanation": "Overstated. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "cooling",
+"b": "handling",
+"discipline": "cooling"
+},
+"is coupled to": {
+"verdict": "myth",
+"explanation": "Overstated. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "cooling",
+"b": "handling",
+"discipline": "cooling"
+},
+"changes the": {
+"verdict": "myth",
+"explanation": "Overstated. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "cooling",
+"b": "handling",
+"discipline": "cooling"
+},
+"alters": {
+"verdict": "myth",
+"explanation": "Overstated. To first order the cooling system doesn't change how the car handles — it keeps things from overheating. The only links are second-order: the mass of coolant/radiator and where the ducts sit affect weight and aero slightly. As a direct handling lever, cooling is essentially independent.",
+"a": "cooling",
+"b": "handling",
+"discipline": "cooling"
+}
+}
+},
+"edges": {
+"claims": {
+"": null,
+"None": null,
+"   ": null,
+"power and suspension": null,
+"power affects": null,
+"drag affects nothing": null,
+"the wing affects": null,
+"THE MOTOR DOES NOT AFFECT THE SPRINGS": {
+"verdict": "myth",
+"explanation": "Not independent. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "power",
+"b": "suspension",
+"discipline": "suspension"
+},
+"  Braking affects the suspension  ": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. Braking loads the suspension: decel transfers weight forward (dive), loading the front springs and the anti-dive geometry, and the brake torque reacts through the uprights and links. Bias and suspension tuning interact. Coupled.",
+"a": "brakes",
+"b": "suspension",
+"discipline": "suspension"
+},
+"the springs affect the motor power": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. More power raises the longitudinal loads the suspension must react: harder acceleration transfers weight rearward (squat), loads the rear tyres and the anti-squat geometry, and bigger tractive forces feed through the links and mounts. It also usually means a heavier powertrain and a different weight distribution, which reshapes load transfer and the spring/damper the car wants. Power and suspension are coupled through longitudinal load transfer and traction — they are not independent.",
+"a": "suspension",
+"b": "power",
+"discipline": "suspension"
+},
+"grip affects the frame stiffness": {
+"verdict": "depends",
+"explanation": "Whether tyres affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "chassis",
+"discipline": ""
+},
+"cg affects the weight": {
+"verdict": "depends",
+"explanation": "Whether cg affects mass depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the cg→mass link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "cg",
+"b": "mass",
+"discipline": ""
+},
+"cooling affects wiring and the brakes": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. On an EV the electrics and cooling are coupled: the pack, inverter and motor all reject heat, and higher currents mean more I²R heating to carry away. The cooling loop is sized to that electrical heat load.",
+"a": "cooling",
+"b": "electrics",
+"discipline": "cooling"
+},
+"the rotor affects the radiator": {
+"verdict": "depends",
+"explanation": "Brakes and cooling are only weakly linked on an FSAE car (mostly through shared mass and packaging). If you mean a specific mechanism, name the two quantities and it can be checked; as a broad 'affects', the first-order link is small.",
+"a": "brakes",
+"b": "cooling",
+"discipline": ""
+},
+"suspension geometry affects the springs": null,
+"voltage affects aero": {
+"verdict": "depends",
+"explanation": "Electrics and aero are only weakly linked on an FSAE car (mostly through shared mass and packaging). If you mean a specific mechanism, name the two quantities and it can be checked; as a broad 'affects', the first-order link is small.",
+"a": "electrics",
+"b": "aero",
+"discipline": ""
+},
+"wiring doesn't affect the brakes": {
+"verdict": "true",
+"explanation": "To first order, yes — electrics and brakes are largely independent on an FSAE car, coupled only weakly through shared mass and packaging. Name a specific quantity if you suspect a second-order link and it becomes checkable.",
+"a": "electrics",
+"b": "brakes",
+"discipline": ""
+},
+"the brakes affect the coolant": {
+"verdict": "depends",
+"explanation": "Brakes and cooling are only weakly linked on an FSAE car (mostly through shared mass and packaging). If you mean a specific mechanism, name the two quantities and it can be checked; as a broad 'affects', the first-order link is small.",
+"a": "brakes",
+"b": "cooling",
+"discipline": ""
+},
+"the brakes do not affect the radiator": {
+"verdict": "true",
+"explanation": "To first order, yes — brakes and cooling are largely independent on an FSAE car, coupled only weakly through shared mass and packaging. Name a specific quantity if you suspect a second-order link and it becomes checkable.",
+"a": "brakes",
+"b": "cooling",
+"discipline": ""
+},
+"mass affects cg": {
+"verdict": "depends",
+"explanation": "Whether mass affects cg depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the mass→cg link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "mass",
+"b": "cg",
+"discipline": ""
+},
+"lap time affects power": {
+"verdict": "depends",
+"explanation": "Whether handling affects power depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the handling→power link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "handling",
+"b": "power",
+"discipline": ""
+},
+"a heavier car affects the handling": {
+"verdict": "true",
+"explanation": "Correct — these are coupled. Mass affects handling directly: it sets the load transfer for a given corner and track width, and because tyres are load-sensitive, more mass gives less grip per kilo. It also blunts acceleration and braking. Where the mass sits matters as much as how much — but 'mass doesn't affect handling' is false.",
+"a": "mass",
+"b": "handling",
+"discipline": "chassis"
+},
+"the frame affects tyre grip": {
+"verdict": "depends",
+"explanation": "Whether chassis affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "tyres",
+"discipline": ""
+},
+"tyre grip affects the frame and the tyre grip": {
+"verdict": "depends",
+"explanation": "Whether tyres affects chassis depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the tyres→chassis link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "tyres",
+"b": "chassis",
+"discipline": ""
+},
+"the frame affects grip and the frame": {
+"verdict": "depends",
+"explanation": "Whether chassis affects tyres depends on the specific quantities and operating point. On a race car almost everything couples eventually through shared mass, packaging and load transfer, but the strength of the chassis→tyres link isn't something this screening tool can settle in the abstract. Name the two numbers you mean and check them in the relevant tool.",
+"a": "chassis",
+"b": "tyres",
+"discipline": ""
+}
+},
+"ids": [
+"power",
+"aero",
+"suspension",
+"tyres",
+"brakes",
+"cooling",
+"electrics",
+"chassis",
+"mass",
+"cg",
+"handling"
+],
+"edges": 17,
+"first": [
+"tyres",
+0
+],
+"none": null
+}
+}

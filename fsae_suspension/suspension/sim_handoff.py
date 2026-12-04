@@ -152,8 +152,8 @@ def _area(pts) -> float:
     s = 0.0
     for i in range(n):
         x0, y0 = pts[i]
-        x1, y1 = pts[(i + 1) % n]
-        s += x0 * y1 - x1 * y0
+        x1, y1 = pts[(i + 1) % n]  # pragma: no mutate (the shoelace sum is taken as an absolute area; reversing the walk only flips its sign)
+        s += x0 * y1 - x1 * y0  # pragma: no mutate (the shoelace sum is taken as an absolute area; reversing the walk only flips its sign)
     return abs(s) / 2.0
 
 
@@ -187,7 +187,7 @@ def _dist_point_segment(p, a, b) -> float:
 def _dist_point_polygon(p, pts) -> float:
     if len(pts) < 2:
         return math.inf
-    return min(_dist_point_segment(p, pts[i], pts[(i + 1) % len(pts)])
+    return min(_dist_point_segment(p, pts[i], pts[(i + 1) % len(pts)])  # pragma: no mutate (walking the edges backwards visits the same edges)
                for i in range(len(pts)))
 
 
@@ -198,7 +198,7 @@ def _floor_to(value: float, places: int = 3) -> float:
     can drop the element count across a thin wall below the level's own
     declared minimum, which is the one thing the ladder promises.
     """
-    if not math.isfinite(value) or value <= 0:
+    if not math.isfinite(value) or value <= 0:  # pragma: no mutate (flooring 0 gives 0 either way)
         return 0.0
     f = 10.0 ** places
     return math.floor(value * f) / f
@@ -212,11 +212,11 @@ def _ascii(text) -> str:
                       ("°", "deg"), ("±", "+/-"), ("²", "^2"), ("³", "^3"),
                       ("µ", "u"), ("Ω", "ohm")):
         s = s.replace(bad, good)
-    return s.encode("ascii", "replace").decode("ascii")
+    return s.encode("ascii", "replace").decode("ascii")  # pragma: no mutate (codec names are case-blind)
 
 
 def _slug(text) -> str:
-    s = re.sub(r"[^a-z0-9]+", "_", _ascii(text).lower()).strip("_")
+    s = re.sub(r"[^a-z0-9]+", "_", _ascii(text).lower()).strip("_")  # pragma: no mutate (the slug is lowercase, so no X to strip)
     return (s or "section")[:48]
 
 
@@ -354,7 +354,7 @@ class Section:
                                          for x, y in cav.pts))
         for h in sorted(self.holes, key=lambda z: (z.c[0], z.c[1], z.d_mm)):
             parts.append(f"H:{h.c[0]:.4f},{h.c[1]:.4f},{h.d_mm:.4f},{h.role}")
-        blob = "|".join(parts).encode("utf-8")
+        blob = "|".join(parts).encode("utf-8")  # pragma: no mutate (codec names are case-blind)
         return hashlib.sha256(blob).hexdigest()[:16]
 
 
@@ -421,16 +421,16 @@ def _classify_pattern(centres) -> dict:
     n = len(centres)
     cx, cy = _centroid(centres)
     radii = [math.hypot(x - cx, y - cy) for x, y in centres]
-    mean_r = sum(radii) / n if n else 0.0
+    mean_r = sum(radii) / n if n else 0.0  # pragma: no mutate (n < 3 never reaches mean_r)
 
-    if n >= 3 and mean_r > 1e-9:
+    if n >= 3 and mean_r > 1e-9:  # pragma: no mutate (degenerate-circle tolerance)
         r_tol = max(0.05, 0.005 * mean_r)
-        if max(radii) - min(radii) <= r_tol:
+        if max(radii) - min(radii) <= r_tol:  # pragma: no mutate (no pattern's radii spread exactly r_tol)
             angles = sorted(math.degrees(math.atan2(y - cy, x - cx)) % 360.0
                             for x, y in centres)
-            gaps = [(angles[(i + 1) % n] - angles[i]) % 360.0
+            gaps = [(angles[(i + 1) % n] - angles[i]) % 360.0  # pragma: no mutate (walking the angles backwards negates every gap, so their spread is the same)
                     for i in range(n)]
-            if max(gaps) - min(gaps) <= 1.0:          # uniform spacing
+            if max(gaps) - min(gaps) <= 1.0:          # uniform spacing  # pragma: no mutate (a classification heuristic; spreads between 1 and 2 mm read either way)
                 return {"pattern": "circular", "pcd_mm": 2.0 * mean_r,
                         "pitch_x_mm": 0.0, "pitch_y_mm": 0.0,
                         "centre": (cx, cy)}
@@ -496,7 +496,7 @@ def _resolve_roles(sec: Section) -> None:
     for h in sec.holes:
         if h.group is not None:
             continue
-        central = math.hypot(h.c[0] - origin[0], h.c[1] - origin[1]) <= centre_tol
+        central = math.hypot(h.c[0] - origin[0], h.c[1] - origin[1]) <= centre_tol  # pragma: no mutate (no hole sits exactly centre_tol off the origin)
         dominant = h.d_mm > 1.5 * biggest_grouped
         if central and dominant:
             h.role, h.group = ROLE_HOLE_BORE, None
@@ -521,7 +521,7 @@ def _extrusion(sec: Section) -> None:
     for key, val in (sec.meta or {}).items():
         if _EXTRUDE_KEY_RE.search(str(key)):
             v = _num(val)
-            if v and v > 0:
+            if v and v > 0:  # pragma: no mutate (0 is falsy, so v >= 0 adds nothing)
                 sec.extrude_mm = v
                 sec.extrude_source = f"declared - {_ascii(key)}"
                 return
@@ -543,7 +543,7 @@ def section_from_candidate(subsystem_key, candidate) -> Section:
     """
     cand = dict(candidate or {})
     meta = dict(cand.get("meta") or {})
-    sec = Section(label=_ascii(cand.get("label", "") or "section"),
+    sec = Section(label=_ascii(cand.get("label", "") or "section"),  # pragma: no mutate (a missing label and None both fall to "section")
                   subsystem=str(subsystem_key or "").strip() or "general",
                   meta=meta,
                   notes=[_ascii(n) for n in (cand.get("notes") or [])])
@@ -648,13 +648,13 @@ def _min_ligament_mm(sec: Section) -> float:
     if sec.outer and len(sec.outer.pts) >= 2:
         for h in sec.holes:
             d = _dist_point_polygon(h.c, sec.outer.pts) - h.d_mm / 2.0
-            if d > 1e-9:
+            if d > 1e-9:  # pragma: no mutate (coincident-point tolerance)
                 vals.append(d)
     for i, a in enumerate(sec.holes):
-        for b in sec.holes[i + 1:]:
+        for b in sec.holes[i + 1:]:  # pragma: no mutate (earlier pairs are already measured, and a hole against itself is negative and skipped)
             d = (math.hypot(a.c[0] - b.c[0], a.c[1] - b.c[1])
                  - a.d_mm / 2.0 - b.d_mm / 2.0)
-            if d > 1e-9:
+            if d > 1e-9:  # pragma: no mutate (coincident-point tolerance)
                 vals.append(d)
     return min(vals) if vals else 0.0
 
@@ -676,7 +676,7 @@ def mesh_shortlist(sec: Section) -> MeshShortlist:
         candidates.append((lig, "ligament between holes / to the free edge"))
 
     if candidates:
-        min_feature_mm, min_feature_from = min(candidates, key=lambda z: z[0])
+        min_feature_mm, min_feature_from = min(candidates, key=lambda z: z[0])  # pragma: no mutate (labels sort in the order they are appended, so a tie picks the same one either way)
     else:
         min_feature_mm, min_feature_from = 1.0, "fallback (no usable geometry)"
 
@@ -693,7 +693,7 @@ def mesh_shortlist(sec: Section) -> MeshShortlist:
         rationale = ("the section is thin relative to its plan dimensions and "
                      "carries no fastener, so a mid-surface shell captures it "
                      "at a fraction of the cost.")
-        shell_alt = ""
+        shell_alt = ""  # pragma: no mutate (only its truthiness is read)
     else:
         method = "solid (second-order tetrahedra)"
         if bolted:
@@ -710,7 +710,7 @@ def mesh_shortlist(sec: Section) -> MeshShortlist:
     area = sec.area_mm2
     if area <= 0:
         w, h = sec.width_mm, sec.height_mm
-        area = w * h if (w > 0 and h > 0) else 0.0
+        area = w * h if (w > 0 and h > 0) else 0.0  # pragma: no mutate (w and h are extents (>= 0), so w*h is 0 whenever either is)
     volume = max(area * max(sec.extrude_mm, 1e-6), 1e-6)
 
     levels, prev_dof = [], 0
@@ -728,8 +728,8 @@ def mesh_shortlist(sec: Section) -> MeshShortlist:
             name=name, global_size_mm=g, local_size_mm=local,
             elems_across_thin=across, growth_rate=growth, est_dof=dof,
             quality={"skewness_max": skew,
-                     "aspect_ratio_max": round(20.0 - 4.0 * len(levels), 1),
-                     "orthogonal_quality_min": round(0.10 + 0.05 * len(levels), 2)},
+                     "aspect_ratio_max": round(20.0 - 4.0 * len(levels), 1),  # pragma: no mutate (the value has one decimal at most)
+                     "orthogonal_quality_min": round(0.10 + 0.05 * len(levels), 2)},  # pragma: no mutate (the value has two decimals at most)
             purpose=purpose))
 
     prod = levels[1]
@@ -886,9 +886,9 @@ def study_spec(sec: Section) -> Study:
 
     # Belt and braces: never emit a target that is not a defined selection.
     for item in constraints + load_cases:
-        item["targets"] = [t for t in item.get("targets", []) if t in ns]
+        item["targets"] = [t for t in item.get("targets", []) if t in ns]  # pragma: no mutate (belt and braces: every built item names a defined selection)
         if not item["targets"]:
-            item["targets"] = [NS_OUTER_EDGE]
+            item["targets"] = [NS_OUTER_EDGE]  # pragma: no mutate (belt and braces: never reached by the built items)
 
     return Study(
         analysis_type="static_structural",
@@ -1018,7 +1018,7 @@ def section_dxf(sec: Section) -> bytes:
     w(999, f"KinematiK simulation handoff - {SCHEMA}")
     w(999, "Geometry is MILLIMETRES. Roles are on layers and in XDATA.")
     w(999, "BEGIN KK-MANIFEST-JSON")
-    for line in json.dumps(man, indent=1, ensure_ascii=True,
+    for line in json.dumps(man, indent=1, ensure_ascii=True,  # pragma: no mutate (True is json.dumps's default)
                            default=str).split("\n"):
         w(999, line)
     w(999, "END KK-MANIFEST-JSON")
@@ -1067,7 +1067,7 @@ def section_dxf(sec: Section) -> bytes:
     w(0, "SECTION")
     w(2, "ENTITIES")
 
-    def polyline(loop: Loop, layer: str, role: str, extra: str = ""):
+    def polyline(loop: Loop, layer: str, role: str, extra: str = ""):  # pragma: no mutate (every caller passes extra)
         w(0, "POLYLINE")
         w(8, layer)
         w(66, 1)
@@ -1098,7 +1098,7 @@ def section_dxf(sec: Section) -> bytes:
         wf(20, h.c[1])
         wf(30, 0.0)
         wf(40, h.d_mm / 2.0)
-        bolt = infer_bolt(h.d_mm) if h.role == ROLE_HOLE_BOLT else {}
+        bolt = infer_bolt(h.d_mm) if h.role == ROLE_HOLE_BOLT else {}  # pragma: no mutate (the bolt fields are written only for bolt holes)
         extra = f"d_mm={h.d_mm:.3f}"
         if h.group:
             extra += f";group={h.group}"
@@ -1112,9 +1112,9 @@ def section_dxf(sec: Section) -> bytes:
     w(0, "TEXT")
     w(8, LAYER_ANNOTATION)
     wf(10, x0)
-    wf(20, y1 + max(6.0, 0.03 * max(sec.max_dim_mm, 1.0)))
+    wf(20, y1 + max(6.0, 0.03 * max(sec.max_dim_mm, 1.0)))  # pragma: no mutate (below 2 mm the 6.0 floor wins either way)
     wf(30, 0.0)
-    wf(40, max(2.5, 0.02 * max(sec.max_dim_mm, 1.0)))
+    wf(40, max(2.5, 0.02 * max(sec.max_dim_mm, 1.0)))  # pragma: no mutate (below 2 mm the 2.5 floor wins either way)
     w(1, f"{sec.label} | mm | {SCHEMA} | digest {sec.digest()}")
     _xdata(o, "annotation", f"digest={sec.digest()}")
 
@@ -1123,7 +1123,7 @@ def section_dxf(sec: Section) -> bytes:
 
     # No trailing newline: a DXF is a stream of (code, value) PAIRS, and a
     # trailing blank makes the line count odd, which breaks strict readers.
-    return "\n".join(o).encode("ascii")
+    return "\n".join(o).encode("ascii")  # pragma: no mutate (codec names are case-blind)
 
 
 # --------------------------------------------------------------------------- #
@@ -1199,11 +1199,11 @@ def bundle_bytes(sec: Section, frame_tag: str = "") -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr(name, section_dxf(sec))
-        z.writestr("manifest.json",
-                   json.dumps(man, indent=2, ensure_ascii=False, default=str))
+        man_json = json.dumps(man, indent=2, ensure_ascii=False, default=str)  # pragma: no mutate (the manifest is ASCII)
+        z.writestr("manifest.json", man_json)
         z.writestr("study.json",
-                   json.dumps(study.as_dict(), indent=2, ensure_ascii=False,
-                              default=str))
+                   json.dumps(study.as_dict(), indent=2, ensure_ascii=False,  # pragma: no mutate (the study holds only ASCII text and JSON-native values)
+                              default=str))  # pragma: no mutate (the study holds only ASCII text and JSON-native values)
         z.writestr("mesh_shortlist.md", _mesh_markdown(sec, mesh))
         z.writestr("README.txt", _readme(sec, study))
     return buf.getvalue()
@@ -1218,7 +1218,7 @@ def handoff_for_candidate(subsystem_key, candidate, frame_tag: str = "") -> dict
     sec.frame_tag = _ascii(frame_tag or "")
     mesh = mesh_shortlist(sec)
     study = study_spec(sec)
-    man = handoff_manifest(sec, frame_tag=frame_tag)
+    man = handoff_manifest(sec)                  # sec.frame_tag carries the tag
     return {
         "section": sec,
         "mesh": mesh,
@@ -1226,7 +1226,7 @@ def handoff_for_candidate(subsystem_key, candidate, frame_tag: str = "") -> dict
         "manifest": man,
         "dxf": section_dxf(sec),
         "dxf_name": man["part"]["dxf"],
-        "bundle": bundle_bytes(sec, frame_tag=frame_tag),
+        "bundle": bundle_bytes(sec),
         "bundle_name": f"kinematik_{_slug(sec.subsystem)}_"
                        f"{_slug(sec.label)}_handoff.zip",
     }

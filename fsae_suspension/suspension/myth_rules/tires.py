@@ -19,19 +19,13 @@ from ..mythbuster import preliminary, CheckOutcome, ParsedClaim, Rule, Verdict, 
 
 
 def _tire_and_load(context: Any):
-    """Return (tire, Fz_N, is_default_hint). tire may be None."""
-    if context is None:
-        return None, None, None
-    tire = None
-    Fz = None
+    """Return (tire, Fz_N, is_default_hint). tire may be None; Fz_N is None unless the context declares a load
+    (the rules read `Fz or tire.FNOMIN`)."""
     if hasattr(context, "mu_peak") and hasattr(context, "FNOMIN"):
-        tire = context
-    elif isinstance(context, dict):
-        tire = context.get("tire") or context.get("tires")
-        Fz = context.get("Fz_N") or context.get("load_n")
-    if tire is not None and Fz is None:
-        Fz = tire.FNOMIN
-    return tire, Fz, None
+        return context, None, None
+    if isinstance(context, dict):
+        return context.get("tire") or context.get("tires"), context.get("Fz_N") or context.get("load_n"), None
+    return None, None, None
 
 
 #  Each tyre rule now answers QUALITATIVELY without a fitted tyre instead of
@@ -45,7 +39,7 @@ _NEED_TIRE = ("No fitted tyre is loaded, so these are the general shapes rather 
 # --- RULE: load sensitivity ("twice the load = twice the grip") --------------
 def _r_load_sensitivity(claim: ParsedClaim, context: Any) -> CheckOutcome | None:
     if not (claim.has("load") and claim.has("grip", "friction", "mu", "lateral",
-                                            "cornering force", "more grip")):
+                                            "cornering force")):
         return None
     tire, Fz, _ = _tire_and_load(context)
     if tire is None:
@@ -62,7 +56,7 @@ def _r_load_sensitivity(claim: ParsedClaim, context: Any) -> CheckOutcome | None
     mu_nom = tire.mu_peak(tire.FNOMIN)
     mu_2x = tire.mu_peak(2.0 * tire.FNOMIN)
     # grip force ratio at 2x load vs linear expectation
-    fy_ratio = (mu_2x * 2.0) / (mu_nom * 1.0)
+    fy_ratio = mu_2x * 2.0 / mu_nom
     drop_pct = (1.0 - mu_2x / mu_nom) * 100.0
     return CheckOutcome(
         Verdict.MYTH,
@@ -138,7 +132,7 @@ _r_pressure_temp.reference_claim = "Cold and hot tyre pressures are basically th
 # --- RULE: wider tyre always grips more --------------------------------------
 def _r_wider_more_grip(claim: ParsedClaim, context: Any) -> CheckOutcome | None:
     if not (claim.has("wider", "width", "bigger tyre", "bigger tire", "fatter")
-            and claim.has("grip", "faster", "more grip", "better")):
+            and claim.has("grip", "faster", "better")):
         return None
     return CheckOutcome(
         Verdict.DEPENDS,

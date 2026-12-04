@@ -791,6 +791,104 @@
   "proof_MPa": 640.0,
   "stress_area_mm2": 36.6
  },
+ "bolt.defaults.0.0.0.0": {
+  "fit": "close",
+  "grade": "10.9",
+  "hole_d_mm": 8.4,
+  "install_torque_nm": 31.59,
+  "nominal": "M8",
+  "nominal_d_mm": 8.0,
+  "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+  "nut_factor": 0.2,
+  "preload_fraction": 0.65,
+  "pretension_n": 19745.7,
+  "proof_MPa": 830.0,
+  "stress_area_mm2": 36.6
+ },
+ "bolt.defaults.0.5.0.3": {
+  "fit": "close",
+  "grade": "10.9",
+  "hole_d_mm": 8.4,
+  "install_torque_nm": 36.45,
+  "nominal": "M8",
+  "nominal_d_mm": 8.0,
+  "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+  "nut_factor": 0.3,
+  "preload_fraction": 0.5,
+  "pretension_n": 15189.0,
+  "proof_MPa": 830.0,
+  "stress_area_mm2": 36.6
+ },
+ "bolt.defaults.None.None": {
+  "fit": "close",
+  "grade": "10.9",
+  "hole_d_mm": 8.4,
+  "install_torque_nm": 31.59,
+  "nominal": "M8",
+  "nominal_d_mm": 8.0,
+  "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+  "nut_factor": 0.2,
+  "preload_fraction": 0.65,
+  "pretension_n": 19745.7,
+  "proof_MPa": 830.0,
+  "stress_area_mm2": 36.6
+ },
+ "bolt.edge.6.65": {
+  "fit": "medium",
+  "grade": "8.8",
+  "hole_d_mm": 6.65,
+  "install_torque_nm": 10.03,
+  "nominal": "M6",
+  "nominal_d_mm": 6.0,
+  "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+  "nut_factor": 0.2,
+  "preload_fraction": 0.65,
+  "pretension_n": 8361.6,
+  "proof_MPa": 640.0,
+  "stress_area_mm2": 20.1
+ },
+ "bolt.edge.6.66": {
+  "fit": "medium",
+  "grade": "8.8",
+  "hole_d_mm": 6.66,
+  "install_torque_nm": 10.03,
+  "nominal": "M6",
+  "nominal_d_mm": 6.0,
+  "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+  "nut_factor": 0.2,
+  "preload_fraction": 0.65,
+  "pretension_n": 8361.6,
+  "proof_MPa": 640.0,
+  "stress_area_mm2": 20.1
+ },
+ "bolt.edge.7.1234": {
+  "fit": "free",
+  "grade": "8.8",
+  "hole_d_mm": 7.123,
+  "install_torque_nm": 10.03,
+  "nominal": "M6",
+  "nominal_d_mm": 6.0,
+  "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+  "nut_factor": 0.2,
+  "preload_fraction": 0.65,
+  "pretension_n": 8361.6,
+  "proof_MPa": 640.0,
+  "stress_area_mm2": 20.1
+ },
+ "bolt.edge.8.4004": {
+  "fit": "close",
+  "grade": "8.8",
+  "hole_d_mm": 8.4,
+  "install_torque_nm": 24.36,
+  "nominal": "M8",
+  "nominal_d_mm": 8.0,
+  "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+  "nut_factor": 0.2,
+  "preload_fraction": 0.65,
+  "pretension_n": 15225.6,
+  "proof_MPa": 640.0,
+  "stress_area_mm2": 36.6
+ },
  "bolt.preload": {
   "fit": "close",
   "grade": "10.9",
@@ -823,11 +921,26 @@
    "role": "bore"
   },
   "bundle": {
-   "README.txt": "94c79d7a71e68229",
-   "kinematik_suspension_motor_register.dxf": "34e2909c63b5f347",
-   "manifest.json": "0ecc38e80a57bec7",
-   "mesh_shortlist.md": "e501ac84e6ea07d3",
-   "study.json": "9c90302ae70262cf"
+   "README.txt": [
+    "94c79d7a71e68229",
+    8
+   ],
+   "kinematik_suspension_motor_register.dxf": [
+    "34e2909c63b5f347",
+    8
+   ],
+   "manifest.json": [
+    "0ecc38e80a57bec7",
+    8
+   ],
+   "mesh_shortlist.md": [
+    "e501ac84e6ea07d3",
+    8
+   ],
+   "study.json": [
+    "9c90302ae70262cf",
+    8
+   ]
   },
   "digest": "2dfbd6b60eff0c9c",
   "dxf": {
@@ -879,11 +992,26 @@
   "groups": [],
   "handoff": {
    "bundle": {
-    "README.txt": "b04b81d47446a639",
-    "kinematik_aero_motor_register.dxf": "e47a571cf531d14a",
-    "manifest.json": "c2311adb59d134b6",
-    "mesh_shortlist.md": "e501ac84e6ea07d3",
-    "study.json": "c3d8b74e063963e9"
+    "README.txt": [
+     "b04b81d47446a639",
+     8
+    ],
+    "kinematik_aero_motor_register.dxf": [
+     "e47a571cf531d14a",
+     8
+    ],
+    "manifest.json": [
+     "c2311adb59d134b6",
+     8
+    ],
+    "mesh_shortlist.md": [
+     "e501ac84e6ea07d3",
+     8
+    ],
+    "study.json": [
+     "c3d8b74e063963e9",
+     8
+    ]
    },
    "bundle_name": "kinematik_aero_motor_register_handoff.zip",
    "dxf": "e47a571cf531d14a",
@@ -1678,11 +1806,26 @@
   ],
   "bore": null,
   "bundle": {
-   "README.txt": "a87841836a052f84",
-   "kinematik_suspension_accumulator_segment_box_320x140_mm.dxf": "75f899145d6105fd",
-   "manifest.json": "c86a73ad5ed7cef0",
-   "mesh_shortlist.md": "9b11473fc736bb03",
-   "study.json": "f0709497dff505d9"
+   "README.txt": [
+    "a87841836a052f84",
+    8
+   ],
+   "kinematik_suspension_accumulator_segment_box_320x140_mm.dxf": [
+    "75f899145d6105fd",
+    8
+   ],
+   "manifest.json": [
+    "c86a73ad5ed7cef0",
+    8
+   ],
+   "mesh_shortlist.md": [
+    "9b11473fc736bb03",
+    8
+   ],
+   "study.json": [
+    "f0709497dff505d9",
+    8
+   ]
   },
   "digest": "c9c22f96f80e4f00",
   "dxf": {
@@ -1734,11 +1877,26 @@
   "groups": [],
   "handoff": {
    "bundle": {
-    "README.txt": "7af75fdc2b651cc5",
-    "kinematik_aero_accumulator_segment_box_320x140_mm.dxf": "bbf78419f845e722",
-    "manifest.json": "1049243cc63bb52e",
-    "mesh_shortlist.md": "9b11473fc736bb03",
-    "study.json": "bd99f931f01387d6"
+    "README.txt": [
+     "7af75fdc2b651cc5",
+     8
+    ],
+    "kinematik_aero_accumulator_segment_box_320x140_mm.dxf": [
+     "bbf78419f845e722",
+     8
+    ],
+    "manifest.json": [
+     "1049243cc63bb52e",
+     8
+    ],
+    "mesh_shortlist.md": [
+     "9b11473fc736bb03",
+     8
+    ],
+    "study.json": [
+     "bd99f931f01387d6",
+     8
+    ]
    },
    "bundle_name": "kinematik_aero_accumulator_segment_box_320x140_mm_handoff.zip",
    "dxf": "bbf78419f845e722",
@@ -2500,11 +2658,26 @@
   ],
   "bore": null,
   "bundle": {
-   "README.txt": "0d57315f8c125c1a",
-   "kinematik_suspension_nothing.dxf": "947967e53cfdfaae",
-   "manifest.json": "2df3e74a157aab1c",
-   "mesh_shortlist.md": "169463c05ec78b1d",
-   "study.json": "f0709497dff505d9"
+   "README.txt": [
+    "0d57315f8c125c1a",
+    8
+   ],
+   "kinematik_suspension_nothing.dxf": [
+    "947967e53cfdfaae",
+    8
+   ],
+   "manifest.json": [
+    "2df3e74a157aab1c",
+    8
+   ],
+   "mesh_shortlist.md": [
+    "169463c05ec78b1d",
+    8
+   ],
+   "study.json": [
+    "f0709497dff505d9",
+    8
+   ]
   },
   "digest": "e3b0c44298fc1c14",
   "dxf": {
@@ -2556,11 +2729,26 @@
   "groups": [],
   "handoff": {
    "bundle": {
-    "README.txt": "b212eb595defc905",
-    "kinematik_aero_nothing.dxf": "8a27200d254e70a4",
-    "manifest.json": "2868a9738150117c",
-    "mesh_shortlist.md": "169463c05ec78b1d",
-    "study.json": "bd99f931f01387d6"
+    "README.txt": [
+     "b212eb595defc905",
+     8
+    ],
+    "kinematik_aero_nothing.dxf": [
+     "8a27200d254e70a4",
+     8
+    ],
+    "manifest.json": [
+     "2868a9738150117c",
+     8
+    ],
+    "mesh_shortlist.md": [
+     "169463c05ec78b1d",
+     8
+    ],
+    "study.json": [
+     "bd99f931f01387d6",
+     8
+    ]
    },
    "bundle_name": "kinematik_aero_nothing_handoff.zip",
    "dxf": "8a27200d254e70a4",
@@ -3209,11 +3397,26 @@
    "role": "bore"
   },
   "bundle": {
-   "README.txt": "23bb1d84a4b93b33",
-   "kinematik_suspension_motor_mount_flange_4_bolts_on_150_mm_pcd.dxf": "34b44e4197d0b4ad",
-   "manifest.json": "820651c894104c3a",
-   "mesh_shortlist.md": "107c150e79a82303",
-   "study.json": "67921059f7186e84"
+   "README.txt": [
+    "23bb1d84a4b93b33",
+    8
+   ],
+   "kinematik_suspension_motor_mount_flange_4_bolts_on_150_mm_pcd.dxf": [
+    "34b44e4197d0b4ad",
+    8
+   ],
+   "manifest.json": [
+    "820651c894104c3a",
+    8
+   ],
+   "mesh_shortlist.md": [
+    "107c150e79a82303",
+    8
+   ],
+   "study.json": [
+    "67921059f7186e84",
+    8
+   ]
   },
   "digest": "d5c4d96d78002d75",
   "dxf": {
@@ -3294,11 +3497,26 @@
   ],
   "handoff": {
    "bundle": {
-    "README.txt": "9136e0cb7a0b7526",
-    "kinematik_aero_motor_mount_flange_4_bolts_on_150_mm_pcd.dxf": "ea48eb00aa0f859b",
-    "manifest.json": "e2593873eeb826b3",
-    "mesh_shortlist.md": "107c150e79a82303",
-    "study.json": "908c9b12859daff6"
+    "README.txt": [
+     "9136e0cb7a0b7526",
+     8
+    ],
+    "kinematik_aero_motor_mount_flange_4_bolts_on_150_mm_pcd.dxf": [
+     "ea48eb00aa0f859b",
+     8
+    ],
+    "manifest.json": [
+     "e2593873eeb826b3",
+     8
+    ],
+    "mesh_shortlist.md": [
+     "107c150e79a82303",
+     8
+    ],
+    "study.json": [
+     "908c9b12859daff6",
+     8
+    ]
    },
    "bundle_name": "kinematik_aero_motor_mount_flange_4_bolts_on_150_mm_pcd_handoff.zip",
    "dxf": "ea48eb00aa0f859b",
@@ -4363,11 +4581,26 @@
   ],
   "bore": null,
   "bundle": {
-   "README.txt": "1596aeb77d0c3028",
-   "kinematik_suspension_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": "98ac68c45baff9fd",
-   "manifest.json": "1b025fac0166810b",
-   "mesh_shortlist.md": "978abed3ca167c38",
-   "study.json": "50ccfeb10e04de51"
+   "README.txt": [
+    "1596aeb77d0c3028",
+    8
+   ],
+   "kinematik_suspension_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": [
+    "98ac68c45baff9fd",
+    8
+   ],
+   "manifest.json": [
+    "1b025fac0166810b",
+    8
+   ],
+   "mesh_shortlist.md": [
+    "978abed3ca167c38",
+    8
+   ],
+   "study.json": [
+    "50ccfeb10e04de51",
+    8
+   ]
   },
   "digest": "b25467ef0842f796",
   "dxf": {
@@ -4448,11 +4681,26 @@
   ],
   "handoff": {
    "bundle": {
-    "README.txt": "ef41853ba6757e9a",
-    "kinematik_aero_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": "e0f06cb5caf2ccb8",
-    "manifest.json": "a81ecfae7a5c823c",
-    "mesh_shortlist.md": "978abed3ca167c38",
-    "study.json": "d7079303e2a11f72"
+    "README.txt": [
+     "ef41853ba6757e9a",
+     8
+    ],
+    "kinematik_aero_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": [
+     "e0f06cb5caf2ccb8",
+     8
+    ],
+    "manifest.json": [
+     "a81ecfae7a5c823c",
+     8
+    ],
+    "mesh_shortlist.md": [
+     "978abed3ca167c38",
+     8
+    ],
+    "study.json": [
+     "d7079303e2a11f72",
+     8
+    ]
    },
    "bundle_name": "kinematik_aero_upright_mount_plate_blank_3_bolts_on_92_mm_pcd_handoff.zip",
    "dxf": "e0f06cb5caf2ccb8",
@@ -5386,11 +5634,26 @@
   ],
   "bore": null,
   "bundle": {
-   "README.txt": "1596aeb77d0c3028",
-   "kinematik_suspension_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": "810d1dcfc5ecbc39",
-   "manifest.json": "fce58c46a2d231ae",
-   "mesh_shortlist.md": "7ab0a64a358379d0",
-   "study.json": "50ccfeb10e04de51"
+   "README.txt": [
+    "1596aeb77d0c3028",
+    8
+   ],
+   "kinematik_suspension_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": [
+    "810d1dcfc5ecbc39",
+    8
+   ],
+   "manifest.json": [
+    "fce58c46a2d231ae",
+    8
+   ],
+   "mesh_shortlist.md": [
+    "7ab0a64a358379d0",
+    8
+   ],
+   "study.json": [
+    "50ccfeb10e04de51",
+    8
+   ]
   },
   "digest": "b25467ef0842f796",
   "dxf": {
@@ -5471,11 +5734,26 @@
   ],
   "handoff": {
    "bundle": {
-    "README.txt": "ef41853ba6757e9a",
-    "kinematik_aero_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": "36e669da2a710181",
-    "manifest.json": "45aa870966652139",
-    "mesh_shortlist.md": "7ab0a64a358379d0",
-    "study.json": "d7079303e2a11f72"
+    "README.txt": [
+     "ef41853ba6757e9a",
+     8
+    ],
+    "kinematik_aero_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": [
+     "36e669da2a710181",
+     8
+    ],
+    "manifest.json": [
+     "45aa870966652139",
+     8
+    ],
+    "mesh_shortlist.md": [
+     "7ab0a64a358379d0",
+     8
+    ],
+    "study.json": [
+     "d7079303e2a11f72",
+     8
+    ]
    },
    "bundle_name": "kinematik_aero_upright_mount_plate_blank_3_bolts_on_92_mm_pcd_handoff.zip",
    "dxf": "36e669da2a710181",
@@ -6426,11 +6704,26 @@
   ],
   "bore": null,
   "bundle": {
-   "README.txt": "ee91bf0ac4304abb",
-   "kinematik_suspension_bracket.dxf": "6a3ef96615cccbfa",
-   "manifest.json": "f61b139c51e41f6f",
-   "mesh_shortlist.md": "1c22155dc96aeeba",
-   "study.json": "f0709497dff505d9"
+   "README.txt": [
+    "ee91bf0ac4304abb",
+    8
+   ],
+   "kinematik_suspension_bracket.dxf": [
+    "6a3ef96615cccbfa",
+    8
+   ],
+   "manifest.json": [
+    "f61b139c51e41f6f",
+    8
+   ],
+   "mesh_shortlist.md": [
+    "1c22155dc96aeeba",
+    8
+   ],
+   "study.json": [
+    "f0709497dff505d9",
+    8
+   ]
   },
   "digest": "6076e620add04782",
   "dxf": {
@@ -6482,11 +6775,26 @@
   "groups": [],
   "handoff": {
    "bundle": {
-    "README.txt": "a2f18ca45e187f38",
-    "kinematik_aero_bracket.dxf": "61a7cd46a92bba0a",
-    "manifest.json": "3f314b599afe52ca",
-    "mesh_shortlist.md": "1c22155dc96aeeba",
-    "study.json": "bd99f931f01387d6"
+    "README.txt": [
+     "a2f18ca45e187f38",
+     8
+    ],
+    "kinematik_aero_bracket.dxf": [
+     "61a7cd46a92bba0a",
+     8
+    ],
+    "manifest.json": [
+     "3f314b599afe52ca",
+     8
+    ],
+    "mesh_shortlist.md": [
+     "1c22155dc96aeeba",
+     8
+    ],
+    "study.json": [
+     "bd99f931f01387d6",
+     8
+    ]
    },
    "bundle_name": "kinematik_aero_bracket_handoff.zip",
    "dxf": "61a7cd46a92bba0a",
@@ -7256,11 +7564,26 @@
   ],
   "bore": null,
   "bundle": {
-   "README.txt": "96a8fab7380f29ed",
-   "kinematik_suspension_upright_mount_plate_blank_2_bolts_on_50_mm_pcd.dxf": "abbe15fb88cbf820",
-   "manifest.json": "97357e5da57f874c",
-   "mesh_shortlist.md": "5b10a912819018cb",
-   "study.json": "fa9516ed29ecb950"
+   "README.txt": [
+    "96a8fab7380f29ed",
+    8
+   ],
+   "kinematik_suspension_upright_mount_plate_blank_2_bolts_on_50_mm_pcd.dxf": [
+    "abbe15fb88cbf820",
+    8
+   ],
+   "manifest.json": [
+    "97357e5da57f874c",
+    8
+   ],
+   "mesh_shortlist.md": [
+    "5b10a912819018cb",
+    8
+   ],
+   "study.json": [
+    "fa9516ed29ecb950",
+    8
+   ]
   },
   "digest": "b135d9329bc6914b",
   "dxf": {
@@ -7312,11 +7635,26 @@
   "groups": [],
   "handoff": {
    "bundle": {
-    "README.txt": "7979eaffc5e70159",
-    "kinematik_aero_upright_mount_plate_blank_2_bolts_on_50_mm_pcd.dxf": "0887c9de018bd425",
-    "manifest.json": "1184f2bf9bcc267e",
-    "mesh_shortlist.md": "5b10a912819018cb",
-    "study.json": "025ac833f95a40fe"
+    "README.txt": [
+     "7979eaffc5e70159",
+     8
+    ],
+    "kinematik_aero_upright_mount_plate_blank_2_bolts_on_50_mm_pcd.dxf": [
+     "0887c9de018bd425",
+     8
+    ],
+    "manifest.json": [
+     "1184f2bf9bcc267e",
+     8
+    ],
+    "mesh_shortlist.md": [
+     "5b10a912819018cb",
+     8
+    ],
+    "study.json": [
+     "025ac833f95a40fe",
+     8
+    ]
    },
    "bundle_name": "kinematik_aero_upright_mount_plate_blank_2_bolts_on_50_mm_pcd_handoff.zip",
    "dxf": "0887c9de018bd425",
@@ -8107,11 +8445,26 @@
   ],
   "bore": null,
   "bundle": {
-   "README.txt": "6440dd1ed74f4eaf",
-   "kinematik_suspension_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": "a09ec7811c064078",
-   "manifest.json": "0070ceeb48bb19d4",
-   "mesh_shortlist.md": "978abed3ca167c38",
-   "study.json": "7c4ca4575b6b23f5"
+   "README.txt": [
+    "6440dd1ed74f4eaf",
+    8
+   ],
+   "kinematik_suspension_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": [
+    "a09ec7811c064078",
+    8
+   ],
+   "manifest.json": [
+    "0070ceeb48bb19d4",
+    8
+   ],
+   "mesh_shortlist.md": [
+    "978abed3ca167c38",
+    8
+   ],
+   "study.json": [
+    "7c4ca4575b6b23f5",
+    8
+   ]
   },
   "digest": "b25467ef0842f796",
   "dxf": {
@@ -8192,11 +8545,26 @@
   ],
   "handoff": {
    "bundle": {
-    "README.txt": "d7ef9d9acc57b26b",
-    "kinematik_aero_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": "ec62c58375c1e189",
-    "manifest.json": "b3d1136d33247286",
-    "mesh_shortlist.md": "978abed3ca167c38",
-    "study.json": "da1a37b63af724b1"
+    "README.txt": [
+     "d7ef9d9acc57b26b",
+     8
+    ],
+    "kinematik_aero_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": [
+     "ec62c58375c1e189",
+     8
+    ],
+    "manifest.json": [
+     "b3d1136d33247286",
+     8
+    ],
+    "mesh_shortlist.md": [
+     "978abed3ca167c38",
+     8
+    ],
+    "study.json": [
+     "da1a37b63af724b1",
+     8
+    ]
    },
    "bundle_name": "kinematik_aero_upright_mount_plate_blank_3_bolts_on_92_mm_pcd_handoff.zip",
    "dxf": "ec62c58375c1e189",
@@ -9165,11 +9533,26 @@
   ],
   "bore": null,
   "bundle": {
-   "README.txt": "9f46e6790752d051",
-   "kinematik_suspension_upright_mount_plate_blank_4_bolts_on_70_mm_pcd.dxf": "a6760ea526bef734",
-   "manifest.json": "c8f868c3c2490e2a",
-   "mesh_shortlist.md": "a0fcba4516e5071e",
-   "study.json": "4a4f674617478c0f"
+   "README.txt": [
+    "9f46e6790752d051",
+    8
+   ],
+   "kinematik_suspension_upright_mount_plate_blank_4_bolts_on_70_mm_pcd.dxf": [
+    "a6760ea526bef734",
+    8
+   ],
+   "manifest.json": [
+    "c8f868c3c2490e2a",
+    8
+   ],
+   "mesh_shortlist.md": [
+    "a0fcba4516e5071e",
+    8
+   ],
+   "study.json": [
+    "4a4f674617478c0f",
+    8
+   ]
   },
   "digest": "c39935b74e4ed369",
   "dxf": {
@@ -9250,11 +9633,26 @@
   ],
   "handoff": {
    "bundle": {
-    "README.txt": "cdda60cd2156fd8c",
-    "kinematik_aero_upright_mount_plate_blank_4_bolts_on_70_mm_pcd.dxf": "3d89566f6abdeb9f",
-    "manifest.json": "e8aa6f86235f1032",
-    "mesh_shortlist.md": "a0fcba4516e5071e",
-    "study.json": "7dcb21184148e36a"
+    "README.txt": [
+     "cdda60cd2156fd8c",
+     8
+    ],
+    "kinematik_aero_upright_mount_plate_blank_4_bolts_on_70_mm_pcd.dxf": [
+     "3d89566f6abdeb9f",
+     8
+    ],
+    "manifest.json": [
+     "e8aa6f86235f1032",
+     8
+    ],
+    "mesh_shortlist.md": [
+     "a0fcba4516e5071e",
+     8
+    ],
+    "study.json": [
+     "7dcb21184148e36a",
+     8
+    ]
    },
    "bundle_name": "kinematik_aero_upright_mount_plate_blank_4_bolts_on_70_mm_pcd_handoff.zip",
    "dxf": "3d89566f6abdeb9f",
@@ -10255,11 +10653,26 @@
   ],
   "bore": null,
   "bundle": {
-   "README.txt": "ed1ab7028c038d24",
-   "kinematik_suspension_upright_mount_plate_blank_6_bolts_on_110_mm_pcd.dxf": "45a3ebca4f905a56",
-   "manifest.json": "ec161b3399401a3b",
-   "mesh_shortlist.md": "36ad86ee797e405a",
-   "study.json": "7213335582e5afb1"
+   "README.txt": [
+    "ed1ab7028c038d24",
+    8
+   ],
+   "kinematik_suspension_upright_mount_plate_blank_6_bolts_on_110_mm_pcd.dxf": [
+    "45a3ebca4f905a56",
+    8
+   ],
+   "manifest.json": [
+    "ec161b3399401a3b",
+    8
+   ],
+   "mesh_shortlist.md": [
+    "36ad86ee797e405a",
+    8
+   ],
+   "study.json": [
+    "7213335582e5afb1",
+    8
+   ]
   },
   "digest": "fa9c56f7c0e83c5d",
   "dxf": {
@@ -10340,11 +10753,26 @@
   ],
   "handoff": {
    "bundle": {
-    "README.txt": "e11e183a0f6842e4",
-    "kinematik_aero_upright_mount_plate_blank_6_bolts_on_110_mm_pcd.dxf": "e9b9526fba8cb379",
-    "manifest.json": "09ce0592e373927c",
-    "mesh_shortlist.md": "36ad86ee797e405a",
-    "study.json": "bcf510f711940866"
+    "README.txt": [
+     "e11e183a0f6842e4",
+     8
+    ],
+    "kinematik_aero_upright_mount_plate_blank_6_bolts_on_110_mm_pcd.dxf": [
+     "e9b9526fba8cb379",
+     8
+    ],
+    "manifest.json": [
+     "09ce0592e373927c",
+     8
+    ],
+    "mesh_shortlist.md": [
+     "36ad86ee797e405a",
+     8
+    ],
+    "study.json": [
+     "bcf510f711940866",
+     8
+    ]
    },
    "bundle_name": "kinematik_aero_upright_mount_plate_blank_6_bolts_on_110_mm_pcd_handoff.zip",
    "dxf": "e9b9526fba8cb379",
@@ -11409,11 +11837,26 @@
   ],
   "bore": null,
   "bundle": {
-   "README.txt": "e6624d3eaf9ba71b",
-   "kinematik_suspension_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": "897ad004180eb79f",
-   "manifest.json": "79a77ed64d2a25e9",
-   "mesh_shortlist.md": "176a1442000604df",
-   "study.json": "4a4f674617478c0f"
+   "README.txt": [
+    "e6624d3eaf9ba71b",
+    8
+   ],
+   "kinematik_suspension_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": [
+    "897ad004180eb79f",
+    8
+   ],
+   "manifest.json": [
+    "79a77ed64d2a25e9",
+    8
+   ],
+   "mesh_shortlist.md": [
+    "176a1442000604df",
+    8
+   ],
+   "study.json": [
+    "4a4f674617478c0f",
+    8
+   ]
   },
   "digest": "73f0fdb3742a55b4",
   "dxf": {
@@ -11494,11 +11937,26 @@
   ],
   "handoff": {
    "bundle": {
-    "README.txt": "c2062d96b067a62b",
-    "kinematik_aero_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": "78a1e7dd5924d38e",
-    "manifest.json": "c68376e707ea66d7",
-    "mesh_shortlist.md": "176a1442000604df",
-    "study.json": "7dcb21184148e36a"
+    "README.txt": [
+     "c2062d96b067a62b",
+     8
+    ],
+    "kinematik_aero_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": [
+     "78a1e7dd5924d38e",
+     8
+    ],
+    "manifest.json": [
+     "c68376e707ea66d7",
+     8
+    ],
+    "mesh_shortlist.md": [
+     "176a1442000604df",
+     8
+    ],
+    "study.json": [
+     "7dcb21184148e36a",
+     8
+    ]
    },
    "bundle_name": "kinematik_aero_upright_mount_plate_blank_3_bolts_on_92_mm_pcd_handoff.zip",
    "dxf": "78a1e7dd5924d38e",
@@ -12467,11 +12925,26 @@
   ],
   "bore": null,
   "bundle": {
-   "README.txt": "6440dd1ed74f4eaf",
-   "kinematik_suspension_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": "a697bcdfde9df0ef",
-   "manifest.json": "c7d124021ff90e3a",
-   "mesh_shortlist.md": "978abed3ca167c38",
-   "study.json": "c441508bcac0a899"
+   "README.txt": [
+    "6440dd1ed74f4eaf",
+    8
+   ],
+   "kinematik_suspension_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": [
+    "a697bcdfde9df0ef",
+    8
+   ],
+   "manifest.json": [
+    "c7d124021ff90e3a",
+    8
+   ],
+   "mesh_shortlist.md": [
+    "978abed3ca167c38",
+    8
+   ],
+   "study.json": [
+    "c441508bcac0a899",
+    8
+   ]
   },
   "digest": "b25467ef0842f796",
   "dxf": {
@@ -12552,11 +13025,26 @@
   ],
   "handoff": {
    "bundle": {
-    "README.txt": "d7ef9d9acc57b26b",
-    "kinematik_aero_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": "cfcde7b5a1fd71d9",
-    "manifest.json": "ed1a24cf6674f6e0",
-    "mesh_shortlist.md": "978abed3ca167c38",
-    "study.json": "64a2f22f3cb26dfb"
+    "README.txt": [
+     "d7ef9d9acc57b26b",
+     8
+    ],
+    "kinematik_aero_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": [
+     "cfcde7b5a1fd71d9",
+     8
+    ],
+    "manifest.json": [
+     "ed1a24cf6674f6e0",
+     8
+    ],
+    "mesh_shortlist.md": [
+     "978abed3ca167c38",
+     8
+    ],
+    "study.json": [
+     "64a2f22f3cb26dfb",
+     8
+    ]
    },
    "bundle_name": "kinematik_aero_upright_mount_plate_blank_3_bolts_on_92_mm_pcd_handoff.zip",
    "dxf": "cfcde7b5a1fd71d9",
@@ -13497,8 +13985,1984 @@
   },
   "width_mm": 120.0
  },
+ "cand.touching_cavity": {
+  "area_mm2": 4020.0,
+  "bbox": [
+   0.0,
+   0.0,
+   100.0,
+   80.0
+  ],
+  "bore": null,
+  "bundle": {
+   "README.txt": [
+    "3b03cf970311246b",
+    8
+   ],
+   "kinematik_suspension_frame.dxf": [
+    "5ec12155df7e8986",
+    8
+   ],
+   "manifest.json": [
+    "b228541269576312",
+    8
+   ],
+   "mesh_shortlist.md": [
+    "b7dfc66b22408930",
+    8
+   ],
+   "study.json": [
+    "f0709497dff505d9",
+    8
+   ]
+  },
+  "digest": "7a7c938eeaa634be",
+  "dxf": {
+   "head": [
+    "999",
+    "KinematiK simulation handoff - kinematik.sim-handoff/v1",
+    "999",
+    "Geometry is MILLIMETRES. Roles are on layers and in XDATA.",
+    "999",
+    "BEGIN KK-MANIFEST-JSON",
+    "999",
+    "{",
+    "999",
+    " \"schema\": \"kinematik.sim-handoff/v1\",",
+    "999",
+    " \"generated_by\": \"KinematiK\",",
+    "999",
+    " \"units\": {",
+    "999",
+    "  \"length\": \"mm\",",
+    "999",
+    "  \"force\": \"N\",",
+    "999",
+    "  \"stress\": \"MPa\",",
+    "999",
+    "  \"moment\": \"N.m\",",
+    "999",
+    "  \"mass\": \"kg\",",
+    "999",
+    "  \"temperature\": \"degC\",",
+    "999",
+    "  \"angle\": \"deg\",",
+    "999",
+    "  \"canonical\": true,",
+    "999",
+    "  \"note\": \"Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.\"",
+    "999",
+    " },",
+    "999",
+    " \"part\": {",
+    "999",
+    "  \"label\": \"Frame\",",
+    "999",
+    "  \"subsystem\": \"suspension\","
+   ],
+   "n": 600,
+   "sha": "5ec12155df7e89866e19"
+  },
+  "groups": [],
+  "handoff": {
+   "bundle": {
+    "README.txt": [
+     "a714e93ab0e4bb88",
+     8
+    ],
+    "kinematik_aero_frame.dxf": [
+     "7742e3fe78a56a89",
+     8
+    ],
+    "manifest.json": [
+     "b2c33159bda49b57",
+     8
+    ],
+    "mesh_shortlist.md": [
+     "b7dfc66b22408930",
+     8
+    ],
+    "study.json": [
+     "bd99f931f01387d6",
+     8
+    ]
+   },
+   "bundle_name": "kinematik_aero_frame_handoff.zip",
+   "dxf": "7742e3fe78a56a89",
+   "dxf_name": "kinematik_aero_frame.dxf",
+   "manifest": {
+    "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+    "generated_by": "KinematiK",
+    "geometry": {
+     "bbox_mm": [
+      0.0,
+      0.0,
+      100.0,
+      80.0
+     ],
+     "cavities": 1,
+     "extrude_mm": 5.0,
+     "extrude_source": "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+     "fastener_groups": [],
+     "holes": [],
+     "net_area_mm2": 4020.0,
+     "outer_area_mm2": 8000.0,
+     "wall_mm": 0.5
+    },
+    "layers": {
+     "annotation": "KK_NOTE",
+     "cavity": "KK_CAVITY",
+     "hole": "KK_HOLE",
+     "outer": "KK_OUTER"
+    },
+    "mesh": {
+     "basis": {
+      "defeature_mm": 0.083,
+      "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+      "hole_refinement_from_mm": null,
+      "method": "solid (second-order tetrahedra)",
+      "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+      "min_feature_from": "cavity wall",
+      "min_feature_mm": 0.5,
+      "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+     },
+     "convergence": {
+      "accept_change_pct": 5.0,
+      "compare": [
+       "production",
+       "convergence"
+      ],
+      "metric": "peak von Mises stress in the governing ligament",
+      "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+     },
+     "levels": [
+      {
+       "elems_across_thin": 2,
+       "est_dof": 3859200,
+       "global_size_mm": 0.25,
+       "growth_rate": 1.3,
+       "local_size_mm": 0.125,
+       "name": "screening",
+       "purpose": "shape and load-path sanity; cheap enough to run on every change",
+       "quality": {
+        "aspect_ratio_max": 20.0,
+        "orthogonal_quality_min": 0.1,
+        "skewness_max": 0.9
+       }
+      },
+      {
+       "elems_across_thin": 3,
+       "est_dof": 13182356,
+       "global_size_mm": 0.166,
+       "growth_rate": 1.2,
+       "local_size_mm": 0.083,
+       "name": "production",
+       "purpose": "the level results are reported from",
+       "quality": {
+        "aspect_ratio_max": 16.0,
+        "orthogonal_quality_min": 0.15,
+        "skewness_max": 0.85
+       }
+      },
+      {
+       "elems_across_thin": 4,
+       "est_dof": 30873600,
+       "global_size_mm": 0.125,
+       "growth_rate": 1.15,
+       "local_size_mm": 0.062,
+       "name": "convergence",
+       "purpose": "the refinement production is checked against",
+       "quality": {
+        "aspect_ratio_max": 12.0,
+        "orthogonal_quality_min": 0.2,
+        "skewness_max": 0.8
+       }
+      }
+     ]
+    },
+    "named_selections": [
+     "KK_BODY",
+     "KK_OUTER_EDGE",
+     "KK_CAVITY_1"
+    ],
+    "part": {
+     "dxf": "kinematik_aero_frame.dxf",
+     "frame": "T1",
+     "geometry_digest": "7a7c938eeaa634be",
+     "label": "Frame",
+     "subsystem": "aero"
+    },
+    "schema": "kinematik.sim-handoff/v1",
+    "study": {
+     "analysis_type": "static_structural",
+     "constraints": [
+      {
+       "name": "mounting_restraint",
+       "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+       "targets": [
+        "KK_OUTER_EDGE"
+       ],
+       "type": "fixed_support"
+      }
+     ],
+     "load_cases": [
+      {
+       "direction": "worst-case in-plane; set the vector from your own case",
+       "magnitude_n": null,
+       "name": "corner_peak_load",
+       "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+       "required": true,
+       "targets": [
+        "KK_BODY"
+       ],
+       "type": "force"
+      }
+     ],
+     "material": {
+      "E_MPa": 68900.0,
+      "name": "6061-T6 aluminium",
+      "nu": 0.33,
+      "rho_kg_m3": 2700.0,
+      "source": "KinematiK starter - confirm against your own cert",
+      "yield_MPa": 276.0
+     },
+     "notes": [
+      "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+      "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+     ],
+     "outputs": [
+      "von Mises stress",
+      "directional deformation",
+      "bearing stress at each hole",
+      "reaction at the restraint"
+     ]
+    },
+    "trust": {
+     "measured": {
+      "Extrude depth": -2.0
+     },
+     "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+     "starter": {
+      "extrude_mm": 5.0
+     }
+    },
+    "units": {
+     "angle": "deg",
+     "canonical": true,
+     "force": "N",
+     "length": "mm",
+     "mass": "kg",
+     "moment": "N.m",
+     "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+     "stress": "MPa",
+     "temperature": "degC"
+    },
+    "xdata_appid": "KINEMATIK"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 0.083,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": null,
+     "method": "solid (second-order tetrahedra)",
+     "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+     "min_feature_from": "cavity wall",
+     "min_feature_mm": 0.5,
+     "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 3859200,
+      "global_size_mm": 0.25,
+      "growth_rate": 1.3,
+      "local_size_mm": 0.125,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 13182356,
+      "global_size_mm": 0.166,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.083,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 30873600,
+      "global_size_mm": 0.125,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.062,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "section": {
+    "cavities": [
+     {
+      "closed": true,
+      "pts": [
+       [
+        0.0,
+        20.0
+       ],
+       [
+        99.5,
+        20.0
+       ],
+       [
+        99.5,
+        60.0
+       ],
+       [
+        0.0,
+        60.0
+       ]
+      ],
+      "role": "cavity"
+     }
+    ],
+    "extrude_mm": 5.0,
+    "extrude_source": "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+    "fastener_groups": [],
+    "frame_tag": "T1",
+    "holes": [],
+    "label": "Frame",
+    "meta": {
+     "Extrude depth": -2.0
+    },
+    "notes": [],
+    "outer": {
+     "closed": true,
+     "pts": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       100.0,
+       0.0
+      ],
+      [
+       100.0,
+       80.0
+      ],
+      [
+       0.0,
+       80.0
+      ]
+     ],
+     "role": "outer_profile"
+    },
+    "subsystem": "aero",
+    "wall_mm": 0.5
+   },
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+      "targets": [
+       "KK_OUTER_EDGE"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": null,
+      "name": "corner_peak_load",
+      "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+      "required": true,
+      "targets": [
+       "KK_BODY"
+      ],
+      "type": "force"
+     }
+    ],
+    "material": {
+     "E_MPa": 68900.0,
+     "name": "6061-T6 aluminium",
+     "nu": 0.33,
+     "rho_kg_m3": 2700.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 276.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   }
+  },
+  "height_mm": 80.0,
+  "manifest": {
+   "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+   "generated_by": "KinematiK",
+   "geometry": {
+    "bbox_mm": [
+     0.0,
+     0.0,
+     100.0,
+     80.0
+    ],
+    "cavities": 1,
+    "extrude_mm": 5.0,
+    "extrude_source": "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+    "fastener_groups": [],
+    "holes": [],
+    "net_area_mm2": 4020.0,
+    "outer_area_mm2": 8000.0,
+    "wall_mm": 0.5
+   },
+   "layers": {
+    "annotation": "KK_NOTE",
+    "cavity": "KK_CAVITY",
+    "hole": "KK_HOLE",
+    "outer": "KK_OUTER"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 0.083,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": null,
+     "method": "solid (second-order tetrahedra)",
+     "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+     "min_feature_from": "cavity wall",
+     "min_feature_mm": 0.5,
+     "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 3859200,
+      "global_size_mm": 0.25,
+      "growth_rate": 1.3,
+      "local_size_mm": 0.125,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 13182356,
+      "global_size_mm": 0.166,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.083,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 30873600,
+      "global_size_mm": 0.125,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.062,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "named_selections": [
+    "KK_BODY",
+    "KK_OUTER_EDGE",
+    "KK_CAVITY_1"
+   ],
+   "part": {
+    "dxf": "kinematik_suspension_frame.dxf",
+    "frame": "FR-26",
+    "geometry_digest": "7a7c938eeaa634be",
+    "label": "Frame",
+    "subsystem": "suspension"
+   },
+   "schema": "kinematik.sim-handoff/v1",
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+      "targets": [
+       "KK_OUTER_EDGE"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": null,
+      "name": "corner_peak_load",
+      "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+      "required": true,
+      "targets": [
+       "KK_BODY"
+      ],
+      "type": "force"
+     }
+    ],
+    "material": {
+     "E_MPa": 205000.0,
+     "name": "AISI 4130 normalised",
+     "nu": 0.29,
+     "rho_kg_m3": 7850.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 460.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   },
+   "trust": {
+    "measured": {
+     "Extrude depth": -2.0
+    },
+    "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+    "starter": {
+     "extrude_mm": 5.0
+    }
+   },
+   "units": {
+    "angle": "deg",
+    "canonical": true,
+    "force": "N",
+    "length": "mm",
+    "mass": "kg",
+    "moment": "N.m",
+    "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+    "stress": "MPa",
+    "temperature": "degC"
+   },
+   "xdata_appid": "KINEMATIK"
+  },
+  "max_dim_mm": 100.0,
+  "mesh": {
+   "basis": {
+    "defeature_mm": 0.083,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": null,
+    "method": "solid (second-order tetrahedra)",
+    "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+    "min_feature_from": "cavity wall",
+    "min_feature_mm": 0.5,
+    "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 3859200,
+     "global_size_mm": 0.25,
+     "growth_rate": 1.3,
+     "local_size_mm": 0.125,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 13182356,
+     "global_size_mm": 0.166,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.083,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 30873600,
+     "global_size_mm": 0.125,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.062,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  "mesh_rows": [
+   {
+    "Elements across thinnest": 2,
+    "Est. DOF": 3859200,
+    "Global size (mm)": 0.25,
+    "Growth rate": 1.3,
+    "Level": "screening",
+    "Local at holes (mm)": 0.125,
+    "Max skewness": 0.9,
+    "Purpose": "shape and load-path sanity; cheap enough to run on every change"
+   },
+   {
+    "Elements across thinnest": 3,
+    "Est. DOF": 13182356,
+    "Global size (mm)": 0.166,
+    "Growth rate": 1.2,
+    "Level": "production",
+    "Local at holes (mm)": 0.083,
+    "Max skewness": 0.85,
+    "Purpose": "the level results are reported from"
+   },
+   {
+    "Elements across thinnest": 4,
+    "Est. DOF": 30873600,
+    "Global size (mm)": 0.125,
+    "Growth rate": 1.15,
+    "Level": "convergence",
+    "Local at holes (mm)": 0.062,
+    "Max skewness": 0.8,
+    "Purpose": "the refinement production is checked against"
+   }
+  ],
+  "named": [
+   "KK_BODY",
+   "KK_OUTER_EDGE",
+   "KK_CAVITY_1"
+  ],
+  "sec": {
+   "cavities": [
+    {
+     "closed": true,
+     "pts": [
+      [
+       0.0,
+       20.0
+      ],
+      [
+       99.5,
+       20.0
+      ],
+      [
+       99.5,
+       60.0
+      ],
+      [
+       0.0,
+       60.0
+      ]
+     ],
+     "role": "cavity"
+    }
+   ],
+   "extrude_mm": 5.0,
+   "extrude_source": "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+   "fastener_groups": [],
+   "frame_tag": "",
+   "holes": [],
+   "label": "Frame",
+   "meta": {
+    "Extrude depth": -2.0
+   },
+   "notes": [],
+   "outer": {
+    "closed": true,
+    "pts": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      100.0,
+      0.0
+     ],
+     [
+      100.0,
+      80.0
+     ],
+     [
+      0.0,
+      80.0
+     ]
+    ],
+    "role": "outer_profile"
+   },
+   "subsystem": "suspension",
+   "wall_mm": 0.5
+  },
+  "study": {
+   "analysis_type": "static_structural",
+   "constraints": [
+    {
+     "name": "mounting_restraint",
+     "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+     "targets": [
+      "KK_OUTER_EDGE"
+     ],
+     "type": "fixed_support"
+    }
+   ],
+   "load_cases": [
+    {
+     "direction": "worst-case in-plane; set the vector from your own case",
+     "magnitude_n": null,
+     "name": "corner_peak_load",
+     "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+     "required": true,
+     "targets": [
+      "KK_BODY"
+     ],
+     "type": "force"
+    }
+   ],
+   "material": {
+    "E_MPa": 205000.0,
+    "name": "AISI 4130 normalised",
+    "nu": 0.29,
+    "rho_kg_m3": 7850.0,
+    "source": "KinematiK starter - confirm against your own cert",
+    "yield_MPa": 460.0
+   },
+   "notes": [
+    "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+    "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+   ],
+   "outputs": [
+    "von Mises stress",
+    "directional deformation",
+    "bearing stress at each hole",
+    "reaction at the restraint"
+   ]
+  },
+  "trust": {
+   "measured": {
+    "Extrude depth": -2.0
+   },
+   "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+   "starter": {
+    "extrude_mm": 5.0
+   }
+  },
+  "width_mm": 100.0
+ },
+ "cand.unicode_meta": {
+  "area_mm2": 3449.2146018366025,
+  "bbox": [
+   0.0,
+   0.0,
+   100.0,
+   80.0
+  ],
+  "bore": {
+   "c": [
+    50.0,
+    40.0
+   ],
+   "d_mm": 1.0,
+   "group": null,
+   "role": "bore"
+  },
+  "bundle": {
+   "README.txt": [
+    "c2fd62b570cce7fa",
+    8
+   ],
+   "kinematik_suspension_section.dxf": [
+    "b4b2a6c47bcf4380",
+    8
+   ],
+   "manifest.json": [
+    "4542d063e7e63943",
+    8
+   ],
+   "mesh_shortlist.md": [
+    "b6b39c5568698ba3",
+    8
+   ],
+   "study.json": [
+    "9c90302ae70262cf",
+    8
+   ]
+  },
+  "digest": "27e3daed7b29b43f",
+  "dxf": {
+   "head": [
+    "999",
+    "KinematiK simulation handoff - kinematik.sim-handoff/v1",
+    "999",
+    "Geometry is MILLIMETRES. Roles are on layers and in XDATA.",
+    "999",
+    "BEGIN KK-MANIFEST-JSON",
+    "999",
+    "{",
+    "999",
+    " \"schema\": \"kinematik.sim-handoff/v1\",",
+    "999",
+    " \"generated_by\": \"KinematiK\",",
+    "999",
+    " \"units\": {",
+    "999",
+    "  \"length\": \"mm\",",
+    "999",
+    "  \"force\": \"N\",",
+    "999",
+    "  \"stress\": \"MPa\",",
+    "999",
+    "  \"moment\": \"N.m\",",
+    "999",
+    "  \"mass\": \"kg\",",
+    "999",
+    "  \"temperature\": \"degC\",",
+    "999",
+    "  \"angle\": \"deg\",",
+    "999",
+    "  \"canonical\": true,",
+    "999",
+    "  \"note\": \"Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.\"",
+    "999",
+    " },",
+    "999",
+    " \"part\": {",
+    "999",
+    "  \"label\": \"section\",",
+    "999",
+    "  \"subsystem\": \"suspension\","
+   ],
+   "n": 640,
+   "sha": "b4b2a6c47bcf43801898"
+  },
+  "groups": [],
+  "handoff": {
+   "bundle": {
+    "README.txt": [
+     "55db92bac60a4a4c",
+     8
+    ],
+    "kinematik_aero_section.dxf": [
+     "3ed46de3a5a91763",
+     8
+    ],
+    "manifest.json": [
+     "1be999ba9da6dcf5",
+     8
+    ],
+    "mesh_shortlist.md": [
+     "b6b39c5568698ba3",
+     8
+    ],
+    "study.json": [
+     "c3d8b74e063963e9",
+     8
+    ]
+   },
+   "bundle_name": "kinematik_aero_section_handoff.zip",
+   "dxf": "3ed46de3a5a91763",
+   "dxf_name": "kinematik_aero_section.dxf",
+   "manifest": {
+    "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+    "generated_by": "KinematiK",
+    "geometry": {
+     "bbox_mm": [
+      0.0,
+      0.0,
+      100.0,
+      80.0
+     ],
+     "cavities": 1,
+     "extrude_mm": 0.5,
+     "extrude_source": "declared - Thickness (mm)",
+     "fastener_groups": [],
+     "holes": [
+      {
+       "d_mm": 1.0,
+       "group": null,
+       "role": "bore",
+       "x_mm": 50.0,
+       "y_mm": 40.0
+      }
+     ],
+     "net_area_mm2": 3449.215,
+     "outer_area_mm2": 8000.0,
+     "wall_mm": 5.0
+    },
+    "layers": {
+     "annotation": "KK_NOTE",
+     "cavity": "KK_CAVITY",
+     "hole": "KK_HOLE",
+     "outer": "KK_OUTER"
+    },
+    "mesh": {
+     "basis": {
+      "defeature_mm": 0.083,
+      "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+      "hole_refinement_from_mm": 1.0,
+      "method": "shell (mid-surface, second-order)",
+      "method_rationale": "the section is thin relative to its plan dimensions and carries no fastener, so a mid-surface shell captures it at a fraction of the cost.",
+      "min_feature_from": "extrusion depth",
+      "min_feature_mm": 0.5
+     },
+     "convergence": {
+      "accept_change_pct": 5.0,
+      "compare": [
+       "production",
+       "convergence"
+      ],
+      "metric": "peak von Mises stress in the governing ligament",
+      "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+     },
+     "levels": [
+      {
+       "elems_across_thin": 2,
+       "est_dof": 331124,
+       "global_size_mm": 0.25,
+       "growth_rate": 1.3,
+       "local_size_mm": 0.125,
+       "name": "screening",
+       "purpose": "shape and load-path sanity; cheap enough to run on every change",
+       "quality": {
+        "aspect_ratio_max": 20.0,
+        "orthogonal_quality_min": 0.1,
+        "skewness_max": 0.9
+       }
+      },
+      {
+       "elems_across_thin": 3,
+       "est_dof": 1131064,
+       "global_size_mm": 0.166,
+       "growth_rate": 1.2,
+       "local_size_mm": 0.083,
+       "name": "production",
+       "purpose": "the level results are reported from",
+       "quality": {
+        "aspect_ratio_max": 16.0,
+        "orthogonal_quality_min": 0.15,
+        "skewness_max": 0.85
+       }
+      },
+      {
+       "elems_across_thin": 4,
+       "est_dof": 2648996,
+       "global_size_mm": 0.125,
+       "growth_rate": 1.15,
+       "local_size_mm": 0.062,
+       "name": "convergence",
+       "purpose": "the refinement production is checked against",
+       "quality": {
+        "aspect_ratio_max": 12.0,
+        "orthogonal_quality_min": 0.2,
+        "skewness_max": 0.8
+       }
+      }
+     ]
+    },
+    "named_selections": [
+     "KK_BODY",
+     "KK_OUTER_EDGE",
+     "KK_BORE",
+     "KK_CAVITY_1"
+    ],
+    "part": {
+     "dxf": "kinematik_aero_section.dxf",
+     "frame": "T1",
+     "geometry_digest": "27e3daed7b29b43f",
+     "label": "section",
+     "subsystem": "aero"
+    },
+    "schema": "kinematik.sim-handoff/v1",
+    "study": {
+     "analysis_type": "static_structural",
+     "constraints": [
+      {
+       "name": "mounting_restraint",
+       "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+       "targets": [
+        "KK_OUTER_EDGE"
+       ],
+       "type": "fixed_support"
+      }
+     ],
+     "load_cases": [
+      {
+       "direction": "worst-case in-plane; set the vector from your own case",
+       "magnitude_n": null,
+       "name": "corner_peak_load",
+       "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+       "required": true,
+       "targets": [
+        "KK_BORE"
+       ],
+       "type": "force"
+      }
+     ],
+     "material": {
+      "E_MPa": 68900.0,
+      "name": "6061-T6 aluminium",
+      "nu": 0.33,
+      "rho_kg_m3": 2700.0,
+      "source": "KinematiK starter - confirm against your own cert",
+      "yield_MPa": 276.0
+     },
+     "notes": [
+      "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+      "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+     ],
+     "outputs": [
+      "von Mises stress",
+      "directional deformation",
+      "bearing stress at each hole",
+      "reaction at the restraint"
+     ]
+    },
+    "trust": {
+     "measured": {
+      "Made": "datetime.date(2026, 1, 2)",
+      "Material": "Inconel® 718",
+      "Thickness (mm)": 0.5,
+      "extrude_mm": 0.5
+     },
+     "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+     "starter": {
+      "Envelope (mm)": 5000.0
+     }
+    },
+    "units": {
+     "angle": "deg",
+     "canonical": true,
+     "force": "N",
+     "length": "mm",
+     "mass": "kg",
+     "moment": "N.m",
+     "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+     "stress": "MPa",
+     "temperature": "degC"
+    },
+    "xdata_appid": "KINEMATIK"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 0.083,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": 1.0,
+     "method": "shell (mid-surface, second-order)",
+     "method_rationale": "the section is thin relative to its plan dimensions and carries no fastener, so a mid-surface shell captures it at a fraction of the cost.",
+     "min_feature_from": "extrusion depth",
+     "min_feature_mm": 0.5
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 331124,
+      "global_size_mm": 0.25,
+      "growth_rate": 1.3,
+      "local_size_mm": 0.125,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 1131064,
+      "global_size_mm": 0.166,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.083,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 2648996,
+      "global_size_mm": 0.125,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.062,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "section": {
+    "cavities": [
+     {
+      "closed": true,
+      "pts": [
+       [
+        10.0,
+        5.0
+       ],
+       [
+        80.0,
+        5.0
+       ],
+       [
+        80.0,
+        70.0
+       ],
+       [
+        10.0,
+        70.0
+       ]
+      ],
+      "role": "cavity"
+     }
+    ],
+    "extrude_mm": 0.5,
+    "extrude_source": "declared - Thickness (mm)",
+    "fastener_groups": [],
+    "frame_tag": "T1",
+    "holes": [
+     {
+      "c": [
+       50.0,
+       40.0
+      ],
+      "d_mm": 1.0,
+      "group": null,
+      "role": "bore"
+     }
+    ],
+    "label": "section",
+    "meta": {
+     "Envelope (mm)": 5000.0,
+     "Made": "datetime.date(2026, 1, 2)",
+     "Material": "Inconel® 718",
+     "Thickness (mm)": 0.5
+    },
+    "notes": [],
+    "outer": {
+     "closed": true,
+     "pts": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       100.0,
+       0.0
+      ],
+      [
+       100.0,
+       80.0
+      ],
+      [
+       0.0,
+       80.0
+      ]
+     ],
+     "role": "outer_profile"
+    },
+    "subsystem": "aero",
+    "wall_mm": 5.0
+   },
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+      "targets": [
+       "KK_OUTER_EDGE"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": null,
+      "name": "corner_peak_load",
+      "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+      "required": true,
+      "targets": [
+       "KK_BORE"
+      ],
+      "type": "force"
+     }
+    ],
+    "material": {
+     "E_MPa": 68900.0,
+     "name": "6061-T6 aluminium",
+     "nu": 0.33,
+     "rho_kg_m3": 2700.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 276.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   }
+  },
+  "height_mm": 80.0,
+  "manifest": {
+   "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+   "generated_by": "KinematiK",
+   "geometry": {
+    "bbox_mm": [
+     0.0,
+     0.0,
+     100.0,
+     80.0
+    ],
+    "cavities": 1,
+    "extrude_mm": 0.5,
+    "extrude_source": "declared - Thickness (mm)",
+    "fastener_groups": [],
+    "holes": [
+     {
+      "d_mm": 1.0,
+      "group": null,
+      "role": "bore",
+      "x_mm": 50.0,
+      "y_mm": 40.0
+     }
+    ],
+    "net_area_mm2": 3449.215,
+    "outer_area_mm2": 8000.0,
+    "wall_mm": 5.0
+   },
+   "layers": {
+    "annotation": "KK_NOTE",
+    "cavity": "KK_CAVITY",
+    "hole": "KK_HOLE",
+    "outer": "KK_OUTER"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 0.083,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": 1.0,
+     "method": "shell (mid-surface, second-order)",
+     "method_rationale": "the section is thin relative to its plan dimensions and carries no fastener, so a mid-surface shell captures it at a fraction of the cost.",
+     "min_feature_from": "extrusion depth",
+     "min_feature_mm": 0.5
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 331124,
+      "global_size_mm": 0.25,
+      "growth_rate": 1.3,
+      "local_size_mm": 0.125,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 1131064,
+      "global_size_mm": 0.166,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.083,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 2648996,
+      "global_size_mm": 0.125,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.062,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "named_selections": [
+    "KK_BODY",
+    "KK_OUTER_EDGE",
+    "KK_BORE",
+    "KK_CAVITY_1"
+   ],
+   "part": {
+    "dxf": "kinematik_suspension_section.dxf",
+    "frame": "FR-26",
+    "geometry_digest": "27e3daed7b29b43f",
+    "label": "section",
+    "subsystem": "suspension"
+   },
+   "schema": "kinematik.sim-handoff/v1",
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+      "targets": [
+       "KK_OUTER_EDGE"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": null,
+      "name": "corner_peak_load",
+      "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+      "required": true,
+      "targets": [
+       "KK_BORE"
+      ],
+      "type": "force"
+     }
+    ],
+    "material": {
+     "E_MPa": 205000.0,
+     "name": "AISI 4130 normalised",
+     "nu": 0.29,
+     "rho_kg_m3": 7850.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 460.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   },
+   "trust": {
+    "measured": {
+     "Made": "datetime.date(2026, 1, 2)",
+     "Material": "Inconel® 718",
+     "Thickness (mm)": 0.5,
+     "extrude_mm": 0.5
+    },
+    "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+    "starter": {
+     "Envelope (mm)": 5000.0
+    }
+   },
+   "units": {
+    "angle": "deg",
+    "canonical": true,
+    "force": "N",
+    "length": "mm",
+    "mass": "kg",
+    "moment": "N.m",
+    "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+    "stress": "MPa",
+    "temperature": "degC"
+   },
+   "xdata_appid": "KINEMATIK"
+  },
+  "max_dim_mm": 100.0,
+  "mesh": {
+   "basis": {
+    "defeature_mm": 0.083,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": 1.0,
+    "method": "shell (mid-surface, second-order)",
+    "method_rationale": "the section is thin relative to its plan dimensions and carries no fastener, so a mid-surface shell captures it at a fraction of the cost.",
+    "min_feature_from": "extrusion depth",
+    "min_feature_mm": 0.5
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 331124,
+     "global_size_mm": 0.25,
+     "growth_rate": 1.3,
+     "local_size_mm": 0.125,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 1131064,
+     "global_size_mm": 0.166,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.083,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 2648996,
+     "global_size_mm": 0.125,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.062,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  "mesh_rows": [
+   {
+    "Elements across thinnest": 2,
+    "Est. DOF": 331124,
+    "Global size (mm)": 0.25,
+    "Growth rate": 1.3,
+    "Level": "screening",
+    "Local at holes (mm)": 0.125,
+    "Max skewness": 0.9,
+    "Purpose": "shape and load-path sanity; cheap enough to run on every change"
+   },
+   {
+    "Elements across thinnest": 3,
+    "Est. DOF": 1131064,
+    "Global size (mm)": 0.166,
+    "Growth rate": 1.2,
+    "Level": "production",
+    "Local at holes (mm)": 0.083,
+    "Max skewness": 0.85,
+    "Purpose": "the level results are reported from"
+   },
+   {
+    "Elements across thinnest": 4,
+    "Est. DOF": 2648996,
+    "Global size (mm)": 0.125,
+    "Growth rate": 1.15,
+    "Level": "convergence",
+    "Local at holes (mm)": 0.062,
+    "Max skewness": 0.8,
+    "Purpose": "the refinement production is checked against"
+   }
+  ],
+  "named": [
+   "KK_BODY",
+   "KK_OUTER_EDGE",
+   "KK_BORE",
+   "KK_CAVITY_1"
+  ],
+  "sec": {
+   "cavities": [
+    {
+     "closed": true,
+     "pts": [
+      [
+       10.0,
+       5.0
+      ],
+      [
+       80.0,
+       5.0
+      ],
+      [
+       80.0,
+       70.0
+      ],
+      [
+       10.0,
+       70.0
+      ]
+     ],
+     "role": "cavity"
+    }
+   ],
+   "extrude_mm": 0.5,
+   "extrude_source": "declared - Thickness (mm)",
+   "fastener_groups": [],
+   "frame_tag": "",
+   "holes": [
+    {
+     "c": [
+      50.0,
+      40.0
+     ],
+     "d_mm": 1.0,
+     "group": null,
+     "role": "bore"
+    }
+   ],
+   "label": "section",
+   "meta": {
+    "Envelope (mm)": 5000.0,
+    "Made": "datetime.date(2026, 1, 2)",
+    "Material": "Inconel® 718",
+    "Thickness (mm)": 0.5
+   },
+   "notes": [],
+   "outer": {
+    "closed": true,
+    "pts": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      100.0,
+      0.0
+     ],
+     [
+      100.0,
+      80.0
+     ],
+     [
+      0.0,
+      80.0
+     ]
+    ],
+    "role": "outer_profile"
+   },
+   "subsystem": "suspension",
+   "wall_mm": 5.0
+  },
+  "study": {
+   "analysis_type": "static_structural",
+   "constraints": [
+    {
+     "name": "mounting_restraint",
+     "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+     "targets": [
+      "KK_OUTER_EDGE"
+     ],
+     "type": "fixed_support"
+    }
+   ],
+   "load_cases": [
+    {
+     "direction": "worst-case in-plane; set the vector from your own case",
+     "magnitude_n": null,
+     "name": "corner_peak_load",
+     "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+     "required": true,
+     "targets": [
+      "KK_BORE"
+     ],
+     "type": "force"
+    }
+   ],
+   "material": {
+    "E_MPa": 205000.0,
+    "name": "AISI 4130 normalised",
+    "nu": 0.29,
+    "rho_kg_m3": 7850.0,
+    "source": "KinematiK starter - confirm against your own cert",
+    "yield_MPa": 460.0
+   },
+   "notes": [
+    "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+    "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+   ],
+   "outputs": [
+    "von Mises stress",
+    "directional deformation",
+    "bearing stress at each hole",
+    "reaction at the restraint"
+   ]
+  },
+  "trust": {
+   "measured": {
+    "Made": "datetime.date(2026, 1, 2)",
+    "Material": "Inconel® 718",
+    "Thickness (mm)": 0.5,
+    "extrude_mm": 0.5
+   },
+   "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+   "starter": {
+    "Envelope (mm)": 5000.0
+   }
+  },
+  "width_mm": 100.0
+ },
  "consts": [
   "kinematik.sim-handoff/v1",
   "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision."
+ ],
+ "handoff.blank_tag": [
+  {
+   "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+   "generated_by": "KinematiK",
+   "geometry": {
+    "bbox_mm": [
+     -60.0,
+     -60.0,
+     60.0,
+     60.0
+    ],
+    "cavities": 0,
+    "extrude_mm": 6.0,
+    "extrude_source": "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+    "fastener_groups": [
+     {
+      "bolt": {
+       "fit": "close",
+       "grade": "8.8",
+       "hole_d_mm": 8.4,
+       "install_torque_nm": 24.36,
+       "nominal": "M8",
+       "nominal_d_mm": 8.0,
+       "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+       "nut_factor": 0.2,
+       "preload_fraction": 0.65,
+       "pretension_n": 15225.6,
+       "proof_MPa": 640.0,
+       "stress_area_mm2": 36.6
+      },
+      "count": 3,
+      "hole_d_mm": 8.4,
+      "id": "G1",
+      "named_selection": "KK_BOLT_G1",
+      "pattern": "circular",
+      "pcd_mm": 92.0,
+      "pitch_x_mm": 0.0,
+      "pitch_y_mm": 0.0
+     }
+    ],
+    "holes": [
+     {
+      "d_mm": 8.4,
+      "group": "G1",
+      "role": "bolt_hole",
+      "x_mm": 46.0,
+      "y_mm": 0.0
+     },
+     {
+      "d_mm": 8.4,
+      "group": "G1",
+      "role": "bolt_hole",
+      "x_mm": -23.0,
+      "y_mm": 39.8372
+     },
+     {
+      "d_mm": 8.4,
+      "group": "G1",
+      "role": "bolt_hole",
+      "x_mm": -23.0,
+      "y_mm": -39.8372
+     }
+    ],
+    "net_area_mm2": 14233.747,
+    "outer_area_mm2": 14400.0,
+    "wall_mm": 0.0
+   },
+   "layers": {
+    "annotation": "KK_NOTE",
+    "cavity": "KK_CAVITY",
+    "hole": "KK_HOLE",
+    "outer": "KK_OUTER"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 1.0,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": 8.4,
+     "method": "solid (second-order tetrahedra)",
+     "method_rationale": "solid, because the part is bolted: a shell has no through-thickness, so it cannot carry a pretension, a bearing stress at a hole, or a washer footprint.",
+     "min_feature_from": "extrusion depth",
+     "min_feature_mm": 6.0
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 9489,
+      "global_size_mm": 3.0,
+      "growth_rate": 1.3,
+      "local_size_mm": 1.05,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 32025,
+      "global_size_mm": 2.0,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.7,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 75913,
+      "global_size_mm": 1.5,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.525,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "named_selections": [
+    "KK_BODY",
+    "KK_OUTER_EDGE",
+    "KK_BOLT_G1"
+   ],
+   "part": {
+    "dxf": "kinematik_aero_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf",
+    "frame": "KinematiK vehicle frame",
+    "geometry_digest": "b25467ef0842f796",
+    "label": "Upright mount plate blank - 3 bolts on 92 mm PCD",
+    "subsystem": "aero"
+   },
+   "schema": "kinematik.sim-handoff/v1",
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "fixed at the recognised fastener pattern",
+      "targets": [
+       "KK_BOLT_G1"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": 4200.0,
+      "name": "corner_peak_load",
+      "note": "declared in KinematiK",
+      "required": false,
+      "targets": [
+       "KK_BODY"
+      ],
+      "type": "force"
+     },
+     {
+      "magnitude_n": 15225.6,
+      "name": "bolt_pretension_g1",
+      "note": "starter: 0.65 of 8.8 proof; install torque 24.36 N.m at K=0.2",
+      "required": false,
+      "targets": [
+       "KK_BOLT_G1"
+      ],
+      "type": "bolt_pretension"
+     }
+    ],
+    "material": {
+     "E_MPa": 68900.0,
+     "name": "6061-T6 aluminium",
+     "nu": 0.33,
+     "rho_kg_m3": 2700.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 276.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   },
+   "trust": {
+    "measured": {
+     "Bolt count": 3,
+     "Hole ⌀ (mm)": 8.4,
+     "PCD (mm)": 92.0,
+     "Peak load (N)": 4200.0,
+     "Source": "hardpoints"
+    },
+    "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+    "starter": {
+     "Plate size (mm)": 120.0,
+     "extrude_mm": 6.0
+    }
+   },
+   "units": {
+    "angle": "deg",
+    "canonical": true,
+    "force": "N",
+    "length": "mm",
+    "mass": "kg",
+    "moment": "N.m",
+    "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+    "stress": "MPa",
+    "temperature": "degC"
+   },
+   "xdata_appid": "KINEMATIK"
+  },
+  {
+   "README.txt": [
+    "d7ef9d9acc57b26b",
+    8
+   ],
+   "kinematik_aero_upright_mount_plate_blank_3_bolts_on_92_mm_pcd.dxf": [
+    "09034dd5ca15b336",
+    8
+   ],
+   "manifest.json": [
+    "40c6cec463310d7f",
+    8
+   ],
+   "mesh_shortlist.md": [
+    "978abed3ca167c38",
+    8
+   ],
+   "study.json": [
+    "da1a37b63af724b1",
+    8
+   ]
+  }
  ]
 }

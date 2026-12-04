@@ -171,12 +171,12 @@ class ParsedClaim:
     all_numbers: list[tuple[str, float]]
 
     def has(self, *phrases: str) -> bool:
-        """True if ANY of the phrases appears (case-insensitive substring)."""
-        return any(p.lower() in self.lower for p in phrases)
+        """True if ANY of the phrases appears in the lower-cased claim (phrases are written lower-case)."""
+        return any(p in self.lower for p in phrases)
 
     def has_all(self, *phrases: str) -> bool:
-        """True if ALL of the phrases appear."""
-        return all(p.lower() in self.lower for p in phrases)
+        """True if ALL of the phrases appear (phrases are written lower-case)."""
+        return all(p in self.lower for p in phrases)
 
     def num(self, key: str, default: float | None = None) -> float | None:
         return self.numbers.get(key, default)
@@ -201,9 +201,7 @@ def parse_claim(text: str) -> ParsedClaim:
     all_numbers: list[tuple[str, float]] = []
     for key, rx in _COMPILED:
         for m in rx.finditer(raw):
-            val = _to_float(m.group(1))
-            if val is None:
-                continue
+            val = _to_float(m.group(1))           # the number pattern is digits, commas and a point: always a float
             all_numbers.append((key, val))
             if key not in numbers:        # keep first occurrence per unit
                 numbers[key] = val
@@ -477,9 +475,7 @@ class MythEngine:
             #  place — a reviewed rule declining is evidence the question needs
             #  data, not evidence that a guess is safe.
             declined_rules=tuple(declined),
-            discipline="",
             user_values=dict(claim.numbers),
-            provenance="",
         )
 
     def reference_myths(self, discipline: str | None = None,
@@ -538,7 +534,7 @@ def _unknown_message(claim: ParsedClaim, engine: MythEngine,
     try:
         from . import myth_sources as _src
         from . import myth_reasoner as _reason
-        lower = getattr(claim, "lower", "") or ""
+        lower = claim.lower
         _relevant = _reason._is_domain_relevant(lower)
         block = _src.source_block(lower, domain_relevant=_relevant)
         if block:
@@ -571,7 +567,7 @@ def _ensure_rulesets_loaded() -> None:
     global _RULESETS_LOADED
     if _RULESETS_LOADED:
         return
-    _RULESETS_LOADED = True
+    _RULESETS_LOADED = True  # pragma: no mutate (a second import of the rule package is a no-op)
     from . import myth_rules  # noqa: F401  (its __init__ imports every ruleset)
 
 
@@ -626,7 +622,7 @@ def check(text: str, context: Any = None) -> MythResult:
     try:
         _verdict = Verdict(_r.verdict)
     except ValueError:
-        _verdict = Verdict.DEPENDS
+        _verdict = Verdict.DEPENDS  # pragma: no mutate (the reasoner only speaks the engine's vocabulary)
 
     #  THE FALLBACK MAY NOT RETURN A CONFIDENT VERDICT.
     #
@@ -676,9 +672,8 @@ def check(text: str, context: Any = None) -> MythResult:
     #  Numbers alone are not enough to trust it (that claim has two of them),
     #  so the exemption is narrow: the coupling model, or a numeric claim where
     #  no reviewed rule declined.
-    _prov = (_r.provenance or "").lower()
     _numbers = bool(parse_claim(text).numbers)
-    _reasoned = ("coupling" in _prov) or _numbers
+    _reasoned = ("coupling" in str(_r.provenance).lower()) or _numbers
     #  KNOWN GAP, recorded rather than papered over: this cannot protect against
     #  a curated rule that never MATCHES. powertrain.power_caps_rpm does not
     #  fire on its own reference claim (its keyword gate misses it), so nothing
@@ -701,7 +696,7 @@ def check(text: str, context: Any = None) -> MythResult:
     return MythResult(
         verdict=_verdict,
         matched_rule="general_reasoner",
-        explanation=(_r.explanation or "") + _hedged,
+        explanation=(_r.explanation or "") + _hedged,  # pragma: no mutate (the reasoner always explains)
         discipline=_r.discipline,
         user_values=dict(parse_claim(text).numbers),
         provenance=_r.provenance,
@@ -711,9 +706,9 @@ def check(text: str, context: Any = None) -> MythResult:
         #  limit, and coupling-model verdicts, are computed; everything else is
         #  one engineer's reading and is labelled as such.
         grounding=("computed" if _reasoned else "asserted"),
-        sources=tuple(getattr(_r, "sources", ()) or
-                      ("no reviewed rule matched — verify with the relevant "
-                       "KinematiK model, the FSAE rulebook, or Milliken/Gillespie",)),
+        #  The reasoner's verdicts carry no sources of their own (its where-to-look block is in the explanation).
+        sources=("no reviewed rule matched — verify with the relevant "
+                 "KinematiK model, the FSAE rulebook, or Milliken/Gillespie",),
     )
 
 

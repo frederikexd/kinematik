@@ -1,0 +1,4016 @@
+{
+"objectives": {
+"estimates|qs": [
+{
+"key": "chassis.mass_kg",
+"subsystem": "chassis",
+"channel": "mass_kg",
+"label": "chassis mass",
+"value": 45.0,
+"unit": "kg",
+"grade": "estimate",
+"measured_on": "",
+"source": "declared as estimate"
+},
+{
+"key": "chassis.cg_z_mm",
+"subsystem": "chassis",
+"channel": "cg_z_mm",
+"label": "chassis CG height",
+"value": 300.0,
+"unit": "mm",
+"grade": "estimate",
+"measured_on": "",
+"source": "declared as estimate"
+},
+{
+"key": "cooling.mass_kg",
+"subsystem": "cooling",
+"channel": "mass_kg",
+"label": "cooling mass",
+"value": 6.0,
+"unit": "kg",
+"grade": "modelled",
+"measured_on": "",
+"source": "declared (not an estimate)"
+},
+{
+"key": "cooling.cooling_airflow_cms",
+"subsystem": "cooling",
+"channel": "cooling_airflow_cms",
+"label": "cooling cooling airflow",
+"value": 0.14,
+"unit": "m³/s",
+"grade": "modelled",
+"measured_on": "",
+"source": "declared (not an estimate)"
+},
+{
+"key": "powertrain.mass_kg",
+"subsystem": "powertrain",
+"channel": "mass_kg",
+"label": "powertrain mass",
+"value": 60.0,
+"unit": "kg",
+"grade": "estimate",
+"measured_on": "",
+"source": "declared as estimate"
+},
+{
+"key": "powertrain.cg_z_mm",
+"subsystem": "powertrain",
+"channel": "cg_z_mm",
+"label": "powertrain CG height",
+"value": 320.0,
+"unit": "mm",
+"grade": "estimate",
+"measured_on": "",
+"source": "declared as estimate"
+},
+{
+"key": "powertrain.heat_reject_w",
+"subsystem": "powertrain",
+"channel": "heat_reject_w",
+"label": "powertrain heat rejected",
+"value": 3200.0,
+"unit": "W",
+"grade": "estimate",
+"measured_on": "",
+"source": "declared as estimate"
+},
+{
+"key": "powertrain.peak_power_kw",
+"subsystem": "powertrain",
+"channel": "peak_power_kw",
+"label": "powertrain peak power",
+"value": 68.0,
+"unit": "kW",
+"grade": "estimate",
+"measured_on": "",
+"source": "declared as estimate"
+}
+],
+"estimates|car": {
+"cooling_airflow_cms": 0.14,
+"peak_power_kw": 68.0,
+"mass_kg": 111.0,
+"cg_z_mm": 311.4285714,
+"heat_reject_w": 3200.0
+},
+"estimates|grades": {
+"cooling_airflow_cms": "modelled",
+"peak_power_kw": "estimate",
+"mass_kg": "estimate",
+"cg_z_mm": "estimate",
+"heat_reject_w": "estimate"
+},
+"estimates|total_mass_kg": {
+"obj": [
+"total_mass_kg",
+"Total car mass",
+"kg",
+"exact",
+"lower",
+"Exact roll-up: the sum of declared subsy"
+],
+"report": {
+"objective_key": "total_mass_kg",
+"objective_label": "Total car mass",
+"unit": "kg",
+"nominal": 111.0,
+"total_unc": 15.0119952,
+"confidence": "exact",
+"attributions": [
+{
+"quantity_key": "powertrain.mass_kg",
+"label": "powertrain mass",
+"grade": "estimate",
+"input_unc": 12.0,
+"delta_out": 12.0,
+"share": 0.6389776358
+},
+{
+"quantity_key": "chassis.mass_kg",
+"label": "chassis mass",
+"grade": "estimate",
+"input_unc": 9.0,
+"delta_out": 9.0,
+"share": 0.3594249201
+},
+{
+"quantity_key": "cooling.mass_kg",
+"label": "cooling mass",
+"grade": "modelled",
+"input_unc": 0.6,
+"delta_out": 0.6,
+"share": 0.001597444089
+}
+],
+"grade": "estimate",
+"limited_by": [
+"mass_kg"
+]
+},
+"plan": {
+"objective_key": "total_mass_kg",
+"objective_label": "Total car mass",
+"unit": "kg",
+"nominal": 111.0,
+"unc_now": 15.0119952,
+"unc_floor": 2.257188517,
+"items": [
+{
+"action_key": "corner_scales",
+"action_label": "Corner-scale the car (or subassembly)",
+"tool": "workshop",
+"hours": 2.0,
+"affected": [
+"chassis.mass_kg",
+"cooling.mass_kg",
+"powertrain.mass_kg"
+],
+"unc_before": 15.0119952,
+"unc_after": 2.257188517,
+"unc_retired": 12.75480669,
+"value_per_hour": 6.377403344,
+"note": "upgrades chassis.mass_kg, cooling.mass_kg, powertrain.mass_kg"
+},
+{
+"action_key": "cad_rollup",
+"action_label": "CAD mass-properties rollup with densities audited",
+"tool": "CAD",
+"hours": 3.0,
+"affected": [
+"chassis.mass_kg",
+"chassis.cg_z_mm",
+"powertrain.mass_kg",
+"powertrain.cg_z_mm"
+],
+"unc_before": 15.0119952,
+"unc_after": 7.523961722,
+"unc_retired": 7.488033481,
+"value_per_hour": 2.49601116,
+"note": "upgrades chassis.mass_kg, chassis.cg_z_mm, powertrain.mass_kg, powertrain.cg_z_mm"
+},
+{
+"action_key": "tilt_cg",
+"action_label": "CG height by axle-lift / tilt method",
+"tool": "workshop",
+"hours": 4.0,
+"affected": [
+"chassis.cg_z_mm",
+"powertrain.cg_z_mm"
+],
+"unc_before": 15.0119952,
+"unc_after": 15.0119952,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades chassis.cg_z_mm, powertrain.cg_z_mm"
+},
+{
+"action_key": "dyno_pull",
+"action_label": "Motor dyno / rolling-road pull",
+"tool": "rig",
+"hours": 6.0,
+"affected": [
+"powertrain.peak_power_kw"
+],
+"unc_before": 15.0119952,
+"unc_after": 15.0119952,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_power_kw"
+},
+{
+"action_key": "pack_thermal_log",
+"action_label": "Instrumented pack discharge (thermal)",
+"tool": "rig",
+"hours": 8.0,
+"affected": [
+"powertrain.heat_reject_w"
+],
+"unc_before": 15.0119952,
+"unc_after": 15.0119952,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.heat_reject_w"
+},
+{
+"action_key": "flow_bench",
+"action_label": "Duct flow measurement (anemometer / flow bench)",
+"tool": "rig",
+"hours": 4.0,
+"affected": [
+"cooling.cooling_airflow_cms"
+],
+"unc_before": 15.0119952,
+"unc_after": 15.0119952,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades cooling.cooling_airflow_cms"
+}
+]
+},
+"plan2": {
+"objective_key": "total_mass_kg",
+"objective_label": "Total car mass",
+"unit": "kg",
+"nominal": 111.0,
+"unc_now": 15.0119952,
+"unc_floor": 2.257188517,
+"items": [
+{
+"action_key": "cheap",
+"action_label": "Cheap check",
+"tool": "workshop",
+"hours": 0.5,
+"affected": [
+"chassis.mass_kg",
+"chassis.cg_z_mm",
+"cooling.mass_kg",
+"powertrain.mass_kg",
+"powertrain.cg_z_mm"
+],
+"unc_before": 15.0119952,
+"unc_after": 2.257188517,
+"unc_retired": 12.75480669,
+"value_per_hour": 25.50961337,
+"note": "upgrades chassis.mass_kg, chassis.cg_z_mm, cooling.mass_kg, powertrain.mass_kg, powertrain.cg_z_mm"
+},
+{
+"action_key": "free",
+"action_label": "Free check",
+"tool": "desk",
+"hours": 0.0,
+"affected": [
+"powertrain.peak_power_kw"
+],
+"unc_before": 15.0119952,
+"unc_after": 15.0119952,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_power_kw"
+}
+]
+},
+"grade": [
+[
+"estimate",
+[
+"mass_kg"
+]
+],
+[
+"estimate",
+[
+"mass_kg"
+]
+],
+[
+"estimate",
+[
+"cg_z_mm",
+"heat_reject_w",
+"mass_kg",
+"peak_power_kw"
+]
+]
+],
+"md": "# Proof Plan — Total car mass\n\n**Current answer:** 111 kg 🟡 estimate · ±20% (limited by mass_kg)  ± 15 kg  (evaluator class: exact)\n**Floor if every action below is done:** ± 2.26 kg\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (kg) | Share |\n|---|---|---|---|---|\n| powertrain mass | estimate | 12 | 12 | 64% |\n| chassis mass | estimate | 9 | 9 | 36% |\n| cooling mass | modelled | 0.6 | 0.6 | 0% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (kg) | per hour |\n|---|---|---|---|---|---|\n| 1 | Corner-scale the car (or subassembly) | workshop | 2 | 12.8 | 6.38 |\n| 2 | CAD mass-properties rollup with densities audited | CAD | 3 | 7.49 | 2.5 |\n| 3 | CG height by axle-lift / tilt method | workshop | 4 | 0 | 0 |\n| 4 | Motor dyno / rolling-road pull | rig | 6 | 0 | 0 |\n| 5 | Instrumented pack discharge (thermal) | rig | 8 | 0 | 0 |\n| 6 | Duct flow measurement (anemometer / flow bench) | rig | 4 | 0 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._",
+"md_frame": "# Proof Plan — Total car mass\n\n**Current answer:** 111 kg 🟡 estimate · ±20% (limited by mass_kg)  ± 15 kg  (evaluator class: exact)\n**Floor if every action below is done:** ± 2.26 kg\n**Coordinate convention:** ISO 8855\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (kg) | Share |\n|---|---|---|---|---|\n| powertrain mass | estimate | 12 | 12 | 64% |\n| chassis mass | estimate | 9 | 9 | 36% |\n| cooling mass | modelled | 0.6 | 0.6 | 0% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (kg) | per hour |\n|---|---|---|---|---|---|\n| 1 | Cheap check | workshop | 0.5 | 12.8 | 25.5 |\n| 2 | Free check | desk | 0 | 0 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._"
+},
+"estimates|laptime_s": {
+"obj": [
+"laptime_s",
+"Endurance lap time",
+"s",
+"coupled",
+"lower",
+"\nEndurance-lap surrogate around a 75 s F"
+],
+"report": {
+"objective_key": "laptime_s",
+"objective_label": "Endurance lap time",
+"unit": "s",
+"nominal": 70.57571429,
+"total_unc": 2.033052434,
+"confidence": "coupled",
+"attributions": [
+{
+"quantity_key": "powertrain.peak_power_kw",
+"label": "powertrain peak power",
+"grade": "estimate",
+"input_unc": 13.6,
+"delta_out": 1.92,
+"share": 0.8918776853
+},
+{
+"quantity_key": "powertrain.cg_z_mm",
+"label": "powertrain CG height",
+"grade": "estimate",
+"input_unc": 64.0,
+"delta_out": 0.4022857143,
+"share": 0.03915363263
+},
+{
+"quantity_key": "powertrain.mass_kg",
+"label": "powertrain mass",
+"grade": "estimate",
+"input_unc": 12.0,
+"delta_out": 0.3709181141,
+"share": 0.03328579443
+},
+{
+"quantity_key": "chassis.cg_z_mm",
+"label": "chassis CG height",
+"grade": "estimate",
+"input_unc": 60.0,
+"delta_out": 0.2828571429,
+"share": 0.01935695949
+},
+{
+"quantity_key": "chassis.mass_kg",
+"label": "chassis mass",
+"grade": "estimate",
+"input_unc": 9.0,
+"delta_out": 0.2591447368,
+"share": 0.01624754043
+},
+{
+"quantity_key": "cooling.mass_kg",
+"label": "cooling mass",
+"grade": "modelled",
+"input_unc": 0.6,
+"delta_out": 0.018,
+"share": 7.838768719e-05
+}
+],
+"grade": "estimate",
+"limited_by": [
+"cg_z_mm",
+"mass_kg",
+"peak_power_kw"
+]
+},
+"plan": {
+"objective_key": "laptime_s",
+"objective_label": "Endurance lap time",
+"unit": "s",
+"nominal": 70.57571429,
+"unc_now": 2.033052434,
+"unc_floor": 0.3220430903,
+"items": [
+{
+"action_key": "dyno_pull",
+"action_label": "Motor dyno / rolling-road pull",
+"tool": "rig",
+"hours": 6.0,
+"affected": [
+"powertrain.peak_power_kw"
+],
+"unc_before": 2.033052434,
+"unc_after": 0.7352130312,
+"unc_retired": 1.297839403,
+"value_per_hour": 0.2163065672,
+"note": "upgrades powertrain.peak_power_kw"
+},
+{
+"action_key": "cad_rollup",
+"action_label": "CAD mass-properties rollup with densities audited",
+"tool": "CAD",
+"hours": 3.0,
+"affected": [
+"chassis.mass_kg",
+"chassis.cg_z_mm",
+"powertrain.mass_kg",
+"powertrain.cg_z_mm"
+],
+"unc_before": 2.033052434,
+"unc_after": 1.948937254,
+"unc_retired": 0.08411518089,
+"value_per_hour": 0.02803839363,
+"note": "upgrades chassis.mass_kg, chassis.cg_z_mm, powertrain.mass_kg, powertrain.cg_z_mm"
+},
+{
+"action_key": "corner_scales",
+"action_label": "Corner-scale the car (or subassembly)",
+"tool": "workshop",
+"hours": 2.0,
+"affected": [
+"chassis.mass_kg",
+"cooling.mass_kg",
+"powertrain.mass_kg"
+],
+"unc_before": 2.033052434,
+"unc_after": 1.98314807,
+"unc_retired": 0.04990436456,
+"value_per_hour": 0.02495218228,
+"note": "upgrades chassis.mass_kg, cooling.mass_kg, powertrain.mass_kg"
+},
+{
+"action_key": "tilt_cg",
+"action_label": "CG height by axle-lift / tilt method",
+"tool": "workshop",
+"hours": 4.0,
+"affected": [
+"chassis.cg_z_mm",
+"powertrain.cg_z_mm"
+],
+"unc_before": 2.033052434,
+"unc_after": 1.974057164,
+"unc_retired": 0.05899527061,
+"value_per_hour": 0.01474881765,
+"note": "upgrades chassis.cg_z_mm, powertrain.cg_z_mm"
+},
+{
+"action_key": "pack_thermal_log",
+"action_label": "Instrumented pack discharge (thermal)",
+"tool": "rig",
+"hours": 8.0,
+"affected": [
+"powertrain.heat_reject_w"
+],
+"unc_before": 2.033052434,
+"unc_after": 2.033052434,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.heat_reject_w"
+},
+{
+"action_key": "flow_bench",
+"action_label": "Duct flow measurement (anemometer / flow bench)",
+"tool": "rig",
+"hours": 4.0,
+"affected": [
+"cooling.cooling_airflow_cms"
+],
+"unc_before": 2.033052434,
+"unc_after": 2.033052434,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades cooling.cooling_airflow_cms"
+}
+]
+},
+"plan2": {
+"objective_key": "laptime_s",
+"objective_label": "Endurance lap time",
+"unit": "s",
+"nominal": 70.57571429,
+"unc_now": 2.033052434,
+"unc_floor": 0.143107484,
+"items": [
+{
+"action_key": "cheap",
+"action_label": "Cheap check",
+"tool": "workshop",
+"hours": 0.5,
+"affected": [
+"chassis.mass_kg",
+"chassis.cg_z_mm",
+"cooling.mass_kg",
+"powertrain.mass_kg",
+"powertrain.cg_z_mm"
+],
+"unc_before": 2.033052434,
+"unc_after": 1.922622103,
+"unc_retired": 0.1104303312,
+"value_per_hour": 0.2208606624,
+"note": "upgrades chassis.mass_kg, chassis.cg_z_mm, cooling.mass_kg, powertrain.mass_kg, powertrain.cg_z_mm"
+},
+{
+"action_key": "free",
+"action_label": "Free check",
+"tool": "desk",
+"hours": 0.0,
+"affected": [
+"powertrain.peak_power_kw"
+],
+"unc_before": 2.033052434,
+"unc_after": 0.6762441876,
+"unc_retired": 1.356808247,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_power_kw"
+}
+]
+},
+"grade": [
+[
+"estimate",
+[
+"cg_z_mm",
+"mass_kg",
+"peak_power_kw"
+]
+],
+[
+"estimate",
+[
+"peak_power_kw"
+]
+],
+[
+"estimate",
+[
+"cg_z_mm",
+"heat_reject_w",
+"mass_kg",
+"peak_power_kw"
+]
+]
+],
+"md": "# Proof Plan — Endurance lap time\n\n**Current answer:** 70.6 s 🟡 estimate · ±20% (limited by cg_z_mm, mass_kg, peak_power_kw)  ± 2.03 s  (evaluator class: coupled)\n**Floor if every action below is done:** ± 0.322 s\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (s) | Share |\n|---|---|---|---|---|\n| powertrain peak power | estimate | 13.6 | 1.92 | 89% |\n| powertrain CG height | estimate | 64 | 0.402 | 4% |\n| powertrain mass | estimate | 12 | 0.371 | 3% |\n| chassis CG height | estimate | 60 | 0.283 | 2% |\n| chassis mass | estimate | 9 | 0.259 | 2% |\n| cooling mass | modelled | 0.6 | 0.018 | 0% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (s) | per hour |\n|---|---|---|---|---|---|\n| 1 | Motor dyno / rolling-road pull | rig | 6 | 1.3 | 0.216 |\n| 2 | CAD mass-properties rollup with densities audited | CAD | 3 | 0.0841 | 0.028 |\n| 3 | Corner-scale the car (or subassembly) | workshop | 2 | 0.0499 | 0.025 |\n| 4 | CG height by axle-lift / tilt method | workshop | 4 | 0.059 | 0.0147 |\n| 5 | Instrumented pack discharge (thermal) | rig | 8 | 0 | 0 |\n| 6 | Duct flow measurement (anemometer / flow bench) | rig | 4 | 0 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._",
+"md_frame": "# Proof Plan — Endurance lap time\n\n**Current answer:** 70.6 s 🟡 estimate · ±20% (limited by cg_z_mm, mass_kg, peak_power_kw)  ± 2.03 s  (evaluator class: coupled)\n**Floor if every action below is done:** ± 0.143 s\n**Coordinate convention:** ISO 8855\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (s) | Share |\n|---|---|---|---|---|\n| powertrain peak power | estimate | 13.6 | 1.92 | 89% |\n| powertrain CG height | estimate | 64 | 0.402 | 4% |\n| powertrain mass | estimate | 12 | 0.371 | 3% |\n| chassis CG height | estimate | 60 | 0.283 | 2% |\n| chassis mass | estimate | 9 | 0.259 | 2% |\n| cooling mass | modelled | 0.6 | 0.018 | 0% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (s) | per hour |\n|---|---|---|---|---|---|\n| 1 | Cheap check | workshop | 0.5 | 0.11 | 0.221 |\n| 2 | Free check | desk | 0 | 1.36 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._"
+},
+"estimates|endurance_kwh": {
+"obj": [
+"endurance_kwh",
+"Endurance energy",
+"kWh",
+"coupled",
+"lower",
+"\nEndurance energy surrogate, kWh for a 2"
+],
+"report": {
+"objective_key": "endurance_kwh",
+"objective_label": "Endurance energy",
+"unit": "kWh",
+"nominal": 4.572,
+"total_unc": 0.1801439424,
+"confidence": "coupled",
+"attributions": [
+{
+"quantity_key": "powertrain.mass_kg",
+"label": "powertrain mass",
+"grade": "estimate",
+"input_unc": 12.0,
+"delta_out": 0.144,
+"share": 0.6389776358
+},
+{
+"quantity_key": "chassis.mass_kg",
+"label": "chassis mass",
+"grade": "estimate",
+"input_unc": 9.0,
+"delta_out": 0.108,
+"share": 0.3594249201
+},
+{
+"quantity_key": "cooling.mass_kg",
+"label": "cooling mass",
+"grade": "modelled",
+"input_unc": 0.6,
+"delta_out": 0.0072,
+"share": 0.001597444089
+}
+],
+"grade": "estimate",
+"limited_by": [
+"mass_kg"
+]
+},
+"plan": {
+"objective_key": "endurance_kwh",
+"objective_label": "Endurance energy",
+"unit": "kWh",
+"nominal": 4.572,
+"unc_now": 0.1801439424,
+"unc_floor": 0.0270862622,
+"items": [
+{
+"action_key": "corner_scales",
+"action_label": "Corner-scale the car (or subassembly)",
+"tool": "workshop",
+"hours": 2.0,
+"affected": [
+"chassis.mass_kg",
+"cooling.mass_kg",
+"powertrain.mass_kg"
+],
+"unc_before": 0.1801439424,
+"unc_after": 0.0270862622,
+"unc_retired": 0.1530576802,
+"value_per_hour": 0.07652884012,
+"note": "upgrades chassis.mass_kg, cooling.mass_kg, powertrain.mass_kg"
+},
+{
+"action_key": "cad_rollup",
+"action_label": "CAD mass-properties rollup with densities audited",
+"tool": "CAD",
+"hours": 3.0,
+"affected": [
+"chassis.mass_kg",
+"chassis.cg_z_mm",
+"powertrain.mass_kg",
+"powertrain.cg_z_mm"
+],
+"unc_before": 0.1801439424,
+"unc_after": 0.09028754067,
+"unc_retired": 0.08985640178,
+"value_per_hour": 0.02995213393,
+"note": "upgrades chassis.mass_kg, chassis.cg_z_mm, powertrain.mass_kg, powertrain.cg_z_mm"
+},
+{
+"action_key": "tilt_cg",
+"action_label": "CG height by axle-lift / tilt method",
+"tool": "workshop",
+"hours": 4.0,
+"affected": [
+"chassis.cg_z_mm",
+"powertrain.cg_z_mm"
+],
+"unc_before": 0.1801439424,
+"unc_after": 0.1801439424,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades chassis.cg_z_mm, powertrain.cg_z_mm"
+},
+{
+"action_key": "dyno_pull",
+"action_label": "Motor dyno / rolling-road pull",
+"tool": "rig",
+"hours": 6.0,
+"affected": [
+"powertrain.peak_power_kw"
+],
+"unc_before": 0.1801439424,
+"unc_after": 0.1801439424,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_power_kw"
+},
+{
+"action_key": "pack_thermal_log",
+"action_label": "Instrumented pack discharge (thermal)",
+"tool": "rig",
+"hours": 8.0,
+"affected": [
+"powertrain.heat_reject_w"
+],
+"unc_before": 0.1801439424,
+"unc_after": 0.1801439424,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.heat_reject_w"
+},
+{
+"action_key": "flow_bench",
+"action_label": "Duct flow measurement (anemometer / flow bench)",
+"tool": "rig",
+"hours": 4.0,
+"affected": [
+"cooling.cooling_airflow_cms"
+],
+"unc_before": 0.1801439424,
+"unc_after": 0.1801439424,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades cooling.cooling_airflow_cms"
+}
+]
+},
+"plan2": {
+"objective_key": "endurance_kwh",
+"objective_label": "Endurance energy",
+"unit": "kWh",
+"nominal": 4.572,
+"unc_now": 0.1801439424,
+"unc_floor": 0.0270862622,
+"items": [
+{
+"action_key": "cheap",
+"action_label": "Cheap check",
+"tool": "workshop",
+"hours": 0.5,
+"affected": [
+"chassis.mass_kg",
+"chassis.cg_z_mm",
+"cooling.mass_kg",
+"powertrain.mass_kg",
+"powertrain.cg_z_mm"
+],
+"unc_before": 0.1801439424,
+"unc_after": 0.0270862622,
+"unc_retired": 0.1530576802,
+"value_per_hour": 0.3061153605,
+"note": "upgrades chassis.mass_kg, chassis.cg_z_mm, cooling.mass_kg, powertrain.mass_kg, powertrain.cg_z_mm"
+},
+{
+"action_key": "free",
+"action_label": "Free check",
+"tool": "desk",
+"hours": 0.0,
+"affected": [
+"powertrain.peak_power_kw"
+],
+"unc_before": 0.1801439424,
+"unc_after": 0.1801439424,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_power_kw"
+}
+]
+},
+"grade": [
+[
+"estimate",
+[
+"mass_kg"
+]
+],
+[
+"estimate",
+[
+"mass_kg"
+]
+],
+[
+"estimate",
+[
+"cg_z_mm",
+"heat_reject_w",
+"mass_kg",
+"peak_power_kw"
+]
+]
+],
+"md": "# Proof Plan — Endurance energy\n\n**Current answer:** 4.57 kWh 🟡 estimate · ±20% (limited by mass_kg)  ± 0.18 kWh  (evaluator class: coupled)\n**Floor if every action below is done:** ± 0.0271 kWh\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (kWh) | Share |\n|---|---|---|---|---|\n| powertrain mass | estimate | 12 | 0.144 | 64% |\n| chassis mass | estimate | 9 | 0.108 | 36% |\n| cooling mass | modelled | 0.6 | 0.0072 | 0% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (kWh) | per hour |\n|---|---|---|---|---|---|\n| 1 | Corner-scale the car (or subassembly) | workshop | 2 | 0.153 | 0.0765 |\n| 2 | CAD mass-properties rollup with densities audited | CAD | 3 | 0.0899 | 0.03 |\n| 3 | CG height by axle-lift / tilt method | workshop | 4 | 0 | 0 |\n| 4 | Motor dyno / rolling-road pull | rig | 6 | 0 | 0 |\n| 5 | Instrumented pack discharge (thermal) | rig | 8 | 0 | 0 |\n| 6 | Duct flow measurement (anemometer / flow bench) | rig | 4 | 0 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._",
+"md_frame": "# Proof Plan — Endurance energy\n\n**Current answer:** 4.57 kWh 🟡 estimate · ±20% (limited by mass_kg)  ± 0.18 kWh  (evaluator class: coupled)\n**Floor if every action below is done:** ± 0.0271 kWh\n**Coordinate convention:** ISO 8855\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (kWh) | Share |\n|---|---|---|---|---|\n| powertrain mass | estimate | 12 | 0.144 | 64% |\n| chassis mass | estimate | 9 | 0.108 | 36% |\n| cooling mass | modelled | 0.6 | 0.0072 | 0% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (kWh) | per hour |\n|---|---|---|---|---|---|\n| 1 | Cheap check | workshop | 0.5 | 0.153 | 0.306 |\n| 2 | Free check | desk | 0 | 0 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._"
+},
+"estimates|cooling_margin_c": {
+"obj": [
+"cooling_margin_c",
+"Pack thermal margin",
+"°C",
+"coupled",
+"higher",
+"\nCooling margin surrogate, °C below the "
+],
+"report": {
+"objective_key": "cooling_margin_c",
+"objective_label": "Pack thermal margin",
+"unit": "°C",
+"nominal": 11.19047619,
+"total_unc": 5.334770241,
+"confidence": "coupled",
+"attributions": [
+{
+"quantity_key": "powertrain.heat_reject_w",
+"label": "powertrain heat rejected",
+"grade": "estimate",
+"input_unc": 640.0,
+"delta_out": 4.761904762,
+"share": 0.7967644907
+},
+{
+"quantity_key": "cooling.cooling_airflow_cms",
+"label": "cooling cooling airflow",
+"grade": "modelled",
+"input_unc": 0.014,
+"delta_out": 2.405002405,
+"share": 0.2032355093
+}
+],
+"grade": "estimate",
+"limited_by": [
+"heat_reject_w"
+]
+},
+"plan": {
+"objective_key": "cooling_margin_c",
+"objective_label": "Pack thermal margin",
+"unit": "°C",
+"nominal": 11.19047619,
+"unc_now": 5.334770241,
+"unc_floor": 1.010607625,
+"items": [
+{
+"action_key": "pack_thermal_log",
+"action_label": "Instrumented pack discharge (thermal)",
+"tool": "rig",
+"hours": 8.0,
+"affected": [
+"powertrain.heat_reject_w"
+],
+"unc_before": 5.334770241,
+"unc_after": 2.508832527,
+"unc_retired": 2.825937714,
+"value_per_hour": 0.3532422143,
+"note": "upgrades powertrain.heat_reject_w"
+},
+{
+"action_key": "flow_bench",
+"action_label": "Duct flow measurement (anemometer / flow bench)",
+"tool": "rig",
+"hours": 4.0,
+"affected": [
+"cooling.cooling_airflow_cms"
+],
+"unc_before": 5.334770241,
+"unc_after": 4.815273684,
+"unc_retired": 0.5194965575,
+"value_per_hour": 0.1298741394,
+"note": "upgrades cooling.cooling_airflow_cms"
+},
+{
+"action_key": "corner_scales",
+"action_label": "Corner-scale the car (or subassembly)",
+"tool": "workshop",
+"hours": 2.0,
+"affected": [
+"chassis.mass_kg",
+"cooling.mass_kg",
+"powertrain.mass_kg"
+],
+"unc_before": 5.334770241,
+"unc_after": 5.334770241,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades chassis.mass_kg, cooling.mass_kg, powertrain.mass_kg"
+},
+{
+"action_key": "tilt_cg",
+"action_label": "CG height by axle-lift / tilt method",
+"tool": "workshop",
+"hours": 4.0,
+"affected": [
+"chassis.cg_z_mm",
+"powertrain.cg_z_mm"
+],
+"unc_before": 5.334770241,
+"unc_after": 5.334770241,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades chassis.cg_z_mm, powertrain.cg_z_mm"
+},
+{
+"action_key": "cad_rollup",
+"action_label": "CAD mass-properties rollup with densities audited",
+"tool": "CAD",
+"hours": 3.0,
+"affected": [
+"chassis.mass_kg",
+"chassis.cg_z_mm",
+"powertrain.mass_kg",
+"powertrain.cg_z_mm"
+],
+"unc_before": 5.334770241,
+"unc_after": 5.334770241,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades chassis.mass_kg, chassis.cg_z_mm, powertrain.mass_kg, powertrain.cg_z_mm"
+},
+{
+"action_key": "dyno_pull",
+"action_label": "Motor dyno / rolling-road pull",
+"tool": "rig",
+"hours": 6.0,
+"affected": [
+"powertrain.peak_power_kw"
+],
+"unc_before": 5.334770241,
+"unc_after": 5.334770241,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_power_kw"
+}
+]
+},
+"plan2": {
+"objective_key": "cooling_margin_c",
+"objective_label": "Pack thermal margin",
+"unit": "°C",
+"nominal": 11.19047619,
+"unc_now": 5.334770241,
+"unc_floor": 5.334770241,
+"items": [
+{
+"action_key": "cheap",
+"action_label": "Cheap check",
+"tool": "workshop",
+"hours": 0.5,
+"affected": [
+"chassis.mass_kg",
+"chassis.cg_z_mm",
+"cooling.mass_kg",
+"powertrain.mass_kg",
+"powertrain.cg_z_mm"
+],
+"unc_before": 5.334770241,
+"unc_after": 5.334770241,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades chassis.mass_kg, chassis.cg_z_mm, cooling.mass_kg, powertrain.mass_kg, powertrain.cg_z_mm"
+},
+{
+"action_key": "free",
+"action_label": "Free check",
+"tool": "desk",
+"hours": 0.0,
+"affected": [
+"powertrain.peak_power_kw"
+],
+"unc_before": 5.334770241,
+"unc_after": 5.334770241,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_power_kw"
+}
+]
+},
+"grade": [
+[
+"estimate",
+[
+"heat_reject_w"
+]
+],
+[
+"estimate",
+[
+"heat_reject_w"
+]
+],
+[
+"estimate",
+[
+"cg_z_mm",
+"heat_reject_w",
+"mass_kg",
+"peak_power_kw"
+]
+]
+],
+"md": "# Proof Plan — Pack thermal margin\n\n**Current answer:** 11.2 °C 🟡 estimate · ±20% (limited by heat_reject_w)  ± 5.33 °C  (evaluator class: coupled)\n**Floor if every action below is done:** ± 1.01 °C\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (°C) | Share |\n|---|---|---|---|---|\n| powertrain heat rejected | estimate | 640 | 4.76 | 80% |\n| cooling cooling airflow | modelled | 0.014 | 2.41 | 20% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (°C) | per hour |\n|---|---|---|---|---|---|\n| 1 | Instrumented pack discharge (thermal) | rig | 8 | 2.83 | 0.353 |\n| 2 | Duct flow measurement (anemometer / flow bench) | rig | 4 | 0.519 | 0.13 |\n| 3 | Corner-scale the car (or subassembly) | workshop | 2 | 0 | 0 |\n| 4 | CG height by axle-lift / tilt method | workshop | 4 | 0 | 0 |\n| 5 | CAD mass-properties rollup with densities audited | CAD | 3 | 0 | 0 |\n| 6 | Motor dyno / rolling-road pull | rig | 6 | 0 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._",
+"md_frame": "# Proof Plan — Pack thermal margin\n\n**Current answer:** 11.2 °C 🟡 estimate · ±20% (limited by heat_reject_w)  ± 5.33 °C  (evaluator class: coupled)\n**Floor if every action below is done:** ± 5.33 °C\n**Coordinate convention:** ISO 8855\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (°C) | Share |\n|---|---|---|---|---|\n| powertrain heat rejected | estimate | 640 | 4.76 | 80% |\n| cooling cooling airflow | modelled | 0.014 | 2.41 | 20% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (°C) | per hour |\n|---|---|---|---|---|---|\n| 1 | Cheap check | workshop | 0.5 | 0 | 0 |\n| 2 | Free check | desk | 0 | 0 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._"
+},
+"mixed|qs": [
+{
+"key": "aerodynamics.mass_kg",
+"subsystem": "aerodynamics",
+"channel": "mass_kg",
+"label": "aerodynamics mass",
+"value": 12.0,
+"unit": "kg",
+"grade": "estimate",
+"measured_on": "",
+"source": "declared as estimate"
+},
+{
+"key": "aerodynamics.mount_load_n",
+"subsystem": "aerodynamics",
+"channel": "mount_load_n",
+"label": "aerodynamics peak mount load",
+"value": 900.0,
+"unit": "N",
+"grade": "estimate",
+"measured_on": "",
+"source": "declared as estimate"
+},
+{
+"key": "aerodynamics.brake_torque_nm",
+"subsystem": "aerodynamics",
+"channel": "brake_torque_nm",
+"label": "aerodynamics brake torque",
+"value": 50.0,
+"unit": "N·m",
+"grade": "estimate",
+"measured_on": "",
+"source": "declared as estimate"
+},
+{
+"key": "brakes.cooling_airflow_cms",
+"subsystem": "brakes",
+"channel": "cooling_airflow_cms",
+"label": "brakes cooling airflow",
+"value": 0.05,
+"unit": "m³/s",
+"grade": "modelled",
+"measured_on": "",
+"source": "declared (not an estimate)"
+},
+{
+"key": "brakes.brake_torque_nm",
+"subsystem": "brakes",
+"channel": "brake_torque_nm",
+"label": "brakes brake torque",
+"value": 600.0,
+"unit": "N·m",
+"grade": "modelled",
+"measured_on": "",
+"source": "declared (not an estimate)"
+},
+{
+"key": "chassis.mass_kg",
+"subsystem": "chassis",
+"channel": "mass_kg",
+"label": "chassis mass",
+"value": 40.0,
+"unit": "kg",
+"grade": "measured",
+"measured_on": "2026-05-01",
+"source": "scales"
+},
+{
+"key": "chassis.cg_x_mm",
+"subsystem": "chassis",
+"channel": "cg_x_mm",
+"label": "chassis CG longitudinal position",
+"value": 800.0,
+"unit": "mm",
+"grade": "modelled",
+"measured_on": "2025-11-01",
+"source": "declared (not an estimate)"
+},
+{
+"key": "chassis.cg_z_mm",
+"subsystem": "chassis",
+"channel": "cg_z_mm",
+"label": "chassis CG height",
+"value": 290.0,
+"unit": "mm",
+"grade": "modelled",
+"measured_on": "2025-11-01",
+"source": "declared (not an estimate)"
+},
+{
+"key": "cooling.mass_kg",
+"subsystem": "cooling",
+"channel": "mass_kg",
+"label": "cooling mass",
+"value": 8.0,
+"unit": "kg",
+"grade": "modelled",
+"measured_on": "",
+"source": "declared (not an estimate)"
+},
+{
+"key": "cooling.power_draw_w",
+"subsystem": "cooling",
+"channel": "power_draw_w",
+"label": "cooling continuous power draw",
+"value": 150.0,
+"unit": "W",
+"grade": "modelled",
+"measured_on": "",
+"source": "declared (not an estimate)"
+},
+{
+"key": "cooling.cooling_airflow_cms",
+"subsystem": "cooling",
+"channel": "cooling_airflow_cms",
+"label": "cooling cooling airflow",
+"value": 0.2,
+"unit": "m³/s",
+"grade": "verified",
+"measured_on": "2024-01-01",
+"source": "declared (not an estimate)"
+},
+{
+"key": "powertrain.mass_kg",
+"subsystem": "powertrain",
+"channel": "mass_kg",
+"label": "powertrain mass",
+"value": 70.0,
+"unit": "kg",
+"grade": "estimate",
+"measured_on": "2026-07-10",
+"source": "declared as estimate"
+},
+{
+"key": "powertrain.cg_x_mm",
+"subsystem": "powertrain",
+"channel": "cg_x_mm",
+"label": "powertrain CG longitudinal position",
+"value": 1200.0,
+"unit": "mm",
+"grade": "estimate",
+"measured_on": "2026-07-10",
+"source": "declared as estimate"
+},
+{
+"key": "powertrain.cg_z_mm",
+"subsystem": "powertrain",
+"channel": "cg_z_mm",
+"label": "powertrain CG height",
+"value": 330.0,
+"unit": "mm",
+"grade": "guess",
+"measured_on": "2026-07-10",
+"source": "declared as estimate"
+},
+{
+"key": "powertrain.power_draw_w",
+"subsystem": "powertrain",
+"channel": "power_draw_w",
+"label": "powertrain continuous power draw",
+"value": 400.0,
+"unit": "W",
+"grade": "estimate",
+"measured_on": "2026-07-10",
+"source": "declared as estimate"
+},
+{
+"key": "powertrain.peak_current_a",
+"subsystem": "powertrain",
+"channel": "peak_current_a",
+"label": "powertrain peak current",
+"value": 300.0,
+"unit": "A",
+"grade": "estimate",
+"measured_on": "2026-07-10",
+"source": "declared as estimate"
+},
+{
+"key": "powertrain.heat_reject_w",
+"subsystem": "powertrain",
+"channel": "heat_reject_w",
+"label": "powertrain heat rejected",
+"value": 5000.0,
+"unit": "W",
+"grade": "estimate",
+"measured_on": "2026-07-10",
+"source": "declared as estimate"
+},
+{
+"key": "powertrain.peak_torque_nm",
+"subsystem": "powertrain",
+"channel": "peak_torque_nm",
+"label": "powertrain peak motor torque",
+"value": 230.0,
+"unit": "N·m",
+"grade": "estimate",
+"measured_on": "2026-07-10",
+"source": "declared as estimate"
+},
+{
+"key": "powertrain.peak_power_kw",
+"subsystem": "powertrain",
+"channel": "peak_power_kw",
+"label": "powertrain peak power",
+"value": 85.0,
+"unit": "kW",
+"grade": "estimate",
+"measured_on": "2026-07-10",
+"source": "declared as estimate"
+}
+],
+"mixed|car": {
+"cooling_airflow_cms": 0.05,
+"peak_power_kw": 85.0,
+"cg_x_mm": 1054.545455,
+"power_draw_w": 550.0,
+"mass_kg": 130.0,
+"mount_load_n": 900.0,
+"brake_torque_nm": 600.0,
+"peak_torque_nm": 230.0,
+"cg_z_mm": 315.4545455,
+"heat_reject_w": 5000.0,
+"peak_current_a": 300.0
+},
+"mixed|grades": {
+"cooling_airflow_cms": "modelled",
+"peak_power_kw": "estimate",
+"cg_x_mm": "estimate",
+"power_draw_w": "estimate",
+"mass_kg": "estimate",
+"mount_load_n": "estimate",
+"brake_torque_nm": "estimate",
+"peak_torque_nm": "estimate",
+"cg_z_mm": "guess",
+"heat_reject_w": "estimate",
+"peak_current_a": "estimate"
+},
+"mixed|total_mass_kg": {
+"obj": [
+"total_mass_kg",
+"Total car mass",
+"kg",
+"exact",
+"lower",
+"Exact roll-up: the sum of declared subsy"
+],
+"report": {
+"objective_key": "total_mass_kg",
+"objective_label": "Total car mass",
+"unit": "kg",
+"nominal": 130.0,
+"total_unc": 14.59196381,
+"confidence": "exact",
+"attributions": [
+{
+"quantity_key": "powertrain.mass_kg",
+"label": "powertrain mass",
+"grade": "estimate",
+"input_unc": 14.26849315,
+"delta_out": 14.26849315,
+"share": 0.9561559553
+},
+{
+"quantity_key": "aerodynamics.mass_kg",
+"label": "aerodynamics mass",
+"grade": "estimate",
+"input_unc": 2.4,
+"delta_out": 2.4,
+"share": 0.02705172697
+},
+{
+"quantity_key": "chassis.mass_kg",
+"label": "chassis mass",
+"grade": "measured",
+"input_unc": 1.713333333,
+"delta_out": 1.713333333,
+"share": 0.01378657033
+},
+{
+"quantity_key": "cooling.mass_kg",
+"label": "cooling mass",
+"grade": "modelled",
+"input_unc": 0.8,
+"delta_out": 0.8,
+"share": 0.003005747441
+}
+],
+"grade": "estimate",
+"limited_by": [
+"mass_kg"
+]
+},
+"plan": {
+"objective_key": "total_mass_kg",
+"objective_label": "Total car mass",
+"unit": "kg",
+"nominal": 130.0,
+"unc_now": 14.59196381,
+"unc_floor": 2.744578494,
+"items": [
+{
+"action_key": "corner_scales",
+"action_label": "Corner-scale the car (or subassembly)",
+"tool": "workshop",
+"hours": 2.0,
+"affected": [
+"aerodynamics.mass_kg",
+"cooling.mass_kg",
+"powertrain.mass_kg"
+],
+"unc_before": 14.59196381,
+"unc_after": 2.744578494,
+"unc_retired": 11.84738532,
+"value_per_hour": 5.923692659,
+"note": "upgrades aerodynamics.mass_kg, cooling.mass_kg, powertrain.mass_kg"
+},
+{
+"action_key": "cad_rollup",
+"action_label": "CAD mass-properties rollup with densities audited",
+"tool": "CAD",
+"hours": 3.0,
+"affected": [
+"aerodynamics.mass_kg",
+"powertrain.mass_kg",
+"powertrain.cg_x_mm",
+"powertrain.cg_z_mm"
+],
+"unc_before": 14.59196381,
+"unc_after": 7.34952455,
+"unc_retired": 7.242439262,
+"value_per_hour": 2.414146421,
+"note": "upgrades aerodynamics.mass_kg, powertrain.mass_kg, powertrain.cg_x_mm, powertrain.cg_z_mm"
+},
+{
+"action_key": "tilt_cg",
+"action_label": "CG height by axle-lift / tilt method",
+"tool": "workshop",
+"hours": 4.0,
+"affected": [
+"chassis.cg_z_mm",
+"powertrain.cg_z_mm"
+],
+"unc_before": 14.59196381,
+"unc_after": 14.59196381,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades chassis.cg_z_mm, powertrain.cg_z_mm"
+},
+{
+"action_key": "coastdown",
+"action_label": "Coast-down test for drag + rolling resistance",
+"tool": "track",
+"hours": 5.0,
+"affected": [
+"cooling.power_draw_w",
+"powertrain.power_draw_w"
+],
+"unc_before": 14.59196381,
+"unc_after": 14.59196381,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades cooling.power_draw_w, powertrain.power_draw_w"
+},
+{
+"action_key": "dyno_pull",
+"action_label": "Motor dyno / rolling-road pull",
+"tool": "rig",
+"hours": 6.0,
+"affected": [
+"powertrain.peak_torque_nm",
+"powertrain.peak_power_kw"
+],
+"unc_before": 14.59196381,
+"unc_after": 14.59196381,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_torque_nm, powertrain.peak_power_kw"
+},
+{
+"action_key": "pack_thermal_log",
+"action_label": "Instrumented pack discharge (thermal)",
+"tool": "rig",
+"hours": 8.0,
+"affected": [
+"powertrain.heat_reject_w"
+],
+"unc_before": 14.59196381,
+"unc_after": 14.59196381,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.heat_reject_w"
+},
+{
+"action_key": "flow_bench",
+"action_label": "Duct flow measurement (anemometer / flow bench)",
+"tool": "rig",
+"hours": 4.0,
+"affected": [
+"brakes.cooling_airflow_cms"
+],
+"unc_before": 14.59196381,
+"unc_after": 14.59196381,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades brakes.cooling_airflow_cms"
+},
+{
+"action_key": "strain_mount",
+"action_label": "Strain-gauge a mount in a static load test",
+"tool": "rig",
+"hours": 10.0,
+"affected": [
+"aerodynamics.mount_load_n"
+],
+"unc_before": 14.59196381,
+"unc_after": 14.59196381,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades aerodynamics.mount_load_n"
+},
+{
+"action_key": "ansys_static",
+"action_label": "ANSYS static structural study (from a sealed brief)",
+"tool": "ANSYS",
+"hours": 8.0,
+"affected": [
+"aerodynamics.mount_load_n",
+"aerodynamics.brake_torque_nm"
+],
+"unc_before": 14.59196381,
+"unc_after": 14.59196381,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades aerodynamics.mount_load_n, aerodynamics.brake_torque_nm"
+},
+{
+"action_key": "brake_dyno",
+"action_label": "Brake torque measurement (decel test / dyno)",
+"tool": "track",
+"hours": 5.0,
+"affected": [
+"aerodynamics.brake_torque_nm",
+"brakes.brake_torque_nm"
+],
+"unc_before": 14.59196381,
+"unc_after": 14.59196381,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades aerodynamics.brake_torque_nm, brakes.brake_torque_nm"
+},
+{
+"action_key": "current_log",
+"action_label": "Log peak current at competition limits",
+"tool": "track",
+"hours": 3.0,
+"affected": [
+"powertrain.peak_current_a"
+],
+"unc_before": 14.59196381,
+"unc_after": 14.59196381,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_current_a"
+}
+]
+},
+"plan2": {
+"objective_key": "total_mass_kg",
+"objective_label": "Total car mass",
+"unit": "kg",
+"nominal": 130.0,
+"unc_now": 14.59196381,
+"unc_floor": 2.744578494,
+"items": [
+{
+"action_key": "cheap",
+"action_label": "Cheap check",
+"tool": "workshop",
+"hours": 0.5,
+"affected": [
+"aerodynamics.mass_kg",
+"chassis.cg_z_mm",
+"cooling.mass_kg",
+"powertrain.mass_kg",
+"powertrain.cg_z_mm"
+],
+"unc_before": 14.59196381,
+"unc_after": 2.744578494,
+"unc_retired": 11.84738532,
+"value_per_hour": 23.69477064,
+"note": "upgrades aerodynamics.mass_kg, chassis.cg_z_mm, cooling.mass_kg, powertrain.mass_kg, powertrain.cg_z_mm"
+},
+{
+"action_key": "free",
+"action_label": "Free check",
+"tool": "desk",
+"hours": 0.0,
+"affected": [
+"powertrain.peak_power_kw"
+],
+"unc_before": 14.59196381,
+"unc_after": 14.59196381,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_power_kw"
+}
+]
+},
+"grade": [
+[
+"estimate",
+[
+"mass_kg"
+]
+],
+[
+"estimate",
+[
+"mass_kg"
+]
+],
+[
+"guess",
+[
+"cg_z_mm"
+]
+]
+],
+"md": "# Proof Plan — Total car mass\n\n**Current answer:** 130 kg 🟡 estimate · ±20% (limited by mass_kg)  ± 14.6 kg  (evaluator class: exact)\n**Floor if every action below is done:** ± 2.74 kg\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (kg) | Share |\n|---|---|---|---|---|\n| powertrain mass | estimate | 14.3 | 14.3 | 96% |\n| aerodynamics mass | estimate | 2.4 | 2.4 | 3% |\n| chassis mass | measured | 1.71 | 1.71 | 1% |\n| cooling mass | modelled | 0.8 | 0.8 | 0% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (kg) | per hour |\n|---|---|---|---|---|---|\n| 1 | Corner-scale the car (or subassembly) | workshop | 2 | 11.8 | 5.92 |\n| 2 | CAD mass-properties rollup with densities audited | CAD | 3 | 7.24 | 2.41 |\n| 3 | CG height by axle-lift / tilt method | workshop | 4 | 0 | 0 |\n| 4 | Coast-down test for drag + rolling resistance | track | 5 | 0 | 0 |\n| 5 | Motor dyno / rolling-road pull | rig | 6 | 0 | 0 |\n| 6 | Instrumented pack discharge (thermal) | rig | 8 | 0 | 0 |\n| 7 | Duct flow measurement (anemometer / flow bench) | rig | 4 | 0 | 0 |\n| 8 | Strain-gauge a mount in a static load test | rig | 10 | 0 | 0 |\n| 9 | ANSYS static structural study (from a sealed brief) | ANSYS | 8 | 0 | 0 |\n| 10 | Brake torque measurement (decel test / dyno) | track | 5 | 0 | 0 |\n| 11 | Log peak current at competition limits | track | 3 | 0 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._",
+"md_frame": "# Proof Plan — Total car mass\n\n**Current answer:** 130 kg 🟡 estimate · ±20% (limited by mass_kg)  ± 14.6 kg  (evaluator class: exact)\n**Floor if every action below is done:** ± 2.74 kg\n**Coordinate convention:** ISO 8855\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (kg) | Share |\n|---|---|---|---|---|\n| powertrain mass | estimate | 14.3 | 14.3 | 96% |\n| aerodynamics mass | estimate | 2.4 | 2.4 | 3% |\n| chassis mass | measured | 1.71 | 1.71 | 1% |\n| cooling mass | modelled | 0.8 | 0.8 | 0% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (kg) | per hour |\n|---|---|---|---|---|---|\n| 1 | Cheap check | workshop | 0.5 | 11.8 | 23.7 |\n| 2 | Free check | desk | 0 | 0 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._"
+},
+"mixed|laptime_s": {
+"obj": [
+"laptime_s",
+"Endurance lap time",
+"s",
+"coupled",
+"lower",
+"\nEndurance-lap surrogate around a 75 s F"
+],
+"report": {
+"objective_key": "laptime_s",
+"objective_label": "Endurance lap time",
+"unit": "s",
+"nominal": 69.39,
+"total_unc": 1.403412619,
+"confidence": "coupled",
+"attributions": [
+{
+"quantity_key": "powertrain.peak_power_kw",
+"label": "powertrain peak power",
+"grade": "estimate",
+"input_unc": 17.3260274,
+"delta_out": 0.9244520548,
+"share": 0.4339083719
+},
+{
+"quantity_key": "powertrain.cg_z_mm",
+"label": "powertrain CG height",
+"grade": "guess",
+"input_unc": 132.0,
+"delta_out": 0.924,
+"share": 0.4334841154
+},
+{
+"quantity_key": "powertrain.mass_kg",
+"label": "powertrain mass",
+"grade": "estimate",
+"input_unc": 14.26849315,
+"delta_out": 0.4491641441,
+"share": 0.1024328852
+},
+{
+"quantity_key": "chassis.cg_z_mm",
+"label": "chassis CG height",
+"grade": "modelled",
+"input_unc": 56.71111111,
+"delta_out": 0.2268444444,
+"share": 0.02612675908
+},
+{
+"quantity_key": "aerodynamics.mass_kg",
+"label": "aerodynamics mass",
+"grade": "estimate",
+"input_unc": 2.4,
+"delta_out": 0.072,
+"share": 0.002632050625
+},
+{
+"quantity_key": "chassis.mass_kg",
+"label": "chassis mass",
+"grade": "measured",
+"input_unc": 1.713333333,
+"delta_out": 0.04703772957,
+"share": 0.001123367738
+},
+{
+"quantity_key": "cooling.mass_kg",
+"label": "cooling mass",
+"grade": "modelled",
+"input_unc": 0.8,
+"delta_out": 0.024,
+"share": 0.0002924500694
+}
+],
+"grade": "guess",
+"limited_by": [
+"cg_z_mm"
+]
+},
+"plan": {
+"objective_key": "laptime_s",
+"objective_label": "Endurance lap time",
+"unit": "s",
+"nominal": 69.39,
+"unc_now": 1.403412619,
+"unc_floor": 0.1129509102,
+"items": [
+{
+"action_key": "cad_rollup",
+"action_label": "CAD mass-properties rollup with densities audited",
+"tool": "CAD",
+"hours": 3.0,
+"affected": [
+"aerodynamics.mass_kg",
+"powertrain.mass_kg",
+"powertrain.cg_x_mm",
+"powertrain.cg_z_mm"
+],
+"unc_before": 1.403412619,
+"unc_after": 1.005988975,
+"unc_retired": 0.3974236445,
+"value_per_hour": 0.1324745482,
+"note": "upgrades aerodynamics.mass_kg, powertrain.mass_kg, powertrain.cg_x_mm, powertrain.cg_z_mm"
+},
+{
+"action_key": "tilt_cg",
+"action_label": "CG height by axle-lift / tilt method",
+"tool": "workshop",
+"hours": 4.0,
+"affected": [
+"chassis.cg_z_mm",
+"powertrain.cg_z_mm"
+],
+"unc_before": 1.403412619,
+"unc_after": 1.034575327,
+"unc_retired": 0.3688372919,
+"value_per_hour": 0.09220932298,
+"note": "upgrades chassis.cg_z_mm, powertrain.cg_z_mm"
+},
+{
+"action_key": "dyno_pull",
+"action_label": "Motor dyno / rolling-road pull",
+"tool": "rig",
+"hours": 6.0,
+"affected": [
+"powertrain.peak_torque_nm",
+"powertrain.peak_power_kw"
+],
+"unc_before": 1.403412619,
+"unc_after": 1.055914475,
+"unc_retired": 0.3474981444,
+"value_per_hour": 0.05791635739,
+"note": "upgrades powertrain.peak_torque_nm, powertrain.peak_power_kw"
+},
+{
+"action_key": "corner_scales",
+"action_label": "Corner-scale the car (or subassembly)",
+"tool": "workshop",
+"hours": 2.0,
+"affected": [
+"aerodynamics.mass_kg",
+"cooling.mass_kg",
+"powertrain.mass_kg"
+],
+"unc_before": 1.403412619,
+"unc_after": 1.329131439,
+"unc_retired": 0.07428118044,
+"value_per_hour": 0.03714059022,
+"note": "upgrades aerodynamics.mass_kg, cooling.mass_kg, powertrain.mass_kg"
+},
+{
+"action_key": "coastdown",
+"action_label": "Coast-down test for drag + rolling resistance",
+"tool": "track",
+"hours": 5.0,
+"affected": [
+"cooling.power_draw_w",
+"powertrain.power_draw_w"
+],
+"unc_before": 1.403412619,
+"unc_after": 1.403412619,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades cooling.power_draw_w, powertrain.power_draw_w"
+},
+{
+"action_key": "pack_thermal_log",
+"action_label": "Instrumented pack discharge (thermal)",
+"tool": "rig",
+"hours": 8.0,
+"affected": [
+"powertrain.heat_reject_w"
+],
+"unc_before": 1.403412619,
+"unc_after": 1.403412619,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.heat_reject_w"
+},
+{
+"action_key": "flow_bench",
+"action_label": "Duct flow measurement (anemometer / flow bench)",
+"tool": "rig",
+"hours": 4.0,
+"affected": [
+"brakes.cooling_airflow_cms"
+],
+"unc_before": 1.403412619,
+"unc_after": 1.403412619,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades brakes.cooling_airflow_cms"
+},
+{
+"action_key": "strain_mount",
+"action_label": "Strain-gauge a mount in a static load test",
+"tool": "rig",
+"hours": 10.0,
+"affected": [
+"aerodynamics.mount_load_n"
+],
+"unc_before": 1.403412619,
+"unc_after": 1.403412619,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades aerodynamics.mount_load_n"
+},
+{
+"action_key": "ansys_static",
+"action_label": "ANSYS static structural study (from a sealed brief)",
+"tool": "ANSYS",
+"hours": 8.0,
+"affected": [
+"aerodynamics.mount_load_n",
+"aerodynamics.brake_torque_nm"
+],
+"unc_before": 1.403412619,
+"unc_after": 1.403412619,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades aerodynamics.mount_load_n, aerodynamics.brake_torque_nm"
+},
+{
+"action_key": "brake_dyno",
+"action_label": "Brake torque measurement (decel test / dyno)",
+"tool": "track",
+"hours": 5.0,
+"affected": [
+"aerodynamics.brake_torque_nm",
+"brakes.brake_torque_nm"
+],
+"unc_before": 1.403412619,
+"unc_after": 1.403412619,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades aerodynamics.brake_torque_nm, brakes.brake_torque_nm"
+},
+{
+"action_key": "current_log",
+"action_label": "Log peak current at competition limits",
+"tool": "track",
+"hours": 3.0,
+"affected": [
+"powertrain.peak_current_a"
+],
+"unc_before": 1.403412619,
+"unc_after": 1.403412619,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_current_a"
+}
+]
+},
+"plan2": {
+"objective_key": "laptime_s",
+"objective_label": "Endurance lap time",
+"unit": "s",
+"nominal": 69.39,
+"unc_now": 1.403412619,
+"unc_floor": 0.1129509102,
+"items": [
+{
+"action_key": "cheap",
+"action_label": "Cheap check",
+"tool": "workshop",
+"hours": 0.5,
+"affected": [
+"aerodynamics.mass_kg",
+"chassis.cg_z_mm",
+"cooling.mass_kg",
+"powertrain.mass_kg",
+"powertrain.cg_z_mm"
+],
+"unc_before": 1.403412619,
+"unc_after": 0.931326747,
+"unc_retired": 0.4720858722,
+"value_per_hour": 0.9441717445,
+"note": "upgrades aerodynamics.mass_kg, chassis.cg_z_mm, cooling.mass_kg, powertrain.mass_kg, powertrain.cg_z_mm"
+},
+{
+"action_key": "free",
+"action_label": "Free check",
+"tool": "desk",
+"hours": 0.0,
+"affected": [
+"powertrain.peak_power_kw"
+],
+"unc_before": 1.403412619,
+"unc_after": 1.055914475,
+"unc_retired": 0.3474981444,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_power_kw"
+}
+]
+},
+"grade": [
+[
+"guess",
+[
+"cg_z_mm"
+]
+],
+[
+"guess",
+[
+"cg_z_mm"
+]
+],
+[
+"guess",
+[
+"cg_z_mm"
+]
+]
+],
+"md": "# Proof Plan — Endurance lap time\n\n**Current answer:** 69.4 s ⚪ guess · ±40% (limited by cg_z_mm)  ± 1.4 s  (evaluator class: coupled)\n**Floor if every action below is done:** ± 0.113 s\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (s) | Share |\n|---|---|---|---|---|\n| powertrain peak power | estimate | 17.3 | 0.924 | 43% |\n| powertrain CG height | guess | 132 | 0.924 | 43% |\n| powertrain mass | estimate | 14.3 | 0.449 | 10% |\n| chassis CG height | modelled | 56.7 | 0.227 | 3% |\n| aerodynamics mass | estimate | 2.4 | 0.072 | 0% |\n| chassis mass | measured | 1.71 | 0.047 | 0% |\n| cooling mass | modelled | 0.8 | 0.024 | 0% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (s) | per hour |\n|---|---|---|---|---|---|\n| 1 | CAD mass-properties rollup with densities audited | CAD | 3 | 0.397 | 0.132 |\n| 2 | CG height by axle-lift / tilt method | workshop | 4 | 0.369 | 0.0922 |\n| 3 | Motor dyno / rolling-road pull | rig | 6 | 0.347 | 0.0579 |\n| 4 | Corner-scale the car (or subassembly) | workshop | 2 | 0.0743 | 0.0371 |\n| 5 | Coast-down test for drag + rolling resistance | track | 5 | 0 | 0 |\n| 6 | Instrumented pack discharge (thermal) | rig | 8 | 0 | 0 |\n| 7 | Duct flow measurement (anemometer / flow bench) | rig | 4 | 0 | 0 |\n| 8 | Strain-gauge a mount in a static load test | rig | 10 | 0 | 0 |\n| 9 | ANSYS static structural study (from a sealed brief) | ANSYS | 8 | 0 | 0 |\n| 10 | Brake torque measurement (decel test / dyno) | track | 5 | 0 | 0 |\n| 11 | Log peak current at competition limits | track | 3 | 0 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._",
+"md_frame": "# Proof Plan — Endurance lap time\n\n**Current answer:** 69.4 s ⚪ guess · ±40% (limited by cg_z_mm)  ± 1.4 s  (evaluator class: coupled)\n**Floor if every action below is done:** ± 0.113 s\n**Coordinate convention:** ISO 8855\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (s) | Share |\n|---|---|---|---|---|\n| powertrain peak power | estimate | 17.3 | 0.924 | 43% |\n| powertrain CG height | guess | 132 | 0.924 | 43% |\n| powertrain mass | estimate | 14.3 | 0.449 | 10% |\n| chassis CG height | modelled | 56.7 | 0.227 | 3% |\n| aerodynamics mass | estimate | 2.4 | 0.072 | 0% |\n| chassis mass | measured | 1.71 | 0.047 | 0% |\n| cooling mass | modelled | 0.8 | 0.024 | 0% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (s) | per hour |\n|---|---|---|---|---|---|\n| 1 | Cheap check | workshop | 0.5 | 0.472 | 0.944 |\n| 2 | Free check | desk | 0 | 0.347 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._"
+},
+"mixed|endurance_kwh": {
+"obj": [
+"endurance_kwh",
+"Endurance energy",
+"kWh",
+"coupled",
+"lower",
+"\nEndurance energy surrogate, kWh for a 2"
+],
+"report": {
+"objective_key": "endurance_kwh",
+"objective_label": "Endurance energy",
+"unit": "kWh",
+"nominal": 5.029166667,
+"total_unc": 0.1784781751,
+"confidence": "coupled",
+"attributions": [
+{
+"quantity_key": "powertrain.mass_kg",
+"label": "powertrain mass",
+"grade": "estimate",
+"input_unc": 14.26849315,
+"delta_out": 0.1712219178,
+"share": 0.9203403882
+},
+{
+"quantity_key": "powertrain.power_draw_w",
+"label": "powertrain continuous power draw",
+"grade": "estimate",
+"input_unc": 81.53424658,
+"delta_out": 0.03397260274,
+"share": 0.03623159125
+},
+{
+"quantity_key": "aerodynamics.mass_kg",
+"label": "aerodynamics mass",
+"grade": "estimate",
+"input_unc": 2.4,
+"delta_out": 0.0288,
+"share": 0.02603842685
+},
+{
+"quantity_key": "chassis.mass_kg",
+"label": "chassis mass",
+"grade": "measured",
+"input_unc": 1.713333333,
+"delta_out": 0.02056,
+"share": 0.01327015475
+},
+{
+"quantity_key": "cooling.mass_kg",
+"label": "cooling mass",
+"grade": "modelled",
+"input_unc": 0.8,
+"delta_out": 0.0096,
+"share": 0.002893158539
+},
+{
+"quantity_key": "cooling.power_draw_w",
+"label": "cooling continuous power draw",
+"grade": "modelled",
+"input_unc": 15.0,
+"delta_out": 0.00625,
+"share": 0.001226280441
+}
+],
+"grade": "estimate",
+"limited_by": [
+"mass_kg",
+"power_draw_w"
+]
+},
+"plan": {
+"objective_key": "endurance_kwh",
+"objective_label": "Endurance energy",
+"unit": "kWh",
+"nominal": 5.029166667,
+"unc_now": 0.1784781751,
+"unc_floor": 0.03336504196,
+"items": [
+{
+"action_key": "corner_scales",
+"action_label": "Corner-scale the car (or subassembly)",
+"tool": "workshop",
+"hours": 2.0,
+"affected": [
+"aerodynamics.mass_kg",
+"cooling.mass_kg",
+"powertrain.mass_kg"
+],
+"unc_before": 0.1784781751,
+"unc_after": 0.04772746208,
+"unc_retired": 0.130750713,
+"value_per_hour": 0.06537535649,
+"note": "upgrades aerodynamics.mass_kg, cooling.mass_kg, powertrain.mass_kg"
+},
+{
+"action_key": "cad_rollup",
+"action_label": "CAD mass-properties rollup with densities audited",
+"tool": "CAD",
+"hours": 3.0,
+"affected": [
+"aerodynamics.mass_kg",
+"powertrain.mass_kg",
+"powertrain.cg_x_mm",
+"powertrain.cg_z_mm"
+],
+"unc_before": 0.1784781751,
+"unc_after": 0.09471765325,
+"unc_retired": 0.08376052182,
+"value_per_hour": 0.02792017394,
+"note": "upgrades aerodynamics.mass_kg, powertrain.mass_kg, powertrain.cg_x_mm, powertrain.cg_z_mm"
+},
+{
+"action_key": "coastdown",
+"action_label": "Coast-down test for drag + rolling resistance",
+"tool": "track",
+"hours": 5.0,
+"affected": [
+"cooling.power_draw_w",
+"powertrain.power_draw_w"
+],
+"unc_before": 0.1784781751,
+"unc_after": 0.1751849719,
+"unc_retired": 0.003293203213,
+"value_per_hour": 0.0006586406427,
+"note": "upgrades cooling.power_draw_w, powertrain.power_draw_w"
+},
+{
+"action_key": "tilt_cg",
+"action_label": "CG height by axle-lift / tilt method",
+"tool": "workshop",
+"hours": 4.0,
+"affected": [
+"chassis.cg_z_mm",
+"powertrain.cg_z_mm"
+],
+"unc_before": 0.1784781751,
+"unc_after": 0.1784781751,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades chassis.cg_z_mm, powertrain.cg_z_mm"
+},
+{
+"action_key": "dyno_pull",
+"action_label": "Motor dyno / rolling-road pull",
+"tool": "rig",
+"hours": 6.0,
+"affected": [
+"powertrain.peak_torque_nm",
+"powertrain.peak_power_kw"
+],
+"unc_before": 0.1784781751,
+"unc_after": 0.1784781751,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_torque_nm, powertrain.peak_power_kw"
+},
+{
+"action_key": "pack_thermal_log",
+"action_label": "Instrumented pack discharge (thermal)",
+"tool": "rig",
+"hours": 8.0,
+"affected": [
+"powertrain.heat_reject_w"
+],
+"unc_before": 0.1784781751,
+"unc_after": 0.1784781751,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.heat_reject_w"
+},
+{
+"action_key": "flow_bench",
+"action_label": "Duct flow measurement (anemometer / flow bench)",
+"tool": "rig",
+"hours": 4.0,
+"affected": [
+"brakes.cooling_airflow_cms"
+],
+"unc_before": 0.1784781751,
+"unc_after": 0.1784781751,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades brakes.cooling_airflow_cms"
+},
+{
+"action_key": "strain_mount",
+"action_label": "Strain-gauge a mount in a static load test",
+"tool": "rig",
+"hours": 10.0,
+"affected": [
+"aerodynamics.mount_load_n"
+],
+"unc_before": 0.1784781751,
+"unc_after": 0.1784781751,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades aerodynamics.mount_load_n"
+},
+{
+"action_key": "ansys_static",
+"action_label": "ANSYS static structural study (from a sealed brief)",
+"tool": "ANSYS",
+"hours": 8.0,
+"affected": [
+"aerodynamics.mount_load_n",
+"aerodynamics.brake_torque_nm"
+],
+"unc_before": 0.1784781751,
+"unc_after": 0.1784781751,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades aerodynamics.mount_load_n, aerodynamics.brake_torque_nm"
+},
+{
+"action_key": "brake_dyno",
+"action_label": "Brake torque measurement (decel test / dyno)",
+"tool": "track",
+"hours": 5.0,
+"affected": [
+"aerodynamics.brake_torque_nm",
+"brakes.brake_torque_nm"
+],
+"unc_before": 0.1784781751,
+"unc_after": 0.1784781751,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades aerodynamics.brake_torque_nm, brakes.brake_torque_nm"
+},
+{
+"action_key": "current_log",
+"action_label": "Log peak current at competition limits",
+"tool": "track",
+"hours": 3.0,
+"affected": [
+"powertrain.peak_current_a"
+],
+"unc_before": 0.1784781751,
+"unc_after": 0.1784781751,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_current_a"
+}
+]
+},
+"plan2": {
+"objective_key": "endurance_kwh",
+"objective_label": "Endurance energy",
+"unit": "kWh",
+"nominal": 5.029166667,
+"unc_now": 0.1784781751,
+"unc_floor": 0.04772746208,
+"items": [
+{
+"action_key": "cheap",
+"action_label": "Cheap check",
+"tool": "workshop",
+"hours": 0.5,
+"affected": [
+"aerodynamics.mass_kg",
+"chassis.cg_z_mm",
+"cooling.mass_kg",
+"powertrain.mass_kg",
+"powertrain.cg_z_mm"
+],
+"unc_before": 0.1784781751,
+"unc_after": 0.04772746208,
+"unc_retired": 0.130750713,
+"value_per_hour": 0.261501426,
+"note": "upgrades aerodynamics.mass_kg, chassis.cg_z_mm, cooling.mass_kg, powertrain.mass_kg, powertrain.cg_z_mm"
+},
+{
+"action_key": "free",
+"action_label": "Free check",
+"tool": "desk",
+"hours": 0.0,
+"affected": [
+"powertrain.peak_power_kw"
+],
+"unc_before": 0.1784781751,
+"unc_after": 0.1784781751,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_power_kw"
+}
+]
+},
+"grade": [
+[
+"estimate",
+[
+"mass_kg",
+"power_draw_w"
+]
+],
+[
+"estimate",
+[
+"mass_kg"
+]
+],
+[
+"guess",
+[
+"cg_z_mm"
+]
+]
+],
+"md": "# Proof Plan — Endurance energy\n\n**Current answer:** 5.03 kWh 🟡 estimate · ±20% (limited by mass_kg, power_draw_w)  ± 0.178 kWh  (evaluator class: coupled)\n**Floor if every action below is done:** ± 0.0334 kWh\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (kWh) | Share |\n|---|---|---|---|---|\n| powertrain mass | estimate | 14.3 | 0.171 | 92% |\n| powertrain continuous power draw | estimate | 81.5 | 0.034 | 4% |\n| aerodynamics mass | estimate | 2.4 | 0.0288 | 3% |\n| chassis mass | measured | 1.71 | 0.0206 | 1% |\n| cooling mass | modelled | 0.8 | 0.0096 | 0% |\n| cooling continuous power draw | modelled | 15 | 0.00625 | 0% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (kWh) | per hour |\n|---|---|---|---|---|---|\n| 1 | Corner-scale the car (or subassembly) | workshop | 2 | 0.131 | 0.0654 |\n| 2 | CAD mass-properties rollup with densities audited | CAD | 3 | 0.0838 | 0.0279 |\n| 3 | Coast-down test for drag + rolling resistance | track | 5 | 0.00329 | 0.000659 |\n| 4 | CG height by axle-lift / tilt method | workshop | 4 | 0 | 0 |\n| 5 | Motor dyno / rolling-road pull | rig | 6 | 0 | 0 |\n| 6 | Instrumented pack discharge (thermal) | rig | 8 | 0 | 0 |\n| 7 | Duct flow measurement (anemometer / flow bench) | rig | 4 | 0 | 0 |\n| 8 | Strain-gauge a mount in a static load test | rig | 10 | 0 | 0 |\n| 9 | ANSYS static structural study (from a sealed brief) | ANSYS | 8 | 0 | 0 |\n| 10 | Brake torque measurement (decel test / dyno) | track | 5 | 0 | 0 |\n| 11 | Log peak current at competition limits | track | 3 | 0 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._",
+"md_frame": "# Proof Plan — Endurance energy\n\n**Current answer:** 5.03 kWh 🟡 estimate · ±20% (limited by mass_kg, power_draw_w)  ± 0.178 kWh  (evaluator class: coupled)\n**Floor if every action below is done:** ± 0.0477 kWh\n**Coordinate convention:** ISO 8855\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (kWh) | Share |\n|---|---|---|---|---|\n| powertrain mass | estimate | 14.3 | 0.171 | 92% |\n| powertrain continuous power draw | estimate | 81.5 | 0.034 | 4% |\n| aerodynamics mass | estimate | 2.4 | 0.0288 | 3% |\n| chassis mass | measured | 1.71 | 0.0206 | 1% |\n| cooling mass | modelled | 0.8 | 0.0096 | 0% |\n| cooling continuous power draw | modelled | 15 | 0.00625 | 0% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (kWh) | per hour |\n|---|---|---|---|---|---|\n| 1 | Cheap check | workshop | 0.5 | 0.131 | 0.262 |\n| 2 | Free check | desk | 0 | 0 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._"
+},
+"mixed|cooling_margin_c": {
+"obj": [
+"cooling_margin_c",
+"Pack thermal margin",
+"°C",
+"coupled",
+"higher",
+"\nCooling margin surrogate, °C below the "
+],
+"report": {
+"objective_key": "cooling_margin_c",
+"objective_label": "Pack thermal margin",
+"unit": "°C",
+"nominal": -69.16666667,
+"total_unc": 23.69694344,
+"confidence": "coupled",
+"attributions": [
+{
+"quantity_key": "powertrain.heat_reject_w",
+"label": "powertrain heat rejected",
+"grade": "estimate",
+"input_unc": 1019.178082,
+"delta_out": 21.23287671,
+"share": 0.8028474127
+},
+{
+"quantity_key": "brakes.cooling_airflow_cms",
+"label": "brakes cooling airflow",
+"grade": "modelled",
+"input_unc": 0.005,
+"delta_out": 10.52188552,
+"share": 0.1971525873
+}
+],
+"grade": "estimate",
+"limited_by": [
+"heat_reject_w"
+]
+},
+"plan": {
+"objective_key": "cooling_margin_c",
+"objective_label": "Pack thermal margin",
+"unit": "°C",
+"nominal": -69.16666667,
+"unc_now": 23.69694344,
+"unc_floor": 4.42140836,
+"items": [
+{
+"action_key": "pack_thermal_log",
+"action_label": "Instrumented pack discharge (thermal)",
+"tool": "rig",
+"hours": 8.0,
+"affected": [
+"powertrain.heat_reject_w"
+],
+"unc_before": 23.69694344,
+"unc_after": 10.97614231,
+"unc_retired": 12.72080113,
+"value_per_hour": 1.590100142,
+"note": "upgrades powertrain.heat_reject_w"
+},
+{
+"action_key": "flow_bench",
+"action_label": "Duct flow measurement (anemometer / flow bench)",
+"tool": "rig",
+"hours": 4.0,
+"affected": [
+"brakes.cooling_airflow_cms"
+],
+"unc_before": 23.69694344,
+"unc_after": 21.46201948,
+"unc_retired": 2.234923956,
+"value_per_hour": 0.5587309889,
+"note": "upgrades brakes.cooling_airflow_cms"
+},
+{
+"action_key": "corner_scales",
+"action_label": "Corner-scale the car (or subassembly)",
+"tool": "workshop",
+"hours": 2.0,
+"affected": [
+"aerodynamics.mass_kg",
+"cooling.mass_kg",
+"powertrain.mass_kg"
+],
+"unc_before": 23.69694344,
+"unc_after": 23.69694344,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades aerodynamics.mass_kg, cooling.mass_kg, powertrain.mass_kg"
+},
+{
+"action_key": "tilt_cg",
+"action_label": "CG height by axle-lift / tilt method",
+"tool": "workshop",
+"hours": 4.0,
+"affected": [
+"chassis.cg_z_mm",
+"powertrain.cg_z_mm"
+],
+"unc_before": 23.69694344,
+"unc_after": 23.69694344,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades chassis.cg_z_mm, powertrain.cg_z_mm"
+},
+{
+"action_key": "cad_rollup",
+"action_label": "CAD mass-properties rollup with densities audited",
+"tool": "CAD",
+"hours": 3.0,
+"affected": [
+"aerodynamics.mass_kg",
+"powertrain.mass_kg",
+"powertrain.cg_x_mm",
+"powertrain.cg_z_mm"
+],
+"unc_before": 23.69694344,
+"unc_after": 23.69694344,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades aerodynamics.mass_kg, powertrain.mass_kg, powertrain.cg_x_mm, powertrain.cg_z_mm"
+},
+{
+"action_key": "coastdown",
+"action_label": "Coast-down test for drag + rolling resistance",
+"tool": "track",
+"hours": 5.0,
+"affected": [
+"cooling.power_draw_w",
+"powertrain.power_draw_w"
+],
+"unc_before": 23.69694344,
+"unc_after": 23.69694344,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades cooling.power_draw_w, powertrain.power_draw_w"
+},
+{
+"action_key": "dyno_pull",
+"action_label": "Motor dyno / rolling-road pull",
+"tool": "rig",
+"hours": 6.0,
+"affected": [
+"powertrain.peak_torque_nm",
+"powertrain.peak_power_kw"
+],
+"unc_before": 23.69694344,
+"unc_after": 23.69694344,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_torque_nm, powertrain.peak_power_kw"
+},
+{
+"action_key": "strain_mount",
+"action_label": "Strain-gauge a mount in a static load test",
+"tool": "rig",
+"hours": 10.0,
+"affected": [
+"aerodynamics.mount_load_n"
+],
+"unc_before": 23.69694344,
+"unc_after": 23.69694344,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades aerodynamics.mount_load_n"
+},
+{
+"action_key": "ansys_static",
+"action_label": "ANSYS static structural study (from a sealed brief)",
+"tool": "ANSYS",
+"hours": 8.0,
+"affected": [
+"aerodynamics.mount_load_n",
+"aerodynamics.brake_torque_nm"
+],
+"unc_before": 23.69694344,
+"unc_after": 23.69694344,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades aerodynamics.mount_load_n, aerodynamics.brake_torque_nm"
+},
+{
+"action_key": "brake_dyno",
+"action_label": "Brake torque measurement (decel test / dyno)",
+"tool": "track",
+"hours": 5.0,
+"affected": [
+"aerodynamics.brake_torque_nm",
+"brakes.brake_torque_nm"
+],
+"unc_before": 23.69694344,
+"unc_after": 23.69694344,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades aerodynamics.brake_torque_nm, brakes.brake_torque_nm"
+},
+{
+"action_key": "current_log",
+"action_label": "Log peak current at competition limits",
+"tool": "track",
+"hours": 3.0,
+"affected": [
+"powertrain.peak_current_a"
+],
+"unc_before": 23.69694344,
+"unc_after": 23.69694344,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_current_a"
+}
+]
+},
+"plan2": {
+"objective_key": "cooling_margin_c",
+"objective_label": "Pack thermal margin",
+"unit": "°C",
+"nominal": -69.16666667,
+"unc_now": 23.69694344,
+"unc_floor": 23.69694344,
+"items": [
+{
+"action_key": "cheap",
+"action_label": "Cheap check",
+"tool": "workshop",
+"hours": 0.5,
+"affected": [
+"aerodynamics.mass_kg",
+"chassis.cg_z_mm",
+"cooling.mass_kg",
+"powertrain.mass_kg",
+"powertrain.cg_z_mm"
+],
+"unc_before": 23.69694344,
+"unc_after": 23.69694344,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades aerodynamics.mass_kg, chassis.cg_z_mm, cooling.mass_kg, powertrain.mass_kg, powertrain.cg_z_mm"
+},
+{
+"action_key": "free",
+"action_label": "Free check",
+"tool": "desk",
+"hours": 0.0,
+"affected": [
+"powertrain.peak_power_kw"
+],
+"unc_before": 23.69694344,
+"unc_after": 23.69694344,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades powertrain.peak_power_kw"
+}
+]
+},
+"grade": [
+[
+"estimate",
+[
+"heat_reject_w"
+]
+],
+[
+"estimate",
+[
+"heat_reject_w"
+]
+],
+[
+"guess",
+[
+"cg_z_mm"
+]
+]
+],
+"md": "# Proof Plan — Pack thermal margin\n\n**Current answer:** -69.2 °C 🟡 estimate · ±20% (limited by heat_reject_w)  ± 23.7 °C  (evaluator class: coupled)\n**Floor if every action below is done:** ± 4.42 °C\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (°C) | Share |\n|---|---|---|---|---|\n| powertrain heat rejected | estimate | 1.02e+03 | 21.2 | 80% |\n| brakes cooling airflow | modelled | 0.005 | 10.5 | 20% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (°C) | per hour |\n|---|---|---|---|---|---|\n| 1 | Instrumented pack discharge (thermal) | rig | 8 | 12.7 | 1.59 |\n| 2 | Duct flow measurement (anemometer / flow bench) | rig | 4 | 2.23 | 0.559 |\n| 3 | Corner-scale the car (or subassembly) | workshop | 2 | 0 | 0 |\n| 4 | CG height by axle-lift / tilt method | workshop | 4 | 0 | 0 |\n| 5 | CAD mass-properties rollup with densities audited | CAD | 3 | 0 | 0 |\n| 6 | Coast-down test for drag + rolling resistance | track | 5 | 0 | 0 |\n| 7 | Motor dyno / rolling-road pull | rig | 6 | 0 | 0 |\n| 8 | Strain-gauge a mount in a static load test | rig | 10 | 0 | 0 |\n| 9 | ANSYS static structural study (from a sealed brief) | ANSYS | 8 | 0 | 0 |\n| 10 | Brake torque measurement (decel test / dyno) | track | 5 | 0 | 0 |\n| 11 | Log peak current at competition limits | track | 3 | 0 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._",
+"md_frame": "# Proof Plan — Pack thermal margin\n\n**Current answer:** -69.2 °C 🟡 estimate · ±20% (limited by heat_reject_w)  ± 23.7 °C  (evaluator class: coupled)\n**Floor if every action below is done:** ± 23.7 °C\n**Coordinate convention:** ISO 8855\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (°C) | Share |\n|---|---|---|---|---|\n| powertrain heat rejected | estimate | 1.02e+03 | 21.2 | 80% |\n| brakes cooling airflow | modelled | 0.005 | 10.5 | 20% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (°C) | per hour |\n|---|---|---|---|---|---|\n| 1 | Cheap check | workshop | 0.5 | 0 | 0 |\n| 2 | Free check | desk | 0 | 0 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._"
+},
+"sparse|qs": [
+{
+"key": "electrics.power_draw_w",
+"subsystem": "electrics",
+"channel": "power_draw_w",
+"label": "electrics continuous power draw",
+"value": 250.0,
+"unit": "W",
+"grade": "estimate",
+"measured_on": "",
+"source": "declared as estimate"
+},
+{
+"key": "electrics.voltage_v",
+"subsystem": "electrics",
+"channel": "voltage_v",
+"label": "electrics voltage v",
+"value": 400.0,
+"unit": "",
+"grade": "estimate",
+"measured_on": "",
+"source": "declared as estimate"
+}
+],
+"sparse|car": {
+"power_draw_w": 250.0
+},
+"sparse|grades": {
+"power_draw_w": "estimate"
+},
+"sparse|total_mass_kg": {
+"obj": [
+"total_mass_kg",
+"Total car mass",
+"kg",
+"exact",
+"lower",
+"Exact roll-up: the sum of declared subsy"
+],
+"report": {
+"objective_key": "total_mass_kg",
+"objective_label": "Total car mass",
+"unit": "kg",
+"nominal": 0.0,
+"total_unc": 0.0,
+"confidence": "exact",
+"attributions": [],
+"grade": "estimate",
+"limited_by": [
+"power_draw_w"
+]
+},
+"plan": {
+"objective_key": "total_mass_kg",
+"objective_label": "Total car mass",
+"unit": "kg",
+"nominal": 0.0,
+"unc_now": 0.0,
+"unc_floor": 0.0,
+"items": [
+{
+"action_key": "coastdown",
+"action_label": "Coast-down test for drag + rolling resistance",
+"tool": "track",
+"hours": 5.0,
+"affected": [
+"electrics.power_draw_w"
+],
+"unc_before": 0.0,
+"unc_after": 0.0,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades electrics.power_draw_w"
+}
+]
+},
+"plan2": {
+"objective_key": "total_mass_kg",
+"objective_label": "Total car mass",
+"unit": "kg",
+"nominal": 0.0,
+"unc_now": 0.0,
+"unc_floor": 0.0,
+"items": []
+},
+"grade": [
+[
+"estimate",
+[
+"power_draw_w"
+]
+],
+[
+"estimate",
+[
+"power_draw_w"
+]
+],
+[
+"estimate",
+[
+"power_draw_w"
+]
+]
+],
+"md": "# Proof Plan — Total car mass\n\n**Current answer:** 0 kg 🟡 estimate · ±20% (limited by power_draw_w)  ± 0 kg  (evaluator class: exact)\n**Floor if every action below is done:** ± 0 kg\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (kg) | Share |\n|---|---|---|---|---|\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (kg) | per hour |\n|---|---|---|---|---|---|\n| 1 | Coast-down test for drag + rolling resistance | track | 5 | 0 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._",
+"md_frame": "# Proof Plan — Total car mass\n\n**Current answer:** 0 kg 🟡 estimate · ±20% (limited by power_draw_w)  ± 0 kg  (evaluator class: exact)\n**Floor if every action below is done:** ± 0 kg\n**Coordinate convention:** ISO 8855\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (kg) | Share |\n|---|---|---|---|---|\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (kg) | per hour |\n|---|---|---|---|---|---|\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._"
+},
+"sparse|laptime_s": {
+"obj": [
+"laptime_s",
+"Endurance lap time",
+"s",
+"coupled",
+"lower",
+"\nEndurance-lap surrogate around a 75 s F"
+],
+"report": {
+"objective_key": "laptime_s",
+"objective_label": "Endurance lap time",
+"unit": "s",
+"nominal": 75.0,
+"total_unc": 0.0,
+"confidence": "coupled",
+"attributions": [],
+"grade": "estimate",
+"limited_by": [
+"power_draw_w"
+]
+},
+"plan": {
+"objective_key": "laptime_s",
+"objective_label": "Endurance lap time",
+"unit": "s",
+"nominal": 75.0,
+"unc_now": 0.0,
+"unc_floor": 0.0,
+"items": [
+{
+"action_key": "coastdown",
+"action_label": "Coast-down test for drag + rolling resistance",
+"tool": "track",
+"hours": 5.0,
+"affected": [
+"electrics.power_draw_w"
+],
+"unc_before": 0.0,
+"unc_after": 0.0,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades electrics.power_draw_w"
+}
+]
+},
+"plan2": {
+"objective_key": "laptime_s",
+"objective_label": "Endurance lap time",
+"unit": "s",
+"nominal": 75.0,
+"unc_now": 0.0,
+"unc_floor": 0.0,
+"items": []
+},
+"grade": [
+[
+"estimate",
+[
+"power_draw_w"
+]
+],
+[
+"estimate",
+[
+"power_draw_w"
+]
+],
+[
+"estimate",
+[
+"power_draw_w"
+]
+]
+],
+"md": "# Proof Plan — Endurance lap time\n\n**Current answer:** 75 s 🟡 estimate · ±20% (limited by power_draw_w)  ± 0 s  (evaluator class: coupled)\n**Floor if every action below is done:** ± 0 s\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (s) | Share |\n|---|---|---|---|---|\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (s) | per hour |\n|---|---|---|---|---|---|\n| 1 | Coast-down test for drag + rolling resistance | track | 5 | 0 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._",
+"md_frame": "# Proof Plan — Endurance lap time\n\n**Current answer:** 75 s 🟡 estimate · ±20% (limited by power_draw_w)  ± 0 s  (evaluator class: coupled)\n**Floor if every action below is done:** ± 0 s\n**Coordinate convention:** ISO 8855\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (s) | Share |\n|---|---|---|---|---|\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (s) | per hour |\n|---|---|---|---|---|---|\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._"
+},
+"sparse|endurance_kwh": {
+"obj": [
+"endurance_kwh",
+"Endurance energy",
+"kWh",
+"coupled",
+"lower",
+"\nEndurance energy surrogate, kWh for a 2"
+],
+"report": {
+"objective_key": "endurance_kwh",
+"objective_label": "Endurance energy",
+"unit": "kWh",
+"nominal": 6.104166667,
+"total_unc": 0.02083333333,
+"confidence": "coupled",
+"attributions": [
+{
+"quantity_key": "electrics.power_draw_w",
+"label": "electrics continuous power draw",
+"grade": "estimate",
+"input_unc": 50.0,
+"delta_out": 0.02083333333,
+"share": 1.0
+}
+],
+"grade": "estimate",
+"limited_by": [
+"power_draw_w"
+]
+},
+"plan": {
+"objective_key": "endurance_kwh",
+"objective_label": "Endurance energy",
+"unit": "kWh",
+"nominal": 6.104166667,
+"unc_now": 0.02083333333,
+"unc_floor": 0.003125,
+"items": [
+{
+"action_key": "coastdown",
+"action_label": "Coast-down test for drag + rolling resistance",
+"tool": "track",
+"hours": 5.0,
+"affected": [
+"electrics.power_draw_w"
+],
+"unc_before": 0.02083333333,
+"unc_after": 0.003125,
+"unc_retired": 0.01770833333,
+"value_per_hour": 0.003541666667,
+"note": "upgrades electrics.power_draw_w"
+}
+]
+},
+"plan2": {
+"objective_key": "endurance_kwh",
+"objective_label": "Endurance energy",
+"unit": "kWh",
+"nominal": 6.104166667,
+"unc_now": 0.02083333333,
+"unc_floor": 0.02083333333,
+"items": []
+},
+"grade": [
+[
+"estimate",
+[
+"power_draw_w"
+]
+],
+[
+"estimate",
+[
+"power_draw_w"
+]
+],
+[
+"estimate",
+[
+"power_draw_w"
+]
+]
+],
+"md": "# Proof Plan — Endurance energy\n\n**Current answer:** 6.1 kWh 🟡 estimate · ±20% (limited by power_draw_w)  ± 0.0208 kWh  (evaluator class: coupled)\n**Floor if every action below is done:** ± 0.00313 kWh\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (kWh) | Share |\n|---|---|---|---|---|\n| electrics continuous power draw | estimate | 50 | 0.0208 | 100% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (kWh) | per hour |\n|---|---|---|---|---|---|\n| 1 | Coast-down test for drag + rolling resistance | track | 5 | 0.0177 | 0.00354 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._",
+"md_frame": "# Proof Plan — Endurance energy\n\n**Current answer:** 6.1 kWh 🟡 estimate · ±20% (limited by power_draw_w)  ± 0.0208 kWh  (evaluator class: coupled)\n**Floor if every action below is done:** ± 0.0208 kWh\n**Coordinate convention:** ISO 8855\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (kWh) | Share |\n|---|---|---|---|---|\n| electrics continuous power draw | estimate | 50 | 0.0208 | 100% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (kWh) | per hour |\n|---|---|---|---|---|---|\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._"
+},
+"sparse|cooling_margin_c": {
+"obj": [
+"cooling_margin_c",
+"Pack thermal margin",
+"°C",
+"coupled",
+"higher",
+"\nCooling margin surrogate, °C below the "
+],
+"report": {
+"objective_key": "cooling_margin_c",
+"objective_label": "Pack thermal margin",
+"unit": "°C",
+"nominal": 35.0,
+"total_unc": 0.0,
+"confidence": "coupled",
+"attributions": [],
+"grade": "estimate",
+"limited_by": [
+"power_draw_w"
+]
+},
+"plan": {
+"objective_key": "cooling_margin_c",
+"objective_label": "Pack thermal margin",
+"unit": "°C",
+"nominal": 35.0,
+"unc_now": 0.0,
+"unc_floor": 0.0,
+"items": [
+{
+"action_key": "coastdown",
+"action_label": "Coast-down test for drag + rolling resistance",
+"tool": "track",
+"hours": 5.0,
+"affected": [
+"electrics.power_draw_w"
+],
+"unc_before": 0.0,
+"unc_after": 0.0,
+"unc_retired": 0.0,
+"value_per_hour": 0.0,
+"note": "upgrades electrics.power_draw_w"
+}
+]
+},
+"plan2": {
+"objective_key": "cooling_margin_c",
+"objective_label": "Pack thermal margin",
+"unit": "°C",
+"nominal": 35.0,
+"unc_now": 0.0,
+"unc_floor": 0.0,
+"items": []
+},
+"grade": [
+[
+"estimate",
+[
+"power_draw_w"
+]
+],
+[
+"estimate",
+[
+"power_draw_w"
+]
+],
+[
+"estimate",
+[
+"power_draw_w"
+]
+]
+],
+"md": "# Proof Plan — Pack thermal margin\n\n**Current answer:** 35 °C 🟡 estimate · ±20% (limited by power_draw_w)  ± 0 °C  (evaluator class: coupled)\n**Floor if every action below is done:** ± 0 °C\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (°C) | Share |\n|---|---|---|---|---|\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (°C) | per hour |\n|---|---|---|---|---|---|\n| 1 | Coast-down test for drag + rolling resistance | track | 5 | 0 | 0 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._",
+"md_frame": "# Proof Plan — Pack thermal margin\n\n**Current answer:** 35 °C 🟡 estimate · ±20% (limited by power_draw_w)  ± 0 °C  (evaluator class: coupled)\n**Floor if every action below is done:** ± 0 °C\n**Coordinate convention:** ISO 8855\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (°C) | Share |\n|---|---|---|---|---|\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (°C) | per hour |\n|---|---|---|---|---|---|\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._"
+}
+},
+"parts": {
+"grades": [
+[
+"guess",
+0.4,
+0,
+"guess (someone said it in a meeting)"
+],
+[
+"estimate",
+0.2,
+1,
+"estimate (scaled from a reference)"
+],
+[
+"modelled",
+0.1,
+2,
+"modelled (CAD / closed-form / solver)"
+],
+[
+"measured",
+0.03,
+3,
+"measured (instrument on real hardware)"
+],
+[
+"verified",
+0.01,
+4,
+"verified (independently measured twice)"
+]
+],
+"stale": [
+[
+0.4,
+0.4,
+0.4,
+0.4,
+0.4,
+0.4,
+0.4,
+0.4,
+0.4
+],
+[
+0.2,
+0.2,
+0.2002739726,
+0.2493150685,
+0.298630137,
+0.3479452055,
+0.4,
+0.4,
+0.4
+],
+[
+0.1,
+0.1,
+0.1001851852,
+0.1333333333,
+0.1666666667,
+0.2,
+0.2351851852,
+0.4,
+0.4
+],
+[
+0.03,
+0.03,
+0.03008333333,
+0.045,
+0.06,
+0.075,
+0.09083333333,
+0.1966666667,
+0.4
+],
+[
+0.01,
+0.01,
+0.01002777778,
+0.015,
+0.02,
+0.025,
+0.03027777778,
+0.06555555556,
+0.4
+]
+],
+"stale_default": [
+0.4,
+0.2,
+0.1,
+0.03,
+0.01
+],
+"quantity": [
+[
+"",
+20.0,
+0.0,
+0.03,
+0.6
+],
+[
+"",
+-20.0,
+0.0,
+0.03,
+0.6
+],
+[
+"",
+0.0,
+0.0,
+0.03,
+0.03
+],
+[
+"2026-07-01",
+20.0,
+16,
+0.03266666667,
+0.6533333333
+],
+[
+"2026-07-01",
+-20.0,
+16,
+0.03266666667,
+0.6533333333
+],
+[
+"2026-07-01",
+0.0,
+16,
+0.03266666667,
+0.03266666667
+],
+[
+"2026-07-17T09:00",
+20.0,
+0.0,
+0.03,
+0.6
+],
+[
+"2026-07-17T09:00",
+-20.0,
+0.0,
+0.03,
+0.6
+],
+[
+"2026-07-17T09:00",
+0.0,
+0.0,
+0.03,
+0.03
+],
+[
+"2026-07-01T09:00",
+20.0,
+16,
+0.03266666667,
+0.6533333333
+],
+[
+"2026-07-01T09:00",
+-20.0,
+16,
+0.03266666667,
+0.6533333333
+],
+[
+"2026-07-01T09:00",
+0.0,
+16,
+0.03266666667,
+0.03266666667
+],
+[
+"2027-01-01",
+20.0,
+0.0,
+0.03,
+0.6
+],
+[
+"2027-01-01",
+-20.0,
+0.0,
+0.03,
+0.6
+],
+[
+"2027-01-01",
+0.0,
+0.0,
+0.03,
+0.03
+],
+[
+"bad-date",
+20.0,
+0.0,
+0.03,
+0.6
+],
+[
+"bad-date",
+-20.0,
+0.0,
+0.03,
+0.6
+],
+[
+"bad-date",
+0.0,
+0.0,
+0.03,
+0.03
+],
+[
+"2026-01-17",
+20.0,
+181,
+0.06016666667,
+1.203333333
+],
+[
+"2026-01-17",
+-20.0,
+181,
+0.06016666667,
+1.203333333
+],
+[
+"2026-01-17",
+0.0,
+181,
+0.06016666667,
+0.06016666667
+],
+[
+"2025-07-17",
+20.0,
+365,
+0.09083333333,
+1.816666667
+],
+[
+"2025-07-17",
+-20.0,
+365,
+0.09083333333,
+1.816666667
+],
+[
+"2025-07-17",
+0.0,
+365,
+0.09083333333,
+0.09083333333
+]
+],
+"age_today": true,
+"rel_default": [
+0.2,
+0.6
+],
+"as_dict": {
+"key": "s.mass_kg",
+"subsystem": "s",
+"channel": "mass_kg",
+"label": "s mass",
+"value": 20.0,
+"unit": "kg",
+"grade": "measured",
+"measured_on": "2026-07-01",
+"source": "scales"
+},
+"from_dict": [
+{
+"key": "a",
+"subsystem": "b",
+"channel": "c",
+"label": "d",
+"value": 1,
+"unit": "u",
+"grade": "estimate",
+"measured_on": "",
+"source": ""
+},
+{
+"key": "s.mass_kg",
+"subsystem": "s",
+"channel": "mass_kg",
+"label": "s mass",
+"value": 20.0,
+"unit": "kg",
+"grade": "verified",
+"measured_on": "2026-07-01",
+"source": "scales"
+}
+],
+"aggregate": {
+"weighted": [
+{
+"mass_kg": 40,
+"cg_z_mm": 250.0
+},
+{
+"mass_kg": "estimate",
+"cg_z_mm": "estimate"
+}
+],
+"no_mass": [
+{
+"cg_x_mm": 400.0,
+"cg_z_mm": 100.0
+},
+{
+"cg_x_mm": "estimate",
+"cg_z_mm": "guess"
+}
+],
+"zero_mass": [
+{
+"mass_kg": 5.0,
+"cg_z_mm": 75.0
+},
+{
+"mass_kg": "estimate",
+"cg_z_mm": "estimate"
+}
+],
+"masses_cancel": [
+{
+"mass_kg": 1.0,
+"cg_z_mm": 150.0
+},
+{
+"mass_kg": "estimate",
+"cg_z_mm": "estimate"
+}
+],
+"den_zero": [
+{
+"mass_kg": 0.0,
+"cg_z_mm": 200.0
+},
+{
+"mass_kg": "estimate",
+"cg_z_mm": "estimate"
+}
+],
+"minmax": [
+{
+"cooling_airflow_cms": 0.1,
+"peak_power_kw": 70,
+"power_draw_w": 7,
+"mount_load_n": 4,
+"brake_torque_nm": 9,
+"peak_torque_nm": 1,
+"heat_reject_w": 300,
+"peak_current_a": 2
+},
+{
+"cooling_airflow_cms": "guess",
+"peak_power_kw": "estimate",
+"power_draw_w": "estimate",
+"mount_load_n": "estimate",
+"brake_torque_nm": "estimate",
+"peak_torque_nm": "estimate",
+"heat_reject_w": "estimate",
+"peak_current_a": "estimate"
+}
+],
+"empty": [
+{},
+{}
+],
+"neg_total": [
+{
+"mass_kg": -1.0,
+"cg_z_mm": 200.0
+},
+{
+"mass_kg": "estimate",
+"cg_z_mm": "estimate"
+}
+],
+"zero_total": [
+{
+"mass_kg": 0.0,
+"cg_z_mm": 200.0
+},
+{
+"mass_kg": "estimate",
+"cg_z_mm": "estimate"
+}
+],
+"small_total": [
+{
+"mass_kg": 0.5,
+"cg_z_mm": 100.0
+},
+{
+"mass_kg": "estimate",
+"cg_z_mm": "estimate"
+}
+],
+"small_den": [
+{
+"mass_kg": 0.5,
+"cg_z_mm": 100.0
+},
+{
+"mass_kg": "estimate",
+"cg_z_mm": "estimate"
+}
+]
+},
+"surrogates": {
+"total_mass_kg": [
+0.0,
+240.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+200.0,
+0.0,
+0.0
+],
+"laptime_s": [
+75.0,
+73.91,
+72.0,
+78.0,
+78.0,
+75.0,
+75.0,
+74.1,
+75.0,
+75.0
+],
+"endurance_kwh": [
+6.0,
+6.12,
+6.0,
+6.0,
+6.0,
+6.0,
+6.0,
+5.89,
+6.0,
+6.0
+],
+"cooling_margin_c": [
+35.0,
+35.0,
+35.0,
+35.0,
+35.0,
+-3124965.0,
+3.75,
+35.0,
+-1006.666667,
+-27.5
+]
+},
+"flat": [
+{
+"objective_key": "flat",
+"objective_label": "Flat",
+"unit": "u",
+"nominal": 1.0,
+"total_unc": 0.0,
+"confidence": "exact",
+"attributions": [],
+"grade": "guess",
+"limited_by": [
+"cooling_airflow_cms"
+]
+},
+[
+"guess",
+[
+"cooling_airflow_cms"
+]
+],
+[
+"guess",
+[]
+],
+{
+"objective_key": "flat",
+"objective_label": "Flat",
+"unit": "u",
+"nominal": 1.0,
+"total_unc": 0.0,
+"confidence": "exact",
+"attributions": [],
+"grade": "modelled",
+"limited_by": []
+}
+],
+"zero_value": {
+"objective_key": "total_mass_kg",
+"objective_label": "Total car mass",
+"unit": "kg",
+"nominal": 0.0,
+"total_unc": 0.03,
+"confidence": "exact",
+"attributions": [
+{
+"quantity_key": "z.mass_kg",
+"label": "z",
+"grade": "measured",
+"input_unc": 0.03,
+"delta_out": 0.03,
+"share": 1.0
+}
+],
+"grade": "measured",
+"limited_by": [
+"mass_kg"
+]
+},
+"many": [
+{
+"objective_key": "total_mass_kg",
+"objective_label": "Total car mass",
+"unit": "kg",
+"nominal": 255.0,
+"total_unc": 10.9795264,
+"confidence": "exact",
+"attributions": [
+{
+"quantity_key": "s14.mass_kg",
+"label": "s14 mass",
+"grade": "estimate",
+"input_unc": 4.8,
+"delta_out": 4.8,
+"share": 0.1911240149
+},
+{
+"quantity_key": "s12.mass_kg",
+"label": "s12 mass",
+"grade": "estimate",
+"input_unc": 4.4,
+"delta_out": 4.4,
+"share": 0.1605972625
+},
+{
+"quantity_key": "s10.mass_kg",
+"label": "s10 mass",
+"grade": "estimate",
+"input_unc": 4.0,
+"delta_out": 4.0,
+"share": 0.1327250104
+},
+{
+"quantity_key": "s8.mass_kg",
+"label": "s8 mass",
+"grade": "estimate",
+"input_unc": 3.6,
+"delta_out": 3.6,
+"share": 0.1075072584
+},
+{
+"quantity_key": "s6.mass_kg",
+"label": "s6 mass",
+"grade": "estimate",
+"input_unc": 3.2,
+"delta_out": 3.2,
+"share": 0.08494400664
+},
+{
+"quantity_key": "s4.mass_kg",
+"label": "s4 mass",
+"grade": "estimate",
+"input_unc": 2.8,
+"delta_out": 2.8,
+"share": 0.06503525508
+},
+{
+"quantity_key": "s2.mass_kg",
+"label": "s2 mass",
+"grade": "estimate",
+"input_unc": 2.4,
+"delta_out": 2.4,
+"share": 0.04778100373
+},
+{
+"quantity_key": "s13.mass_kg",
+"label": "s13 mass",
+"grade": "modelled",
+"input_unc": 2.3,
+"delta_out": 2.3,
+"share": 0.04388220655
+},
+{
+"quantity_key": "s11.mass_kg",
+"label": "s11 mass",
+"grade": "modelled",
+"input_unc": 2.1,
+"delta_out": 2.1,
+"share": 0.03658233098
+},
+{
+"quantity_key": "s0.mass_kg",
+"label": "s0 mass",
+"grade": "estimate",
+"input_unc": 2.0,
+"delta_out": 2.0,
+"share": 0.03318125259
+},
+{
+"quantity_key": "s9.mass_kg",
+"label": "s9 mass",
+"grade": "modelled",
+"input_unc": 1.9,
+"delta_out": 1.9,
+"share": 0.02994608046
+},
+{
+"quantity_key": "s7.mass_kg",
+"label": "s7 mass",
+"grade": "modelled",
+"input_unc": 1.7,
+"delta_out": 1.7,
+"share": 0.023973455
+},
+{
+"quantity_key": "s5.mass_kg",
+"label": "s5 mass",
+"grade": "modelled",
+"input_unc": 1.5,
+"delta_out": 1.5,
+"share": 0.01866445458
+},
+{
+"quantity_key": "s3.mass_kg",
+"label": "s3 mass",
+"grade": "modelled",
+"input_unc": 1.3,
+"delta_out": 1.3,
+"share": 0.01401907922
+},
+{
+"quantity_key": "s1.mass_kg",
+"label": "s1 mass",
+"grade": "modelled",
+"input_unc": 1.1,
+"delta_out": 1.1,
+"share": 0.01003732891
+}
+],
+"grade": "estimate",
+"limited_by": [
+"mass_kg"
+]
+},
+"# Proof Plan — Total car mass\n\n**Current answer:** 255 kg 🟡 estimate · ±20% (limited by mass_kg)  ± 11 kg  (evaluator class: exact)\n**Floor if every action below is done:** ± 2.04 kg\n\n## Where the uncertainty comes from\n\n| Input | Grade | ± (input) | ± (kg) | Share |\n|---|---|---|---|---|\n| s14 mass | estimate | 4.8 | 4.8 | 19% |\n| s12 mass | estimate | 4.4 | 4.4 | 16% |\n| s10 mass | estimate | 4 | 4 | 13% |\n| s8 mass | estimate | 3.6 | 3.6 | 11% |\n| s6 mass | estimate | 3.2 | 3.2 | 8% |\n| s4 mass | estimate | 2.8 | 2.8 | 7% |\n| s2 mass | estimate | 2.4 | 2.4 | 5% |\n| s13 mass | modelled | 2.3 | 2.3 | 4% |\n| s11 mass | modelled | 2.1 | 2.1 | 4% |\n| s0 mass | estimate | 2 | 2 | 3% |\n| s9 mass | modelled | 1.9 | 1.9 | 3% |\n| s7 mass | modelled | 1.7 | 1.7 | 2% |\n\n## What to prove next (ranked by certainty bought per hour)\n\n| # | Action | Tool | Hours | ± retired (kg) | per hour |\n|---|---|---|---|---|---|\n| 1 | Corner-scale the car (or subassembly) | workshop | 2 | 8.94 | 4.47 |\n| 2 | CAD mass-properties rollup with densities audited | CAD | 3 | 4.19 | 1.4 |\n\n_Every number above is deterministic: same ledger in, same plan out. Attributions are one-at-a-time perturbations you can reproduce by hand._"
+],
+"other_report": [
+[
+"guess",
+[
+"cooling_airflow_cms"
+]
+],
+[
+"estimate",
+[
+"mass_kg"
+]
+],
+[
+"estimate",
+[
+"mass_kg"
+]
+]
+],
+"actions": [
+[
+"corner_scales",
+"Corner-scale the car (or subassembly)",
+"workshop",
+2.0,
+[
+"mass_kg"
+],
+"measured",
+"Four corner scales, level floo"
+],
+[
+"tilt_cg",
+"CG height by axle-lift / tilt method",
+"workshop",
+4.0,
+[
+"cg_z_mm"
+],
+"measured",
+"Raise one axle a known height "
+],
+[
+"cad_rollup",
+"CAD mass-properties rollup with densities audited",
+"CAD",
+3.0,
+[
+"mass_kg",
+"cg_z_mm",
+"cg_x_mm"
+],
+"modelled",
+"Assign real material densities"
+],
+[
+"coastdown",
+"Coast-down test for drag + rolling resistance",
+"track",
+5.0,
+[
+"power_draw_w"
+],
+"measured",
+"Two directions, calm air, log "
+],
+[
+"dyno_pull",
+"Motor dyno / rolling-road pull",
+"rig",
+6.0,
+[
+"peak_torque_nm",
+"peak_power_kw"
+],
+"measured",
+"Torque and power vs rpm at com"
+],
+[
+"pack_thermal_log",
+"Instrumented pack discharge (thermal)",
+"rig",
+8.0,
+[
+"heat_reject_w"
+],
+"measured",
+"Endurance-profile discharge wi"
+],
+[
+"flow_bench",
+"Duct flow measurement (anemometer / flow bench)",
+"rig",
+4.0,
+[
+"cooling_airflow_cms"
+],
+"measured",
+"Measure actual duct throughput"
+],
+[
+"strain_mount",
+"Strain-gauge a mount in a static load test",
+"rig",
+10.0,
+[
+"mount_load_n"
+],
+"measured",
+"Instrument the mount, apply th"
+],
+[
+"ansys_static",
+"ANSYS static structural study (from a sealed brief)",
+"ANSYS",
+8.0,
+[
+"mount_load_n",
+"brake_torque_nm"
+],
+"modelled",
+"Run exactly the sealed contrac"
+],
+[
+"brake_dyno",
+"Brake torque measurement (decel test / dyno)",
+"track",
+5.0,
+[
+"brake_torque_nm"
+],
+"measured",
+"Instrumented stops from 60 km/"
+],
+[
+"caliper_bore",
+"Caliper a bore / OD (hose ID, barb, spigot)",
+"workshop",
+0.2,
+[
+"hose_id_mm",
+"barb_od_mm"
+],
+"measured",
+"Digital calipers, three points"
+],
+[
+"current_log",
+"Log peak current at competition limits",
+"track",
+3.0,
+[
+"peak_current_a"
+],
+"measured",
+"DAQ the DC bus through accel +"
+]
+],
+"objectives": [
+[
+"total_mass_kg",
+"Total car mass",
+"kg",
+"exact",
+"lower",
+"Exact roll-up: the sum of declared subsystem masses."
+],
+[
+"laptime_s",
+"Endurance lap time",
+"s",
+"coupled",
+"lower",
+"\nEndurance-lap surrogate around a 75 s FSAE reference lap at 230 kg all-up.\nMechanisms and sensitivities (all named, all challengeable):\n  * mass:      +0.030 s/lap per kg — the number KinematiK's own coupling\n               graph already uses for the chassis-mass edge.\n  * CG height: lateral load transfer ∝ h; grip loss ≈ 0.5·ΔW/W of lateral\n               capacity; at ~40 % of the lap cornering that lands near\n               +0.011 s/lap per mm above the 280 mm reference.\n  * power:     laps are traction/corner-limited below ~60 kW but power\n               still buys straights: −0.15 s/lap per kW above 60, saturated.\nThis is a COUPLED surrogate for planning, not a lap sim; the UI swaps in\nthe real lap sim where one is configured.\n"
+],
+[
+"endurance_kwh",
+"Endurance energy",
+"kWh",
+"coupled",
+"lower",
+"\nEndurance energy surrogate, kWh for a 22 km FSAE endurance:\n  * baseline 6.0 kWh at 230 kg (rolling + aero + accel cycles),\n  * +0.012 kWh per kg (rolling resistance + kinetic energy per stop-start),\n  * continuous LV draw over ~25 min adds power_draw_w · 25/60 /1000.\nCOUPLED surrogate; the EV tab's energy budget replaces it when present.\n"
+],
+[
+"cooling_margin_c",
+"Pack thermal margin",
+"°C",
+"coupled",
+"higher",
+"\nCooling margin surrogate, °C below the 60 °C pack ceiling:\nair-side capacity ≈ ρ·cp·V̇·ΔT_air with ρcp ≈ 1200 J/(m³·K) and 20 °C\nallowable air rise ⇒ capacity_W ≈ 24 000 · airflow. Pack temperature rise\nover ambient ≈ 25 · (heat / capacity) °C. Margin = 60 − 25 − rise.\nCOUPLED surrogate; pack_thermal's transient result replaces it when run.\n"
+]
+],
+"meta": [
+3.0,
+[
+"open",
+"pass",
+"fail",
+"discrepant"
+],
+{
+"mass_kg": [
+"mass",
+"kg"
+],
+"cg_z_mm": [
+"CG height",
+"mm"
+],
+"cg_x_mm": [
+"CG longitudinal position",
+"mm"
+],
+"peak_torque_nm": [
+"peak motor torque",
+"N·m"
+],
+"peak_power_kw": [
+"peak power",
+"kW"
+],
+"heat_reject_w": [
+"heat rejected",
+"W"
+],
+"cooling_airflow_cms": [
+"cooling airflow",
+"m³/s"
+],
+"mount_load_n": [
+"peak mount load",
+"N"
+],
+"brake_torque_nm": [
+"brake torque",
+"N·m"
+],
+"power_draw_w": [
+"continuous power draw",
+"W"
+],
+"peak_current_a": [
+"peak current",
+"A"
+]
+}
+]
+},
+"contracts": {
+"created": {
+"id": "vc_1",
+"created_on": "2026-07-17",
+"author": "FT",
+"action_key": "corner_scales",
+"quantity_key": "chassis.mass_kg",
+"title": "Corner-scale the car (or subassembly) — chassis mass",
+"predicted": 45.0,
+"predicted_unc": 9.394520548,
+"unit": "kg",
+"pass_lo": 40.0,
+"pass_hi": 50.0,
+"plaus_lo": 16.81643836,
+"plaus_hi": 73.18356164,
+"criterion_note": "fits the budget",
+"seal": "a15c75fec400e33e84fa7778cbd3518159b20593e5a57152ef20735148778d35",
+"status": "open",
+"result_value": null,
+"judged_on": "",
+"judgment_note": ""
+},
+"auto_id": "vc_d5bef4c8e0",
+"auto_id_other": "vc_7219fc17a9",
+"today_default": true,
+"edge_band": {
+"id": "vc_123b260960",
+"created_on": "2026-07-17",
+"author": "",
+"action_key": "corner_scales",
+"quantity_key": "chassis.mass_kg",
+"title": "Corner-scale the car (or subassembly) — chassis mass",
+"predicted": 45.0,
+"predicted_unc": 9.394520548,
+"unit": "kg",
+"pass_lo": 45.0,
+"pass_hi": 45.0,
+"plaus_lo": 16.81643836,
+"plaus_hi": 73.18356164,
+"criterion_note": "point band",
+"seal": "65d8bcc507413c3a2c54ddc5cb922d40842e1cad7e73cb27ab2106caa91b6610",
+"status": "open",
+"result_value": null,
+"judged_on": "",
+"judgment_note": ""
+},
+"inverted": "Acceptance band is inverted (pass_hi < pass_lo). A contract that cannot be failed is not a contract.",
+"judge|45.0": [
+{
+"id": "vc_1",
+"created_on": "2026-07-17",
+"author": "FT",
+"action_key": "corner_scales",
+"quantity_key": "chassis.mass_kg",
+"title": "Corner-scale the car (or subassembly) — chassis mass",
+"predicted": 45.0,
+"predicted_unc": 9.394520548,
+"unit": "kg",
+"pass_lo": 40.0,
+"pass_hi": 50.0,
+"plaus_lo": 16.81643836,
+"plaus_hi": 73.18356164,
+"criterion_note": "fits the budget",
+"seal": "a15c75fec400e33e84fa7778cbd3518159b20593e5a57152ef20735148778d35",
+"status": "pass",
+"result_value": 45.0,
+"judged_on": "2026-07-17",
+"judgment_note": "Result 45 kg inside the pre-registered band [40, 50]. Upgrade the channel's evidence grade with this result as the source."
+},
+true,
+"# Validation Contract — Corner-scale the car (or subassembly) — chassis mass\n\n*Sealed 2026-07-17 by FT.*\n*Seal:* `a15c75fec400e33e…` — verify in KinematiK before judging.\n*Coordinate convention:* ISO\n\n**Channel under test:** `chassis.mass_kg`\n**Ledger prediction:** 45 ± 9.39452 kg\n**Pre-registered acceptance band:** [40, 50] kg\n**Plausibility envelope (±3σ):** [16.8164, 73.1836] kg\n\n**Why this band:** fits the budget\n\n**How to run it:** Four corner scales, level floor, driver ballast in seat. Record per-corner and total; two operators re-zero and repeat for VERIFIED.\n\n**Verdict rules (fixed):** inside the band = PASS. Outside the band but inside the envelope = FAIL (a design finding). Outside the envelope = DISCREPANT — the run and the ledger disagree; audit units, frame, BCs and geometry version before acting on either number.\n\n## Verdict: **PASS**\nResult: 45 kg on 2026-07-17.\n\nResult 45 kg inside the pre-registered band [40, 50]. Upgrade the channel's evidence grade with this result as the source."
+],
+"judge|40.0": [
+{
+"id": "vc_1",
+"created_on": "2026-07-17",
+"author": "FT",
+"action_key": "corner_scales",
+"quantity_key": "chassis.mass_kg",
+"title": "Corner-scale the car (or subassembly) — chassis mass",
+"predicted": 45.0,
+"predicted_unc": 9.394520548,
+"unit": "kg",
+"pass_lo": 40.0,
+"pass_hi": 50.0,
+"plaus_lo": 16.81643836,
+"plaus_hi": 73.18356164,
+"criterion_note": "fits the budget",
+"seal": "a15c75fec400e33e84fa7778cbd3518159b20593e5a57152ef20735148778d35",
+"status": "pass",
+"result_value": 40.0,
+"judged_on": "2026-07-17",
+"judgment_note": "Result 40 kg inside the pre-registered band [40, 50]. Upgrade the channel's evidence grade with this result as the source."
+},
+true,
+"# Validation Contract — Corner-scale the car (or subassembly) — chassis mass\n\n*Sealed 2026-07-17 by FT.*\n*Seal:* `a15c75fec400e33e…` — verify in KinematiK before judging.\n*Coordinate convention:* ISO\n\n**Channel under test:** `chassis.mass_kg`\n**Ledger prediction:** 45 ± 9.39452 kg\n**Pre-registered acceptance band:** [40, 50] kg\n**Plausibility envelope (±3σ):** [16.8164, 73.1836] kg\n\n**Why this band:** fits the budget\n\n**How to run it:** Four corner scales, level floor, driver ballast in seat. Record per-corner and total; two operators re-zero and repeat for VERIFIED.\n\n**Verdict rules (fixed):** inside the band = PASS. Outside the band but inside the envelope = FAIL (a design finding). Outside the envelope = DISCREPANT — the run and the ledger disagree; audit units, frame, BCs and geometry version before acting on either number.\n\n## Verdict: **PASS**\nResult: 40 kg on 2026-07-17.\n\nResult 40 kg inside the pre-registered band [40, 50]. Upgrade the channel's evidence grade with this result as the source."
+],
+"judge|50.0": [
+{
+"id": "vc_1",
+"created_on": "2026-07-17",
+"author": "FT",
+"action_key": "corner_scales",
+"quantity_key": "chassis.mass_kg",
+"title": "Corner-scale the car (or subassembly) — chassis mass",
+"predicted": 45.0,
+"predicted_unc": 9.394520548,
+"unit": "kg",
+"pass_lo": 40.0,
+"pass_hi": 50.0,
+"plaus_lo": 16.81643836,
+"plaus_hi": 73.18356164,
+"criterion_note": "fits the budget",
+"seal": "a15c75fec400e33e84fa7778cbd3518159b20593e5a57152ef20735148778d35",
+"status": "pass",
+"result_value": 50.0,
+"judged_on": "2026-07-17",
+"judgment_note": "Result 50 kg inside the pre-registered band [40, 50]. Upgrade the channel's evidence grade with this result as the source."
+},
+true,
+"# Validation Contract — Corner-scale the car (or subassembly) — chassis mass\n\n*Sealed 2026-07-17 by FT.*\n*Seal:* `a15c75fec400e33e…` — verify in KinematiK before judging.\n*Coordinate convention:* ISO\n\n**Channel under test:** `chassis.mass_kg`\n**Ledger prediction:** 45 ± 9.39452 kg\n**Pre-registered acceptance band:** [40, 50] kg\n**Plausibility envelope (±3σ):** [16.8164, 73.1836] kg\n\n**Why this band:** fits the budget\n\n**How to run it:** Four corner scales, level floor, driver ballast in seat. Record per-corner and total; two operators re-zero and repeat for VERIFIED.\n\n**Verdict rules (fixed):** inside the band = PASS. Outside the band but inside the envelope = FAIL (a design finding). Outside the envelope = DISCREPANT — the run and the ledger disagree; audit units, frame, BCs and geometry version before acting on either number.\n\n## Verdict: **PASS**\nResult: 50 kg on 2026-07-17.\n\nResult 50 kg inside the pre-registered band [40, 50]. Upgrade the channel's evidence grade with this result as the source."
+],
+"judge|39.99": [
+{
+"id": "vc_1",
+"created_on": "2026-07-17",
+"author": "FT",
+"action_key": "corner_scales",
+"quantity_key": "chassis.mass_kg",
+"title": "Corner-scale the car (or subassembly) — chassis mass",
+"predicted": 45.0,
+"predicted_unc": 9.394520548,
+"unit": "kg",
+"pass_lo": 40.0,
+"pass_hi": 50.0,
+"plaus_lo": 16.81643836,
+"plaus_hi": 73.18356164,
+"criterion_note": "fits the budget",
+"seal": "a15c75fec400e33e84fa7778cbd3518159b20593e5a57152ef20735148778d35",
+"status": "fail",
+"result_value": 39.99,
+"judged_on": "2026-07-17",
+"judgment_note": "Result 39.99 kg is plausible but outside the pre-registered band [40, 50]. This is a design finding, not a bad run — it was caught before the first cut."
+},
+true,
+"# Validation Contract — Corner-scale the car (or subassembly) — chassis mass\n\n*Sealed 2026-07-17 by FT.*\n*Seal:* `a15c75fec400e33e…` — verify in KinematiK before judging.\n*Coordinate convention:* ISO\n\n**Channel under test:** `chassis.mass_kg`\n**Ledger prediction:** 45 ± 9.39452 kg\n**Pre-registered acceptance band:** [40, 50] kg\n**Plausibility envelope (±3σ):** [16.8164, 73.1836] kg\n\n**Why this band:** fits the budget\n\n**How to run it:** Four corner scales, level floor, driver ballast in seat. Record per-corner and total; two operators re-zero and repeat for VERIFIED.\n\n**Verdict rules (fixed):** inside the band = PASS. Outside the band but inside the envelope = FAIL (a design finding). Outside the envelope = DISCREPANT — the run and the ledger disagree; audit units, frame, BCs and geometry version before acting on either number.\n\n## Verdict: **FAIL**\nResult: 39.99 kg on 2026-07-17.\n\nResult 39.99 kg is plausible but outside the pre-registered band [40, 50]. This is a design finding, not a bad run — it was caught before the first cut."
+],
+"judge|50.01": [
+{
+"id": "vc_1",
+"created_on": "2026-07-17",
+"author": "FT",
+"action_key": "corner_scales",
+"quantity_key": "chassis.mass_kg",
+"title": "Corner-scale the car (or subassembly) — chassis mass",
+"predicted": 45.0,
+"predicted_unc": 9.394520548,
+"unit": "kg",
+"pass_lo": 40.0,
+"pass_hi": 50.0,
+"plaus_lo": 16.81643836,
+"plaus_hi": 73.18356164,
+"criterion_note": "fits the budget",
+"seal": "a15c75fec400e33e84fa7778cbd3518159b20593e5a57152ef20735148778d35",
+"status": "fail",
+"result_value": 50.01,
+"judged_on": "2026-07-17",
+"judgment_note": "Result 50.01 kg is plausible but outside the pre-registered band [40, 50]. This is a design finding, not a bad run — it was caught before the first cut."
+},
+true,
+"# Validation Contract — Corner-scale the car (or subassembly) — chassis mass\n\n*Sealed 2026-07-17 by FT.*\n*Seal:* `a15c75fec400e33e…` — verify in KinematiK before judging.\n*Coordinate convention:* ISO\n\n**Channel under test:** `chassis.mass_kg`\n**Ledger prediction:** 45 ± 9.39452 kg\n**Pre-registered acceptance band:** [40, 50] kg\n**Plausibility envelope (±3σ):** [16.8164, 73.1836] kg\n\n**Why this band:** fits the budget\n\n**How to run it:** Four corner scales, level floor, driver ballast in seat. Record per-corner and total; two operators re-zero and repeat for VERIFIED.\n\n**Verdict rules (fixed):** inside the band = PASS. Outside the band but inside the envelope = FAIL (a design finding). Outside the envelope = DISCREPANT — the run and the ledger disagree; audit units, frame, BCs and geometry version before acting on either number.\n\n## Verdict: **FAIL**\nResult: 50.01 kg on 2026-07-17.\n\nResult 50.01 kg is plausible but outside the pre-registered band [40, 50]. This is a design finding, not a bad run — it was caught before the first cut."
+],
+"judge|16.816438356164383": [
+{
+"id": "vc_1",
+"created_on": "2026-07-17",
+"author": "FT",
+"action_key": "corner_scales",
+"quantity_key": "chassis.mass_kg",
+"title": "Corner-scale the car (or subassembly) — chassis mass",
+"predicted": 45.0,
+"predicted_unc": 9.394520548,
+"unit": "kg",
+"pass_lo": 40.0,
+"pass_hi": 50.0,
+"plaus_lo": 16.81643836,
+"plaus_hi": 73.18356164,
+"criterion_note": "fits the budget",
+"seal": "a15c75fec400e33e84fa7778cbd3518159b20593e5a57152ef20735148778d35",
+"status": "fail",
+"result_value": 16.81643836,
+"judged_on": "2026-07-17",
+"judgment_note": "Result 16.8164 kg is plausible but outside the pre-registered band [40, 50]. This is a design finding, not a bad run — it was caught before the first cut."
+},
+true,
+"# Validation Contract — Corner-scale the car (or subassembly) — chassis mass\n\n*Sealed 2026-07-17 by FT.*\n*Seal:* `a15c75fec400e33e…` — verify in KinematiK before judging.\n*Coordinate convention:* ISO\n\n**Channel under test:** `chassis.mass_kg`\n**Ledger prediction:** 45 ± 9.39452 kg\n**Pre-registered acceptance band:** [40, 50] kg\n**Plausibility envelope (±3σ):** [16.8164, 73.1836] kg\n\n**Why this band:** fits the budget\n\n**How to run it:** Four corner scales, level floor, driver ballast in seat. Record per-corner and total; two operators re-zero and repeat for VERIFIED.\n\n**Verdict rules (fixed):** inside the band = PASS. Outside the band but inside the envelope = FAIL (a design finding). Outside the envelope = DISCREPANT — the run and the ledger disagree; audit units, frame, BCs and geometry version before acting on either number.\n\n## Verdict: **FAIL**\nResult: 16.8164 kg on 2026-07-17.\n\nResult 16.8164 kg is plausible but outside the pre-registered band [40, 50]. This is a design finding, not a bad run — it was caught before the first cut."
+],
+"judge|73.18356164383562": [
+{
+"id": "vc_1",
+"created_on": "2026-07-17",
+"author": "FT",
+"action_key": "corner_scales",
+"quantity_key": "chassis.mass_kg",
+"title": "Corner-scale the car (or subassembly) — chassis mass",
+"predicted": 45.0,
+"predicted_unc": 9.394520548,
+"unit": "kg",
+"pass_lo": 40.0,
+"pass_hi": 50.0,
+"plaus_lo": 16.81643836,
+"plaus_hi": 73.18356164,
+"criterion_note": "fits the budget",
+"seal": "a15c75fec400e33e84fa7778cbd3518159b20593e5a57152ef20735148778d35",
+"status": "fail",
+"result_value": 73.18356164,
+"judged_on": "2026-07-17",
+"judgment_note": "Result 73.1836 kg is plausible but outside the pre-registered band [40, 50]. This is a design finding, not a bad run — it was caught before the first cut."
+},
+true,
+"# Validation Contract — Corner-scale the car (or subassembly) — chassis mass\n\n*Sealed 2026-07-17 by FT.*\n*Seal:* `a15c75fec400e33e…` — verify in KinematiK before judging.\n*Coordinate convention:* ISO\n\n**Channel under test:** `chassis.mass_kg`\n**Ledger prediction:** 45 ± 9.39452 kg\n**Pre-registered acceptance band:** [40, 50] kg\n**Plausibility envelope (±3σ):** [16.8164, 73.1836] kg\n\n**Why this band:** fits the budget\n\n**How to run it:** Four corner scales, level floor, driver ballast in seat. Record per-corner and total; two operators re-zero and repeat for VERIFIED.\n\n**Verdict rules (fixed):** inside the band = PASS. Outside the band but inside the envelope = FAIL (a design finding). Outside the envelope = DISCREPANT — the run and the ledger disagree; audit units, frame, BCs and geometry version before acting on either number.\n\n## Verdict: **FAIL**\nResult: 73.1836 kg on 2026-07-17.\n\nResult 73.1836 kg is plausible but outside the pre-registered band [40, 50]. This is a design finding, not a bad run — it was caught before the first cut."
+],
+"judge|16.80643835616438": [
+{
+"id": "vc_1",
+"created_on": "2026-07-17",
+"author": "FT",
+"action_key": "corner_scales",
+"quantity_key": "chassis.mass_kg",
+"title": "Corner-scale the car (or subassembly) — chassis mass",
+"predicted": 45.0,
+"predicted_unc": 9.394520548,
+"unit": "kg",
+"pass_lo": 40.0,
+"pass_hi": 50.0,
+"plaus_lo": 16.81643836,
+"plaus_hi": 73.18356164,
+"criterion_note": "fits the budget",
+"seal": "a15c75fec400e33e84fa7778cbd3518159b20593e5a57152ef20735148778d35",
+"status": "discrepant",
+"result_value": 16.80643836,
+"judged_on": "2026-07-17",
+"judgment_note": "Result 16.8064 kg is outside the plausibility envelope [16.8164, 73.1836] implied by the ledger (45 ± 3×9.39452). The run and the ledger disagree about reality — one of them has wrong units, frame, BCs, or geometry. Audit before trusting either."
+},
+true,
+"# Validation Contract — Corner-scale the car (or subassembly) — chassis mass\n\n*Sealed 2026-07-17 by FT.*\n*Seal:* `a15c75fec400e33e…` — verify in KinematiK before judging.\n*Coordinate convention:* ISO\n\n**Channel under test:** `chassis.mass_kg`\n**Ledger prediction:** 45 ± 9.39452 kg\n**Pre-registered acceptance band:** [40, 50] kg\n**Plausibility envelope (±3σ):** [16.8164, 73.1836] kg\n\n**Why this band:** fits the budget\n\n**How to run it:** Four corner scales, level floor, driver ballast in seat. Record per-corner and total; two operators re-zero and repeat for VERIFIED.\n\n**Verdict rules (fixed):** inside the band = PASS. Outside the band but inside the envelope = FAIL (a design finding). Outside the envelope = DISCREPANT — the run and the ledger disagree; audit units, frame, BCs and geometry version before acting on either number.\n\n## Verdict: **DISCREPANT**\nResult: 16.8064 kg on 2026-07-17.\n\nResult 16.8064 kg is outside the plausibility envelope [16.8164, 73.1836] implied by the ledger (45 ± 3×9.39452). The run and the ledger disagree about reality — one of them has wrong units, frame, BCs, or geometry. Audit before trusting either."
+],
+"judge|73.19356164383562": [
+{
+"id": "vc_1",
+"created_on": "2026-07-17",
+"author": "FT",
+"action_key": "corner_scales",
+"quantity_key": "chassis.mass_kg",
+"title": "Corner-scale the car (or subassembly) — chassis mass",
+"predicted": 45.0,
+"predicted_unc": 9.394520548,
+"unit": "kg",
+"pass_lo": 40.0,
+"pass_hi": 50.0,
+"plaus_lo": 16.81643836,
+"plaus_hi": 73.18356164,
+"criterion_note": "fits the budget",
+"seal": "a15c75fec400e33e84fa7778cbd3518159b20593e5a57152ef20735148778d35",
+"status": "discrepant",
+"result_value": 73.19356164,
+"judged_on": "2026-07-17",
+"judgment_note": "Result 73.1936 kg is outside the plausibility envelope [16.8164, 73.1836] implied by the ledger (45 ± 3×9.39452). The run and the ledger disagree about reality — one of them has wrong units, frame, BCs, or geometry. Audit before trusting either."
+},
+true,
+"# Validation Contract — Corner-scale the car (or subassembly) — chassis mass\n\n*Sealed 2026-07-17 by FT.*\n*Seal:* `a15c75fec400e33e…` — verify in KinematiK before judging.\n*Coordinate convention:* ISO\n\n**Channel under test:** `chassis.mass_kg`\n**Ledger prediction:** 45 ± 9.39452 kg\n**Pre-registered acceptance band:** [40, 50] kg\n**Plausibility envelope (±3σ):** [16.8164, 73.1836] kg\n\n**Why this band:** fits the budget\n\n**How to run it:** Four corner scales, level floor, driver ballast in seat. Record per-corner and total; two operators re-zero and repeat for VERIFIED.\n\n**Verdict rules (fixed):** inside the band = PASS. Outside the band but inside the envelope = FAIL (a design finding). Outside the envelope = DISCREPANT — the run and the ledger disagree; audit units, frame, BCs and geometry version before acting on either number.\n\n## Verdict: **DISCREPANT**\nResult: 73.1936 kg on 2026-07-17.\n\nResult 73.1936 kg is outside the plausibility envelope [16.8164, 73.1836] implied by the ledger (45 ± 3×9.39452). The run and the ledger disagree about reality — one of them has wrong units, frame, BCs, or geometry. Audit before trusting either."
+],
+"judge|1000.0": [
+{
+"id": "vc_1",
+"created_on": "2026-07-17",
+"author": "FT",
+"action_key": "corner_scales",
+"quantity_key": "chassis.mass_kg",
+"title": "Corner-scale the car (or subassembly) — chassis mass",
+"predicted": 45.0,
+"predicted_unc": 9.394520548,
+"unit": "kg",
+"pass_lo": 40.0,
+"pass_hi": 50.0,
+"plaus_lo": 16.81643836,
+"plaus_hi": 73.18356164,
+"criterion_note": "fits the budget",
+"seal": "a15c75fec400e33e84fa7778cbd3518159b20593e5a57152ef20735148778d35",
+"status": "discrepant",
+"result_value": 1000.0,
+"judged_on": "2026-07-17",
+"judgment_note": "Result 1000 kg is outside the plausibility envelope [16.8164, 73.1836] implied by the ledger (45 ± 3×9.39452). The run and the ledger disagree about reality — one of them has wrong units, frame, BCs, or geometry. Audit before trusting either."
+},
+true,
+"# Validation Contract — Corner-scale the car (or subassembly) — chassis mass\n\n*Sealed 2026-07-17 by FT.*\n*Seal:* `a15c75fec400e33e…` — verify in KinematiK before judging.\n*Coordinate convention:* ISO\n\n**Channel under test:** `chassis.mass_kg`\n**Ledger prediction:** 45 ± 9.39452 kg\n**Pre-registered acceptance band:** [40, 50] kg\n**Plausibility envelope (±3σ):** [16.8164, 73.1836] kg\n\n**Why this band:** fits the budget\n\n**How to run it:** Four corner scales, level floor, driver ballast in seat. Record per-corner and total; two operators re-zero and repeat for VERIFIED.\n\n**Verdict rules (fixed):** inside the band = PASS. Outside the band but inside the envelope = FAIL (a design finding). Outside the envelope = DISCREPANT — the run and the ledger disagree; audit units, frame, BCs and geometry version before acting on either number.\n\n## Verdict: **DISCREPANT**\nResult: 1000 kg on 2026-07-17.\n\nResult 1000 kg is outside the plausibility envelope [16.8164, 73.1836] implied by the ledger (45 ± 3×9.39452). The run and the ledger disagree about reality — one of them has wrong units, frame, BCs, or geometry. Audit before trusting either."
+],
+"judge_default_day": true,
+"original_untouched": [
+"open",
+null,
+true
+],
+"tampered": [
+false,
+true
+],
+"tampered_judge": "Contract seal is broken — a sealed field changed after creation. Re-create the contract; a moved goalpost cannot be judged.",
+"no_seal": [
+false,
+true
+],
+"payload": "{\"action_key\":\"corner_scales\",\"author\":\"FT\",\"created_on\":\"2026-07-17\",\"criterion_note\":\"fits the budget\",\"id\":\"vc_1\",\"pass_hi\":50.0,\"pass_lo\":40.0,\"plaus_hi\":73.18356164383562,\"plaus_lo\":16.816438356164383,\"predicted\":45.0,\"predicted_unc\":9.394520547945206,\"quantity_key\":\"chassis.mass_kg\",\"title\":\"Corner-scale the car (or subassembly) \\u2014 chassis mass\",\"unit\":\"kg\"}",
+"briefs": [
+"# Validation Contract — Corner-scale the car (or subassembly) — chassis mass\n\n*Sealed 2026-07-17 by FT.*\n*Seal:* `a15c75fec400e33e…` — verify in KinematiK before judging.\n\n**Channel under test:** `chassis.mass_kg`\n**Ledger prediction:** 45 ± 9.39452 kg\n**Pre-registered acceptance band:** [40, 50] kg\n**Plausibility envelope (±3σ):** [16.8164, 73.1836] kg\n\n**Why this band:** fits the budget\n\n**Verdict rules (fixed):** inside the band = PASS. Outside the band but inside the envelope = FAIL (a design finding). Outside the envelope = DISCREPANT — the run and the ledger disagree; audit units, frame, BCs and geometry version before acting on either number.",
+"# Validation Contract — Corner-scale the car (or subassembly) — chassis mass\n\n*Sealed 2026-07-17 by FT.*\n*Seal:* `a15c75fec400e33e…` — verify in KinematiK before judging.\n\n**Channel under test:** `chassis.mass_kg`\n**Ledger prediction:** 45 ± 9.39452 kg\n**Pre-registered acceptance band:** [40, 50] kg\n**Plausibility envelope (±3σ):** [16.8164, 73.1836] kg\n\n**Why this band:** fits the budget\n\n**How to run it:** Four corner scales, level floor, driver ballast in seat. Record per-corner and total; two operators re-zero and repeat for VERIFIED.\n\n**Verdict rules (fixed):** inside the band = PASS. Outside the band but inside the envelope = FAIL (a design finding). Outside the envelope = DISCREPANT — the run and the ledger disagree; audit units, frame, BCs and geometry version before acting on either number.",
+"# Validation Contract — Corner-scale the car (or subassembly) — chassis mass\n\n*Sealed 2026-07-17.*\n*Seal:* `215c020700fbab38…` — verify in KinematiK before judging.\n\n**Channel under test:** `chassis.mass_kg`\n**Ledger prediction:** 45 ± 9.39452 kg\n**Pre-registered acceptance band:** [1, 2] kg\n**Plausibility envelope (±3σ):** [16.8164, 73.1836] kg\n\n**Why this band:** n\n\n**Verdict rules (fixed):** inside the band = PASS. Outside the band but inside the envelope = FAIL (a design finding). Outside the envelope = DISCREPANT — the run and the ledger disagree; audit units, frame, BCs and geometry version before acting on either number."
+]
+}
+}

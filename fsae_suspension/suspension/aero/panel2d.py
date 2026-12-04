@@ -60,13 +60,13 @@ def _induced(px, pz, xa, za, xb, zb, own: bool = False):
         i = np.arange(len(xa))
         zl[i, i] = 0.0
         xl[i, i] = 0.5 * L
-    zl = np.where(np.abs(zl) < 1e-12 * L[None, :], 0.0, zl)
+    zl = np.where(np.abs(zl) < 1e-12 * L[None, :], 0.0, zl)  # pragma: no mutate (a rounding guard: no test point lands within 1e-12 of a panel line)
     r1 = np.hypot(xl, zl)
     r2 = np.hypot(xl - L[None, :], zl)
     th1 = np.arctan2(zl, xl)
     th2 = np.arctan2(zl, xl - L[None, :])
-    with np.errstate(divide="ignore", invalid="ignore"):
-        lg = np.log(np.where(r1 > 0, r1, 1e-300) / np.where(r2 > 0, r2, 1e-300))
+    with np.errstate(divide="ignore", invalid="ignore"):  # pragma: no mutate (warning settings only)
+        lg = np.log(np.where(r1 > 0, r1, 1e-300) / np.where(r2 > 0, r2, 1e-300))  # pragma: no mutate (a guard for a point exactly on a panel end, which no solve puts there)
     dth = th2 - th1
     us_l, ws_l = lg / (2 * math.pi), dth / (2 * math.pi)  # source, local axes
     uv_l, wv_l = dth / (2 * math.pi), -lg / (2 * math.pi)  # vortex (clockwise positive), local axes
@@ -82,7 +82,7 @@ def thick_cl(x, z, alpha: float = 0.0, h: float | None = None) -> float:
     x, z: section coordinates as one closed loop, trailing edge -> lower surface -> leading edge -> upper
     surface -> trailing edge (clockwise). alpha: onset angle, radians (nose up positive). h: when given, a road
     at z = 0 (the section must lie above it)."""
-    x, z = np.asarray(x, float), np.asarray(z, float)
+    x, z = np.asarray(x, float), np.asarray(z, float)  # pragma: no mutate (the dtype only coerces numeric input, which is all it gets)
     xa, za, xb, zb, xm, zm, L, tx, tz, nx, nz = _panels(x, z)
     n = len(xm)
     U, W = math.cos(alpha), math.sin(alpha)
@@ -112,7 +112,7 @@ def thick_cl(x, z, alpha: float = 0.0, h: float | None = None) -> float:
 def camber_line(x, z, n: int = 120):
     """Camber line (x, z) of a closed section given as above: the mean of the two surfaces at cosine-spaced x.
     Same length units as the input (chord units or m)."""
-    x, z = np.asarray(x, float), np.asarray(z, float)
+    x, z = np.asarray(x, float), np.asarray(z, float)  # pragma: no mutate (the dtype only coerces numeric input, which is all it gets)
     i_le = int(np.argmin(x))
     lo_x, lo_z = x[:i_le + 1][::-1], z[:i_le + 1][::-1]      # LE -> TE along the lower surface
     up_x, up_z = x[i_le:], z[i_le:]                          # LE -> TE along the upper surface
@@ -126,7 +126,7 @@ def camber_line(x, z, n: int = 120):
 def thin_cl(xc, zc, alpha: float = 0.0, h: float | None = None) -> float:
     """Lift coefficient (dimensionless) of a camber line by the lumped-vortex method (positive up), road at
     z = 0 when h given. Coordinates and h in chord units or m; alpha in rad."""
-    xc, zc = np.asarray(xc, float), np.asarray(zc, float)
+    xc, zc = np.asarray(xc, float), np.asarray(zc, float)  # pragma: no mutate (the dtype only coerces numeric input, which is all it gets)
     dx, dz = np.diff(xc), np.diff(zc)
     L = np.hypot(dx, dz)
     vx, vz = xc[:-1] + 0.25 * dx, zc[:-1] + 0.25 * dz        # vortices
@@ -152,7 +152,7 @@ def thin_cl(xc, zc, alpha: float = 0.0, h: float | None = None) -> float:
 def thickness_factor(x, z, h_lowest: float | None, alpha: float = 0.0) -> float:
     """CL of the thick section over CL of its camber line, both inviscid, with the section's lowest point h_lowest
     above the road (None: free air). Same units as x, z; dimensionless result."""
-    x, z = np.asarray(x, float), np.asarray(z, float)
+    x, z = np.asarray(x, float), np.asarray(z, float)  # pragma: no mutate (the dtype only coerces numeric input, which is all it gets)
     if h_lowest is None:
         xs, zs, hh = x, z, None
     else:

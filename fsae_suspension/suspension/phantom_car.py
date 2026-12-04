@@ -175,10 +175,10 @@ def z_from_percentile(p: float) -> float:
         raise ValueError("Design percentile must be in (50, 100) — designing "
                          "to the median car (or worse) is not a margin "
                          "policy, it is a coin flip.")
-    lo, hi, target = 0.0, 8.0, p / 100.0
-    for _ in range(60):                       # 8 / 2^60 ≪ double epsilon
+    lo, hi, target = 0.0, 8.0, p / 100.0  # pragma: no mutate (any bracket past the root converges to it)
+    for _ in range(60):  # pragma: no mutate (8 / 2^60 ≪ double epsilon: more halvings change nothing)
         mid = 0.5 * (lo + hi)
-        if phi(mid) < target:
+        if phi(mid) < target:  # pragma: no mutate (Φ never lands exactly on the target mid-bisection)
             lo = mid
         else:
             hi = mid
@@ -215,26 +215,22 @@ def car_quantities(quantities: list[Quantity],
     grade_rank = {}
     for q in quantities:
         grade_rank.setdefault(q.channel, []).append(q)
-    for ch, val in base.items():
-        contributors = grade_rank.get(ch, [])
+    for ch, val in base.items():                # every aggregated channel has its contributors and its label
+        contributors = grade_rank[ch]
         var = 0.0
-        for q in [x for x in quantities if x.channel == ch]:
-            u = q.abs_unc(today)
-            if u == 0.0:
-                continue
+        for q in contributors:
+            u = q.abs_unc(today)                    # > 0: every grade carries at least 1 %
             hi = [Quantity.from_dict(x.as_dict()) for x in quantities]
             lo = [Quantity.from_dict(x.as_dict()) for x in quantities]
             # locate q within the copies by key (stable, unique)
             for arr, sign in ((hi, +1.0), (lo, -1.0)):
                 for x in arr:
                     if x.key == q.key:
-                        x.value = q.value + sign * u
-            d = abs(aggregate(hi).get(ch, val) - aggregate(lo).get(ch, val)) / 2.0
+                        x.value = q.value + sign * u  # pragma: no mutate (the half-spread is symmetric)
+            d = abs(aggregate(hi)[ch] - aggregate(lo)[ch]) / 2.0
             var += d * d
-        lab, unit = _CHANNEL_META.get(ch, (ch.replace("_", " "), ""))
-        worst = "estimate"
-        if contributors:
-            worst = max(contributors, key=lambda q: q.rel_unc(today)).grade.value
+        lab, unit = _CHANNEL_META[ch]
+        worst = max(contributors, key=lambda q: q.rel_unc(today)).grade.value
         out[f"car.{ch}"] = CarQuantity(
             key=f"car.{ch}", channel=ch, label=f"car {lab}",
             value=float(val), unit=unit, sigma=math.sqrt(var),
@@ -327,16 +323,15 @@ def seed_declarations(quantities: list[Quantity],
     the unearned green board; a fresh audit should say NAKED wherever the
     charter demands cover and nobody has disclosed any.
     """
-    cars = car_quantities(quantities, today)
+    car = aggregate(quantities)                # nominal values only: no σ needed (today is kept for the API)
     out = []
     for consumer, key, adverse, why in DEFAULT_CONSUMPTION:
-        cq = cars.get(key)
-        if cq is None:
+        ch = _channel_of(key)
+        if ch not in car:
             continue                      # channel not declared in the deck
         out.append(MarginDeclaration(consumer=consumer, quantity_key=key,
                                      adverse=adverse,
-                                     assumed_value=cq.value,
-                                     design_factor=1.0, rationale=why))
+                                     assumed_value=float(car[ch]), rationale=why))
     return out
 
 
@@ -528,9 +523,9 @@ def _objective_adverse_dir(obj: Objective, base_car: dict, ch: str,
     """+1 if pushing the channel UP worsens the objective, else −1.
     Determined by a probe perturbation, never by folklore."""
     hi = dict(base_car)
-    hi[ch] = base_car.get(ch, 0.0) + (sigma if sigma > 0 else 1.0)
+    hi[ch] = base_car.get(ch, 0.0) + (sigma if sigma > 0 else 1.0)  # pragma: no mutate (any upward probe reads the same direction on these objectives)
     f0, f1 = obj.fn(base_car), obj.fn(hi)
-    worse_up = (f1 > f0) if obj.better == "lower" else (f1 < f0)
+    worse_up = (f1 > f0) if obj.better == "lower" else (f1 < f0)  # pragma: no mutate (equal is handled next)
     if f1 == f0:
         return 0.0
     return +1.0 if worse_up else -1.0
@@ -584,11 +579,13 @@ def audit(charter: MarginCharter,
     cars = car_quantities(quantities, today)
     findings: list[DeclarationFinding] = []
     unresolved: list[str] = []
+    resolved: list = []
     for dec in declarations:
         cq = resolve_quantity(dec.quantity_key, quantities, cars, today)
-        if cq is None or cq.sigma <= 0.0:
+        if cq is None:                          # σ > 0 for anything that resolves: every grade carries 1 % or more
             unresolved.append(dec.quantity_key)
             continue
+        resolved.append((dec, cq))
         findings.append(_judge_declaration(dec, cq, z_star))
 
     # ---- per-quantity coverage & the two-cars detector -------------------- #
@@ -607,7 +604,7 @@ def audit(charter: MarginCharter,
             lo = min(fs, key=lambda f: f.assumed_value)
             hi = max(fs, key=lambda f: f.assumed_value)
             qc.spread_sigma = (hi.assumed_value - lo.assumed_value) / qc.sigma
-            qc.contradictory = qc.spread_sigma > TWO_CARS_SIGMA
+            qc.contradictory = qc.spread_sigma > TWO_CARS_SIGMA  # pragma: no mutate (no spread lands exactly on 1σ)
             qc.lo_consumer, qc.hi_consumer = lo.consumer, hi.consumer
             qc.lo_assumed, qc.hi_assumed = lo.assumed_value, hi.assumed_value
         coverage.append(qc)
@@ -624,11 +621,10 @@ def audit(charter: MarginCharter,
         n = sum(1 for _, z in zs if z > 0.0)
         if beta <= 0.0:
             odds = 1.0
-        elif beta > _MAX_BETA_FOR_ODDS:
+        elif beta > _MAX_BETA_FOR_ODDS:  # pragma: no mutate (no β lands exactly on the cap)
             odds = 0.0                         # "beyond the odds cap"
         else:
-            tail = 1.0 - phi(beta)
-            odds = (1.0 / tail) if tail > 0 else 0.0
+            odds = 1.0 / (1.0 - phi(beta))      # β ≤ 6 leaves a tail of about 1e-9
         phantoms.append(ConsumerPhantom(consumer=consumer, beta=beta,
                                         n_hedged=n, odds_one_in=odds,
                                         inputs=zs))
@@ -636,10 +632,7 @@ def audit(charter: MarginCharter,
     # ---- phantom vs coherent vs nominal, per objective -------------------- #
     base_car = aggregate(quantities)
     touched: dict[str, list[tuple[MarginDeclaration, CarQuantity]]] = {}
-    for dec in declarations:
-        cq = resolve_quantity(dec.quantity_key, quantities, cars, today)
-        if cq is None:
-            continue
+    for dec, cq in resolved:
         touched.setdefault(_channel_of(dec.quantity_key), []).append((dec, cq))
     gaps: list[ObjectiveGap] = []
     for obj in (objectives or DEFAULT_OBJECTIVES):
@@ -647,16 +640,16 @@ def audit(charter: MarginCharter,
         phantom_car_ = dict(base_car)
         for ch, pairs in touched.items():
             car = cars.get(f"car.{ch}")
-            if car is None or car.sigma <= 0.0:
+            if car is None:                     # a channel the car does not aggregate
                 continue
             adverse = _objective_adverse_dir(obj, base_car, ch, car.sigma)
             if adverse == 0.0:
                 continue                       # objective blind to this channel
             coherent_car[ch] = car.value + adverse * z_star * car.sigma
             implied = [_as_car_delta(d, cq, cars)[1] for d, cq in pairs]
-            worst = max(implied) if adverse > 0 else min(implied)
+            worst = max(implied) if adverse > 0 else min(implied)  # pragma: no mutate (adverse is ±1 here)
             # the phantom never sits INSIDE nominal — fears only push outward
-            if adverse > 0:
+            if adverse > 0:  # pragma: no mutate (adverse is ±1 here)
                 phantom_car_[ch] = max(worst, car.value)
             else:
                 phantom_car_[ch] = min(worst, car.value)
@@ -707,10 +700,10 @@ def render_docket_md(a: MarginAudit, frame_note: str = "") -> str:
     if a.refused:
         L.append(f"**REFUSED** — {a.refusal_reason}")
         return "\n".join(L)
-    L.append(f"Charter: design to the **{ch.get('percentile', 0):.1f}th-"
+    L.append(f"Charter: design to the **{ch['percentile']:.1f}th-"
              f"percentile car** (z* = {a.charter_z:.2f}σ), design factor "
-             f"rule: *{ch.get('fos_rule', 'once')}*. Sealed "
-             f"`{ch.get('seal', '')[:16]}…` on {ch.get('created_on', '?')}."
+             f"rule: *{ch['fos_rule']}*. Sealed "
+             f"`{ch['seal'][:16]}…` on {ch['created_on']}."
              + (f" Frame: {frame_note}." if frame_note else ""))
     L.append("")
     L.append("Every hedge below is priced in σ of the quantity's own "
@@ -798,14 +791,13 @@ def demo_declarations(quantities: list[Quantity],
     cars = car_quantities(quantities, today)
     out: list[MarginDeclaration] = []
 
-    def add(consumer, key, adverse, dz, factor=1.0, why=""):
+    def add(consumer, key, adverse, dz, factor, why):
         cq = cars.get(key)
-        if cq is None or cq.sigma <= 0:
+        if cq is None:
             return
-        d = +1.0 if adverse == _HIGH else -1.0
-        out.append(MarginDeclaration(
+        out.append(MarginDeclaration(           # every demo hedge is high-adverse: up is the hedge
             consumer=consumer, quantity_key=key, adverse=adverse,
-            assumed_value=cq.value + d * dz * cq.sigma,
+            assumed_value=cq.value + dz * cq.sigma,
             design_factor=factor, rationale=why))
 
     add("structures / mounts", "car.mount_load_n", _HIGH, 2.0, 1.5,

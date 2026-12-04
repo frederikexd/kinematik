@@ -1,0 +1,5411 @@
+{
+ "area": [
+  6.0,
+  6.0,
+  0.0,
+  0.0,
+  100.0
+ ],
+ "ascii": "dia 8 x 2.5 - 3-4 'q\"r\" 90deg +/-1 m^2 m^3 5um 10ohm ?",
+ "ascii.none": [
+  "None",
+  "12",
+  "section",
+  "section",
+  "a_b_c"
+ ],
+ "bolt.more": [
+  {
+   "fit": "medium",
+   "grade": "8.8",
+   "hole_d_mm": 9.25,
+   "install_torque_nm": 24.36,
+   "nominal": "M8",
+   "nominal_d_mm": 8.0,
+   "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+   "nut_factor": 0.2,
+   "preload_fraction": 0.65,
+   "pretension_n": 15225.6,
+   "proof_MPa": 640.0,
+   "stress_area_mm2": 36.6
+  },
+  {
+   "fit": "close",
+   "grade": "8.8",
+   "hole_d_mm": 6.5,
+   "install_torque_nm": 10.03,
+   "nominal": "M6",
+   "nominal_d_mm": 6.0,
+   "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+   "nut_factor": 0.2,
+   "preload_fraction": 0.65,
+   "pretension_n": 8361.6,
+   "proof_MPa": 640.0,
+   "stress_area_mm2": 20.1
+  },
+  {
+   "fit": null,
+   "hole_d_mm": 8.7,
+   "nominal": null,
+   "note": "no tabulated clearance hole at this diameter - treated as a bore or a non-fastener feature, and given no thread, preload or torque"
+  },
+  {
+   "fit": null,
+   "hole_d_mm": 41.988,
+   "nominal": null,
+   "note": "no tabulated clearance hole at this diameter - treated as a bore or a non-fastener feature, and given no thread, preload or torque"
+  }
+ ],
+ "cand2.legacy.": [
+  "section",
+  "general",
+  0.0,
+  2.0,
+  "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+  [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    40.0,
+    0.0
+   ],
+   [
+    40.0,
+    30.0
+   ],
+   [
+    0.0,
+    30.0
+   ]
+  ],
+  0,
+  [],
+  {
+   "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+   "generated_by": "KinematiK",
+   "geometry": {
+    "bbox_mm": [
+     0.0,
+     0.0,
+     40.0,
+     30.0
+    ],
+    "cavities": 0,
+    "extrude_mm": 2.0,
+    "extrude_source": "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+    "fastener_groups": [],
+    "holes": [],
+    "net_area_mm2": 1200.0,
+    "outer_area_mm2": 1200.0,
+    "wall_mm": 0.0
+   },
+   "layers": {
+    "annotation": "KK_NOTE",
+    "cavity": "KK_CAVITY",
+    "hole": "KK_HOLE",
+    "outer": "KK_OUTER"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 0.333,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": null,
+     "method": "solid (second-order tetrahedra)",
+     "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+     "min_feature_from": "extrusion depth",
+     "min_feature_mm": 2.0,
+     "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 7200,
+      "global_size_mm": 1.0,
+      "growth_rate": 1.3,
+      "local_size_mm": 0.5,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 24373,
+      "global_size_mm": 0.666,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.333,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 57600,
+      "global_size_mm": 0.5,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.25,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "named_selections": [
+    "KK_BODY",
+    "KK_OUTER_EDGE"
+   ],
+   "part": {
+    "dxf": "kinematik_general_section.dxf",
+    "frame": "KinematiK vehicle frame",
+    "geometry_digest": "9175d064ed9370c7",
+    "label": "section",
+    "subsystem": "general"
+   },
+   "schema": "kinematik.sim-handoff/v1",
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+      "targets": [
+       "KK_OUTER_EDGE"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": null,
+      "name": "corner_peak_load",
+      "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+      "required": true,
+      "targets": [
+       "KK_BODY"
+      ],
+      "type": "force"
+     }
+    ],
+    "material": {
+     "E_MPa": 68900.0,
+     "name": "6061-T6 aluminium",
+     "nu": 0.33,
+     "rho_kg_m3": 2700.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 276.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   },
+   "trust": {
+    "measured": {},
+    "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+    "starter": {
+     "extrude_mm": 2.0
+    }
+   },
+   "units": {
+    "angle": "deg",
+    "canonical": true,
+    "force": "N",
+    "length": "mm",
+    "mass": "kg",
+    "moment": "N.m",
+    "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+    "stress": "MPa",
+    "temperature": "degC"
+   },
+   "xdata_appid": "KINEMATIK"
+  }
+ ],
+ "cand2.legacy.  ": [
+  "section",
+  "general",
+  0.0,
+  2.0,
+  "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+  [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    40.0,
+    0.0
+   ],
+   [
+    40.0,
+    30.0
+   ],
+   [
+    0.0,
+    30.0
+   ]
+  ],
+  0,
+  [],
+  {
+   "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+   "generated_by": "KinematiK",
+   "geometry": {
+    "bbox_mm": [
+     0.0,
+     0.0,
+     40.0,
+     30.0
+    ],
+    "cavities": 0,
+    "extrude_mm": 2.0,
+    "extrude_source": "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+    "fastener_groups": [],
+    "holes": [],
+    "net_area_mm2": 1200.0,
+    "outer_area_mm2": 1200.0,
+    "wall_mm": 0.0
+   },
+   "layers": {
+    "annotation": "KK_NOTE",
+    "cavity": "KK_CAVITY",
+    "hole": "KK_HOLE",
+    "outer": "KK_OUTER"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 0.333,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": null,
+     "method": "solid (second-order tetrahedra)",
+     "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+     "min_feature_from": "extrusion depth",
+     "min_feature_mm": 2.0,
+     "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 7200,
+      "global_size_mm": 1.0,
+      "growth_rate": 1.3,
+      "local_size_mm": 0.5,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 24373,
+      "global_size_mm": 0.666,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.333,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 57600,
+      "global_size_mm": 0.5,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.25,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "named_selections": [
+    "KK_BODY",
+    "KK_OUTER_EDGE"
+   ],
+   "part": {
+    "dxf": "kinematik_general_section.dxf",
+    "frame": "KinematiK vehicle frame",
+    "geometry_digest": "9175d064ed9370c7",
+    "label": "section",
+    "subsystem": "general"
+   },
+   "schema": "kinematik.sim-handoff/v1",
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+      "targets": [
+       "KK_OUTER_EDGE"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": null,
+      "name": "corner_peak_load",
+      "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+      "required": true,
+      "targets": [
+       "KK_BODY"
+      ],
+      "type": "force"
+     }
+    ],
+    "material": {
+     "E_MPa": 68900.0,
+     "name": "6061-T6 aluminium",
+     "nu": 0.33,
+     "rho_kg_m3": 2700.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 276.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   },
+   "trust": {
+    "measured": {},
+    "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+    "starter": {
+     "extrude_mm": 2.0
+    }
+   },
+   "units": {
+    "angle": "deg",
+    "canonical": true,
+    "force": "N",
+    "length": "mm",
+    "mass": "kg",
+    "moment": "N.m",
+    "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+    "stress": "MPa",
+    "temperature": "degC"
+   },
+   "xdata_appid": "KINEMATIK"
+  }
+ ],
+ "cand2.legacy.None": [
+  "section",
+  "general",
+  0.0,
+  2.0,
+  "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+  [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    40.0,
+    0.0
+   ],
+   [
+    40.0,
+    30.0
+   ],
+   [
+    0.0,
+    30.0
+   ]
+  ],
+  0,
+  [],
+  {
+   "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+   "generated_by": "KinematiK",
+   "geometry": {
+    "bbox_mm": [
+     0.0,
+     0.0,
+     40.0,
+     30.0
+    ],
+    "cavities": 0,
+    "extrude_mm": 2.0,
+    "extrude_source": "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+    "fastener_groups": [],
+    "holes": [],
+    "net_area_mm2": 1200.0,
+    "outer_area_mm2": 1200.0,
+    "wall_mm": 0.0
+   },
+   "layers": {
+    "annotation": "KK_NOTE",
+    "cavity": "KK_CAVITY",
+    "hole": "KK_HOLE",
+    "outer": "KK_OUTER"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 0.333,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": null,
+     "method": "solid (second-order tetrahedra)",
+     "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+     "min_feature_from": "extrusion depth",
+     "min_feature_mm": 2.0,
+     "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 7200,
+      "global_size_mm": 1.0,
+      "growth_rate": 1.3,
+      "local_size_mm": 0.5,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 24373,
+      "global_size_mm": 0.666,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.333,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 57600,
+      "global_size_mm": 0.5,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.25,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "named_selections": [
+    "KK_BODY",
+    "KK_OUTER_EDGE"
+   ],
+   "part": {
+    "dxf": "kinematik_general_section.dxf",
+    "frame": "KinematiK vehicle frame",
+    "geometry_digest": "9175d064ed9370c7",
+    "label": "section",
+    "subsystem": "general"
+   },
+   "schema": "kinematik.sim-handoff/v1",
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+      "targets": [
+       "KK_OUTER_EDGE"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": null,
+      "name": "corner_peak_load",
+      "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+      "required": true,
+      "targets": [
+       "KK_BODY"
+      ],
+      "type": "force"
+     }
+    ],
+    "material": {
+     "E_MPa": 68900.0,
+     "name": "6061-T6 aluminium",
+     "nu": 0.33,
+     "rho_kg_m3": 2700.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 276.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   },
+   "trust": {
+    "measured": {},
+    "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+    "starter": {
+     "extrude_mm": 2.0
+    }
+   },
+   "units": {
+    "angle": "deg",
+    "canonical": true,
+    "force": "N",
+    "length": "mm",
+    "mass": "kg",
+    "moment": "N.m",
+    "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+    "stress": "MPa",
+    "temperature": "degC"
+   },
+   "xdata_appid": "KINEMATIK"
+  }
+ ],
+ "cand2.legacy.chassis": [
+  "section",
+  "chassis",
+  0.0,
+  2.0,
+  "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+  [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    40.0,
+    0.0
+   ],
+   [
+    40.0,
+    30.0
+   ],
+   [
+    0.0,
+    30.0
+   ]
+  ],
+  0,
+  [],
+  {
+   "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+   "generated_by": "KinematiK",
+   "geometry": {
+    "bbox_mm": [
+     0.0,
+     0.0,
+     40.0,
+     30.0
+    ],
+    "cavities": 0,
+    "extrude_mm": 2.0,
+    "extrude_source": "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+    "fastener_groups": [],
+    "holes": [],
+    "net_area_mm2": 1200.0,
+    "outer_area_mm2": 1200.0,
+    "wall_mm": 0.0
+   },
+   "layers": {
+    "annotation": "KK_NOTE",
+    "cavity": "KK_CAVITY",
+    "hole": "KK_HOLE",
+    "outer": "KK_OUTER"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 0.333,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": null,
+     "method": "solid (second-order tetrahedra)",
+     "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+     "min_feature_from": "extrusion depth",
+     "min_feature_mm": 2.0,
+     "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 7200,
+      "global_size_mm": 1.0,
+      "growth_rate": 1.3,
+      "local_size_mm": 0.5,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 24373,
+      "global_size_mm": 0.666,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.333,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 57600,
+      "global_size_mm": 0.5,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.25,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "named_selections": [
+    "KK_BODY",
+    "KK_OUTER_EDGE"
+   ],
+   "part": {
+    "dxf": "kinematik_chassis_section.dxf",
+    "frame": "KinematiK vehicle frame",
+    "geometry_digest": "9175d064ed9370c7",
+    "label": "section",
+    "subsystem": "chassis"
+   },
+   "schema": "kinematik.sim-handoff/v1",
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+      "targets": [
+       "KK_OUTER_EDGE"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": null,
+      "name": "corner_peak_load",
+      "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+      "required": true,
+      "targets": [
+       "KK_BODY"
+      ],
+      "type": "force"
+     }
+    ],
+    "material": {
+     "E_MPa": 205000.0,
+     "name": "AISI 4130 normalised",
+     "nu": 0.29,
+     "rho_kg_m3": 7850.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 460.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   },
+   "trust": {
+    "measured": {},
+    "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+    "starter": {
+     "extrude_mm": 2.0
+    }
+   },
+   "units": {
+    "angle": "deg",
+    "canonical": true,
+    "force": "N",
+    "length": "mm",
+    "mass": "kg",
+    "moment": "N.m",
+    "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+    "stress": "MPa",
+    "temperature": "degC"
+   },
+   "xdata_appid": "KINEMATIK"
+  }
+ ],
+ "cand2.open.": [
+  "ohm bracket",
+  "general",
+  10.0,
+  3.0,
+  "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+  [
+   [
+    -10.0,
+    -10.0
+   ],
+   [
+    50.0,
+    -10.0
+   ],
+   [
+    50.0,
+    40.0
+   ],
+   [
+    -10.0,
+    40.0
+   ]
+  ],
+  1,
+  [],
+  {
+   "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+   "generated_by": "KinematiK",
+   "geometry": {
+    "bbox_mm": [
+     -10.0,
+     -10.0,
+     50.0,
+     40.0
+    ],
+    "cavities": 1,
+    "extrude_mm": 3.0,
+    "extrude_source": "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+    "fastener_groups": [],
+    "holes": [],
+    "net_area_mm2": 1800.0,
+    "outer_area_mm2": 3000.0,
+    "wall_mm": 10.0
+   },
+   "layers": {
+    "annotation": "KK_NOTE",
+    "cavity": "KK_CAVITY",
+    "hole": "KK_HOLE",
+    "outer": "KK_OUTER"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 0.5,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": null,
+     "method": "solid (second-order tetrahedra)",
+     "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+     "min_feature_from": "extrusion depth",
+     "min_feature_mm": 3.0,
+     "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 4800,
+      "global_size_mm": 1.5,
+      "growth_rate": 1.3,
+      "local_size_mm": 0.75,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 16200,
+      "global_size_mm": 1.0,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.5,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 38400,
+      "global_size_mm": 0.75,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.375,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "named_selections": [
+    "KK_BODY",
+    "KK_OUTER_EDGE",
+    "KK_CAVITY_1"
+   ],
+   "part": {
+    "dxf": "kinematik_general_ohm_bracket.dxf",
+    "frame": "KinematiK vehicle frame",
+    "geometry_digest": "35b83c29314f874b",
+    "label": "ohm bracket",
+    "subsystem": "general"
+   },
+   "schema": "kinematik.sim-handoff/v1",
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+      "targets": [
+       "KK_OUTER_EDGE"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": null,
+      "name": "corner_peak_load",
+      "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+      "required": true,
+      "targets": [
+       "KK_BODY"
+      ],
+      "type": "force"
+     }
+    ],
+    "material": {
+     "E_MPa": 68900.0,
+     "name": "6061-T6 aluminium",
+     "nu": 0.33,
+     "rho_kg_m3": 2700.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 276.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   },
+   "trust": {
+    "measured": {},
+    "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+    "starter": {
+     "extrude_mm": 3.0
+    }
+   },
+   "units": {
+    "angle": "deg",
+    "canonical": true,
+    "force": "N",
+    "length": "mm",
+    "mass": "kg",
+    "moment": "N.m",
+    "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+    "stress": "MPa",
+    "temperature": "degC"
+   },
+   "xdata_appid": "KINEMATIK"
+  }
+ ],
+ "cand2.open.  ": [
+  "ohm bracket",
+  "general",
+  10.0,
+  3.0,
+  "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+  [
+   [
+    -10.0,
+    -10.0
+   ],
+   [
+    50.0,
+    -10.0
+   ],
+   [
+    50.0,
+    40.0
+   ],
+   [
+    -10.0,
+    40.0
+   ]
+  ],
+  1,
+  [],
+  {
+   "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+   "generated_by": "KinematiK",
+   "geometry": {
+    "bbox_mm": [
+     -10.0,
+     -10.0,
+     50.0,
+     40.0
+    ],
+    "cavities": 1,
+    "extrude_mm": 3.0,
+    "extrude_source": "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+    "fastener_groups": [],
+    "holes": [],
+    "net_area_mm2": 1800.0,
+    "outer_area_mm2": 3000.0,
+    "wall_mm": 10.0
+   },
+   "layers": {
+    "annotation": "KK_NOTE",
+    "cavity": "KK_CAVITY",
+    "hole": "KK_HOLE",
+    "outer": "KK_OUTER"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 0.5,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": null,
+     "method": "solid (second-order tetrahedra)",
+     "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+     "min_feature_from": "extrusion depth",
+     "min_feature_mm": 3.0,
+     "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 4800,
+      "global_size_mm": 1.5,
+      "growth_rate": 1.3,
+      "local_size_mm": 0.75,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 16200,
+      "global_size_mm": 1.0,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.5,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 38400,
+      "global_size_mm": 0.75,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.375,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "named_selections": [
+    "KK_BODY",
+    "KK_OUTER_EDGE",
+    "KK_CAVITY_1"
+   ],
+   "part": {
+    "dxf": "kinematik_general_ohm_bracket.dxf",
+    "frame": "KinematiK vehicle frame",
+    "geometry_digest": "35b83c29314f874b",
+    "label": "ohm bracket",
+    "subsystem": "general"
+   },
+   "schema": "kinematik.sim-handoff/v1",
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+      "targets": [
+       "KK_OUTER_EDGE"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": null,
+      "name": "corner_peak_load",
+      "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+      "required": true,
+      "targets": [
+       "KK_BODY"
+      ],
+      "type": "force"
+     }
+    ],
+    "material": {
+     "E_MPa": 68900.0,
+     "name": "6061-T6 aluminium",
+     "nu": 0.33,
+     "rho_kg_m3": 2700.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 276.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   },
+   "trust": {
+    "measured": {},
+    "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+    "starter": {
+     "extrude_mm": 3.0
+    }
+   },
+   "units": {
+    "angle": "deg",
+    "canonical": true,
+    "force": "N",
+    "length": "mm",
+    "mass": "kg",
+    "moment": "N.m",
+    "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+    "stress": "MPa",
+    "temperature": "degC"
+   },
+   "xdata_appid": "KINEMATIK"
+  }
+ ],
+ "cand2.open.None": [
+  "ohm bracket",
+  "general",
+  10.0,
+  3.0,
+  "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+  [
+   [
+    -10.0,
+    -10.0
+   ],
+   [
+    50.0,
+    -10.0
+   ],
+   [
+    50.0,
+    40.0
+   ],
+   [
+    -10.0,
+    40.0
+   ]
+  ],
+  1,
+  [],
+  {
+   "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+   "generated_by": "KinematiK",
+   "geometry": {
+    "bbox_mm": [
+     -10.0,
+     -10.0,
+     50.0,
+     40.0
+    ],
+    "cavities": 1,
+    "extrude_mm": 3.0,
+    "extrude_source": "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+    "fastener_groups": [],
+    "holes": [],
+    "net_area_mm2": 1800.0,
+    "outer_area_mm2": 3000.0,
+    "wall_mm": 10.0
+   },
+   "layers": {
+    "annotation": "KK_NOTE",
+    "cavity": "KK_CAVITY",
+    "hole": "KK_HOLE",
+    "outer": "KK_OUTER"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 0.5,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": null,
+     "method": "solid (second-order tetrahedra)",
+     "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+     "min_feature_from": "extrusion depth",
+     "min_feature_mm": 3.0,
+     "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 4800,
+      "global_size_mm": 1.5,
+      "growth_rate": 1.3,
+      "local_size_mm": 0.75,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 16200,
+      "global_size_mm": 1.0,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.5,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 38400,
+      "global_size_mm": 0.75,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.375,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "named_selections": [
+    "KK_BODY",
+    "KK_OUTER_EDGE",
+    "KK_CAVITY_1"
+   ],
+   "part": {
+    "dxf": "kinematik_general_ohm_bracket.dxf",
+    "frame": "KinematiK vehicle frame",
+    "geometry_digest": "35b83c29314f874b",
+    "label": "ohm bracket",
+    "subsystem": "general"
+   },
+   "schema": "kinematik.sim-handoff/v1",
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+      "targets": [
+       "KK_OUTER_EDGE"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": null,
+      "name": "corner_peak_load",
+      "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+      "required": true,
+      "targets": [
+       "KK_BODY"
+      ],
+      "type": "force"
+     }
+    ],
+    "material": {
+     "E_MPa": 68900.0,
+     "name": "6061-T6 aluminium",
+     "nu": 0.33,
+     "rho_kg_m3": 2700.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 276.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   },
+   "trust": {
+    "measured": {},
+    "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+    "starter": {
+     "extrude_mm": 3.0
+    }
+   },
+   "units": {
+    "angle": "deg",
+    "canonical": true,
+    "force": "N",
+    "length": "mm",
+    "mass": "kg",
+    "moment": "N.m",
+    "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+    "stress": "MPa",
+    "temperature": "degC"
+   },
+   "xdata_appid": "KINEMATIK"
+  }
+ ],
+ "cand2.open.chassis": [
+  "ohm bracket",
+  "chassis",
+  10.0,
+  3.0,
+  "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+  [
+   [
+    -10.0,
+    -10.0
+   ],
+   [
+    50.0,
+    -10.0
+   ],
+   [
+    50.0,
+    40.0
+   ],
+   [
+    -10.0,
+    40.0
+   ]
+  ],
+  1,
+  [],
+  {
+   "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+   "generated_by": "KinematiK",
+   "geometry": {
+    "bbox_mm": [
+     -10.0,
+     -10.0,
+     50.0,
+     40.0
+    ],
+    "cavities": 1,
+    "extrude_mm": 3.0,
+    "extrude_source": "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+    "fastener_groups": [],
+    "holes": [],
+    "net_area_mm2": 1800.0,
+    "outer_area_mm2": 3000.0,
+    "wall_mm": 10.0
+   },
+   "layers": {
+    "annotation": "KK_NOTE",
+    "cavity": "KK_CAVITY",
+    "hole": "KK_HOLE",
+    "outer": "KK_OUTER"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 0.5,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": null,
+     "method": "solid (second-order tetrahedra)",
+     "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+     "min_feature_from": "extrusion depth",
+     "min_feature_mm": 3.0,
+     "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 4800,
+      "global_size_mm": 1.5,
+      "growth_rate": 1.3,
+      "local_size_mm": 0.75,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 16200,
+      "global_size_mm": 1.0,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.5,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 38400,
+      "global_size_mm": 0.75,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.375,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "named_selections": [
+    "KK_BODY",
+    "KK_OUTER_EDGE",
+    "KK_CAVITY_1"
+   ],
+   "part": {
+    "dxf": "kinematik_chassis_ohm_bracket.dxf",
+    "frame": "KinematiK vehicle frame",
+    "geometry_digest": "35b83c29314f874b",
+    "label": "ohm bracket",
+    "subsystem": "chassis"
+   },
+   "schema": "kinematik.sim-handoff/v1",
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+      "targets": [
+       "KK_OUTER_EDGE"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": null,
+      "name": "corner_peak_load",
+      "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+      "required": true,
+      "targets": [
+       "KK_BODY"
+      ],
+      "type": "force"
+     }
+    ],
+    "material": {
+     "E_MPa": 205000.0,
+     "name": "AISI 4130 normalised",
+     "nu": 0.29,
+     "rho_kg_m3": 7850.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 460.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   },
+   "trust": {
+    "measured": {},
+    "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+    "starter": {
+     "extrude_mm": 3.0
+    }
+   },
+   "units": {
+    "angle": "deg",
+    "canonical": true,
+    "force": "N",
+    "length": "mm",
+    "mass": "kg",
+    "moment": "N.m",
+    "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+    "stress": "MPa",
+    "temperature": "degC"
+   },
+   "xdata_appid": "KINEMATIK"
+  }
+ ],
+ "cand2.plain_lists.": [
+  "section",
+  "general",
+  0.0,
+  2.0,
+  "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+  [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    40.0,
+    0.0
+   ],
+   [
+    40.0,
+    30.0
+   ],
+   [
+    0.0,
+    30.0
+   ]
+  ],
+  0,
+  [
+   [
+    [
+     10.0,
+     10.0
+    ],
+    6.6,
+    "bolt_hole"
+   ]
+  ],
+  {
+   "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+   "generated_by": "KinematiK",
+   "geometry": {
+    "bbox_mm": [
+     0.0,
+     0.0,
+     40.0,
+     30.0
+    ],
+    "cavities": 0,
+    "extrude_mm": 2.0,
+    "extrude_source": "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+    "fastener_groups": [],
+    "holes": [
+     {
+      "d_mm": 6.6,
+      "group": null,
+      "role": "bolt_hole",
+      "x_mm": 10.0,
+      "y_mm": 10.0
+     }
+    ],
+    "net_area_mm2": 1165.788,
+    "outer_area_mm2": 1200.0,
+    "wall_mm": 0.0
+   },
+   "layers": {
+    "annotation": "KK_NOTE",
+    "cavity": "KK_CAVITY",
+    "hole": "KK_HOLE",
+    "outer": "KK_OUTER"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 0.333,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": 6.6,
+     "method": "solid (second-order tetrahedra)",
+     "method_rationale": "solid, because the part is bolted: a shell has no through-thickness, so it cannot carry a pretension, a bearing stress at a hole, or a washer footprint.",
+     "min_feature_from": "extrusion depth",
+     "min_feature_mm": 2.0
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 6994,
+      "global_size_mm": 1.0,
+      "growth_rate": 1.3,
+      "local_size_mm": 0.825,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 23678,
+      "global_size_mm": 0.666,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.549,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 55957,
+      "global_size_mm": 0.5,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.412,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "named_selections": [
+    "KK_BODY",
+    "KK_OUTER_EDGE",
+    "KK_BOLT_LOOSE"
+   ],
+   "part": {
+    "dxf": "kinematik_general_section.dxf",
+    "frame": "KinematiK vehicle frame",
+    "geometry_digest": "cb82d54504ca644a",
+    "label": "section",
+    "subsystem": "general"
+   },
+   "schema": "kinematik.sim-handoff/v1",
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+      "targets": [
+       "KK_OUTER_EDGE"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": null,
+      "name": "corner_peak_load",
+      "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+      "required": true,
+      "targets": [
+       "KK_BODY"
+      ],
+      "type": "force"
+     }
+    ],
+    "material": {
+     "E_MPa": 68900.0,
+     "name": "6061-T6 aluminium",
+     "nu": 0.33,
+     "rho_kg_m3": 2700.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 276.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   },
+   "trust": {
+    "measured": {},
+    "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+    "starter": {
+     "extrude_mm": 2.0
+    }
+   },
+   "units": {
+    "angle": "deg",
+    "canonical": true,
+    "force": "N",
+    "length": "mm",
+    "mass": "kg",
+    "moment": "N.m",
+    "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+    "stress": "MPa",
+    "temperature": "degC"
+   },
+   "xdata_appid": "KINEMATIK"
+  }
+ ],
+ "cand2.plain_lists.  ": [
+  "section",
+  "general",
+  0.0,
+  2.0,
+  "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+  [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    40.0,
+    0.0
+   ],
+   [
+    40.0,
+    30.0
+   ],
+   [
+    0.0,
+    30.0
+   ]
+  ],
+  0,
+  [
+   [
+    [
+     10.0,
+     10.0
+    ],
+    6.6,
+    "bolt_hole"
+   ]
+  ],
+  {
+   "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+   "generated_by": "KinematiK",
+   "geometry": {
+    "bbox_mm": [
+     0.0,
+     0.0,
+     40.0,
+     30.0
+    ],
+    "cavities": 0,
+    "extrude_mm": 2.0,
+    "extrude_source": "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+    "fastener_groups": [],
+    "holes": [
+     {
+      "d_mm": 6.6,
+      "group": null,
+      "role": "bolt_hole",
+      "x_mm": 10.0,
+      "y_mm": 10.0
+     }
+    ],
+    "net_area_mm2": 1165.788,
+    "outer_area_mm2": 1200.0,
+    "wall_mm": 0.0
+   },
+   "layers": {
+    "annotation": "KK_NOTE",
+    "cavity": "KK_CAVITY",
+    "hole": "KK_HOLE",
+    "outer": "KK_OUTER"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 0.333,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": 6.6,
+     "method": "solid (second-order tetrahedra)",
+     "method_rationale": "solid, because the part is bolted: a shell has no through-thickness, so it cannot carry a pretension, a bearing stress at a hole, or a washer footprint.",
+     "min_feature_from": "extrusion depth",
+     "min_feature_mm": 2.0
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 6994,
+      "global_size_mm": 1.0,
+      "growth_rate": 1.3,
+      "local_size_mm": 0.825,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 23678,
+      "global_size_mm": 0.666,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.549,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 55957,
+      "global_size_mm": 0.5,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.412,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "named_selections": [
+    "KK_BODY",
+    "KK_OUTER_EDGE",
+    "KK_BOLT_LOOSE"
+   ],
+   "part": {
+    "dxf": "kinematik_general_section.dxf",
+    "frame": "KinematiK vehicle frame",
+    "geometry_digest": "cb82d54504ca644a",
+    "label": "section",
+    "subsystem": "general"
+   },
+   "schema": "kinematik.sim-handoff/v1",
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+      "targets": [
+       "KK_OUTER_EDGE"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": null,
+      "name": "corner_peak_load",
+      "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+      "required": true,
+      "targets": [
+       "KK_BODY"
+      ],
+      "type": "force"
+     }
+    ],
+    "material": {
+     "E_MPa": 68900.0,
+     "name": "6061-T6 aluminium",
+     "nu": 0.33,
+     "rho_kg_m3": 2700.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 276.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   },
+   "trust": {
+    "measured": {},
+    "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+    "starter": {
+     "extrude_mm": 2.0
+    }
+   },
+   "units": {
+    "angle": "deg",
+    "canonical": true,
+    "force": "N",
+    "length": "mm",
+    "mass": "kg",
+    "moment": "N.m",
+    "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+    "stress": "MPa",
+    "temperature": "degC"
+   },
+   "xdata_appid": "KINEMATIK"
+  }
+ ],
+ "cand2.plain_lists.None": [
+  "section",
+  "general",
+  0.0,
+  2.0,
+  "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+  [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    40.0,
+    0.0
+   ],
+   [
+    40.0,
+    30.0
+   ],
+   [
+    0.0,
+    30.0
+   ]
+  ],
+  0,
+  [
+   [
+    [
+     10.0,
+     10.0
+    ],
+    6.6,
+    "bolt_hole"
+   ]
+  ],
+  {
+   "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+   "generated_by": "KinematiK",
+   "geometry": {
+    "bbox_mm": [
+     0.0,
+     0.0,
+     40.0,
+     30.0
+    ],
+    "cavities": 0,
+    "extrude_mm": 2.0,
+    "extrude_source": "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+    "fastener_groups": [],
+    "holes": [
+     {
+      "d_mm": 6.6,
+      "group": null,
+      "role": "bolt_hole",
+      "x_mm": 10.0,
+      "y_mm": 10.0
+     }
+    ],
+    "net_area_mm2": 1165.788,
+    "outer_area_mm2": 1200.0,
+    "wall_mm": 0.0
+   },
+   "layers": {
+    "annotation": "KK_NOTE",
+    "cavity": "KK_CAVITY",
+    "hole": "KK_HOLE",
+    "outer": "KK_OUTER"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 0.333,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": 6.6,
+     "method": "solid (second-order tetrahedra)",
+     "method_rationale": "solid, because the part is bolted: a shell has no through-thickness, so it cannot carry a pretension, a bearing stress at a hole, or a washer footprint.",
+     "min_feature_from": "extrusion depth",
+     "min_feature_mm": 2.0
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 6994,
+      "global_size_mm": 1.0,
+      "growth_rate": 1.3,
+      "local_size_mm": 0.825,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 23678,
+      "global_size_mm": 0.666,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.549,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 55957,
+      "global_size_mm": 0.5,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.412,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "named_selections": [
+    "KK_BODY",
+    "KK_OUTER_EDGE",
+    "KK_BOLT_LOOSE"
+   ],
+   "part": {
+    "dxf": "kinematik_general_section.dxf",
+    "frame": "KinematiK vehicle frame",
+    "geometry_digest": "cb82d54504ca644a",
+    "label": "section",
+    "subsystem": "general"
+   },
+   "schema": "kinematik.sim-handoff/v1",
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+      "targets": [
+       "KK_OUTER_EDGE"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": null,
+      "name": "corner_peak_load",
+      "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+      "required": true,
+      "targets": [
+       "KK_BODY"
+      ],
+      "type": "force"
+     }
+    ],
+    "material": {
+     "E_MPa": 68900.0,
+     "name": "6061-T6 aluminium",
+     "nu": 0.33,
+     "rho_kg_m3": 2700.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 276.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   },
+   "trust": {
+    "measured": {},
+    "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+    "starter": {
+     "extrude_mm": 2.0
+    }
+   },
+   "units": {
+    "angle": "deg",
+    "canonical": true,
+    "force": "N",
+    "length": "mm",
+    "mass": "kg",
+    "moment": "N.m",
+    "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+    "stress": "MPa",
+    "temperature": "degC"
+   },
+   "xdata_appid": "KINEMATIK"
+  }
+ ],
+ "cand2.plain_lists.chassis": [
+  "section",
+  "chassis",
+  0.0,
+  2.0,
+  "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+  [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    40.0,
+    0.0
+   ],
+   [
+    40.0,
+    30.0
+   ],
+   [
+    0.0,
+    30.0
+   ]
+  ],
+  0,
+  [
+   [
+    [
+     10.0,
+     10.0
+    ],
+    6.6,
+    "bolt_hole"
+   ]
+  ],
+  {
+   "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+   "generated_by": "KinematiK",
+   "geometry": {
+    "bbox_mm": [
+     0.0,
+     0.0,
+     40.0,
+     30.0
+    ],
+    "cavities": 0,
+    "extrude_mm": 2.0,
+    "extrude_source": "assumed - 5% of the section's largest dimension (starter, not a declared thickness)",
+    "fastener_groups": [],
+    "holes": [
+     {
+      "d_mm": 6.6,
+      "group": null,
+      "role": "bolt_hole",
+      "x_mm": 10.0,
+      "y_mm": 10.0
+     }
+    ],
+    "net_area_mm2": 1165.788,
+    "outer_area_mm2": 1200.0,
+    "wall_mm": 0.0
+   },
+   "layers": {
+    "annotation": "KK_NOTE",
+    "cavity": "KK_CAVITY",
+    "hole": "KK_HOLE",
+    "outer": "KK_OUTER"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 0.333,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": 6.6,
+     "method": "solid (second-order tetrahedra)",
+     "method_rationale": "solid, because the part is bolted: a shell has no through-thickness, so it cannot carry a pretension, a bearing stress at a hole, or a washer footprint.",
+     "min_feature_from": "extrusion depth",
+     "min_feature_mm": 2.0
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 6994,
+      "global_size_mm": 1.0,
+      "growth_rate": 1.3,
+      "local_size_mm": 0.825,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 23678,
+      "global_size_mm": 0.666,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.549,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 55957,
+      "global_size_mm": 0.5,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.412,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "named_selections": [
+    "KK_BODY",
+    "KK_OUTER_EDGE",
+    "KK_BOLT_LOOSE"
+   ],
+   "part": {
+    "dxf": "kinematik_chassis_section.dxf",
+    "frame": "KinematiK vehicle frame",
+    "geometry_digest": "cb82d54504ca644a",
+    "label": "section",
+    "subsystem": "chassis"
+   },
+   "schema": "kinematik.sim-handoff/v1",
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+      "targets": [
+       "KK_OUTER_EDGE"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": null,
+      "name": "corner_peak_load",
+      "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+      "required": true,
+      "targets": [
+       "KK_BODY"
+      ],
+      "type": "force"
+     }
+    ],
+    "material": {
+     "E_MPa": 205000.0,
+     "name": "AISI 4130 normalised",
+     "nu": 0.29,
+     "rho_kg_m3": 7850.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 460.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   },
+   "trust": {
+    "measured": {},
+    "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+    "starter": {
+     "extrude_mm": 2.0
+    }
+   },
+   "units": {
+    "angle": "deg",
+    "canonical": true,
+    "force": "N",
+    "length": "mm",
+    "mass": "kg",
+    "moment": "N.m",
+    "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+    "stress": "MPa",
+    "temperature": "degC"
+   },
+   "xdata_appid": "KINEMATIK"
+  }
+ ],
+ "cand3.envelope_only": [
+  0.0,
+  5.0,
+  "assumed - 5% of the section's largest dimension (starter, not a declared thickness)"
+ ],
+ "cand3.offset_outer": [
+  8.0,
+  5.0,
+  "assumed - 5% of the section's largest dimension (starter, not a declared thickness)"
+ ],
+ "centroid": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   1.3333333333333333,
+   1.0
+  ],
+  [
+   1.0,
+   2.0
+  ]
+ ],
+ "dpoly": [
+  5.0,
+  "inf",
+  5.0
+ ],
+ "dseg": [
+  3.0,
+  5.0,
+  5.0,
+  3.605551275463989
+ ],
+ "dseg2": [
+  4.365641250653994,
+  3.1622776601683795,
+  4.123105625617661
+ ],
+ "dxf.tiny": "1f11a105b94532f951e4",
+ "floor": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  1.234,
+  7.0,
+  1.2
+ ],
+ "manifest.digits": [
+  {
+   "disclaimer": "Screening-level pre-validation. Sizes, loads and material values here are starting points derived from declared KinematiK inputs, not a validated analysis. Confirm every number against your own certs, test data and solver before any of it reaches a design decision.",
+   "generated_by": "KinematiK",
+   "geometry": {
+    "bbox_mm": [
+     0.1235,
+     0.2346,
+     50.9877,
+     40.5432
+    ],
+    "cavities": 0,
+    "extrude_mm": 2.3457,
+    "extrude_source": "",
+    "fastener_groups": [
+     {
+      "bolt": {
+       "fit": "close",
+       "grade": "8.8",
+       "hole_d_mm": 6.432,
+       "install_torque_nm": 10.03,
+       "nominal": "M6",
+       "nominal_d_mm": 6.0,
+       "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+       "nut_factor": 0.2,
+       "preload_fraction": 0.65,
+       "pretension_n": 8361.6,
+       "proof_MPa": 640.0,
+       "stress_area_mm2": 20.1
+      },
+      "count": 4,
+      "hole_d_mm": 6.432,
+      "id": "G1",
+      "named_selection": "KK_BOLT_G1",
+      "pattern": "rectangular",
+      "pcd_mm": 0.0,
+      "pitch_x_mm": 12.346,
+      "pitch_y_mm": 7.654
+     }
+    ],
+    "holes": [
+     {
+      "d_mm": 6.4322,
+      "group": null,
+      "role": "bolt_hole",
+      "x_mm": 10.1235,
+      "y_mm": 20.5432
+     }
+    ],
+    "net_area_mm2": 2017.773,
+    "outer_area_mm2": 2050.267,
+    "wall_mm": 1.2346
+   },
+   "layers": {
+    "annotation": "KK_NOTE",
+    "cavity": "KK_CAVITY",
+    "hole": "KK_HOLE",
+    "outer": "KK_OUTER"
+   },
+   "mesh": {
+    "basis": {
+     "defeature_mm": 0.205,
+     "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+     "hole_refinement_from_mm": 6.432,
+     "method": "solid (second-order tetrahedra)",
+     "method_rationale": "solid, because the part is bolted: a shell has no through-thickness, so it cannot carry a pretension, a bearing stress at a hole, or a washer footprint.",
+     "min_feature_from": "cavity wall",
+     "min_feature_mm": 1.235
+    },
+    "convergence": {
+     "accept_change_pct": 5.0,
+     "compare": [
+      "production",
+      "convergence"
+     ],
+     "metric": "peak von Mises stress in the governing ligament",
+     "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+    },
+    "levels": [
+     {
+      "elems_across_thin": 2,
+      "est_dof": 60451,
+      "global_size_mm": 0.617,
+      "growth_rate": 1.3,
+      "local_size_mm": 0.617,
+      "name": "screening",
+      "purpose": "shape and load-path sanity; cheap enough to run on every change",
+      "quality": {
+       "aspect_ratio_max": 20.0,
+       "orthogonal_quality_min": 0.1,
+       "skewness_max": 0.9
+      }
+     },
+     {
+      "elems_across_thin": 3,
+      "est_dof": 204519,
+      "global_size_mm": 0.411,
+      "growth_rate": 1.2,
+      "local_size_mm": 0.411,
+      "name": "production",
+      "purpose": "the level results are reported from",
+      "quality": {
+       "aspect_ratio_max": 16.0,
+       "orthogonal_quality_min": 0.15,
+       "skewness_max": 0.85
+      }
+     },
+     {
+      "elems_across_thin": 4,
+      "est_dof": 485968,
+      "global_size_mm": 0.308,
+      "growth_rate": 1.15,
+      "local_size_mm": 0.308,
+      "name": "convergence",
+      "purpose": "the refinement production is checked against",
+      "quality": {
+       "aspect_ratio_max": 12.0,
+       "orthogonal_quality_min": 0.2,
+       "skewness_max": 0.8
+      }
+     }
+    ]
+   },
+   "named_selections": [
+    "KK_BODY",
+    "KK_OUTER_EDGE",
+    "KK_BOLT_G1",
+    "KK_BOLT_LOOSE"
+   ],
+   "part": {
+    "dxf": "kinematik_s_odd.dxf",
+    "frame": "T",
+    "geometry_digest": "e7fc509230741506",
+    "label": "odd",
+    "subsystem": "s"
+   },
+   "schema": "kinematik.sim-handoff/v1",
+   "study": {
+    "analysis_type": "static_structural",
+    "constraints": [
+     {
+      "name": "mounting_restraint",
+      "note": "fixed at the recognised fastener pattern",
+      "targets": [
+       "KK_BOLT_G1"
+      ],
+      "type": "fixed_support"
+     }
+    ],
+    "load_cases": [
+     {
+      "direction": "worst-case in-plane; set the vector from your own case",
+      "magnitude_n": null,
+      "name": "corner_peak_load",
+      "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+      "required": true,
+      "targets": [
+       "KK_BODY"
+      ],
+      "type": "force"
+     },
+     {
+      "magnitude_n": 8361.6,
+      "name": "bolt_pretension_g1",
+      "note": "starter: 0.65 of 8.8 proof; install torque 10.03 N.m at K=0.2",
+      "required": false,
+      "targets": [
+       "KK_BOLT_G1"
+      ],
+      "type": "bolt_pretension"
+     }
+    ],
+    "material": {
+     "E_MPa": 68900.0,
+     "name": "6061-T6 aluminium",
+     "nu": 0.33,
+     "rho_kg_m3": 2700.0,
+     "source": "KinematiK starter - confirm against your own cert",
+     "yield_MPa": 276.0
+    },
+    "notes": [
+     "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+     "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+    ],
+    "outputs": [
+     "von Mises stress",
+     "directional deformation",
+     "bearing stress at each hole",
+     "reaction at the restraint"
+    ]
+   },
+   "trust": {
+    "measured": {
+     "extrude_mm": 2.34567
+    },
+    "note": "'starter' values are KinematiK defaults shaped to the part, not measurements. Replace them before any result is reported, and never quote one as an input.",
+    "starter": {}
+   },
+   "units": {
+    "angle": "deg",
+    "canonical": true,
+    "force": "N",
+    "length": "mm",
+    "mass": "kg",
+    "moment": "N.m",
+    "note": "Geometry is millimetres regardless of what the app was displaying. Display units never reach this file.",
+    "stress": "MPa",
+    "temperature": "degC"
+   },
+   "xdata_appid": "KINEMATIK"
+  },
+  {
+   "bolt": {
+    "fit": "close",
+    "grade": "8.8",
+    "hole_d_mm": 6.432,
+    "install_torque_nm": 10.03,
+    "nominal": "M6",
+    "nominal_d_mm": 6.0,
+    "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+    "nut_factor": 0.2,
+    "preload_fraction": 0.65,
+    "pretension_n": 8361.6,
+    "proof_MPa": 640.0,
+    "stress_area_mm2": 20.1
+   },
+   "count": 4,
+   "hole_d_mm": 6.432,
+   "id": "G1",
+   "named_selection": "KK_BOLT_G1",
+   "pattern": "rectangular",
+   "pcd_mm": 0.0,
+   "pitch_x_mm": 12.346,
+   "pitch_y_mm": 7.654
+  }
+ ],
+ "mesh.bare": [
+  {
+   "basis": {
+    "defeature_mm": 0.167,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": null,
+    "method": "solid (second-order tetrahedra)",
+    "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+    "min_feature_from": "fallback (no usable geometry)",
+    "min_feature_mm": 1.0,
+    "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 1,
+     "global_size_mm": 0.5,
+     "growth_rate": 1.3,
+     "local_size_mm": 0.25,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 2,
+     "global_size_mm": 0.333,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.166,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 3,
+     "global_size_mm": 0.25,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.125,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  0.0,
+  [
+   {
+    "Elements across thinnest": 2,
+    "Est. DOF": 1,
+    "Global size (mm)": 0.5,
+    "Growth rate": 1.3,
+    "Level": "screening",
+    "Local at holes (mm)": 0.25,
+    "Max skewness": 0.9,
+    "Purpose": "shape and load-path sanity; cheap enough to run on every change"
+   },
+   {
+    "Elements across thinnest": 3,
+    "Est. DOF": 2,
+    "Global size (mm)": 0.333,
+    "Growth rate": 1.2,
+    "Level": "production",
+    "Local at holes (mm)": 0.166,
+    "Max skewness": 0.85,
+    "Purpose": "the level results are reported from"
+   },
+   {
+    "Elements across thinnest": 4,
+    "Est. DOF": 3,
+    "Global size (mm)": 0.25,
+    "Growth rate": 1.15,
+    "Level": "convergence",
+    "Local at holes (mm)": 0.125,
+    "Max skewness": 0.8,
+    "Purpose": "the refinement production is checked against"
+   }
+  ]
+ ],
+ "mesh.flat": [
+  {
+   "basis": {
+    "defeature_mm": 0.167,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": null,
+    "method": "solid (second-order tetrahedra)",
+    "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+    "min_feature_from": "fallback (no usable geometry)",
+    "min_feature_mm": 1.0,
+    "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 1,
+     "global_size_mm": 0.5,
+     "growth_rate": 1.3,
+     "local_size_mm": 0.25,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 2,
+     "global_size_mm": 0.333,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.166,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 3,
+     "global_size_mm": 0.25,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.125,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  0.0,
+  [
+   {
+    "Elements across thinnest": 2,
+    "Est. DOF": 1,
+    "Global size (mm)": 0.5,
+    "Growth rate": 1.3,
+    "Level": "screening",
+    "Local at holes (mm)": 0.25,
+    "Max skewness": 0.9,
+    "Purpose": "shape and load-path sanity; cheap enough to run on every change"
+   },
+   {
+    "Elements across thinnest": 3,
+    "Est. DOF": 2,
+    "Global size (mm)": 0.333,
+    "Growth rate": 1.2,
+    "Level": "production",
+    "Local at holes (mm)": 0.166,
+    "Max skewness": 0.85,
+    "Purpose": "the level results are reported from"
+   },
+   {
+    "Elements across thinnest": 4,
+    "Est. DOF": 3,
+    "Global size (mm)": 0.25,
+    "Growth rate": 1.15,
+    "Level": "convergence",
+    "Local at holes (mm)": 0.125,
+    "Max skewness": 0.8,
+    "Purpose": "the refinement production is checked against"
+   }
+  ]
+ ],
+ "mesh.holes": [
+  {
+   "basis": {
+    "defeature_mm": 1.333,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": 6.4,
+    "method": "solid (second-order tetrahedra)",
+    "method_rationale": "solid, because the part is bolted: a shell has no through-thickness, so it cannot carry a pretension, a bearing stress at a hole, or a washer footprint.",
+    "min_feature_from": "extrusion depth",
+    "min_feature_mm": 8.0
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 3460,
+     "global_size_mm": 4.0,
+     "growth_rate": 1.3,
+     "local_size_mm": 0.8,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 11688,
+     "global_size_mm": 2.666,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.533,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 27686,
+     "global_size_mm": 2.0,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.4,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  11.8,
+  [
+   {
+    "Elements across thinnest": 2,
+    "Est. DOF": 3460,
+    "Global size (mm)": 4.0,
+    "Growth rate": 1.3,
+    "Level": "screening",
+    "Local at holes (mm)": 0.8,
+    "Max skewness": 0.9,
+    "Purpose": "shape and load-path sanity; cheap enough to run on every change"
+   },
+   {
+    "Elements across thinnest": 3,
+    "Est. DOF": 11688,
+    "Global size (mm)": 2.666,
+    "Growth rate": 1.2,
+    "Level": "production",
+    "Local at holes (mm)": 0.533,
+    "Max skewness": 0.85,
+    "Purpose": "the level results are reported from"
+   },
+   {
+    "Elements across thinnest": 4,
+    "Est. DOF": 27686,
+    "Global size (mm)": 2.0,
+    "Growth rate": 1.15,
+    "Level": "convergence",
+    "Local at holes (mm)": 0.4,
+    "Max skewness": 0.8,
+    "Purpose": "the refinement production is checked against"
+   }
+  ]
+ ],
+ "mesh.thick": [
+  {
+   "basis": {
+    "defeature_mm": 0.666,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": null,
+    "method": "solid (second-order tetrahedra)",
+    "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+    "min_feature_from": "cavity wall",
+    "min_feature_mm": 4.0,
+    "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 150000,
+     "global_size_mm": 2.0,
+     "growth_rate": 1.3,
+     "local_size_mm": 1.0,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 506629,
+     "global_size_mm": 1.333,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.666,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 1200000,
+     "global_size_mm": 1.0,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.5,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  0.0,
+  [
+   {
+    "Elements across thinnest": 2,
+    "Est. DOF": 150000,
+    "Global size (mm)": 2.0,
+    "Growth rate": 1.3,
+    "Level": "screening",
+    "Local at holes (mm)": 1.0,
+    "Max skewness": 0.9,
+    "Purpose": "shape and load-path sanity; cheap enough to run on every change"
+   },
+   {
+    "Elements across thinnest": 3,
+    "Est. DOF": 506629,
+    "Global size (mm)": 1.333,
+    "Growth rate": 1.2,
+    "Level": "production",
+    "Local at holes (mm)": 0.666,
+    "Max skewness": 0.85,
+    "Purpose": "the level results are reported from"
+   },
+   {
+    "Elements across thinnest": 4,
+    "Est. DOF": 1200000,
+    "Global size (mm)": 1.0,
+    "Growth rate": 1.15,
+    "Level": "convergence",
+    "Local at holes (mm)": 0.5,
+    "Max skewness": 0.8,
+    "Purpose": "the refinement production is checked against"
+   }
+  ]
+ ],
+ "mesh.thin_edge": [
+  {
+   "basis": {
+    "defeature_mm": 0.833,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": null,
+    "method": "solid (second-order tetrahedra)",
+    "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+    "min_feature_from": "extrusion depth",
+    "min_feature_mm": 5.0,
+    "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 9600,
+     "global_size_mm": 2.5,
+     "growth_rate": 1.3,
+     "local_size_mm": 1.25,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 32438,
+     "global_size_mm": 1.666,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.833,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 76800,
+     "global_size_mm": 1.25,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.625,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  0.0,
+  [
+   {
+    "Elements across thinnest": 2,
+    "Est. DOF": 9600,
+    "Global size (mm)": 2.5,
+    "Growth rate": 1.3,
+    "Level": "screening",
+    "Local at holes (mm)": 1.25,
+    "Max skewness": 0.9,
+    "Purpose": "shape and load-path sanity; cheap enough to run on every change"
+   },
+   {
+    "Elements across thinnest": 3,
+    "Est. DOF": 32438,
+    "Global size (mm)": 1.666,
+    "Growth rate": 1.2,
+    "Level": "production",
+    "Local at holes (mm)": 0.833,
+    "Max skewness": 0.85,
+    "Purpose": "the level results are reported from"
+   },
+   {
+    "Elements across thinnest": 4,
+    "Est. DOF": 76800,
+    "Global size (mm)": 1.25,
+    "Growth rate": 1.15,
+    "Level": "convergence",
+    "Local at holes (mm)": 0.625,
+    "Max skewness": 0.8,
+    "Purpose": "the refinement production is checked against"
+   }
+  ]
+ ],
+ "mesh.thin_unbolted": [
+  {
+   "basis": {
+    "defeature_mm": 0.5,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": null,
+    "method": "shell (mid-surface, second-order)",
+    "method_rationale": "the section is thin relative to its plan dimensions and carries no fastener, so a mid-surface shell captures it at a fraction of the cost.",
+    "min_feature_from": "extrusion depth",
+    "min_feature_mm": 3.0
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 26666,
+     "global_size_mm": 1.5,
+     "growth_rate": 1.3,
+     "local_size_mm": 0.75,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 90000,
+     "global_size_mm": 1.0,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.5,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 213333,
+     "global_size_mm": 0.75,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.375,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  0.0,
+  [
+   {
+    "Elements across thinnest": 2,
+    "Est. DOF": 26666,
+    "Global size (mm)": 1.5,
+    "Growth rate": 1.3,
+    "Level": "screening",
+    "Local at holes (mm)": 0.75,
+    "Max skewness": 0.9,
+    "Purpose": "shape and load-path sanity; cheap enough to run on every change"
+   },
+   {
+    "Elements across thinnest": 3,
+    "Est. DOF": 90000,
+    "Global size (mm)": 1.0,
+    "Growth rate": 1.2,
+    "Level": "production",
+    "Local at holes (mm)": 0.5,
+    "Max skewness": 0.85,
+    "Purpose": "the level results are reported from"
+   },
+   {
+    "Elements across thinnest": 4,
+    "Est. DOF": 213333,
+    "Global size (mm)": 0.75,
+    "Growth rate": 1.15,
+    "Level": "convergence",
+    "Local at holes (mm)": 0.375,
+    "Max skewness": 0.8,
+    "Purpose": "the refinement production is checked against"
+   }
+  ]
+ ],
+ "mesh.tiny": [
+  {
+   "basis": {
+    "defeature_mm": 0.05,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": 0.05,
+    "method": "solid (second-order tetrahedra)",
+    "method_rationale": "solid, because the part is bolted: a shell has no through-thickness, so it cannot carry a pretension, a bearing stress at a hole, or a washer footprint.",
+    "min_feature_from": "ligament between holes / to the free edge",
+    "min_feature_mm": 0.175
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 215,
+     "global_size_mm": 0.087,
+     "growth_rate": 1.3,
+     "local_size_mm": 0.006,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 728,
+     "global_size_mm": 0.058,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.004,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 1788,
+     "global_size_mm": 0.043,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.003,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  0.17500000000000002,
+  [
+   {
+    "Elements across thinnest": 2,
+    "Est. DOF": 215,
+    "Global size (mm)": 0.087,
+    "Growth rate": 1.3,
+    "Level": "screening",
+    "Local at holes (mm)": 0.006,
+    "Max skewness": 0.9,
+    "Purpose": "shape and load-path sanity; cheap enough to run on every change"
+   },
+   {
+    "Elements across thinnest": 3,
+    "Est. DOF": 728,
+    "Global size (mm)": 0.058,
+    "Growth rate": 1.2,
+    "Level": "production",
+    "Local at holes (mm)": 0.004,
+    "Max skewness": 0.85,
+    "Purpose": "the level results are reported from"
+   },
+   {
+    "Elements across thinnest": 4,
+    "Est. DOF": 1788,
+    "Global size (mm)": 0.043,
+    "Growth rate": 1.15,
+    "Level": "convergence",
+    "Local at holes (mm)": 0.003,
+    "Max skewness": 0.8,
+    "Purpose": "the refinement production is checked against"
+   }
+  ]
+ ],
+ "mesh.touching": [
+  {
+   "basis": {
+    "defeature_mm": 1.333,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": 10.0,
+    "method": "solid (second-order tetrahedra)",
+    "method_rationale": "solid, because the part is bolted: a shell has no through-thickness, so it cannot carry a pretension, a bearing stress at a hole, or a washer footprint.",
+    "min_feature_from": "extrusion depth",
+    "min_feature_mm": 8.0
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 3691,
+     "global_size_mm": 4.0,
+     "growth_rate": 1.3,
+     "local_size_mm": 1.25,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 12466,
+     "global_size_mm": 2.666,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.833,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 29528,
+     "global_size_mm": 2.0,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.625,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  35.0,
+  [
+   {
+    "Elements across thinnest": 2,
+    "Est. DOF": 3691,
+    "Global size (mm)": 4.0,
+    "Growth rate": 1.3,
+    "Level": "screening",
+    "Local at holes (mm)": 1.25,
+    "Max skewness": 0.9,
+    "Purpose": "shape and load-path sanity; cheap enough to run on every change"
+   },
+   {
+    "Elements across thinnest": 3,
+    "Est. DOF": 12466,
+    "Global size (mm)": 2.666,
+    "Growth rate": 1.2,
+    "Level": "production",
+    "Local at holes (mm)": 0.833,
+    "Max skewness": 0.85,
+    "Purpose": "the level results are reported from"
+   },
+   {
+    "Elements across thinnest": 4,
+    "Est. DOF": 29528,
+    "Global size (mm)": 2.0,
+    "Growth rate": 1.15,
+    "Level": "convergence",
+    "Local at holes (mm)": 0.625,
+    "Max skewness": 0.8,
+    "Purpose": "the refinement production is checked against"
+   }
+  ]
+ ],
+ "mesh2.grouped_bores": [
+  {
+   "basis": {
+    "defeature_mm": 0.5,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": 6.4,
+    "method": "solid (second-order tetrahedra)",
+    "method_rationale": "solid, because the part is bolted: a shell has no through-thickness, so it cannot carry a pretension, a bearing stress at a hole, or a washer footprint.",
+    "min_feature_from": "extrusion depth",
+    "min_feature_mm": 3.0
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 26580,
+     "global_size_mm": 1.5,
+     "growth_rate": 1.3,
+     "local_size_mm": 0.8,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 89710,
+     "global_size_mm": 1.0,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.533,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 212647,
+     "global_size_mm": 0.75,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.4,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  26.8
+ ],
+ "mesh2.holes_only": [
+  {
+   "basis": {
+    "defeature_mm": 0.833,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": 4.0,
+    "method": "solid (second-order tetrahedra)",
+    "method_rationale": "solid, because the part is bolted: a shell has no through-thickness, so it cannot carry a pretension, a bearing stress at a hole, or a washer footprint.",
+    "min_feature_from": "extrusion depth",
+    "min_feature_mm": 5.0
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 2021,
+     "global_size_mm": 2.5,
+     "growth_rate": 1.3,
+     "local_size_mm": 0.5,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 6831,
+     "global_size_mm": 1.666,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.333,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 16174,
+     "global_size_mm": 1.25,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.25,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  57.032778078668514
+ ],
+ "mesh2.micro_hole": [
+  {
+   "basis": {
+    "defeature_mm": 0.05,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": 0.001,
+    "method": "solid (second-order tetrahedra)",
+    "method_rationale": "solid, because the part is bolted: a shell has no through-thickness, so it cannot carry a pretension, a bearing stress at a hole, or a washer footprint.",
+    "min_feature_from": "extrusion depth",
+    "min_feature_mm": 0.002
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 59999999998,
+     "global_size_mm": 0.001,
+     "growth_rate": 1.3,
+     "local_size_mm": 0.001,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 59999999999,
+     "global_size_mm": 0.001,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.001,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 60000000000,
+     "global_size_mm": 0.001,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.001,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  49.99975
+ ],
+ "mesh2.sub_mm": [
+  {
+   "basis": {
+    "defeature_mm": 0.05,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": null,
+    "method": "solid (second-order tetrahedra)",
+    "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+    "min_feature_from": "extrusion depth",
+    "min_feature_mm": 0.03,
+    "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 8000,
+     "global_size_mm": 0.015,
+     "growth_rate": 1.3,
+     "local_size_mm": 0.007,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 26999,
+     "global_size_mm": 0.01,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.005,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 78717,
+     "global_size_mm": 0.007,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.003,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  0.0
+ ],
+ "mesh2.three_holes": [
+  {
+   "basis": {
+    "defeature_mm": 1.0,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": 3.0,
+    "method": "solid (second-order tetrahedra)",
+    "method_rationale": "solid, because the part is bolted: a shell has no through-thickness, so it cannot carry a pretension, a bearing stress at a hole, or a washer footprint.",
+    "min_feature_from": "extrusion depth",
+    "min_feature_mm": 6.0
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 6634,
+     "global_size_mm": 3.0,
+     "growth_rate": 1.3,
+     "local_size_mm": 0.375,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 22392,
+     "global_size_mm": 2.0,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.25,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 53077,
+     "global_size_mm": 1.5,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.187,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  7.0
+ ],
+ "mesh2.two_pt_outer": [
+  {
+   "basis": {
+    "defeature_mm": 0.833,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": 4.0,
+    "method": "solid (second-order tetrahedra)",
+    "method_rationale": "solid, because the part is bolted: a shell has no through-thickness, so it cannot carry a pretension, a bearing stress at a hole, or a washer footprint.",
+    "min_feature_from": "extrusion depth",
+    "min_feature_mm": 5.0
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 1056,
+     "global_size_mm": 2.5,
+     "growth_rate": 1.3,
+     "local_size_mm": 0.5,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 3568,
+     "global_size_mm": 1.666,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.333,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 8448,
+     "global_size_mm": 1.25,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.25,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  18.0
+ ],
+ "mesh2.vertical": [
+  {
+   "basis": {
+    "defeature_mm": 0.833,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": null,
+    "method": "solid (second-order tetrahedra)",
+    "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+    "min_feature_from": "extrusion depth",
+    "min_feature_mm": 5.0,
+    "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 1,
+     "global_size_mm": 2.5,
+     "growth_rate": 1.3,
+     "local_size_mm": 1.25,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 2,
+     "global_size_mm": 1.666,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.833,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 3,
+     "global_size_mm": 1.25,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.625,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  0.0
+ ],
+ "mesh3.thin_sub1": {
+  "basis": {
+   "defeature_mm": 0.083,
+   "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+   "hole_refinement_from_mm": null,
+   "method": "shell (mid-surface, second-order)",
+   "method_rationale": "the section is thin relative to its plan dimensions and carries no fastener, so a mid-surface shell captures it at a fraction of the cost.",
+   "min_feature_from": "extrusion depth",
+   "min_feature_mm": 0.5
+  },
+  "convergence": {
+   "accept_change_pct": 5.0,
+   "compare": [
+    "production",
+    "convergence"
+   ],
+   "metric": "peak von Mises stress in the governing ligament",
+   "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+  },
+  "levels": [
+   {
+    "elems_across_thin": 2,
+    "est_dof": 960000,
+    "global_size_mm": 0.25,
+    "growth_rate": 1.3,
+    "local_size_mm": 0.125,
+    "name": "screening",
+    "purpose": "shape and load-path sanity; cheap enough to run on every change",
+    "quality": {
+     "aspect_ratio_max": 20.0,
+     "orthogonal_quality_min": 0.1,
+     "skewness_max": 0.9
+    }
+   },
+   {
+    "elems_across_thin": 3,
+    "est_dof": 3279193,
+    "global_size_mm": 0.166,
+    "growth_rate": 1.2,
+    "local_size_mm": 0.083,
+    "name": "production",
+    "purpose": "the level results are reported from",
+    "quality": {
+     "aspect_ratio_max": 16.0,
+     "orthogonal_quality_min": 0.15,
+     "skewness_max": 0.85
+    }
+   },
+   {
+    "elems_across_thin": 4,
+    "est_dof": 7680000,
+    "global_size_mm": 0.125,
+    "growth_rate": 1.15,
+    "local_size_mm": 0.062,
+    "name": "convergence",
+    "purpose": "the refinement production is checked against",
+    "quality": {
+     "aspect_ratio_max": 12.0,
+     "orthogonal_quality_min": 0.2,
+     "skewness_max": 0.8
+    }
+   }
+  ]
+ },
+ "mesh3.wall_sub1": {
+  "basis": {
+   "defeature_mm": 0.083,
+   "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+   "hole_refinement_from_mm": null,
+   "method": "solid (second-order tetrahedra)",
+   "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+   "min_feature_from": "cavity wall",
+   "min_feature_mm": 0.5,
+   "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+  },
+  "convergence": {
+   "accept_change_pct": 5.0,
+   "compare": [
+    "production",
+    "convergence"
+   ],
+   "metric": "peak von Mises stress in the governing ligament",
+   "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+  },
+  "levels": [
+   {
+    "elems_across_thin": 2,
+    "est_dof": 9600000,
+    "global_size_mm": 0.25,
+    "growth_rate": 1.3,
+    "local_size_mm": 0.125,
+    "name": "screening",
+    "purpose": "shape and load-path sanity; cheap enough to run on every change",
+    "quality": {
+     "aspect_ratio_max": 20.0,
+     "orthogonal_quality_min": 0.1,
+     "skewness_max": 0.9
+    }
+   },
+   {
+    "elems_across_thin": 3,
+    "est_dof": 32791931,
+    "global_size_mm": 0.166,
+    "growth_rate": 1.2,
+    "local_size_mm": 0.083,
+    "name": "production",
+    "purpose": "the level results are reported from",
+    "quality": {
+     "aspect_ratio_max": 16.0,
+     "orthogonal_quality_min": 0.15,
+     "skewness_max": 0.85
+    }
+   },
+   {
+    "elems_across_thin": 4,
+    "est_dof": 76800000,
+    "global_size_mm": 0.125,
+    "growth_rate": 1.15,
+    "local_size_mm": 0.062,
+    "name": "convergence",
+    "purpose": "the refinement production is checked against",
+    "quality": {
+     "aspect_ratio_max": 12.0,
+     "orthogonal_quality_min": 0.2,
+     "skewness_max": 0.8
+    }
+   }
+  ]
+ },
+ "mesh3.zero_hole": {
+  "basis": {
+   "defeature_mm": 0.833,
+   "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+   "hole_refinement_from_mm": 5.0,
+   "method": "solid (second-order tetrahedra)",
+   "method_rationale": "solid, because the part is bolted: a shell has no through-thickness, so it cannot carry a pretension, a bearing stress at a hole, or a washer footprint.",
+   "min_feature_from": "extrusion depth",
+   "min_feature_mm": 5.0
+  },
+  "convergence": {
+   "accept_change_pct": 5.0,
+   "compare": [
+    "production",
+    "convergence"
+   ],
+   "metric": "peak von Mises stress in the governing ligament",
+   "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+  },
+  "levels": [
+   {
+    "elems_across_thin": 2,
+    "est_dof": 9581,
+    "global_size_mm": 2.5,
+    "growth_rate": 1.3,
+    "local_size_mm": 0.625,
+    "name": "screening",
+    "purpose": "shape and load-path sanity; cheap enough to run on every change",
+    "quality": {
+     "aspect_ratio_max": 20.0,
+     "orthogonal_quality_min": 0.1,
+     "skewness_max": 0.9
+    }
+   },
+   {
+    "elems_across_thin": 3,
+    "est_dof": 32375,
+    "global_size_mm": 1.666,
+    "growth_rate": 1.2,
+    "local_size_mm": 0.416,
+    "name": "production",
+    "purpose": "the level results are reported from",
+    "quality": {
+     "aspect_ratio_max": 16.0,
+     "orthogonal_quality_min": 0.15,
+     "skewness_max": 0.85
+    }
+   },
+   {
+    "elems_across_thin": 4,
+    "est_dof": 76649,
+    "global_size_mm": 1.25,
+    "growth_rate": 1.15,
+    "local_size_mm": 0.312,
+    "name": "convergence",
+    "purpose": "the refinement production is checked against",
+    "quality": {
+     "aspect_ratio_max": 12.0,
+     "orthogonal_quality_min": 0.2,
+     "skewness_max": 0.8
+    }
+   }
+  ]
+ },
+ "mesh4": [
+  {
+   "basis": {
+    "defeature_mm": 0.833,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": null,
+    "method": "solid (second-order tetrahedra)",
+    "method_rationale": "solid, because the section is not thin enough for a mid-surface shell to be defensible.",
+    "min_feature_from": "extrusion depth",
+    "min_feature_mm": 5.0,
+    "shell_alternative": "A shell would be cheaper if the fastener detail is removed and only global stiffness is wanted."
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 96,
+     "global_size_mm": 2.5,
+     "growth_rate": 1.3,
+     "local_size_mm": 1.25,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 324,
+     "global_size_mm": 1.666,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.833,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 768,
+     "global_size_mm": 1.25,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.625,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "basis": {
+    "defeature_mm": 0.833,
+    "estimate_note": "DOF figures are order-of-magnitude estimates from volume / element size, for picking a level - not a solver's own count.",
+    "hole_refinement_from_mm": 0.001,
+    "method": "solid (second-order tetrahedra)",
+    "method_rationale": "solid, because the part is bolted: a shell has no through-thickness, so it cannot carry a pretension, a bearing stress at a hole, or a washer footprint.",
+    "min_feature_from": "extrusion depth",
+    "min_feature_mm": 5.0
+   },
+   "convergence": {
+    "accept_change_pct": 5.0,
+    "compare": [
+     "production",
+     "convergence"
+    ],
+    "metric": "peak von Mises stress in the governing ligament",
+    "note": "If the metric moves more than the acceptance band between these two levels, the result is not converged - refine again. Exclude re-entrant corners and load-application points from the comparison: stress at a geometric singularity rises without limit as the mesh refines, so it never converges and must not be read as a peak stress."
+   },
+   "levels": [
+    {
+     "elems_across_thin": 2,
+     "est_dof": 9599,
+     "global_size_mm": 2.5,
+     "growth_rate": 1.3,
+     "local_size_mm": 0.001,
+     "name": "screening",
+     "purpose": "shape and load-path sanity; cheap enough to run on every change",
+     "quality": {
+      "aspect_ratio_max": 20.0,
+      "orthogonal_quality_min": 0.1,
+      "skewness_max": 0.9
+     }
+    },
+    {
+     "elems_across_thin": 3,
+     "est_dof": 32438,
+     "global_size_mm": 1.666,
+     "growth_rate": 1.2,
+     "local_size_mm": 0.001,
+     "name": "production",
+     "purpose": "the level results are reported from",
+     "quality": {
+      "aspect_ratio_max": 16.0,
+      "orthogonal_quality_min": 0.15,
+      "skewness_max": 0.85
+     }
+    },
+    {
+     "elems_across_thin": 4,
+     "est_dof": 76799,
+     "global_size_mm": 1.25,
+     "growth_rate": 1.15,
+     "local_size_mm": 0.001,
+     "name": "convergence",
+     "purpose": "the refinement production is checked against",
+     "quality": {
+      "aspect_ratio_max": 12.0,
+      "orthogonal_quality_min": 0.2,
+      "skewness_max": 0.8
+     }
+    }
+   ]
+  }
+ ],
+ "num": [
+  3.5,
+  null,
+  null,
+  null,
+  null,
+  2.0
+ ],
+ "pattern.big_r": [
+  {
+   "centre": [
+    -1.5308084989341912e-14,
+    0.6000000000000153
+   ],
+   "pattern": "circular",
+   "pcd_mm": 1000.0017999946864,
+   "pitch_x_mm": 0.0,
+   "pitch_y_mm": 0.0
+  },
+  "4 x M6 (close fit) on a 1000.0 mm PCD",
+  {
+   "bolt": {
+    "fit": "close",
+    "grade": "8.8",
+    "hole_d_mm": 6.4,
+    "install_torque_nm": 10.03,
+    "nominal": "M6",
+    "nominal_d_mm": 6.0,
+    "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+    "nut_factor": 0.2,
+    "preload_fraction": 0.65,
+    "pretension_n": 8361.6,
+    "proof_MPa": 640.0,
+    "stress_area_mm2": 20.1
+   },
+   "count": 4,
+   "hole_d_mm": 6.4,
+   "id": "g",
+   "named_selection": "KK_BOLT_g",
+   "pattern": "circular",
+   "pcd_mm": 1000.002,
+   "pitch_x_mm": 0.0,
+   "pitch_y_mm": 0.0
+  }
+ ],
+ "pattern.circ3": [
+  {
+   "centre": [
+    -8.881784197001252e-16,
+    1.1842378929335002e-15
+   ],
+   "pattern": "circular",
+   "pcd_mm": 20.0,
+   "pitch_x_mm": 0.0,
+   "pitch_y_mm": 0.0
+  },
+  "3 x M6 (close fit) on a 20.0 mm PCD",
+  {
+   "bolt": {
+    "fit": "close",
+    "grade": "8.8",
+    "hole_d_mm": 6.4,
+    "install_torque_nm": 10.03,
+    "nominal": "M6",
+    "nominal_d_mm": 6.0,
+    "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+    "nut_factor": 0.2,
+    "preload_fraction": 0.65,
+    "pretension_n": 8361.6,
+    "proof_MPa": 640.0,
+    "stress_area_mm2": 20.1
+   },
+   "count": 3,
+   "hole_d_mm": 6.4,
+   "id": "g",
+   "named_selection": "KK_BOLT_g",
+   "pattern": "circular",
+   "pcd_mm": 20.0,
+   "pitch_x_mm": 0.0,
+   "pitch_y_mm": 0.0
+  }
+ ],
+ "pattern.empty": {
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "pattern": "irregular",
+  "pcd_mm": 0.0,
+  "pitch_x_mm": 0.0,
+  "pitch_y_mm": 0.0
+ },
+ "pattern.five": [
+  {
+   "centre": [
+    2.0,
+    0.2
+   ],
+   "pattern": "irregular",
+   "pcd_mm": 0.0,
+   "pitch_x_mm": 4.0,
+   "pitch_y_mm": 1.0
+  },
+  "5 x M6 (close fit) in an irregular pattern",
+  {
+   "bolt": {
+    "fit": "close",
+    "grade": "8.8",
+    "hole_d_mm": 6.4,
+    "install_torque_nm": 10.03,
+    "nominal": "M6",
+    "nominal_d_mm": 6.0,
+    "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+    "nut_factor": 0.2,
+    "preload_fraction": 0.65,
+    "pretension_n": 8361.6,
+    "proof_MPa": 640.0,
+    "stress_area_mm2": 20.1
+   },
+   "count": 5,
+   "hole_d_mm": 6.4,
+   "id": "g",
+   "named_selection": "KK_BOLT_g",
+   "pattern": "irregular",
+   "pcd_mm": 0.0,
+   "pitch_x_mm": 4.0,
+   "pitch_y_mm": 1.0
+  }
+ ],
+ "pattern.line3": [
+  {
+   "centre": [
+    4.666666666666667,
+    1.3333333333333333
+   ],
+   "pattern": "irregular",
+   "pcd_mm": 0.0,
+   "pitch_x_mm": 9.0,
+   "pitch_y_mm": 3.0
+  },
+  "3 x M6 (close fit) in an irregular pattern",
+  {
+   "bolt": {
+    "fit": "close",
+    "grade": "8.8",
+    "hole_d_mm": 6.4,
+    "install_torque_nm": 10.03,
+    "nominal": "M6",
+    "nominal_d_mm": 6.0,
+    "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+    "nut_factor": 0.2,
+    "preload_fraction": 0.65,
+    "pretension_n": 8361.6,
+    "proof_MPa": 640.0,
+    "stress_area_mm2": 20.1
+   },
+   "count": 3,
+   "hole_d_mm": 6.4,
+   "id": "g",
+   "named_selection": "KK_BOLT_g",
+   "pattern": "irregular",
+   "pcd_mm": 0.0,
+   "pitch_x_mm": 9.0,
+   "pitch_y_mm": 3.0
+  }
+ ],
+ "pattern.one": [
+  {
+   "centre": [
+    5.0,
+    5.0
+   ],
+   "pattern": "irregular",
+   "pcd_mm": 0.0,
+   "pitch_x_mm": 0.0,
+   "pitch_y_mm": 0.0
+  },
+  "1 x M6 (close fit) in an irregular pattern",
+  {
+   "bolt": {
+    "fit": "close",
+    "grade": "8.8",
+    "hole_d_mm": 6.4,
+    "install_torque_nm": 10.03,
+    "nominal": "M6",
+    "nominal_d_mm": 6.0,
+    "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+    "nut_factor": 0.2,
+    "preload_fraction": 0.65,
+    "pretension_n": 8361.6,
+    "proof_MPa": 640.0,
+    "stress_area_mm2": 20.1
+   },
+   "count": 1,
+   "hole_d_mm": 6.4,
+   "id": "g",
+   "named_selection": "KK_BOLT_g",
+   "pattern": "irregular",
+   "pcd_mm": 0.0,
+   "pitch_x_mm": 0.0,
+   "pitch_y_mm": 0.0
+  }
+ ],
+ "pattern.rect": [
+  {
+   "centre": [
+    15.0,
+    10.0
+   ],
+   "pattern": "rectangular",
+   "pcd_mm": 0.0,
+   "pitch_x_mm": 30.0,
+   "pitch_y_mm": 20.0
+  },
+  "4 x M6 (close fit) on a 30.0 x 20.0 mm rectangular pitch",
+  {
+   "bolt": {
+    "fit": "close",
+    "grade": "8.8",
+    "hole_d_mm": 6.4,
+    "install_torque_nm": 10.03,
+    "nominal": "M6",
+    "nominal_d_mm": 6.0,
+    "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+    "nut_factor": 0.2,
+    "preload_fraction": 0.65,
+    "pretension_n": 8361.6,
+    "proof_MPa": 640.0,
+    "stress_area_mm2": 20.1
+   },
+   "count": 4,
+   "hole_d_mm": 6.4,
+   "id": "g",
+   "named_selection": "KK_BOLT_g",
+   "pattern": "rectangular",
+   "pcd_mm": 0.0,
+   "pitch_x_mm": 30.0,
+   "pitch_y_mm": 20.0
+  }
+ ],
+ "pattern.square": [
+  {
+   "centre": [
+    5.0,
+    5.0
+   ],
+   "pattern": "circular",
+   "pcd_mm": 14.142135623730951,
+   "pitch_x_mm": 0.0,
+   "pitch_y_mm": 0.0
+  },
+  "4 x M6 (close fit) on a 14.1 mm PCD",
+  {
+   "bolt": {
+    "fit": "close",
+    "grade": "8.8",
+    "hole_d_mm": 6.4,
+    "install_torque_nm": 10.03,
+    "nominal": "M6",
+    "nominal_d_mm": 6.0,
+    "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+    "nut_factor": 0.2,
+    "preload_fraction": 0.65,
+    "pretension_n": 8361.6,
+    "proof_MPa": 640.0,
+    "stress_area_mm2": 20.1
+   },
+   "count": 4,
+   "hole_d_mm": 6.4,
+   "id": "g",
+   "named_selection": "KK_BOLT_g",
+   "pattern": "circular",
+   "pcd_mm": 14.142,
+   "pitch_x_mm": 0.0,
+   "pitch_y_mm": 0.0
+  }
+ ],
+ "pattern.two": [
+  {
+   "centre": [
+    20.0,
+    5.0
+   ],
+   "pattern": "irregular",
+   "pcd_mm": 0.0,
+   "pitch_x_mm": 40.0,
+   "pitch_y_mm": 10.0
+  },
+  "2 x M6 (close fit) in an irregular pattern",
+  {
+   "bolt": {
+    "fit": "close",
+    "grade": "8.8",
+    "hole_d_mm": 6.4,
+    "install_torque_nm": 10.03,
+    "nominal": "M6",
+    "nominal_d_mm": 6.0,
+    "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+    "nut_factor": 0.2,
+    "preload_fraction": 0.65,
+    "pretension_n": 8361.6,
+    "proof_MPa": 640.0,
+    "stress_area_mm2": 20.1
+   },
+   "count": 2,
+   "hole_d_mm": 6.4,
+   "id": "g",
+   "named_selection": "KK_BOLT_g",
+   "pattern": "irregular",
+   "pcd_mm": 0.0,
+   "pitch_x_mm": 40.0,
+   "pitch_y_mm": 10.0
+  }
+ ],
+ "pattern.uneven": [
+  {
+   "centre": [
+    0.0,
+    3.3333333333333335
+   ],
+   "pattern": "irregular",
+   "pcd_mm": 0.0,
+   "pitch_x_mm": 20.0,
+   "pitch_y_mm": 10.0
+  },
+  "3 x M6 (close fit) in an irregular pattern",
+  {
+   "bolt": {
+    "fit": "close",
+    "grade": "8.8",
+    "hole_d_mm": 6.4,
+    "install_torque_nm": 10.03,
+    "nominal": "M6",
+    "nominal_d_mm": 6.0,
+    "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+    "nut_factor": 0.2,
+    "preload_fraction": 0.65,
+    "pretension_n": 8361.6,
+    "proof_MPa": 640.0,
+    "stress_area_mm2": 20.1
+   },
+   "count": 3,
+   "hole_d_mm": 6.4,
+   "id": "g",
+   "named_selection": "KK_BOLT_g",
+   "pattern": "irregular",
+   "pcd_mm": 0.0,
+   "pitch_x_mm": 20.0,
+   "pitch_y_mm": 10.0
+  }
+ ],
+ "pattern2.fourth_decimal": {
+  "centre": [
+   15.0001,
+   10.0001
+  ],
+  "pattern": "rectangular",
+  "pcd_mm": 0.0,
+  "pitch_x_mm": 30.0,
+  "pitch_y_mm": 20.0
+ },
+ "pattern2.near_uniform": {
+  "centre": [
+   0.07613746580130491,
+   -0.04263902959175484
+  ],
+  "pattern": "irregular",
+  "pcd_mm": 0.0,
+  "pitch_x_mm": 14.999999999999998,
+  "pitch_y_mm": 17.44842516446404
+ },
+ "pattern2.small_circle": {
+  "centre": [
+   -3.700743415417188e-17,
+   5.551115123125783e-17
+  ],
+  "pattern": "circular",
+  "pcd_mm": 1.0,
+  "pitch_x_mm": 0.0,
+  "pitch_y_mm": 0.0
+ },
+ "pattern2.spread_r": {
+  "centre": [
+   0.16666666666666577,
+   1.1842378929335002e-15
+  ],
+  "pattern": "irregular",
+  "pcd_mm": 0.0,
+  "pitch_x_mm": 15.500000000000004,
+  "pitch_y_mm": 17.32050807568877
+ },
+ "pattern2.sub_unit": {
+  "centre": [
+   15.15,
+   10.0
+  ],
+  "pattern": "irregular",
+  "pcd_mm": 0.0,
+  "pitch_x_mm": 29.8,
+  "pitch_y_mm": 20.0
+ },
+ "pattern3.r100_spread": {
+  "centre": [
+   0.5333333333333243,
+   1.4210854715202004e-14
+  ],
+  "pattern": "irregular",
+  "pcd_mm": 0.0,
+  "pitch_x_mm": 151.60000000000002,
+  "pitch_y_mm": 173.2050807568877
+ },
+ "pattern3.spread_1_8": {
+  "centre": [
+   0.04554873192169998,
+   -0.025822730836755643
+  ],
+  "pattern": "irregular",
+  "pcd_mm": 0.0,
+  "pitch_x_mm": 14.999999999999998,
+  "pitch_y_mm": 17.39797626819904
+ },
+ "pattern3.sub_unit_y": {
+  "centre": [
+   15.0,
+   10.05
+  ],
+  "pattern": "irregular",
+  "pcd_mm": 0.0,
+  "pitch_x_mm": 30.0,
+  "pitch_y_mm": 20.0
+ },
+ "phrase.nofit": "3 x 7 mm clearance on a 50.0 mm PCD",
+ "pts": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   4.0,
+   5.0
+  ]
+ ],
+ "roles.central": [
+  [
+   [
+    0.0,
+    0.0
+   ],
+   30.0,
+   "bore",
+   null
+  ],
+  [
+   [
+    35.0,
+    0.0
+   ],
+   6.4,
+   "bolt_hole",
+   "G1"
+  ],
+  [
+   [
+    -35.0,
+    0.0
+   ],
+   6.4,
+   "bolt_hole",
+   "G1"
+  ],
+  [
+   [
+    0.0,
+    35.0
+   ],
+   6.4,
+   "bolt_hole",
+   "G1"
+  ],
+  {
+   "bolt": {
+    "fit": "close",
+    "grade": "8.8",
+    "hole_d_mm": 6.4,
+    "install_torque_nm": 10.03,
+    "nominal": "M6",
+    "nominal_d_mm": 6.0,
+    "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+    "nut_factor": 0.2,
+    "preload_fraction": 0.65,
+    "pretension_n": 8361.6,
+    "proof_MPa": 640.0,
+    "stress_area_mm2": 20.1
+   },
+   "count": 3,
+   "hole_d_mm": 6.4,
+   "id": "G1",
+   "named_selection": "KK_BOLT_G1",
+   "pattern": "irregular",
+   "pcd_mm": 0.0,
+   "pitch_x_mm": 70.0,
+   "pitch_y_mm": 35.0
+  }
+ ],
+ "roles.equal": [
+  [
+   [
+    0.0,
+    0.0
+   ],
+   6.4,
+   "bore",
+   null
+  ],
+  [
+   [
+    35.0,
+    0.0
+   ],
+   6.4,
+   "bolt_hole",
+   null
+  ]
+ ],
+ "roles.lone": [
+  [
+   [
+    20.0,
+    20.0
+   ],
+   9.0,
+   "bolt_hole",
+   null
+  ]
+ ],
+ "roles.offcentre": [
+  [
+   [
+    5.0,
+    0.0
+   ],
+   30.0,
+   "bolt_hole",
+   null
+  ],
+  [
+   [
+    35.0,
+    0.0
+   ],
+   6.4,
+   "bolt_hole",
+   null
+  ],
+  [
+   [
+    -35.0,
+    0.0
+   ],
+   6.4,
+   "bolt_hole",
+   null
+  ]
+ ],
+ "roles2.dominant_edge": [
+  [
+   [
+    0.0,
+    0.0
+   ],
+   9.6,
+   "bore",
+   null
+  ],
+  [
+   [
+    35.0,
+    0.0
+   ],
+   6.4,
+   "bolt_hole",
+   null
+  ],
+  [
+   [
+    -35.0,
+    0.0
+   ],
+   6.4,
+   "bolt_hole",
+   null
+  ]
+ ],
+ "roles2.lone_small": [
+  [
+   [
+    0.0,
+    0.0
+   ],
+   1.2,
+   "bore",
+   null
+  ]
+ ],
+ "roles2.no_outer": [
+  [
+   [
+    1.5,
+    0.0
+   ],
+   20.0,
+   "bolt_hole",
+   null
+  ],
+  [
+   [
+    -30.0,
+    0.0
+   ],
+   4.0,
+   "bolt_hole",
+   null
+  ],
+  [
+   [
+    30.0,
+    0.0
+   ],
+   4.0,
+   "bolt_hole",
+   null
+  ]
+ ],
+ "roles2.offset_tol": [
+  [
+   [
+    101.5,
+    50.0
+   ],
+   20.0,
+   "bolt_hole",
+   null
+  ],
+  [
+   [
+    85.0,
+    35.0
+   ],
+   4.0,
+   "bolt_hole",
+   "G1"
+  ],
+  [
+   [
+    115.0,
+    35.0
+   ],
+   4.0,
+   "bolt_hole",
+   "G1"
+  ],
+  [
+   [
+    115.0,
+    65.0
+   ],
+   4.0,
+   "bolt_hole",
+   "G1"
+  ],
+  {
+   "bolt": {
+    "fit": null,
+    "hole_d_mm": 4.0,
+    "nominal": null,
+    "note": "no tabulated clearance hole at this diameter - treated as a bore or a non-fastener feature, and given no thread, preload or torque"
+   },
+   "count": 3,
+   "hole_d_mm": 4.0,
+   "id": "G1",
+   "named_selection": "KK_BOLT_G1",
+   "pattern": "irregular",
+   "pcd_mm": 0.0,
+   "pitch_x_mm": 30.0,
+   "pitch_y_mm": 30.0
+  }
+ ],
+ "roles2.same_d_three": [
+  [
+   [
+    0.0,
+    30.0
+   ],
+   5.0,
+   "bolt_hole",
+   "G1"
+  ],
+  [
+   [
+    30.0,
+    0.0
+   ],
+   5.0,
+   "bolt_hole",
+   "G1"
+  ],
+  [
+   [
+    -30.0,
+    -5.0
+   ],
+   5.0,
+   "bolt_hole",
+   "G1"
+  ],
+  {
+   "bolt": {
+    "fit": "free",
+    "grade": "8.8",
+    "hole_d_mm": 5.0,
+    "install_torque_nm": 2.92,
+    "nominal": "M4",
+    "nominal_d_mm": 4.0,
+    "note": "preload is a STARTING value - K (the nut factor) is where the real scatter lives, so measure or specify yours",
+    "nut_factor": 0.2,
+    "preload_fraction": 0.65,
+    "pretension_n": 3652.5,
+    "proof_MPa": 640.0,
+    "stress_area_mm2": 8.78
+   },
+   "count": 3,
+   "hole_d_mm": 5.0,
+   "id": "G1",
+   "named_selection": "KK_BOLT_G1",
+   "pattern": "irregular",
+   "pcd_mm": 0.0,
+   "pitch_x_mm": 60.0,
+   "pitch_y_mm": 35.0
+  }
+ ],
+ "roles3.exact_1_5": [
+  [
+   [
+    0.0,
+    0.0
+   ],
+   9.0,
+   "bolt_hole",
+   null
+  ],
+  [
+   [
+    60.0,
+    0.0
+   ],
+   6.0,
+   "bolt_hole",
+   "G1"
+  ],
+  [
+   [
+    -60.0,
+    0.0
+   ],
+   6.0,
+   "bolt_hole",
+   "G1"
+  ],
+  [
+   [
+    0.0,
+    60.0
+   ],
+   6.0,
+   "bolt_hole",
+   "G1"
+  ]
+ ],
+ "roles3.near_dup_d": [
+  [
+   [
+    20.0,
+    0.0
+   ],
+   6.401,
+   "bolt_hole",
+   "G1"
+  ],
+  [
+   [
+    -20.0,
+    0.0
+   ],
+   6.404,
+   "bolt_hole",
+   "G1"
+  ],
+  [
+   [
+    0.0,
+    20.0
+   ],
+   6.403,
+   "bolt_hole",
+   "G1"
+  ]
+ ],
+ "roles3.no_outer_y": [
+  [
+   [
+    0.0,
+    1.5
+   ],
+   20.0,
+   "bolt_hole",
+   null
+  ],
+  [
+   [
+    -30.0,
+    0.0
+   ],
+   4.0,
+   "bolt_hole",
+   null
+  ],
+  [
+   [
+    30.0,
+    0.0
+   ],
+   4.0,
+   "bolt_hole",
+   null
+  ]
+ ],
+ "roles3.small_centre": [
+  [
+   [
+    0.0,
+    0.0
+   ],
+   3.0,
+   "bolt_hole",
+   null
+  ],
+  [
+   [
+    60.0,
+    0.0
+   ],
+   6.0,
+   "bolt_hole",
+   "G1"
+  ],
+  [
+   [
+    -60.0,
+    0.0
+   ],
+   6.0,
+   "bolt_hole",
+   "G1"
+  ],
+  [
+   [
+    0.0,
+    60.0
+   ],
+   6.0,
+   "bolt_hole",
+   "G1"
+  ]
+ ],
+ "roles3.twice": [
+  [
+   [
+    0.0,
+    0.0
+   ],
+   12.0,
+   "bore",
+   null
+  ],
+  [
+   [
+    60.0,
+    0.0
+   ],
+   6.0,
+   "bolt_hole",
+   "G1"
+  ],
+  [
+   [
+    -60.0,
+    0.0
+   ],
+   6.0,
+   "bolt_hole",
+   "G1"
+  ],
+  [
+   [
+    0.0,
+    60.0
+   ],
+   6.0,
+   "bolt_hole",
+   "G1"
+  ]
+ ],
+ "roles3.wide_tol": [
+  [
+   [
+    3.0,
+    0.0
+   ],
+   20.0,
+   "bore",
+   null
+  ],
+  [
+   [
+    60.0,
+    0.0
+   ],
+   6.0,
+   "bolt_hole",
+   "G1"
+  ],
+  [
+   [
+    -60.0,
+    0.0
+   ],
+   6.0,
+   "bolt_hole",
+   "G1"
+  ],
+  [
+   [
+    0.0,
+    60.0
+   ],
+   6.0,
+   "bolt_hole",
+   "G1"
+  ]
+ ],
+ "slug.long": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+ "study.bare": [
+  {
+   "analysis_type": "static_structural",
+   "constraints": [
+    {
+     "name": "mounting_restraint",
+     "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+     "targets": [
+      "KK_OUTER_EDGE"
+     ],
+     "type": "fixed_support"
+    }
+   ],
+   "load_cases": [
+    {
+     "direction": "worst-case in-plane; set the vector from your own case",
+     "magnitude_n": null,
+     "name": "corner_peak_load",
+     "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+     "required": true,
+     "targets": [
+      "KK_BODY"
+     ],
+     "type": "force"
+    }
+   ],
+   "material": {
+    "E_MPa": 68900.0,
+    "name": "6061-T6 aluminium",
+    "nu": 0.33,
+    "rho_kg_m3": 2700.0,
+    "source": "KinematiK starter - confirm against your own cert",
+    "yield_MPa": 276.0
+   },
+   "notes": [
+    "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+    "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+   ],
+   "outputs": [
+    "von Mises stress",
+    "directional deformation",
+    "bearing stress at each hole",
+    "reaction at the restraint"
+   ]
+  },
+  {
+   "analysis_type": "static_structural",
+   "constraints": [
+    {
+     "name": "mounting_restraint",
+     "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+     "targets": [
+      "KK_OUTER_EDGE"
+     ],
+     "type": "fixed_support"
+    }
+   ],
+   "load_cases": [
+    {
+     "direction": "worst-case in-plane; set the vector from your own case",
+     "magnitude_n": null,
+     "name": "corner_peak_load",
+     "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+     "required": true,
+     "targets": [
+      "KK_BODY"
+     ],
+     "type": "force"
+    }
+   ],
+   "material": {
+    "E_MPa": 68900.0,
+    "name": "6061-T6 aluminium",
+    "nu": 0.33,
+    "rho_kg_m3": 2700.0,
+    "source": "KinematiK starter - confirm against your own cert",
+    "yield_MPa": 276.0
+   },
+   "notes": [
+    "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+    "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+   ],
+   "outputs": [
+    "von Mises stress",
+    "directional deformation",
+    "bearing stress at each hole",
+    "reaction at the restraint"
+   ]
+  }
+ ],
+ "study.targets": [
+  {
+   "analysis_type": "static_structural",
+   "constraints": [
+    {
+     "name": "mounting_restraint",
+     "note": "no fastener pattern was recognised - pick the mounting edge yourself before running",
+     "targets": [
+      "KK_OUTER_EDGE"
+     ],
+     "type": "fixed_support"
+    }
+   ],
+   "load_cases": [
+    {
+     "direction": "worst-case in-plane; set the vector from your own case",
+     "magnitude_n": null,
+     "name": "corner_peak_load",
+     "note": "NOT DECLARED - the run should stop here rather than continue with an assumed value",
+     "required": true,
+     "targets": [
+      "KK_BODY"
+     ],
+     "type": "force"
+    }
+   ],
+   "material": {
+    "E_MPa": 68900.0,
+    "name": "6061-T6 aluminium",
+    "nu": 0.33,
+    "rho_kg_m3": 2700.0,
+    "source": "KinematiK starter - confirm against your own cert",
+    "yield_MPa": 276.0
+   },
+   "notes": [
+    "Geometry is millimetres. Forces are newtons. Nothing here is scaled to a display unit.",
+    "Every target above is a named selection carried on a DXF layer and in XDATA under KINEMATIK."
+   ],
+   "outputs": [
+    "von Mises stress",
+    "directional deformation",
+    "bearing stress at each hole",
+    "reaction at the restraint"
+   ]
+  }
+ ]
+}

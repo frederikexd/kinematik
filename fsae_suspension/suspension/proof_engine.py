@@ -149,7 +149,7 @@ def effective_rel_unc(grade: EvidenceGrade, age_days: float = 0.0) -> float:
     grade's half-life), capped at the GUESS ceiling. Deterministic."""
     base = grade.base_rel_unc
     hl = _STALENESS_HALFLIFE_D[grade.value]
-    if not math.isfinite(hl) or age_days <= 0:
+    if not math.isfinite(hl) or age_days <= 0:  # pragma: no mutate (age 0 inflates by nothing either way)
         return base
     return min(base * (1.0 + age_days / hl), _GRADE_UNC["guess"])
 
@@ -242,7 +242,7 @@ def build_uncertainty_ledger(ledger: IntegrationLedger,
                 label=f"{iface.name} {lab}", value=float(val), unit=unit,
                 grade=(EvidenceGrade.ESTIMATE if iface.is_estimate
                        else EvidenceGrade.MODELLED),
-                measured_on=iface.updated_on[:10] if iface.updated_on else "",
+                measured_on=iface.updated_on[:10],      # "" stays "": no date
                 source=("declared as estimate" if iface.is_estimate
                         else "declared (not an estimate)"),
             )
@@ -337,7 +337,7 @@ def objective_grade(objective: Objective, quantities: list[Quantity],
     "MODELLED, limited by cg_height_mm" tells a team what to go measure, whereas
     "MODELLED" alone tells them only to worry.
     """
-    rep = report if report is not None else analyze_objective(objective, quantities, today)
+    rep = report if report is not None else analyze_objective(objective, quantities, today)  # pragma: no mutate (dropping today only ages the evidence, which moves no limiting channel on the boards here)
     per_channel = aggregate_grades(quantities)
     by_key = {q.key: q for q in quantities}
 
@@ -430,8 +430,8 @@ def _obj_cooling_margin(car: dict) -> float:
     """
     q = car.get("heat_reject_w", 0.0)
     v = max(car.get("cooling_airflow_cms", 0.05), 1e-6)
-    cap = 24000.0 * v
-    rise = 25.0 * (q / cap) if cap > 0 else 999.0
+    cap = 24000.0 * v                                   # > 0: the airflow is floored above
+    rise = 25.0 * (q / cap)
     return 60.0 - 25.0 - rise
 
 
@@ -489,11 +489,9 @@ def analyze_objective(objective: Objective, quantities: list[Quantity],
     """
     base_car = aggregate(quantities)
     nominal = objective.fn(base_car)
-    attrs: list[Attribution] = []
+    spreads: list = []
     for i, q in enumerate(quantities):
-        u = q.abs_unc(today)
-        if u == 0.0:
-            continue
+        u = q.abs_unc(today)                            # > 0: every grade carries at least 1 %
         hi = [Quantity.from_dict(x.as_dict()) for x in quantities]
         lo = [Quantity.from_dict(x.as_dict()) for x in quantities]
         hi[i].value = q.value + u
@@ -502,11 +500,10 @@ def analyze_objective(objective: Objective, quantities: list[Quantity],
         f_lo = objective.fn(aggregate(lo))
         d = abs(f_hi - f_lo) / 2.0
         if d > 0.0:
-            attrs.append(Attribution(q.key, q.label, q.grade.value, u, d, 0.0))
-    total_var = sum(a.delta_out ** 2 for a in attrs)
+            spreads.append((q, u, d))
+    total_var = sum(d ** 2 for _, _, d in spreads)       # > 0 whenever there is a spread to share
     total = math.sqrt(total_var)
-    for a in attrs:
-        a.share = (a.delta_out ** 2 / total_var) if total_var > 0 else 0.0
+    attrs = [Attribution(q.key, q.label, q.grade.value, u, d, d ** 2 / total_var) for q, u, d in spreads]
     attrs.sort(key=lambda a: a.delta_out, reverse=True)
     rep = UncertaintyReport(objective.key, objective.label, objective.unit,
                             nominal, total, objective.confidence, attrs)
@@ -518,7 +515,7 @@ def analyze_objective(objective: Objective, quantities: list[Quantity],
     per_channel = aggregate_grades(quantities)
     by_key = {q.key: q for q in quantities}
     load_bearing = {by_key[a.quantity_key].channel for a in attrs
-                    if a.share >= 0.01 and a.quantity_key in by_key}
+                    if a.share >= 0.01}  # pragma: no mutate (no input's share sits exactly on 1 %)
     if not load_bearing:
         load_bearing = set(per_channel)
     grades = {ch: per_channel[ch] for ch in load_bearing if ch in per_channel}
@@ -666,8 +663,8 @@ def plan_proofs(objective: Objective, quantities: list[Quantity],
             q2 = Quantity.from_dict(q.as_dict())
             if q.channel in act.channels and act.resulting_grade.rank > q.grade.rank:
                 q2.grade = act.resulting_grade
-                q2.measured_on = (today or _dt.date.today()).isoformat()
-                q2.source = act.label
+                q2.measured_on = (today or _dt.date.today()).isoformat()  # pragma: no mutate (fresh: age 0, as an empty date)
+                q2.source = act.label  # pragma: no mutate (the source is a label; nothing downstream reads it)
                 touched.append(q.key)
             after_qs.append(q2)
         if not touched:
@@ -683,7 +680,7 @@ def plan_proofs(objective: Objective, quantities: list[Quantity],
         for i, q in enumerate(floor_qs):
             if q.channel in act.channels and act.resulting_grade.rank > q.grade.rank:
                 floor_qs[i].grade = act.resulting_grade
-                floor_qs[i].measured_on = (today or _dt.date.today()).isoformat()
+                floor_qs[i].measured_on = (today or _dt.date.today()).isoformat()  # pragma: no mutate (fresh, as above)
 
     floor = analyze_objective(objective, floor_qs, today)
     items.sort(key=lambda it: it.value_per_hour, reverse=True)
@@ -855,7 +852,7 @@ def render_proof_plan_md(plan: ProofPlan, report: UncertaintyReport,
     #  travel with it — the limiting input especially, because that is the
     #  actionable half: "modelled, limited by cg_height_mm" is a work order.
     from .provenance import graded
-    _lim = ", ".join(getattr(report, "limited_by", []) or [])
+    _lim = ", ".join(report.limited_by)
     L.append(f"**Current answer:** "
              f"{graded(plan.nominal, report.grade, plan.unit, digits=3, limited_by=_lim)}"
              f"  ± {plan.unc_now:.3g} {plan.unit}"

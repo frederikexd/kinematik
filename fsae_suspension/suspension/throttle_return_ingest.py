@@ -105,8 +105,7 @@ def _pick_columns(header: list) -> tuple[int | None, int | None, bool]:
     defl_mm = False
     # Deflection first (more specific tokens), so a "force"/"load" column isn't
     # mistaken for it. Match by substring so 'force_n' / 'deflection_mm' work.
-    _defl_tokens = ("deflection", "deflect", "displacement", "disp", "travel",
-                    "stretch", "extension")
+    _defl_tokens = ("deflect", "disp", "travel", "stretch", "extension")   # "deflection", "displacement" contain these
     _force_tokens = ("force", "load", "newton", "weight")
     for i, h in enumerate(normed):
         if d_idx is None and (h in _DEFL_KEYS or any(t in h for t in _defl_tokens)):
@@ -149,14 +148,11 @@ def spring_rate_from_bench_log(csv_bytes: bytes,
     you should NOT feed the number forward as if it were measured.
     """
     findings: list = []
-    text = None
-    for enc in ("utf-8-sig", "utf-8", "latin-1"):
-        try:
-            text = csv_bytes.decode(enc)
-            break
-        except Exception:
-            continue
-    if text is None:
+    try:
+        text = csv_bytes.decode("utf-8-sig")  # pragma: no mutate (codec names ignore case; plain UTF-8 reads the same)
+    except UnicodeDecodeError:
+        text = csv_bytes.decode("latin-1")  # pragma: no mutate (latin-1 decodes any bytes; codec names ignore case)
+    except AttributeError:                          # not bytes at all
         findings.append(Finding("throttle-bench-fit", Severity.MISSING,
                                 "Could not decode the bench log as text/CSV.",
                                 subsystems=["brakes"]))
@@ -182,25 +178,16 @@ def spring_rate_from_bench_log(csv_bytes: bytes,
         except Exception:
             return False
 
-    header = None
-    data_start = 0
-    if not all(_is_num(c) for c in rows[0] if c.strip()):
-        header = rows[0]
-        data_start = 1
-
-    f_idx = d_idx = None
-    hdr_mm = False
-    if header is not None:
-        f_idx, d_idx, hdr_mm = _pick_columns(header)
-    # Fallback: assume first two columns are (deflection, force) or (force, defl)?
-    # Teams log both orders; if we couldn't name them, assume col0=deflection,
-    # col1=force ONLY if there are exactly 2 columns, and say so.
-    assumed_order = False
-    if f_idx is None or d_idx is None:
-        ncol = max(len(r) for r in rows[data_start:]) if rows[data_start:] else 0
-        if ncol >= 2:
+    # A first row with any non-number in it is the header; without one, deflection is in mm (what teams record).
+    header = None if all(_is_num(c) for c in rows[0] if c.strip()) else rows[0]
+    data = rows[1:] if header is not None else rows
+    f_idx, d_idx, hdr_mm = _pick_columns(header) if header is not None else (None, None, True)
+    # Fallback: teams log both orders; if we couldn't name the columns, assume col0=deflection, col1=force when
+    # there are at least two columns, and say so.
+    assumed_order = f_idx is None or d_idx is None
+    if assumed_order:
+        if max((len(r) for r in data), default=0) >= 2:
             d_idx, f_idx = 0, 1
-            assumed_order = True
         else:
             findings.append(Finding(
                 "throttle-bench-fit", Severity.MISSING,
@@ -210,13 +197,11 @@ def spring_rate_from_bench_log(csv_bytes: bytes,
             return BenchFit(0.0, 0.0, 0.0, 0, False, findings)
 
     if deflection_in_mm is None:
-        deflection_in_mm = hdr_mm if header is not None else True
+        deflection_in_mm = hdr_mm
 
     xs, ys = [], []
-    for r in rows[data_start:]:
-        if len(r) <= max(f_idx, d_idx):
-            continue
-        try:
+    for r in data:
+        try:                                        # a short row, or a cell that is no number: skipped
             fval = float(r[f_idx])
             dval = float(r[d_idx])
         except Exception:
@@ -323,7 +308,9 @@ def _to_mm(value: float, units: str | None) -> float | None:
     """Convert a CAD coordinate to mm using the IGES unit string."""
     if value is None:
         return None
-    u = (units or "").strip().lower()
+    if not units:
+        return None
+    u = units.strip().lower()
     if u in ("mm", "millimeter", "millimetre", "millimeters", "millimetres"):
         return value
     if u in ("m", "meter", "metre", "meters", "metres"):
@@ -357,7 +344,7 @@ def crosscheck_pedal_against_cad(width_mm: float, thickness_mm: float,
     a check is reported, never silently treated as a pass).
     """
     findings: list = []
-    prov = (ingest_manifest or {}).get("provenance", {}) or {}
+    prov = (ingest_manifest or {}).get("provenance") or {}
     units = prov.get("units")
     max_coord_raw = prov.get("max_coord")
 
