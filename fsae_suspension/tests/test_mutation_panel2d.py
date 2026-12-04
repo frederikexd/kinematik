@@ -54,7 +54,8 @@ def _solvers() -> dict:
         for a in (0.0, 0.07, -0.05):
             row[f"thick_free_{a}"] = _f(p2.thick_cl(x, z, a))
             row[f"thin_free_{a}"] = _f(p2.thin_cl(xc, zc, a))
-            row[f"factor_free_{a}"] = _f(p2.thickness_factor(x, z, None, a))
+            if not (name == "thick" and a == 0.0):   # a symmetric section at zero incidence in free air has no lift,
+                row[f"factor_free_{a}"] = _f(p2.thickness_factor(x, z, None, a))   # so its factor is round-off over round-off
             for h in (0.15, 0.4):
                 dz = h - float(z.min())
                 row[f"thick_{h}_{a}"] = _f(p2.thick_cl(x, z + dz, a, h))
