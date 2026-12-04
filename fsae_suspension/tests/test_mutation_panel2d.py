@@ -54,14 +54,17 @@ def _solvers() -> dict:
         for a in (0.0, 0.07, -0.05):
             row[f"thick_free_{a}"] = _f(p2.thick_cl(x, z, a))
             row[f"thin_free_{a}"] = _f(p2.thin_cl(xc, zc, a))
-            if not (name == "thick" and a == 0.0):   # a symmetric section at zero incidence in free air has no lift,
-                row[f"factor_free_{a}"] = _f(p2.thickness_factor(x, z, None, a))   # so its factor is round-off over round-off
+            noisy = name == "thick" and a == 0.0   # a flat camber line at zero incidence has no lift, free or over the road,
+            if not noisy:                          # so the factor divides by round-off
+                row[f"factor_free_{a}"] = _f(p2.thickness_factor(x, z, None, a))
             for h in (0.15, 0.4):
                 dz = h - float(z.min())
                 row[f"thick_{h}_{a}"] = _f(p2.thick_cl(x, z + dz, a, h))
                 row[f"thin_{h}_{a}"] = _f(p2.thin_cl(xc, zc + dz, a, h))
-                row[f"factor_{h}_{a}"] = _f(p2.thickness_factor(x, z, h, a))
-        row["defaults"] = _f([p2.thick_cl(x, z), p2.thin_cl(xc, zc), p2.thickness_factor(x, z, None)])
+                if not noisy:
+                    row[f"factor_{h}_{a}"] = _f(p2.thickness_factor(x, z, h, a))
+        row["defaults"] = _f([p2.thick_cl(x, z), p2.thin_cl(xc, zc)]
+                             + ([] if name == "thick" else [p2.thickness_factor(x, z, None)]))   # the same zero-lift ratio
         out[name] = row
     x, z, _ = _section("cambered")
     out["far"] = _f([p2.thick_cl(x + 1000.0, z + 1.0, 0.05), p2.thick_cl(x * 2.0, z * 2.0, 0.05)])
