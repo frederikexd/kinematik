@@ -1109,6 +1109,15 @@ tests = [
 ]
 deselect = []
 
+[[group]]
+name = "panel2d"
+files = ["suspension/aero/panel2d.py"]
+tests = [
+    "tests/test_mutation_panel2d.py",
+    "tests/test_aero_section_benchmark.py",
+]
+deselect = []
+
 # --------------------------------------------------------------------------------------------
 # PENDING groups — suites are in place but these modules are not yet at the 99% floor. Uncomment
 # a block once a full run of `python scripts/mutation_gate.py --group NAME` reaches 99%.
