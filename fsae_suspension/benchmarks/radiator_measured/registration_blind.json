@@ -1,0 +1,13 @@
+{
+ "registered_utc": "2026-12-09T10:43:59Z",
+ "model_frozen": {
+  "file": "suspension/cooling.py",
+  "sha256": "0a36d38e5423db934f3e34edaa409344565d42f456524e1102ee8db4ce0b37b3",
+  "what": "ua_at_flow with UA_AIR_SHARE 0.75, UA_N_AIR 0.5, UA_N_COOLANT 0.8, and radiator_heat_w (both_unmixed)"
+ },
+ "source_rule": "the first openly published table of a radiator or liquid-to-air cooler's MEASURED heat rejection at 3 or more air flows (or face velocities) for one core, with the coolant flow and the inlet temperature difference stated, opened after this line; manufacturer rating tables count",
+ "test": "UA solved at the middle air flow; the other air flows predicted with ua_at_flow; if the table also varies coolant flow, those points predicted from the middle coolant flow at the same air flow. Limit 10 % on every point.",
+ "if_inputs_missing": "recorded as not scorable; nothing changed after seeing numbers",
+ "source_opened": "Rosa, Lusa, Altafini, Wander, Dimensioning Procedure of Coolant Radiators for Trucks and Buses, COBEM 2009, Figure 4: a manufacturer's wind-tunnel curve, 0.4962 m2 frontal area, 3.25 kg/s of coolant at 100 C, air at 30 C, heat rejection coefficient (Q / inlet temperature difference) at 1 to 10 kg/m2s. 19 points digitized from the figure at 220 dpi against its axis ticks.",
+ "outcome": "PASS, blind, model unchanged (sha256 matches): UA set at 5.5 kg/m2s, the other 18 points within 7.6 % (worst at 10 kg/m2s, reading high). Disclosed: a fixed UA would also have passed on this core (worst 5.6 %), so it shows the scaling holds over a tenfold air flow range, not that it beats a fixed UA here."
+}

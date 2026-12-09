@@ -62,6 +62,7 @@ def run() -> dict:
     res = {"limit_pct": 100 * LIMIT, "cases": out, "worst_pct": 100 * worst, "passed": worst <= LIMIT,
            "points_over_limit": sum(abs(x[k]) > LIMIT for x in out for k in ("rel_2ms", "rel_4ms"))}
     res["scaled_hindcast"] = scaled(rows)
+    res["held_out_blind"] = rosa_blind()
     return res
 
 
@@ -92,6 +93,34 @@ def scaled(rows) -> dict:
             "R3_coolant_flow": {"rel": r3, "worst_pct": 100 * max(map(abs, r3)), "passed": max(map(abs, r3)) <= LIMIT}}
 
 
+# Held out, blind (registration_blind.json): a manufacturer's wind-tunnel curve (Rosa et al., COBEM 2009, Figure 4),
+# opened after cooling.py was frozen. Heat rejection coefficient = Q / (coolant in - air in), at 1 to 10 kg/m²s.
+ROSA_AREA_M2, ROSA_COOLANT_KG_S, ROSA_TH_C, ROSA_TC_C, ROSA_CP_W = 0.4962, 3.25, 100.0, 30.0, 4216.0
+
+
+def rosa_blind() -> dict:
+    with (BENCH / "rosa2009_fig4.csv").open(newline="") as fh:
+        pts = [(float(r["air_specific_mass_flow_kg_m2s"]), float(r["heat_rejection_coefficient_w_per_k"]))
+               for r in csv.DictReader(fh)]
+
+    def q(ua, g):
+        return radiator_heat_w(ua_w_per_k=ua, air_mass_flow_kg_s=g * ROSA_AREA_M2,
+                               coolant_mass_flow_kg_s=ROSA_COOLANT_KG_S, coolant_cp_j_kgk=ROSA_CP_W,
+                               coolant_in_c=ROSA_TH_C, air_in_c=ROSA_TC_C)["q_w"]
+    g_ref, gam_ref = pts[len(pts) // 2]
+    lo, hi = 1.0, 1e6
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if q(mid, g_ref) < gam_ref * (ROSA_TH_C - ROSA_TC_C) else (lo, mid)
+    ua = 0.5 * (lo + hi)
+    scaled = [q(ua_at_flow(ua, g_ref * ROSA_AREA_M2, g * ROSA_AREA_M2), g) / (gm * (ROSA_TH_C - ROSA_TC_C)) - 1.0
+              for g, gm in pts if g != g_ref]
+    fixed = [q(ua, g) / (gm * (ROSA_TH_C - ROSA_TC_C)) - 1.0 for g, gm in pts if g != g_ref]
+    return {"reference_kg_m2s": g_ref, "ua_w_per_k": ua, "rel_scaled": scaled, "rel_fixed": fixed,
+            "worst_scaled_pct": 100 * max(map(abs, scaled)), "worst_fixed_pct": 100 * max(map(abs, fixed)),
+            "passed": max(map(abs, scaled)) <= LIMIT}
+
+
 def main() -> int:
     r = run()
     (BENCH / "results.json").write_text(json.dumps(r, indent=1) + "\n")
@@ -100,6 +129,9 @@ def main() -> int:
     print("PASS" if r["passed"] else f"MISS: worst {r['worst_pct']:.1f} %, {r['points_over_limit']} of 16 points over")
     for k, v in r["scaled_hindcast"].items():
         print(f"scaled UA, {k}: worst {v['worst_pct']:.1f} %, " + ", ".join(f"{100 * e:+.1f}" for e in v["rel"]))
+    hb = r["held_out_blind"]
+    print(f"held out, blind (Rosa et al. 2009): {'PASS' if hb['passed'] else 'MISS'}, worst {hb['worst_scaled_pct']:.1f} % "
+          f"(a fixed UA: {hb['worst_fixed_pct']:.1f} %)")
     return 0 if r["passed"] else 1
 
 

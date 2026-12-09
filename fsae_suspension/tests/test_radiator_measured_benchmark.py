@@ -29,3 +29,11 @@ def test_flow_scaled_ua_fixes_air_speed_but_not_all_coolant_flow():
     assert h["R2_air_speed"]["passed"] and h["R2_air_speed"]["worst_pct"] < 6.0
     assert not h["R3_coolant_flow"]["passed"] and 14.0 < h["R3_coolant_flow"]["worst_pct"] < 16.0
     assert min(h["R3_coolant_flow"]["rel"]) < 0                     # the misses under-predict heat rejected
+
+
+def test_a_radiator_it_never_saw_passes_blind():
+    # Rosa et al. 2009, a manufacturer's wind-tunnel curve, opened after cooling.py was frozen: 18 of 18 points
+    # within 10 % over a tenfold air flow range. A fixed UA also passes on this core, which the registration says.
+    hb = rb.rosa_blind()
+    assert hb["passed"] and len(hb["rel_scaled"]) == 18 and hb["worst_scaled_pct"] < 8.0
+    assert hb["worst_fixed_pct"] < 10.0
