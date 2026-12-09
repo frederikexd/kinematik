@@ -51,6 +51,44 @@ state (under 0.2 K/min, typically 5-10 min) before reading.
 
 **Acceptance (fixed now).** Every steady rise within 15 % of the measured rise or 2 K, whichever is larger.
 
+## C. Copper resistance on a bought board (Olimex ESP32-C3-DevKit-Lipo)
+
+Registered 2026-12-08, before the board was bought. Predictions: `fsae_suspension/benchmarks/electrical/physical/
+olimex_c3_predictions.json`, made by `fsae_suspension/scripts/physical_pcb_benchmark.py` and pushed before any
+measurement. The board is someone else's design, not drawn to suit KinematiK.
+
+**Board.** Olimex ESP32-C3-DevKit-Lipo, Rev C or Rev D (the revision printed on the board decides which predictions
+apply). Open hardware, CERN-OHL-S-2.0, design files from https://github.com/OLIMEX/ESP32-C3-DevKit-Lipo at commit
+5d93e79. The file gives no copper thickness, so KinematiK uses its default, 1 oz (34.8 µm).
+
+**Quantity.** DC resistance between a UEXT1 pin and an EXT1/EXT2 pin of the same net, on the eight signal nets that
+connect the two headers (mostly 0.127 mm tracks, 28-40 mm long). KinematiK's value is its sheet solve between the
+two pads, at 20 °C. Predicted: 57 to 138 mΩ.
+
+**Method (4-wire).** Board unpowered, no battery or USB. An AA cell in series with a 10 Ω, ≥0.5 W resistor drives
+about 0.15 A through the net, clipped to the two header pins. A multimeter with 0.1 mV resolution reads the
+voltage at the solder of the same two pins, on the board side of the clips, and the voltage across the resistor.
+Each reading is repeated with the cell reversed, which cancels the meter's offset. The resistor's value is
+measured with the leads-shorted reading subtracted. Each net is measured three times with the probes placed again,
+and the room temperature is noted to 1 °C. At 0.15 A a 0.127 mm track warms by under 1 K.
+
+**File.** `olimex_c3_measured.csv`: `rev, uext, placement, room_c, r_ref_ohm, v_ref_fwd_mv, v_net_fwd_mv,
+v_ref_rev_mv, v_net_rev_mv` (template in the same folder).
+
+**Command.** `python fsae_suspension/scripts/physical_pcb_benchmark.py score --measured <csv>`
+
+**Acceptance (fixed now).**
+- **C1, absolute.** Measured / predicted between 0.60 and 1.15 on every net. The band is wide on purpose: the
+  finished copper on an outer layer is not in the file (1 oz foil plus plating can be 45-55 µm, which alone gives
+  about 0.65-0.77), and narrow tracks etch narrower than drawn. C1 only catches gross errors.
+- **C2, held out (the real test).** One copper factor, the median ratio of set A (UEXT pins 3, 5, 7, 9), predicts
+  every net of set B (pins 4, 6, 8, 10) within ±5 %, and the reverse. This tests the geometry, connectivity and
+  solve, with the one unknown the file does not give (copper thickness) fitted on other nets.
+- A net whose three placements spread more than 3 % is measured again before scoring. Every miss is published.
+
+Expected measurement error: about ±2 % per net (meter resolution on 8-20 mV, the resistor's value, probe placement
+on the pad).
+
 ## Reporting
 
 Publish the logs, the config, the report and any miss in BENCHMARK.md, with the team or lab that ran the test

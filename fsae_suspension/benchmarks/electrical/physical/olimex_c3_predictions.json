@@ -1,0 +1,172 @@
+{
+ "C": {
+  "rev": "C",
+  "board_file": "ESP32-C3-DevKit-Lipo_Rev_C.kicad_pcb",
+  "board_sha256": "dab2e22be4f508594091f25e4ba1a9b39da5fe8f75f0acf80d0a410ae23da291",
+  "copper_um": 34.8,
+  "temperature_c": 20.0,
+  "pairs": [
+   {
+    "net": "/GPIO21\\U0TXD",
+    "uext": "UEXT1.3",
+    "ext": "EXT2.4",
+    "set": "A",
+    "r20_mohm": 135.55,
+    "converged": true,
+    "grid_change_pct": 0.068
+   },
+   {
+    "net": "/GPIO3\\I2C_SCK",
+    "uext": "UEXT1.5",
+    "ext": "EXT1.6",
+    "set": "A",
+    "r20_mohm": 138.13,
+    "converged": true,
+    "grid_change_pct": 0.317
+   },
+   {
+    "net": "/GPIO2\\FSPIQ",
+    "uext": "UEXT1.7",
+    "ext": "EXT1.5",
+    "set": "A",
+    "r20_mohm": 56.97,
+    "converged": true,
+    "grid_change_pct": 0.555
+   },
+   {
+    "net": "/GPIO6\\FSPICLK",
+    "uext": "UEXT1.9",
+    "ext": "EXT1.9",
+    "set": "A",
+    "r20_mohm": 138.13,
+    "converged": true,
+    "grid_change_pct": 0.908
+   },
+   {
+    "net": "/GPIO20\\U0RXD",
+    "uext": "UEXT1.4",
+    "ext": "EXT2.5",
+    "set": "B",
+    "r20_mohm": 114.25,
+    "converged": true,
+    "grid_change_pct": 0.293
+   },
+   {
+    "net": "/GPIO7\\I2C_SDA",
+    "uext": "UEXT1.6",
+    "ext": "EXT2.9",
+    "set": "B",
+    "r20_mohm": 94.48,
+    "converged": true,
+    "grid_change_pct": 0.801
+   },
+   {
+    "net": "/GPIO4\\FSPIHD",
+    "uext": "UEXT1.8",
+    "ext": "EXT1.7",
+    "set": "B",
+    "r20_mohm": 89.14,
+    "converged": true,
+    "grid_change_pct": 0.097
+   },
+   {
+    "net": "/GPIO10\\FSPICS0",
+    "uext": "UEXT1.10",
+    "ext": "EXT2.6",
+    "set": "B",
+    "r20_mohm": 59.29,
+    "converged": true,
+    "grid_change_pct": 0.605
+   }
+  ]
+ },
+ "limits": {
+  "absolute_ratio_band": [
+   0.6,
+   1.15
+  ],
+  "held_out_pct": 5.0,
+  "repeat_spread_pct": 3.0
+ },
+ "D": {
+  "rev": "D",
+  "board_file": "ESP32-C3-DevKit-Lipo_Rev_D.kicad_pcb",
+  "board_sha256": "119f879a3b10f798a1772ab4edafe79c7e3406a88e0bfbea981a2c66e268bea2",
+  "copper_um": 34.8,
+  "temperature_c": 20.0,
+  "pairs": [
+   {
+    "net": "/GPIO21\\U0TXD",
+    "uext": "UEXT1.3",
+    "ext": "EXT2.4",
+    "set": "A",
+    "r20_mohm": 135.55,
+    "converged": true,
+    "grid_change_pct": 0.068
+   },
+   {
+    "net": "/GPIO3\\I2C_SCK",
+    "uext": "UEXT1.5",
+    "ext": "EXT1.6",
+    "set": "A",
+    "r20_mohm": 138.13,
+    "converged": true,
+    "grid_change_pct": 0.317
+   },
+   {
+    "net": "/GPIO2\\FSPIQ",
+    "uext": "UEXT1.7",
+    "ext": "EXT1.5",
+    "set": "A",
+    "r20_mohm": 56.97,
+    "converged": true,
+    "grid_change_pct": 0.555
+   },
+   {
+    "net": "/GPIO6\\FSPICLK",
+    "uext": "UEXT1.9",
+    "ext": "EXT1.9",
+    "set": "A",
+    "r20_mohm": 138.13,
+    "converged": true,
+    "grid_change_pct": 0.908
+   },
+   {
+    "net": "/GPIO20\\U0RXD",
+    "uext": "UEXT1.4",
+    "ext": "EXT2.5",
+    "set": "B",
+    "r20_mohm": 114.25,
+    "converged": true,
+    "grid_change_pct": 0.293
+   },
+   {
+    "net": "/GPIO7\\I2C_SDA",
+    "uext": "UEXT1.6",
+    "ext": "EXT2.9",
+    "set": "B",
+    "r20_mohm": 95.37,
+    "converged": true,
+    "grid_change_pct": 0.823
+   },
+   {
+    "net": "/GPIO4\\FSPIHD",
+    "uext": "UEXT1.8",
+    "ext": "EXT1.7",
+    "set": "B",
+    "r20_mohm": 89.14,
+    "converged": true,
+    "grid_change_pct": 0.097
+   },
+   {
+    "net": "/GPIO10\\FSPICS0",
+    "uext": "UEXT1.10",
+    "ext": "EXT2.6",
+    "set": "B",
+    "r20_mohm": 59.29,
+    "converged": true,
+    "grid_change_pct": 0.605
+   }
+  ]
+ }
+}
