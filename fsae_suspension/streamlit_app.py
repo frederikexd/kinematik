@@ -16538,6 +16538,12 @@ def _render_rotor_thermal(_bt, _mass, kin):
                           yaxis_title=units_mod.ulabel("temperature (°C)"),
                           height=340)
     st.plotly_chart(_fig_ft, width="stretch")
+    st.caption("How the cooling is set, and how far to trust it (BENCHMARK.md, Brakes). From 4.5 m/s up: the line "
+               "measured on an FSAE car's rotor (Auburn), which predicted held-out speeds within 25 %. Standing still: "
+               "still-air convection measured on stationary brake discs, within 30 % on discs it was not fitted to and "
+               "reading slightly warm. In between: a straight blend nothing has measured, worth about ±10 °C at a "
+               "3-minute stop. On a real car the hub, wheel and any wind also cool a parked rotor, so read parked "
+               "temperatures as an upper bound.")
     if _trace.over_material_limit:
         st.error(f"Rotor exceeds the {_bt.ROTOR_MATERIALS[_ft_mat].name} service "
                  f"limit ({units_mod.from_metric(_trace.material_T_max_c, '°C'):.0f} "
