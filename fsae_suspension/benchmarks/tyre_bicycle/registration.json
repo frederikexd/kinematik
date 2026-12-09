@@ -1,0 +1,15 @@
+{
+ "registered_utc": "2026-12-09T10:22:36Z",
+ "scope": "search session for openly licensed MEASURED tyre and radiator data; nothing opened before this line",
+ "frozen": {
+  "suspension/tiremodel.py": "a1c691ea5d16ea0eb314234994e35b2c52eb56d6a90dd5374a1a9e9bfce44632",
+  "suspension/cooling.py": "32b67892a9753bd3ee51cf4057563fb8ba43f45228a301b9444d8ac6317f5016"
+ },
+ "tyre_test": "Measured lateral force vs slip angle at 3 or more vertical loads, licence that allows use and citation. KinematiK's lateral Pacejka model fitted on every other load, the held-out loads predicted: limit 10 % of each held-out curve's measured peak at every slip angle up to the peak. TTC data or copies of it are excluded (members-only licence).",
+ "radiator_test": "Measured heat rejection of one radiator core at 3 or more air flows with coolant flow and inlet temperatures given. KinematiK's effectiveness-NTU with UA set from the middle air flow, the other flows predicted: limit 10 %. KinematiK takes UA as a fixed input, so a miss here measures what that assumption costs.",
+ "rule": "A source without the needed inputs is recorded as not scorable; nothing is built on numbers seen first.",
+ "source_opened": "Dell'Orto, Moore, Mastinu, Happee, Bicycle Tyre Data - Lateral Characteristics, Zenodo 2023, doi:10.5281/zenodo.7866645, CC BY 4.0; archive mat_T03R01",
+ "scoring_choice_disclosed": "Chosen when scoring, before any comparison: measured points averaged in 0.25 deg slip bins (at least 20 samples) to remove rig noise; peak = largest binned |Fy| on each side; all three camber-0 pressures scored, not one.",
+ "tyre_outcome": "PASS. Held-out middle load (404 N) at 300, 400 and 500 kPa: worst 2.3 to 5.2 % of peak (limit 10 %). Fitted on the raw points at scoring time; the committed benchmark refits on the binned points (results.json).",
+ "radiator_outcome": "Not scorable: the best open source (Keklik & Hosoz 2020) gives heat rejection only in figures, and KinematiK takes UA as a fixed input, so a geometry-to-UA model would be needed first."
+}

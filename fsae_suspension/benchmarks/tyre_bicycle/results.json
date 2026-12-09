@@ -1,0 +1,90 @@
+{
+ "limit_pct_of_peak": 10.0,
+ "pressures": {
+  "300 kPa": {
+   "loads_n": [
+    343.0,
+    404.0,
+    488.0
+   ],
+   "fit_on_n": [
+    343.0,
+    488.0
+   ],
+   "held_out_n": 404.0,
+   "fit_r2": 0.9998560670096452,
+   "sides": {
+    "positive slip": {
+     "peak_at_deg": 5.875,
+     "worst_pct": 2.6691941036153186,
+     "median_pct": 0.9537092955024886,
+     "passed": true
+    },
+    "negative slip": {
+     "peak_at_deg": 6.875,
+     "worst_pct": 2.311268627495144,
+     "median_pct": 1.2967776206141925,
+     "passed": true
+    }
+   },
+   "passed": true
+  },
+  "400 kPa": {
+   "loads_n": [
+    343.0,
+    404.0,
+    488.0
+   ],
+   "fit_on_n": [
+    343.0,
+    488.0
+   ],
+   "held_out_n": 404.0,
+   "fit_r2": 0.9998008308799186,
+   "sides": {
+    "positive slip": {
+     "peak_at_deg": 5.875,
+     "worst_pct": 4.5571672226289595,
+     "median_pct": 1.924552065962877,
+     "passed": true
+    },
+    "negative slip": {
+     "peak_at_deg": 6.875,
+     "worst_pct": 2.3264044598590683,
+     "median_pct": 1.2284969027653816,
+     "passed": true
+    }
+   },
+   "passed": true
+  },
+  "500 kPa": {
+   "loads_n": [
+    343.0,
+    404.0,
+    488.0
+   ],
+   "fit_on_n": [
+    343.0,
+    488.0
+   ],
+   "held_out_n": 404.0,
+   "fit_r2": 0.9998198465282407,
+   "sides": {
+    "positive slip": {
+     "peak_at_deg": 6.375,
+     "worst_pct": 2.5256371260349564,
+     "median_pct": 2.2965696115842196,
+     "passed": true
+    },
+    "negative slip": {
+     "peak_at_deg": 6.875,
+     "worst_pct": 2.488128468300215,
+     "median_pct": 0.7867585221703832,
+     "passed": true
+    }
+   },
+   "passed": true
+  }
+ },
+ "passed": true
+}
