@@ -1,0 +1,11 @@
+{
+ "registered_utc": "2026-12-09T10:32:27Z",
+ "change": "UA scales with flow: 1/UA = Ra_ref (m_air_ref/m_air)^0.5 + Rc_ref (m_c_ref/m_c)^0.8, with the air side 75 % of the resistance at the rating point",
+ "constants_and_where_they_come_from": {
+  "air_share": "0.75: the air side carries most of a car radiator's thermal resistance (textbook range about 70 to 85 %); mid-range value, not fitted",
+  "n_air": "0.5: laminar flow over louvered and plain fins, Colburn j about Re^-0.5, so h about V^0.5",
+  "n_coolant": "0.8: Dittus-Boelter, turbulent tube flow"
+ },
+ "not_fitted_to": "Keklik & Hosoz 2020, whose results were already seen (it is the miss that prompted the change)",
+ "scored_as": "a hindcast on Keklik & Hosoz: R2, UA set at 3 m/s, 2 and 4 m/s predicted; R3, UA set at 0.1 l/s, 0.3 l/s predicted at each air speed. Limit 10 %. A held-out test on a second radiator is still to come and is the one that counts."
+}

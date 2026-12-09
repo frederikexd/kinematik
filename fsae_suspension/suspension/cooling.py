@@ -151,6 +151,11 @@ class LoopSpec:
     # the air can carry; None keeps the UA x temperature-difference screen only.
     air_mass_flow_kg_s: float | None = None
     radiator_arrangement: str = "both_unmixed"
+    # The air and coolant mass flows (kg/s) at which radiator_ua_w_per_k was measured or rated. When given, the UA is
+    # scaled to the operating flows (ua_at_flow) before the effectiveness-NTU rating: a UA does not stay fixed when
+    # the air flow changes (benchmarks/radiator_measured). None uses the UA as entered.
+    radiator_ua_air_flow_kg_s: float | None = None
+    radiator_ua_coolant_flow_kg_s: float | None = None
 
 
 @dataclass
@@ -205,6 +210,26 @@ def crossflow_effectiveness(ntu: float, cr: float, arrangement: str = "both_unmi
     if arrangement == "cmin_mixed":
         return 1.0 - math.exp(-(1.0 / cr) * (1.0 - math.exp(-cr * ntu)))
     raise ValueError(f"arrangement must be one of {RADIATOR_ARRANGEMENTS}")
+
+
+# UA against flow (benchmarks/radiator_measured/registration_scaling.json): two thermal resistances in series, each
+# scaling with its own flow. The constants are textbook values, not fitted to a measured radiator: the air side holds
+# 75 % of the resistance at the rating point (typically 70 to 85 % in a car radiator), its film coefficient goes as air
+# flow^0.5 (laminar flow over louvered fins), the coolant's as flow^0.8 (Dittus-Boelter).
+UA_AIR_SHARE = 0.75
+UA_N_AIR = 0.5
+UA_N_COOLANT = 0.8
+
+
+def ua_at_flow(ua_ref_w_per_k: float, air_ref_kg_s: float, air_kg_s: float,
+               coolant_ref_kg_s: float | None = None, coolant_kg_s: float | None = None) -> float:
+    """The UA (W/K) at another air and coolant flow, from one rated at air_ref_kg_s (and coolant_ref_kg_s). A coolant
+    flow left out stays at its rating."""
+    r_air = UA_AIR_SHARE / ua_ref_w_per_k * (air_ref_kg_s / max(air_kg_s, 1e-9)) ** UA_N_AIR
+    c_ratio = (1.0 if coolant_ref_kg_s is None or coolant_kg_s is None
+               else coolant_ref_kg_s / max(coolant_kg_s, 1e-9))
+    r_cool = (1.0 - UA_AIR_SHARE) / ua_ref_w_per_k * c_ratio ** UA_N_COOLANT
+    return 1.0 / (r_air + r_cool)
 
 
 def radiator_heat_w(*, ua_w_per_k: float, air_mass_flow_kg_s: float, coolant_mass_flow_kg_s: float,
@@ -303,7 +328,13 @@ def size_loop(spec: LoopSpec | None = None) -> LoopResult:
     rad = None
     if s.air_mass_flow_kg_s is not None:
         #  The coolant enters the radiator dT above the motor inlet (its outlet).
-        rad = radiator_heat_w(ua_w_per_k=s.radiator_ua_w_per_k, air_mass_flow_kg_s=s.air_mass_flow_kg_s,
+        ua = (s.radiator_ua_w_per_k if s.radiator_ua_air_flow_kg_s is None
+              else ua_at_flow(s.radiator_ua_w_per_k, s.radiator_ua_air_flow_kg_s, s.air_mass_flow_kg_s,
+                              s.radiator_ua_coolant_flow_kg_s, m_dot))
+        if s.radiator_ua_air_flow_kg_s is not None:
+            notes.append(f"UA scaled from {s.radiator_ua_w_per_k:g} W/K at its rated flow to {ua:.0f} W/K at this "
+                         f"air and coolant flow.")
+        rad = radiator_heat_w(ua_w_per_k=ua, air_mass_flow_kg_s=s.air_mass_flow_kg_s,
                               coolant_mass_flow_kg_s=m_dot, coolant_cp_j_kgk=c.cp_j_kgk,
                               coolant_in_c=s.coolant_in_c + dT, air_in_c=s.ambient_c,
                               arrangement=s.radiator_arrangement)

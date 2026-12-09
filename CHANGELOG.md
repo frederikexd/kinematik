@@ -3,7 +3,7 @@
 
 ## Unreleased
 
-**Radiator rating checked against two measured car radiators: a narrow miss.** With UA set at 3 m/s of air, the heat rejected at 2 and 4 m/s is within 11.4 % (registered limit 10 %; 3 of 16 points over). A fixed UA over-predicts heat rejection at lower air flow, the unsafe side, so enter the UA for the air and coolant flow you will run (`benchmarks/radiator_measured`).
+**Radiator rating checked against two measured car radiators: a narrow miss.** With UA set at 3 m/s of air, the heat rejected at 2 and 4 m/s is within 11.4 % (registered limit 10 %; 3 of 16 points over). A fixed UA over-predicts heat rejection at lower air flow, the unsafe side, so enter the UA for the air and coolant flow you will run (`benchmarks/radiator_measured`). New: give the flows the UA was rated at (`radiator_ua_air_flow_kg_s`, `radiator_ua_coolant_flow_kg_s`) and it is scaled to the operating flows with textbook exponents; on the same radiators (a hindcast) the air-speed error drops to 5.1 %, while a coolant-flow change still reads up to 15 % low on one core.
 
 **The tyre fit checked on measured data it never saw.** On a bicycle tyre measured at Politecnico di Milano (Dell'Orto et al. 2023, CC BY 4.0), fitted at the lightest and heaviest loads, the middle load is predicted within 2.3 to 4.6 % of its peak at 300, 400 and 500 kPa (registered limit 10 %). Not an FSAE slick: it checks the fitter, not FSAE grip (`benchmarks/tyre_bicycle`).
 

@@ -275,3 +275,24 @@ def test_the_loop_rates_its_radiator_when_air_flow_is_given():
     assert 0 < tiny.required_ua_w_per_k < 1.0 and tiny.ua_margin == pytest.approx(120.0 / tiny.required_ua_w_per_k)
     plenty = c.size_loop(c.LoopSpec(heat_w=300.0, flow_lpm=20.0, radiator_ua_w_per_k=400.0, air_mass_flow_kg_s=1.0))
     assert not plenty.notes[-1].startswith("⚠️ At this air flow")
+
+
+def test_ua_scales_with_air_and_coolant_flow_as_two_resistances():
+    import pytest as _pt
+    from suspension import cooling as _c
+    assert (_c.UA_AIR_SHARE, _c.UA_N_AIR, _c.UA_N_COOLANT) == (0.75, 0.5, 0.8)
+    assert _c.ua_at_flow(300.0, 0.5, 0.5) == _pt.approx(300.0)                       # at its rating: unchanged
+    want = 1.0 / (0.75 / 300.0 * (0.5 / 1.0) ** 0.5 + 0.25 / 300.0)
+    assert _c.ua_at_flow(300.0, 0.5, 1.0) == _pt.approx(want)                        # coolant flow left out
+    want2 = 1.0 / (0.75 / 300.0 * (0.5 / 0.25) ** 0.5 + 0.25 / 300.0 * (0.1 / 0.3) ** 0.8)
+    assert _c.ua_at_flow(300.0, 0.5, 0.25, 0.1, 0.3) == _pt.approx(want2)
+    assert _c.ua_at_flow(300.0, 0.5, 0.5, 0.1, None) == _pt.approx(300.0)
+    base = _c.LoopSpec(air_mass_flow_kg_s=0.4, radiator_ua_w_per_k=250.0)
+    scaled = _c.LoopSpec(air_mass_flow_kg_s=0.4, radiator_ua_w_per_k=250.0, radiator_ua_air_flow_kg_s=0.8)
+    r0, r1 = _c.size_loop(base), _c.size_loop(scaled)
+    assert r1.radiator["q_w"] < r0.radiator["q_w"]                 # rated at twice this air flow: less UA here
+    assert any("UA scaled from 250 W/K" in n for n in r1.notes) and not any("UA scaled" in n for n in r0.notes)
+    m = r1.mass_flow_kg_s
+    with_c = _c.LoopSpec(air_mass_flow_kg_s=0.4, radiator_ua_w_per_k=250.0, radiator_ua_air_flow_kg_s=0.8,
+                         radiator_ua_coolant_flow_kg_s=2 * m)
+    assert _c.size_loop(with_c).radiator["ntu"] < r1.radiator["ntu"]  # rated at twice the coolant flow too

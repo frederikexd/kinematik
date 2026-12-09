@@ -20,3 +20,12 @@ def test_a_fixed_ua_misses_narrowly_and_is_kept():
     assert all(c["rel_2ms"] > 0 and c["rel_4ms"] < 0 for c in r["cases"])   # UA really grows with air flow
     by = {c["case"]: c["ua_w_per_k_at_3ms"] for c in r["cases"]}
     assert by["R1 round tube, air 25 °C, coolant 0.3 l/s"] > 1.3 * by["R1 round tube, air 25 °C, coolant 0.1 l/s"]
+
+
+def test_flow_scaled_ua_fixes_air_speed_but_not_all_coolant_flow():
+    # Hindcast on the same data (the constants were registered first and not fitted here): the air-speed error falls
+    # from 11.4 % to about 5 %; the coolant-flow step misses on the round-tube core, reading low (safe side).
+    h = rb.run()["scaled_hindcast"]
+    assert h["R2_air_speed"]["passed"] and h["R2_air_speed"]["worst_pct"] < 6.0
+    assert not h["R3_coolant_flow"]["passed"] and 14.0 < h["R3_coolant_flow"]["worst_pct"] < 16.0
+    assert min(h["R3_coolant_flow"]["rel"]) < 0                     # the misses under-predict heat rejected
