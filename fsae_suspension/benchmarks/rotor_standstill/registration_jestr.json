@@ -1,0 +1,9 @@
+{
+ "registered_utc": "2026-12-09T09:56:34Z",
+ "applies_to": "JESTR 10(1) 2017 138-147, Experimental and Numerical Thermal Analysis of Formula Student Racing Car Disc Brake Design, opened after this registration",
+ "model_frozen_sha256": "14c82dd074576699d762a749f6f50e6a4df09e36ac7001ce0893dbeabf72b603",
+ "prediction": "KinematiK's lumped rotor cooling (h_rotating_disc on the car, crossflow None, at the logged speed and disc temperature; radiation at emissivity 0.55) for the paper's rotor geometry",
+ "limit_pct": 30,
+ "pass_rule": "only MEASURED on-car rotor cooling (a cooling coefficient, or a cooling curve with rotor mass/geometry and speed given) is scored; simulated values are not; if the inputs needed are missing it is recorded as not scorable",
+ "outcome": "Not scored. On-car infrared disc temperature on Formula Manipal's 170 mm, 360 g stainless rotor, but no stop or slow (<5 m/s) period, no speed or temperature time series (one figure and a 62.3 C peak), and no disc thickness. Its standstill 5.15 W/m2K is CFD, not measured."
+}
