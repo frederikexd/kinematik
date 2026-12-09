@@ -1,0 +1,15 @@
+{
+ "registered_utc": "2026-12-09T09:30:03Z",
+ "source": "Stevens & Tirovic, Heat dissipation from a stationary brake disc, Part 1: Analytical modelling and experimental investigations, Proc IMechE Part C 2018 (Cranfield CERES copy)",
+ "what_was_seen_before_registering": "Title and authors only. None of its measured values.",
+ "model_frozen": {
+  "file": "fsae_suspension/suspension/brake_thermal.py",
+  "sha256": "14c82dd074576699d762a749f6f50e6a4df09e36ac7001ce0893dbeabf72b603",
+  "commit": "Brakes: a parked rotor cools by still air (the standstill fix)",
+  "prediction": "h_still_air_disc(outer diameter, disc temperature, the paper's ambient or 20 C if not given), unchanged after this registration"
+ },
+ "quantity": "the paper's measured average convective coefficient of the stationary disc, per temperature band or point as reported, on the paper's own area",
+ "limit_pct": 30,
+ "pass_rule": "every reported measured point within 30 %; points the paper derives from CFD or theory are not scored",
+ "disclosure": "Registered in the working session before the paper was opened; the order is on our word, but the model is identified by its hash and must be the one in the standstill-fix commit."
+}
