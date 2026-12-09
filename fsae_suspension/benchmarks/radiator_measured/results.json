@@ -1,0 +1,56 @@
+{
+ "limit_pct": 10.0,
+ "cases": [
+  {
+   "case": "R1 round tube, air 25 \u00b0C, coolant 0.1 l/s",
+   "ua_w_per_k_at_3ms": 231.57115954361274,
+   "rel_2ms": 0.050723799566617433,
+   "rel_4ms": -0.03833958795978987
+  },
+  {
+   "case": "R2 flat tube, air 25 \u00b0C, coolant 0.1 l/s",
+   "ua_w_per_k_at_3ms": 310.3730545280896,
+   "rel_2ms": 0.09331025747103783,
+   "rel_4ms": -0.06811912090055694
+  },
+  {
+   "case": "R1 round tube, air 25 \u00b0C, coolant 0.3 l/s",
+   "ua_w_per_k_at_3ms": 329.17227678547476,
+   "rel_2ms": 0.10112735394202321,
+   "rel_4ms": -0.057702267173499244
+  },
+  {
+   "case": "R2 flat tube, air 25 \u00b0C, coolant 0.3 l/s",
+   "ua_w_per_k_at_3ms": 344.0070494873594,
+   "rel_2ms": 0.11363801470486701,
+   "rel_4ms": -0.0743629645824101
+  },
+  {
+   "case": "R1 round tube, air 35 \u00b0C, coolant 0.1 l/s",
+   "ua_w_per_k_at_3ms": 232.18164171467402,
+   "rel_2ms": 0.0563117915357263,
+   "rel_4ms": -0.03837170252567912
+  },
+  {
+   "case": "R2 flat tube, air 35 \u00b0C, coolant 0.1 l/s",
+   "ua_w_per_k_at_3ms": 310.33362816925205,
+   "rel_2ms": 0.09616522201788702,
+   "rel_4ms": -0.060415831371274265
+  },
+  {
+   "case": "R1 round tube, air 35 \u00b0C, coolant 0.3 l/s",
+   "ua_w_per_k_at_3ms": 321.96537638263794,
+   "rel_2ms": 0.0846788119146662,
+   "rel_4ms": -0.06959912367173915
+  },
+  {
+   "case": "R2 flat tube, air 35 \u00b0C, coolant 0.3 l/s",
+   "ua_w_per_k_at_3ms": 339.29745335797963,
+   "rel_2ms": 0.1011559151334569,
+   "rel_4ms": -0.08079085072695724
+  }
+ ],
+ "worst_pct": 11.3638014704867,
+ "passed": false,
+ "points_over_limit": 3
+}

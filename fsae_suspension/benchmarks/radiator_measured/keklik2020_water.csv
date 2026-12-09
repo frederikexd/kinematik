@@ -1,0 +1,9 @@
+radiator,frontal_area_m2,air_in_c,coolant_l_s,q_kw_2ms,q_kw_3ms,q_kw_4ms
+R1 round tube,0.219,25,0.1,9.3,10.3,11.0
+R2 flat tube,0.175,25,0.1,10.15,12.0,13.4
+R1 round tube,0.219,25,0.3,13.1,15.7,17.4
+R2 flat tube,0.175,25,0.3,12.5,15.5,17.7
+R1 round tube,0.219,35,0.1,7.8,8.7,9.3
+R2 flat tube,0.175,35,0.1,8.5,10.1,11.2
+R1 round tube,0.219,35,0.3,11.0,13.0,14.6
+R2 flat tube,0.175,35,0.3,10.5,12.9,14.85
