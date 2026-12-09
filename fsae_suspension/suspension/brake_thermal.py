@@ -104,11 +104,47 @@ _AIR_PR = 0.71           # Prandtl number
 # cooling runs (SAE 2006-01-1974) less KinematiK's radiation at 200 °C; see h_rotating_disc
 _H_CAR0 = 33.0
 _H_CAR1 = 0.74
+_V_CAR_MIN = 4.5         # m/s, the slowest of Auburn's measured runs: below it the line is blended to still air
+# STANDING STILL (benchmarks/rotor_standstill): four stationary discs measured in still air (Topouris et al., Strojniski
+# vestnik 2020, CC BY) shed 3.0 to 5.3 W/m²K by convection. Churchill-Chu vertical-plate natural convection, length
+# the outer diameter, air at the film temperature, times one factor fitted on the measured SOLID disc (an FSAE rotor
+# is solid). Held out, two curved-vane discs within 22 %; the radial-vane disc reads 31 to 36 % low, that is, less
+# cooling and rotor temperatures that read high. Before this fix a parked rotor took the Auburn line at v = 0
+# (33 W/m²K) or a 12 W/m²K floor: 2 to 11 times the measurement, the unsafe side.
+STILL_AIR_FACTOR = 0.531
+# Dry air at 1 atm (Incropera, Table A.4): T (K), k (W/m·K), kinematic viscosity (m²/s), Prandtl.
+_AIR_TAB_T = (300.0, 350.0, 400.0)
+_AIR_TAB_K = (0.0263, 0.0300, 0.0338)
+_AIR_TAB_NU = (15.89e-6, 20.92e-6, 26.41e-6)
+_AIR_TAB_PR = (0.707, 0.700, 0.690)
+
+
+def _interp_air(t_k: float, tab: tuple) -> float:
+    """Linear in the air table, held flat outside 300-400 K."""
+    xs = _AIR_TAB_T
+    if t_k <= xs[0]:
+        return tab[0]
+    for i in range(1, len(xs)):
+        if t_k <= xs[i]:
+            return tab[i - 1] + (tab[i] - tab[i - 1]) * (t_k - xs[i - 1]) / (xs[i] - xs[i - 1])
+    return tab[-1]
+
+
+def h_still_air_disc(diameter_mm: float, t_disc_c: float = 100.0, t_amb_c: float = 25.0) -> float:
+    """Convection coefficient (W/m²K) of a stationary disc in still air: Churchill-Chu natural convection from a
+    vertical plate (length = outer diameter, air at the film temperature) times STILL_AIR_FACTOR, which a solid disc's
+    measured cooling sets (benchmarks/rotor_standstill)."""
+    tf = 0.5 * (float(t_disc_c) + float(t_amb_c)) + 273.15
+    k, nu, pr = (_interp_air(tf, tab) for tab in (_AIR_TAB_K, _AIR_TAB_NU, _AIR_TAB_PR))
+    L = max(float(diameter_mm), 1.0) / 1000.0
+    ra = 9.81 / tf * abs(float(t_disc_c) - float(t_amb_c)) * L ** 3 / (nu * nu / pr)
+    nu_l = (0.825 + 0.387 * ra ** (1.0 / 6.0) / (1.0 + (0.492 / pr) ** (9.0 / 16.0)) ** (8.0 / 27.0)) ** 2
+    return STILL_AIR_FACTOR * nu_l * k / L
 
 
 def h_rotating_disc(diameter_mm: float, v_car_ms: float,
                     *, duct_gain: float = 1.0, wheel_radius_mm: float = 228.0,
-                    crossflow_ms: float | None = None) -> float:
+                    crossflow_ms: float | None = None, t_disc_c: float = 100.0, t_amb_c: float = 25.0) -> float:
     """Forced-convection coefficient (W/m²·K) for a rotor from a rotating-disc +
     cross-flow Nusselt correlation, instead of a hand-set h0+h1·v line.
 
@@ -138,7 +174,13 @@ def h_rotating_disc(diameter_mm: float, v_car_ms: float,
     or a measured duct speed), the correlation above is used. None (a rotor on the
     car, inside a wheel): the line measured on an FSAE car is used instead, see below.
     Pass ``crossflow_ms=v_car_ms`` for the correlation with the car's speed.
+
+    STANDING STILL and slow: no branch goes below still air, h_still_air_disc at the disc temperature ``t_disc_c``
+    (100 °C if not given). On the car the measured line starts at 4.5 m/s; below it the coefficient is blended
+    linearly from still air at 0 to the line at 4.5 m/s. That blend is an interpolation: nothing between 0 and
+    4.5 m/s was measured.
     """
+    h_still = h_still_air_disc(diameter_mm, t_disc_c, t_amb_c)
     if crossflow_ms is None:
         # ON THE CAR (the default since 1.7.13): the coefficient measured on an FSAE car, not the correlation.
         # Auburn's on-track cooling runs (SAE 2006-01-1974: solid iron front rotor inside a 13 in wheel, no duct,
@@ -148,8 +190,12 @@ def h_rotating_disc(diameter_mm: float, v_car_ms: float,
         # 22 m/s, so rotor temperatures on track read low. Fitted on three of the six speeds, the line predicted the
         # other three within 25 % (benchmarks/rotor_cooling_fsae). One car, one rotor size (FSAE, about 200 to 260
         # mm); calibrate from your own cooling runs (fit_convection_line, BrakeThermalParams.calibrated) to quote it.
-        h = _H_CAR0 + _H_CAR1 * abs(float(v_car_ms))
-        return float(max(h * max(duct_gain, 0.1), 12.0))
+        v = abs(float(v_car_ms))
+        if v >= _V_CAR_MIN:  # pragma: no mutate (at exactly 4.5 m/s the blend reaches the line, so > is the same)
+            h = _H_CAR0 + _H_CAR1 * v
+        else:
+            h = h_still + (_H_CAR0 + _H_CAR1 * _V_CAR_MIN - h_still) * v / _V_CAR_MIN
+        return float(max(h * max(duct_gain, 0.1), h_still))
     D = max(diameter_mm, 1.0) / 1000.0
     r = D / 2.0
     omega = abs(v_car_ms) / max(wheel_radius_mm / 1000.0, 1e-3)   # rotor spins with the wheel
@@ -161,7 +207,7 @@ def h_rotating_disc(diameter_mm: float, v_car_ms: float,
     Nu_x = 0.037 * Re_x ** 0.8 * _AIR_PR ** (1.0 / 3.0)
     h_x = Nu_x * _AIR_K / max(D, 1e-3)                   # diameter-based
     h = (h_rot ** 2 + h_x ** 2) ** 0.5
-    return float(max(h * max(duct_gain, 0.1), 12.0))
+    return float(max(h * max(duct_gain, 0.1), h_still))
 
 
 # ---------------------------------------------------------------------------
@@ -572,7 +618,7 @@ class TwoNodeRotorPad:
             q_in = max(float(power_series[i]), 0.0)
             v = float(v_series[i]) if (v_series is not None and i < len(v_series)) else 0.0
             h = h_rotating_disc(p.diameter_mm, v, duct_gain=p.duct_gain, wheel_radius_mm=p.wheel_radius_mm,
-                                  crossflow_ms=p.crossflow_ms)
+                                  crossflow_ms=p.crossflow_ms, t_disc_c=Tr, t_amb_c=Tamb)
 
             # split friction heat: most to the rotor, a share to the pad
             q_rotor = q_in * (1.0 - p.pad_heat_fraction)
@@ -734,7 +780,8 @@ class OneDRotor:
             v = float(v_series[i]) if (v_series is not None and i < len(v_series)) else 0.0
             h = (float(h_w_m2K) if h_w_m2K is not None
                  else h_rotating_disc(p.diameter_mm, v, duct_gain=p.duct_gain,
-                                      wheel_radius_mm=p.wheel_radius_mm, crossflow_ms=p.crossflow_ms))
+                                      wheel_radius_mm=p.wheel_radius_mm, crossflow_ms=p.crossflow_ms,
+                                      t_disc_c=T[0], t_amb_c=Tamb))
             # Heating is symmetric on BOTH friction faces; we model HALF the
             # thickness (one face + insulated centre-plane), so this half sees
             # HALF the rotor's heat and ONE face's worth of convective area.

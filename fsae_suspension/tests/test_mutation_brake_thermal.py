@@ -30,12 +30,25 @@ def test_the_material_library():
                         "aluminum_mmc": dict(E_gpa=120.0, alpha=1.6e-5, nu=0.30, sigma_lim_mpa=300.0)}
 
 
-def _h(d_mm, v, duct=1.0, R_mm=228.0):
-    """The on-car default since 1.7.13: the line measured on an FSAE car (SAE 2006-01-1974), less radiation."""
-    return max((33.0 + 0.74 * abs(v)) * max(duct, 0.1), 12.0)
+def _h_still(d_mm, T=100.0, Ta=25.0):
+    """Still air (the standstill fix): Churchill-Chu from a vertical plate (length the outer diameter) times 0.531."""
+    tf = (T + Ta) / 2 + 273.15
+    k, nu, pr = (float(np.interp(tf, [300.0, 350.0, 400.0], tab)) for tab in
+                 ([0.0263, 0.0300, 0.0338], [15.89e-6, 20.92e-6, 26.41e-6], [0.707, 0.700, 0.690]))
+    L = max(d_mm, 1.0) / 1000
+    ra = 9.81 / tf * abs(T - Ta) * L ** 3 / (nu * nu / pr)
+    return 0.531 * (0.825 + 0.387 * ra ** (1 / 6) / (1 + (0.492 / pr) ** (9 / 16)) ** (8 / 27)) ** 2 * k / L
 
 
-def _h_corr(d_mm, v, duct=1.0, R_mm=228.0):
+def _h(d_mm, v, duct=1.0, R_mm=228.0, T=100.0, Ta=25.0):
+    """The on-car default: the line measured on an FSAE car (SAE 2006-01-1974), less radiation, from 4.5 m/s; below
+    it blended linearly to still air at standstill, never below still air."""
+    still = _h_still(d_mm, T, Ta)
+    h = 33.0 + 0.74 * abs(v) if abs(v) >= 4.5 else still + (33.0 + 0.74 * 4.5 - still) * abs(v) / 4.5
+    return max(h * max(duct, 0.1), still)
+
+
+def _h_corr(d_mm, v, duct=1.0, R_mm=228.0, T=100.0, Ta=25.0):
     """The rotating-disc + cross-flow correlation (used when the cross-flow is given)."""
     k, nu, pr = 0.026, 1.6e-5, 0.71
     D = max(d_mm, 1.0) / 1000
@@ -43,7 +56,7 @@ def _h_corr(d_mm, v, duct=1.0, R_mm=228.0):
     w = abs(v) / max(R_mm / 1000, 1e-3)
     h_rot = 0.015 * max(w * r * r / nu, 1.0) ** 0.8 * k / max(r, 1e-3)
     h_x = 0.037 * max(abs(v) * D / nu, 1.0) ** 0.8 * pr ** (1 / 3) * k / max(D, 1e-3)
-    return max(math.hypot(h_rot, h_x) * max(duct, 0.1), 12.0)
+    return max(math.hypot(h_rot, h_x) * max(duct, 0.1), _h_still(d_mm, T, Ta))
 
 
 def test_the_rotating_disc_convection():
@@ -53,19 +66,24 @@ def test_the_rotating_disc_convection():
     for d, v, duct, R in ((220.0, 20.0, 1.0, 228.0), (300.0, -12.0, 2.5, 250.0), (180.0, 30.0, 1.0, 0.5)):
         assert bt.h_rotating_disc(d, v, duct_gain=duct, wheel_radius_mm=R, crossflow_ms=v) == pytest.approx(
             _h_corr(d, v, duct, R), rel=1e-12)
-    assert bt.h_rotating_disc(220.0, 0.0, crossflow_ms=0.0) == 12.0                    # still air: the floor
+    assert bt.h_rotating_disc(220.0, 0.0, crossflow_ms=0.0) == pytest.approx(_h_still(220.0), rel=1e-12)  # still air
+    assert bt.h_rotating_disc(220.0, 0.0, crossflow_ms=0.0, t_disc_c=180.0, t_amb_c=10.0) == pytest.approx(
+        _h_still(220.0, 180.0, 10.0), rel=1e-12)
     assert bt.h_rotating_disc(220.0, 20.0, duct_gain=0.0, crossflow_ms=20.0) == pytest.approx(
-        max(_h_corr(220.0, 20.0) * 0.1, 12.0))
+        _h_corr(220.0, 20.0, 0.0))
     assert bt.h_rotating_disc(0.5, 300.0, crossflow_ms=300.0) == pytest.approx(_h_corr(0.5, 300.0))   # 1 mm floor
     assert bt.h_rotating_disc(1.5, 300.0, crossflow_ms=300.0) == pytest.approx(_h_corr(1.5, 300.0))
-    assert bt.h_rotating_disc(220.0, 1e-4, crossflow_ms=1e-4) == 12.0
+    assert bt.h_rotating_disc(220.0, 1e-4, crossflow_ms=1e-4) == pytest.approx(_h_still(220.0), rel=1e-12)
     rot_only = 0.015 * (20 / 0.228 * 0.11 ** 2 / 1.6e-5) ** 0.8 * 0.026 / 0.11            # radius-based
     x_only = 0.037 * (20 * 0.22 / 1.6e-5) ** 0.8 * 0.71 ** (1 / 3) * 0.026 / 0.22       # diameter-based
     assert bt.h_rotating_disc(220.0, 20.0, crossflow_ms=20.0) == pytest.approx(math.hypot(rot_only, x_only))
     # on the car (no cross-flow given): the measured line, scaled by the duct, floored at 12
-    for d, v, duct in ((220.0, 20.0, 1.0), (300.0, -12.0, 2.5), (180.0, 0.0, 1.0)):
+    for d, v, duct in ((220.0, 20.0, 1.0), (300.0, -12.0, 2.5), (180.0, 0.0, 1.0), (220.0, 2.0, 1.0),
+                       (220.0, -3.0, 1.5), (220.0, 4.5, 1.0), (220.0, 4.49, 1.0)):
         assert bt.h_rotating_disc(d, v, duct_gain=duct) == pytest.approx(_h(d, v, duct), rel=1e-12)
-    assert bt.h_rotating_disc(220.0, 10.0, duct_gain=0.0) == pytest.approx(max((33.0 + 7.4) * 0.1, 12.0))
+    assert bt.h_rotating_disc(220.0, 10.0, duct_gain=0.0) == pytest.approx(max((33.0 + 7.4) * 0.1, _h_still(220.0)))
+    assert bt.h_rotating_disc(220.0, 0.0) == pytest.approx(_h_still(220.0))
+    assert bt.h_rotating_disc(220.0, 0.0) < 4.0                                        # a parked rotor: 3 to 4, not 33
     assert bt.h_rotating_disc(220.0, 10.0, wheel_radius_mm=999.0) == bt.h_rotating_disc(260.0, 10.0)
 
 
@@ -213,7 +231,7 @@ def _two_node(p, P, dt, V=None):
     for i, q in enumerate(P):
         q = max(q, 0.0)
         v = V[i] if V is not None and i < len(V) else 0.0
-        h = _h(p.diameter_mm, v, p.duct_gain)
+        h = _h(p.diameter_mm, v, p.duct_gain, T=Tr, Ta=Ta)
         cond = p.k_pad_rotor * (Tr - Tp) if q > 1.0 else 0.0
         rad = p.emissivity * SIG * A * ((Tr + 273.15) ** 4 - (Ta + 273.15) ** 4) if p.enable_radiation else 0.0
         Tr_new = Tr + (q * (1 - p.pad_heat_fraction) - cond - h * A * (Tr - Ta) - rad) / Cr * dt
@@ -278,7 +296,7 @@ def _one_d(p, n, P, dt, V=None):
     for i, q in enumerate(P):
         q = max(q, 0.0)
         v = V[i] if V is not None and i < len(V) else 0.0
-        h = _h(p.diameter_mm, v, p.duct_gain)
+        h = _h(p.diameter_mm, v, p.duct_gain, T=float(T[0]), Ta=Ta)
         flux = q * (1 - p.pad_heat_fraction) / 2 / max(face, 1e-6)
         for _ in range(sub):
             lap = np.empty(n)
@@ -611,7 +629,7 @@ def test_the_correlation_takes_the_given_crossflow_not_the_car_speed():
     for v, x in ((20.0, 3.0), (20.0, -3.0), (0.0, 7.0)):
         assert bt.h_rotating_disc(240.0, v, wheel_radius_mm=200.0, crossflow_ms=x) == pytest.approx(
             _h_corr(240.0, v, R_mm=200.0) if x == v else
-            max(math.hypot(_h_rot(240.0, v, 200.0), _h_x(240.0, abs(x))), 12.0), rel=1e-12)
+            max(math.hypot(_h_rot(240.0, v, 200.0), _h_x(240.0, abs(x))), _h_still(240.0)), rel=1e-12)
 
 
 def _h_rot(d_mm, v, R_mm):
@@ -636,11 +654,15 @@ def test_both_rotor_models_hand_the_convection_their_geometry(monkeypatch):
     monkeypatch.setattr(bt, "h_rotating_disc", spy)
     p = bt.TwoNodeParams(diameter_mm=240.0, duct_gain=1.7, wheel_radius_mm=200.0, crossflow_ms=4.0)
     want = (240.0, 12.0, {"duct_gain": 1.7, "wheel_radius_mm": 200.0, "crossflow_ms": 4.0})
+    keys = ("duct_gain", "wheel_radius_mm", "crossflow_ms")
     bt.TwoNodeRotorPad(p).simulate([5000.0, 5000.0], 0.1, [12.0, 12.0])
-    assert seen and all(c == want for c in seen)
+    assert seen and all((d, v, {k: kw[k] for k in keys}) == want for d, v, kw in seen)
+    assert [kw["t_amb_c"] for _, _, kw in seen] == [30.0, 30.0] and seen[0][2]["t_disc_c"] == 30.0
+    assert seen[1][2]["t_disc_c"] > 30.0                    # each step hands over the rotor's current temperature
     seen.clear()
     bt.OneDRotor(p, n_nodes=6).simulate([5000.0, 5000.0], 0.1, [12.0, 12.0])
-    assert seen and all(c == want for c in seen)
+    assert seen and all((d, v, {k: kw[k] for k in keys}) == want for d, v, kw in seen)
+    assert seen[0][2]["t_disc_c"] == 30.0 and seen[1][2]["t_disc_c"] > 30.0
 
 
 def test_a_cad_wetted_area_replaces_the_area_factor_in_both_models():

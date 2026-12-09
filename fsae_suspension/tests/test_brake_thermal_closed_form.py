@@ -217,3 +217,27 @@ def test_the_through_thickness_start_and_a_buried_thermocouple():
     deep = od.simulate(power, 0.01, record_depth_mm=1e6)             # clamped to the mid-plane
     assert deep.T_depth_c == pytest.approx(deep.T_core_c)
     assert od.simulate(power, 0.01).T_depth_c is None
+
+
+def test_a_parked_rotor_cools_by_still_air_and_blends_to_the_measured_line():
+    # The air table is linear inside 300-400 K and flat outside it.
+    assert bt._interp_air(250.0, bt._AIR_TAB_K) == 0.0263 and bt._interp_air(500.0, bt._AIR_TAB_K) == 0.0338
+    assert bt._interp_air(325.0, bt._AIR_TAB_K) == pytest.approx((0.0263 + 0.0300) / 2)
+    # Churchill-Chu by hand for a 286 mm disc at 95 °C in 20 °C air: Ra about 1.0e8, Nu about 62.
+    tf = (95.0 + 20.0) / 2 + 273.15
+    k = 0.0263 + (0.0300 - 0.0263) * (tf - 300) / 50
+    nu = 15.89e-6 + (20.92e-6 - 15.89e-6) * (tf - 300) / 50
+    pr = 0.707 + (0.700 - 0.707) * (tf - 300) / 50
+    ra = 9.81 / tf * 75.0 * 0.286 ** 3 / (nu * nu / pr)
+    nu_l = (0.825 + 0.387 * ra ** (1 / 6) / (1 + (0.492 / pr) ** (9 / 16)) ** (8 / 27)) ** 2
+    assert bt.h_still_air_disc(286.0, 95.0, 20.0) == pytest.approx(0.531 * nu_l * k / 0.286, rel=1e-12)
+    assert 3.0 < bt.h_still_air_disc(286.0, 95.0, 20.0) < 3.5          # the measured solid disc: 3.2 at 100-90 °C
+    assert bt.h_still_air_disc(220.0, 700.0, 25.0) > bt.h_still_air_disc(220.0, 100.0, 25.0)   # hotter, more buoyancy
+    # On the car: still air at rest, the Auburn line from 4.5 m/s, a straight blend between.
+    still = bt.h_still_air_disc(220.0)
+    line = 33.0 + 0.74 * 4.5
+    assert bt.h_rotating_disc(220.0, 0.0) == pytest.approx(still)
+    assert bt.h_rotating_disc(220.0, 2.25) == pytest.approx((still + line) / 2)
+    assert bt.h_rotating_disc(220.0, 4.5) == pytest.approx(line) and bt.h_rotating_disc(220.0, 10.0) == pytest.approx(40.4)
+    # A dyno with no air flow sheds still air, not the old 12 W/m²K floor.
+    assert bt.h_rotating_disc(220.0, 0.0, crossflow_ms=0.0) == pytest.approx(still)

@@ -8,6 +8,9 @@ discs (Topouris et al., Strojniski vestnik - J. Mech. Eng. 66(1) 2020, CC BY 4.0
 benchmarks/rotor_standstill/registration.json, written before the full paper was read.
 
     python scripts/rotor_standstill_benchmark.py      # writes results.json; exit 1 when any registered run misses
+
+R1 is KinematiK as it was when registered: its result is kept in results_first_run.json. Since the standstill fix the model
+uses R3 at standstill, so R4 re-scores today's h_rotating_disc and must equal R3.
 """
 from __future__ import annotations
 
@@ -62,14 +65,7 @@ def _score(pred: list, meas: list) -> list:
 def run() -> dict:
     mid = [0.5 * (a + b) for a, b in BANDS_C]
     out = {"limit_pct": REG["limit_pct"], "bands_c": BANDS_C, "runs": {}}
-    r1 = {}
-    for name, (od, meas) in DISCS.items():
-        car = h_rotating_disc(od, 0.0)                       # on the car, standing still: the app's default
-        dyno = h_rotating_disc(od, 0.0, crossflow_ms=0.0)    # a dyno with no air: the 12 W/m²K floor
-        r1[name] = {"measured": meas, "kinematik_on_car": car, "kinematik_dyno": dyno,
-                    "rel_on_car": _score([car] * 4, meas), "rel_dyno": _score([dyno] * 4, meas)}
-    out["runs"]["R1_as_is"] = {"discs": r1, "passed": all(abs(e) <= LIMIT for d in r1.values()
-                                                          for e in d["rel_on_car"] + d["rel_dyno"])}
+    out["runs"]["R1_as_is"] = json.loads((BENCH / "results_first_run.json").read_text())["runs"]["R1_as_is"]
     r2 = {}
     for name, (od, meas) in DISCS.items():
         pred = [churchill_chu_h(od, t) for t in mid]
@@ -86,7 +82,16 @@ def run() -> dict:
                     "passed": all(abs(e) <= LIMIT for e in _score(pred, meas))}
     out["runs"]["R3_calibrated"] = {"factor_from_solid": factor, "discs": r3,
                                     "passed": all(d["passed"] for d in r3.values())}
-    out["passed"] = all(r["passed"] for r in out["runs"].values())
+    r4 = {}
+    for name, (od, meas) in DISCS.items():
+        if name == SOLID:
+            continue
+        pred = [h_rotating_disc(od, 0.0, t_disc_c=t, t_amb_c=T_AMB_C) for t in mid]   # the model today, parked
+        r4[name] = {"measured": meas, "predicted": pred, "rel": _score(pred, meas),
+                    "passed": all(abs(e) <= LIMIT for e in _score(pred, meas))}
+    out["runs"]["R4_model_now"] = {"discs": r4, "passed": all(d["passed"] for d in r4.values()),
+                                   "note": "not a new test: the model adopted R3 in the standstill fix, so this must equal R3"}
+    out["passed"] = all(r["passed"] for k, r in out["runs"].items() if k != "R4_model_now")
     return out
 
 

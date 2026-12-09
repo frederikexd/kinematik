@@ -17,7 +17,7 @@ from scripts import rotor_standstill_benchmark as rs  # noqa: E402
 
 
 def test_kinematik_standstill_convection_misses_high_and_is_kept():
-    r1 = rs.run()["runs"]["R1_as_is"]
+    r1 = rs.run()["runs"]["R1_as_is"]                       # 1.7.13, kept from results_first_run.json
     assert not r1["passed"]
     for d in r1["discs"].values():
         assert min(d["rel_on_car"]) > 4.0        # 5 to 11 times the measured value: parked rotors read too cool
@@ -44,3 +44,11 @@ def test_solid_disc_factor_predicts_curved_vanes_not_radial():
 def test_churchill_chu_matches_a_hand_calculation():
     # 286 mm plate at 95 °C in 20 °C air: Ra about 1.0e8, Nu about 62, h about 6.1 W/m²K
     assert rs.churchill_chu_h(286.0, 95.0) == pytest.approx(6.12, abs=0.05)
+
+
+def test_the_model_now_uses_the_calibrated_standstill_value():
+    runs = rs.run()["runs"]
+    for name, d in runs["R4_model_now"]["discs"].items():
+        assert d["predicted"] == pytest.approx(runs["R3_calibrated"]["discs"][name]["predicted"], rel=2e-3)
+    from suspension import brake_thermal as bt
+    assert bt.STILL_AIR_FACTOR == pytest.approx(runs["R3_calibrated"]["factor_from_solid"], abs=5e-4)
