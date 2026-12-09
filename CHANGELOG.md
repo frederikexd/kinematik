@@ -1,7 +1,7 @@
 # Changelog
 
 
-## Unreleased
+## 1.7.13 (2026-12-09)
 
 **Radiator rating checked against two measured car radiators: a narrow miss.** With UA set at 3 m/s of air, the heat rejected at 2 and 4 m/s is within 11.4 % (registered limit 10 %; 3 of 16 points over). A fixed UA over-predicts heat rejection at lower air flow, the unsafe side, so enter the UA for the air and coolant flow you will run (`benchmarks/radiator_measured`). New: give the flows the UA was rated at (`radiator_ua_air_flow_kg_s`, `radiator_ua_coolant_flow_kg_s`) and it is scaled to the operating flows with textbook exponents; on the same radiators (a hindcast) the air-speed error drops to 5.1 %, while a coolant-flow change still reads up to 15 % low on one core. Then scored blind on a radiator it never saw, a manufacturer's wind-tunnel curve (Rosa et al. 2009): within 7.6 % from 1 to 10 kg/m²s of air (registered limit 10 %).
 
