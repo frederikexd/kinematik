@@ -1,0 +1,25 @@
+{
+ "scenario": "120 s stint at 2 kW and 15 m/s, 30 s crawl at 2 m/s, 180 s stop; default 220 mm rotor",
+ "shapes": {
+  "straight blend (KinematiK)": {
+   "end_of_stint_c": 383.3117310260914,
+   "end_of_crawl_c": 335.72007941443945,
+   "end_of_stop_c": 236.32634946494628
+  },
+  "still air up to 4.5 m/s (least cooling)": {
+   "end_of_stint_c": 383.3117310260914,
+   "end_of_crawl_c": 354.5265730278847,
+   "end_of_stop_c": 245.50205900636982
+  },
+  "line down to the stop (most cooling)": {
+   "end_of_stint_c": 383.3117310260914,
+   "end_of_crawl_c": 313.61483069348753,
+   "end_of_stop_c": 225.0379632852356
+  }
+ },
+ "spread_c": {
+  "end_of_stint_c": 0.0,
+  "end_of_crawl_c": 40.91174233439716,
+  "end_of_stop_c": 20.464095721134214
+ }
+}

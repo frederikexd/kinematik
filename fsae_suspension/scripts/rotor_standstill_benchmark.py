@@ -23,7 +23,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from suspension.brake_thermal import h_rotating_disc  # noqa: E402
+from suspension.brake_thermal import h_rotating_disc, h_still_air_disc  # noqa: E402
 
 BENCH = ROOT / "benchmarks" / "rotor_standstill"
 REG = json.loads((BENCH / "registration.json").read_text())
@@ -62,6 +62,38 @@ def _score(pred: list, meas: list) -> list:
     return [p / m - 1.0 for p, m in zip(pred, meas)]
 
 
+# Galindo-Lopez (PhD thesis, Cranfield 2009), Appendix B: the detachable-vane disc (OD 434 mm) cooling standing still in
+# still air, the '-' rpm rows of Tables B.5-B.8, with and without the hub in the mass and area. Each row: (table,
+# start temperature °C, end °C, ambient °C, measured hdt total, measured hdc convective, radiating / wetted area).
+# The thesis separates radiation assuming emissivity 0.55 (KinematiK's default too). Opened after
+# registration_galindo.json was written and the model frozen.
+GALINDO_OD_MM = 434.0
+GALINDO = [("B.5, with hub", 117.9, 60.0, 19.2, 5.8, 3.8, 0.3179 / 0.6181),
+           ("B.6, without hub", 117.9, 60.0, 19.2, 5.7, 3.8, 0.2538 / 0.5324),
+           ("B.7, with hub", 100.9, 60.0, 19.2, 5.7, 3.7, 0.3179 / 0.6181),
+           ("B.8, without hub", 100.9, 60.0, 19.2, 5.8, 3.9, 0.2538 / 0.5324)]
+SIGMA = 5.670374419e-8
+
+
+def galindo() -> dict:
+    """R5 (blind, registered): KinematiK's still-air convection against the measured hdc. R6 (hindcast, computed after
+    the thesis was read): KinematiK's total, its convection plus radiation at emissivity 0.55 over the thesis's own
+    radiating area, against the measured total hdt. R6 shows the 0.55 pairing holds; at 0.82-0.92 the total reads
+    high (too much cooling)."""
+    r5, r6 = [], []
+    for tab, t1, t2, ta, hdt, hdc, a_ratio in GALINDO:
+        tm = 0.5 * (t1 + t2)
+        conv = h_still_air_disc(GALINDO_OD_MM, tm, ta)
+        tk, tak = tm + 273.15, ta + 273.15
+        rad = {e: e * SIGMA * (tk ** 4 - tak ** 4) / (tk - tak) * a_ratio for e in (0.55, 0.82, 0.92)}
+        r5.append({"table": tab, "measured": hdc, "predicted": conv, "rel": conv / hdc - 1.0})
+        r6.append({"table": tab, "measured_total": hdt,
+                   "rel_total": {str(e): (conv + rad[e]) / hdt - 1.0 for e in rad}})
+    return {"R5_galindo_blind": {"rows": r5, "passed": all(abs(x["rel"]) <= LIMIT for x in r5)},
+            "R6_galindo_total_hindcast": {"rows": r6,
+                                          "passed_at_0.55": all(abs(x["rel_total"]["0.55"]) <= LIMIT for x in r6)}}
+
+
 def run() -> dict:
     mid = [0.5 * (a + b) for a, b in BANDS_C]
     out = {"limit_pct": REG["limit_pct"], "bands_c": BANDS_C, "runs": {}}
@@ -92,6 +124,7 @@ def run() -> dict:
     out["runs"]["R4_model_now"] = {"discs": r4, "passed": all(d["passed"] for d in r4.values()),
                                    "note": "not a new test: the model adopted R3 in the standstill fix, so this must equal R3"}
     out["passed"] = all(r["passed"] for k, r in out["runs"].items() if k != "R4_model_now")
+    out["independent"] = galindo()
     return out
 
 
@@ -103,6 +136,11 @@ def main() -> int:
         for name, d in run_["discs"].items():
             rel = d.get("rel") or d["rel_on_car"]
             print(f"  {name}: " + ", ".join(f"{100 * e:+.0f} %" for e in rel))
+    g = r["independent"]
+    print("R5_galindo_blind", "PASS" if g["R5_galindo_blind"]["passed"] else "MISS",
+          ", ".join(f"{100 * x['rel']:+.0f} %" for x in g["R5_galindo_blind"]["rows"]))
+    print("R6_galindo_total_hindcast at 0.55:", ", ".join(f"{100 * x['rel_total']['0.55']:+.0f} %"
+                                                       for x in g["R6_galindo_total_hindcast"]["rows"]))
     return 0 if r["passed"] else 1
 
 

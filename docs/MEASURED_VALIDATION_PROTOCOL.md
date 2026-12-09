@@ -89,6 +89,23 @@ v_ref_rev_mv, v_net_rev_mv` (template in the same folder).
 Expected measurement error: about ±2 % per net (meter resolution on 8-20 mV, the resistor's value, probe placement
 on the pad).
 
+## D. A thin rotor cooling in still air (planned, not yet registered)
+
+Every stationary disc measured so far (benchmarks/rotor_standstill) is a passenger-car or truck disc, 12 to 45 mm thick,
+on a lab hub. An FSAE rotor is a thin steel or iron disc, 4 to 6 mm, inside a wheel. A bicycle disc-brake rotor (160 to
+203 mm, about 2 mm) is the cheapest stand-in for its shape. For a thin plate the cooling time constant is about
+ρ·c·t / (2h), so the thickness, not the mass or the cut-outs, sets it, and no scale is needed.
+
+What it would test: KinematiK's still-air convection is a textbook free-convection correlation times a factor (0.531)
+that a disc on its hub sets. A rotor hanging free should cool closer to the plain correlation; the same rotor on a
+bicycle wheel's hub, or inside a wheel, should sit nearer the factor. Measuring both would put a number on what the hub
+and wheel take away, on an FSAE-like thickness.
+
+Method (to be fixed with the numbers before any heating): rotor thickness from its marking or measured at the rim;
+heated to about 90 °C with a hair dryer or heat gun; a kitchen probe taped to the braking band; still air; readings
+every 15 s down to within 10 °C of ambient; ambient noted. Predictions are committed before the first heating, and
+every run is reported.
+
 ## Reporting
 
 Publish the logs, the config, the report and any miss in BENCHMARK.md, with the team or lab that ran the test

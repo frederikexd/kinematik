@@ -1,0 +1,10 @@
+{
+ "registered_utc": "2026-12-09T09:44:18Z",
+ "applies_to": "the next independent dataset with MEASURED convective coefficients of a stationary brake disc in still air, opened after this registration (first candidate: Cranfield bitstream 139b6f25..., Mingozzi et al. 2023, if it is that paper)",
+ "model_frozen_sha256": "14c82dd074576699d762a749f6f50e6a4df09e36ac7001ce0893dbeabf72b603",
+ "prediction": "h_still_air_disc(outer diameter, disc temperature, the paper's ambient or 20 C), unchanged",
+ "limit_pct": 30,
+ "pass_rule": "every measured point within 30 %; analytical or CFD values not scored; a dataset without measured convective coefficients is recorded as not scorable and nothing new is built on it",
+ "source_opened": "Galindo-Lopez, Optimisation of Convective Heat Dissipation from Ventilated Brake Discs, PhD thesis, Cranfield University 2009, Appendix B, Tables B.5-B.8 (the '-' rpm rows: natural convection, detachable vane disc, OD 434 mm, Table 5.1, 5.8)",
+ "outcome": "Scored blind, model unchanged (sha256 matches): 4 of 4 within 30 %, -19 to -24 % (less cooling than measured). PASS."
+}

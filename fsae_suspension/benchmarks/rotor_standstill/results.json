@@ -336,5 +336,77 @@
    "note": "not a new test: the model adopted R3 in the standstill fix, so this must equal R3"
   }
  },
- "passed": false
+ "passed": false,
+ "independent": {
+  "R5_galindo_blind": {
+   "rows": [
+    {
+     "table": "B.5, with hub",
+     "measured": 3.8,
+     "predicted": 3.0715749000897246,
+     "rel": -0.1916908157658619
+    },
+    {
+     "table": "B.6, without hub",
+     "measured": 3.8,
+     "predicted": 3.0715749000897246,
+     "rel": -0.1916908157658619
+    },
+    {
+     "table": "B.7, with hub",
+     "measured": 3.7,
+     "predicted": 2.974216684307601,
+     "rel": -0.19615765288983755
+    },
+    {
+     "table": "B.8, without hub",
+     "measured": 3.9,
+     "predicted": 2.974216684307601,
+     "rel": -0.23738033735702535
+    }
+   ],
+   "passed": true
+  },
+  "R6_galindo_total_hindcast": {
+   "rows": [
+    {
+     "table": "B.5, with hub",
+     "measured_total": 5.8,
+     "rel_total": {
+      "0.55": -0.07842095306212338,
+      "0.82": 0.11401402012925232,
+      "0.92": 0.18528623242235476
+     }
+    },
+    {
+     "table": "B.6, without hub",
+     "measured_total": 5.7,
+     "rel_total": {
+      "0.55": -0.09142005727799762,
+      "0.82": 0.09007254521799446,
+      "0.92": 0.15729202762391803
+     }
+    },
+    {
+     "table": "B.7, with hub",
+     "measured_total": 5.7,
+     "rel_total": {
+      "0.55": -0.09557196199995044,
+      "0.82": 0.0922673508290841,
+      "0.92": 0.16183746669168952
+     }
+    },
+    {
+     "table": "B.8, without hub",
+     "measured_total": 5.8,
+     "rel_total": {
+      "0.55": -0.1386628658780601,
+      "0.82": 0.03243915521031138,
+      "0.92": 0.09581027413193044
+     }
+    }
+   ],
+   "passed_at_0.55": true
+  }
+ }
 }
