@@ -1,0 +1,13 @@
+{
+ "registered_utc": "2026-12-09T09:07:21Z",
+ "source": "Topouris, Stamenkovic, Olphe-Galliard, Popovic, Tirovic, Heat Dissipation from Stationary Passenger Car Brake Discs, Strojniski vestnik - J. Mech. Eng. 66(1) 2020 15-28, doi:10.5545/sv-jme.2019.6002, CC BY 4.0",
+ "quantity": "convective heat transfer coefficient h_conv (W/m2K) of a stationary disc in still air, per temperature band, as the paper reports it (radiation separated by the paper)",
+ "what_was_seen_before_registering": "Abstract (3-5 W/m2K overall; solid about 30 % below radial vane; curved vane about 20 % below) and, through a summarising tool, the solid disc's Table 4 values (3.6, 3.4, 3.2, 3.0 W/m2K for 120-80 C) and its Table 2 geometry. The ventilated discs' table values had not been read.",
+ "limit_pct": 30,
+ "runs": {
+  "R1_as_is": "KinematiK today at standstill: h_rotating_disc(v=0) on the car (crossflow None) and on a dyno (crossflow 0). Every disc, every band.",
+  "R2_textbook": "Churchill-Chu (1975) laminar+turbulent vertical-plate correlation, characteristic length = disc outer diameter, air properties at the film temperature (band mid-point and the paper's ambient, or 20 C if not stated), applied as h over the paper's own area. No factor fitted. Every disc, every band.",
+  "R3_calibrated": "One multiplier on R2, the median of measured/R2 over the solid disc's bands, applied unchanged to the three ventilated discs (held out: their values not read at registration). Scored on the ventilated discs only."
+ },
+ "disclosure": "Registered in the working session before the full paper was read; the commit time cannot prove that ordering, so this is development evidence for R1 and the solid disc, and a held-out test for R3 on our word only."
+}
