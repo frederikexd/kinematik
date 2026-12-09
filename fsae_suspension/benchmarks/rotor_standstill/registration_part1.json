@@ -11,5 +11,6 @@
  "quantity": "the paper's measured average convective coefficient of the stationary disc, per temperature band or point as reported, on the paper's own area",
  "limit_pct": 30,
  "pass_rule": "every reported measured point within 30 %; points the paper derives from CFD or theory are not scored",
- "disclosure": "Registered in the working session before the paper was opened; the order is on our word, but the model is identified by its hash and must be the one in the standstill-fix commit."
+ "disclosure": "Registered in the working session before the paper was opened; the order is on our word, but the model is identified by its hash and must be the one in the standstill-fix commit.",
+ "outcome": "Not scored. The paper (Cranfield accepted manuscript, 14 March 2017) reports no measured convective coefficient: its h values are analytical, from free-convection correlations, and are excluded by the pass rule. Its measurements are cooling curves of a 434 mm, 45 mm, 38.5 kg commercial-vehicle disc with the vent channels blocked, shown in figures, with the disc's specific heat not given and heat flowing between the rotor and its hat. Not turned into a new test after reading, because its start and end temperatures (257.8 to 29.5 C over six hours, 24.1 C ambient) had then been seen."
 }
