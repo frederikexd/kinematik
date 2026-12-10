@@ -510,17 +510,24 @@ def corner_wheel_load(veh, axle: str, lateral_g: float,
                    applied at the wheel centre (the halfshaft reacts its torque)
 
     Vertical load comes from the real load-transfer model. The lateral force on the
-    tyre is distributed by equal lateral-g utilisation (Fy = lateral_g · Fz), the
-    standard steady-state assumption: summed over the car, ΣFy/ΣFz = lateral_g.
+    tyre is distributed by equal lateral-g utilisation (|Fy| = lateral_g · Fz, N), the
+    standard steady-state assumption: summed over the car, ΣFy/ΣFz = lateral_g. It points
+    toward the turn centre: inboard (−y) on the outer tyre, outboard (+y) on the inner.
+    long_g splits the braking force by vertical load (equal utilisation), not by brake bias,
+    and adds no fore-aft transfer; link_loads.per_g_table does both for braking cases.
     """
     loads, _ = veh.lateral_load_transfer(lateral_g)
     if axle == "front":
         Fz = loads.fr if outer else loads.fl
     else:
         Fz = loads.rr if outer else loads.rl
-    # lateral force toward the turn centre (centripetal). For the right-side corner
-    # model, the outer wheel's cornering force points inboard (−y).
+    # lateral force toward the turn centre (centripetal). On the right-side corner
+    # model the outer wheel's cornering force points inboard (−y); the inner wheel
+    # (the left one, mirrored onto this corner) is pushed toward the same turn centre,
+    # which for it is OUTBOARD (+y). Both used to be −y, so an inner-wheel case loaded
+    # the corner as if it were turning the other way.
+    fy = -lateral_g * Fz if outer else lateral_g * Fz
     fx = long_g * Fz
     if inboard_drive and fx < 0.0:  # pragma: no mutate (at fx == 0 both branches give a zero load)
-        return lp.WheelLoad(Fx_wc=fx, Fy=-lateral_g * Fz, Fz=Fz)
-    return lp.WheelLoad(Fx=fx, Fy=-lateral_g * Fz, Fz=Fz)
+        return lp.WheelLoad(Fx_wc=fx, Fy=fy, Fz=Fz)
+    return lp.WheelLoad(Fx=fx, Fy=fy, Fz=Fz)

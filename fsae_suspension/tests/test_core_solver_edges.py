@@ -317,6 +317,7 @@ def test_rear_and_inboard_drive_wheel_loads_follow_the_load_transfer():
     assert outer.Fz == pytest.approx(loads.rr) and inner.Fz == pytest.approx(loads.rl)
     assert outer.Fx == 0.0 and outer.Fx_wc == pytest.approx(-0.5 * loads.rr)       # traction through the shaft
     assert outer.Fy == pytest.approx(-1.2 * loads.rr)
+    assert inner.Fy == pytest.approx(+1.2 * loads.rl)     # the inner tyre is pushed toward the turn centre: outboard
 
 
 # --------------------------------------------------------------------------- #
