@@ -277,6 +277,9 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
   Formula SAE), shared their PE3 tune and harness wiring tables, and Nicholas's feedback shaped the ECU pin check
   ([case study](docs/case-studies/calvin-harness-ecu.md)). Performance Electronics support confirmed how output names
   are read from the tune and recommended the Output Diagnostics step.
+- Omar Mia, BCU Racing, shared the team's front suspension points and photos of a rocker mount that bulged the
+  chassis at scrutineering, and his reading of the rocker shaped the rocker mount check
+  ([case study](docs/case-studies/bcu-rocker-mount.md)).
 
 Acknowledgment records feedback received and does not imply endorsement.
 
