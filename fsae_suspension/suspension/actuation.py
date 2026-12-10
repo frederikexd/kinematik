@@ -574,10 +574,12 @@ def rocker_mount_loads(hp: Hardpoints, travels_mm=(-25.0, 0.0, 25.0), Fz_N: floa
     of the linkage is tracked, and the pushrod force from the member-force solve
     is balanced by the spring (moment about the rocker axis) and the pivot.
     Reported per row: pushrod and spring force (N), pivot radial and axial force
-    (N), the bending couple on the pivot (N*m; its component about the rocker
-    axis is zero by the spring balance), the load on the worse of two bearings
-    ``spacing_mm`` apart (N), the angles of the pushrod and spring lines out of
-    the rocker plane (deg) and the rocker rotation (deg). At zero travel it
+    (N), the force the rocker puts on its mount as x, y, z components (N, corner
+    axes: x rearward, y outboard, z up), the bending couple on the pivot (N*m;
+    its component about the rocker axis is zero by the spring balance), the load
+    on the worse of two bearings ``spacing_mm`` apart (N), the angles of the
+    pushrod and spring lines out of the rocker plane (deg) and the rocker
+    rotation (deg). At zero travel it
     equals :func:`rocker_bearing_loads`. Quasi-static, rigid links; a travel the
     linkage cannot reach is returned with ``reachable=False``.
     """
@@ -627,7 +629,10 @@ def rocker_mount_loads(hp: Hardpoints, travels_mm=(-25.0, 0.0, 25.0), Fz_N: floa
         Fr = float(np.linalg.norm(R - (R @ k) * k))
         M = float(np.linalg.norm(np.cross(rp - piv, Fp) + np.cross(rs - piv, f * es)))
         out.append({"travel_mm": t, "reachable": True, "pushrod_N": T, "spring_N": f,
-                    "pivot_radial_N": Fr, "pivot_axial_N": Fa, "couple_Nm": M / 1000.0,
+                    "pivot_radial_N": Fr, "pivot_axial_N": Fa,
+                    # The pushrod and spring push on the rocker with R; the rocker passes R on to its mount.
+                    "mount_force_x_N": float(R[0]), "mount_force_y_N": float(R[1]),
+                    "mount_force_z_N": float(R[2]), "couple_Nm": M / 1000.0,
                     "worse_bearing_N": 0.5 * Fr + M / spacing_mm,
                     "pushrod_out_of_plane_deg": _oop(rp - po), "spring_out_of_plane_deg": _oop(si - rs),
                     "rocker_rotation_deg": math.degrees(a)})

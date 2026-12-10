@@ -177,3 +177,29 @@ def test_rocker_mount_loads_static_matches_bearing_check_and_tracks_travel():
     assert rows[0]["rocker_rotation_deg"] * rows[2]["rocker_rotation_deg"] < 0
     half = ac.rocker_mount_loads(HP, (0.0,), Fz_N=500.0, spacing_mm=20.0)[0]
     assert half["pivot_radial_N"] == pytest.approx(0.5 * st["pivot_radial_N"], rel=1e-6)
+
+
+def test_rocker_mount_force_components_balance_the_rocker():
+    """The force on the mount is what the pushrod and spring put on the rocker: its size matches the pivot radial
+    and axial forces, and rebuilding it from the reported pushrod and spring forces along their own lines (pushrod
+    pulling toward its outer end when in tension, spring pushing away from its chassis mount when compressed)
+    gives the same vector, at static height and at travel."""
+    rows = ac.rocker_mount_loads(HP, (-20.0, 0.0, 20.0), Fz_N=1000.0, spacing_mm=20.0)
+    kin = SuspensionKinematics(HP)
+    k = np.asarray(kin._rocker_axis, float)
+    k = k / np.linalg.norm(k)
+    piv = np.asarray(HP.rocker_pivot, float)
+    for r in rows:
+        F = np.array([r["mount_force_x_N"], r["mount_force_y_N"], r["mount_force_z_N"]])
+        assert np.linalg.norm(F) == pytest.approx(math.hypot(r["pivot_radial_N"], r["pivot_axial_N"]), rel=1e-9)
+        a = math.radians(r["rocker_rotation_deg"])
+
+        def turn(v):
+            return v * math.cos(a) + np.cross(k, v) * math.sin(a) + k * (k @ v) * (1 - math.cos(a))
+        rp = piv + turn(np.asarray(HP.rocker_pushrod, float) - piv)
+        rs = piv + turn(np.asarray(HP.rocker_spring, float) - piv)
+        po = np.asarray(kin.solve_at_travel(r["travel_mm"]).pushrod_outer, float)
+        si = np.asarray(HP.spring_inner, float)
+        pull = r["pushrod_N"] * (po - rp) / np.linalg.norm(po - rp)       # + tension pulls toward the outer end
+        push = -r["spring_N"] * (rs - si) / np.linalg.norm(rs - si)       # spring_N < 0 in compression
+        assert F == pytest.approx(pull + push, rel=1e-6, abs=1e-6)

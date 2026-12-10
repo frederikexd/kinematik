@@ -3,6 +3,8 @@
 
 ## Unreleased
 
+**Rocker mount loads show which way the mount is pushed.** The Rocker mount loads over travel table (Edit suspension geometry → Pushrod & rocker, and the Kinematics report) now gives the force the rocker puts on its mount as x, y and z components (x rearward, y outboard, z up), next to its size. Packaging a mount needs the direction: the same few kN loads a bracket very differently pressed into a panel than along it. Existing columns and values are unchanged; a new test rebuilds the vector from the pushrod and spring forces along their own lines.
+
 **Feature reports: tables named, and nothing carried between workspaces.** The Link loads panel now names each of its four tables (Table 1 and Table 2, front and rear corner) for the feature report. Before, the front and rear tables had the same shape and merged into one, and a table from an earlier run with other links shown stayed in the report beside the current one. Captured feature results are also dropped when you switch workspace: they lived in the session, so a report made in one workspace could carry another workspace's tables under its name.
 
 

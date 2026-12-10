@@ -3102,7 +3102,11 @@ def _rocker_mount_table(hp_obj, fz, sp, tr):
     rows = _act.rocker_mount_loads(hp_obj, (-tr, 0.0, tr), Fz_N=fz, spacing_mm=sp)
     names = {"travel_mm": "travel (mm, + bump)", "pushrod_N": "pushrod (N, + tension)",
              "spring_N": "spring (N)", "pivot_radial_N": "pivot radial (N)",
-             "pivot_axial_N": "pivot axial (N)", "couple_Nm": "couple on pivot (N·m)",
+             "pivot_axial_N": "pivot axial (N)",
+             "mount_force_x_N": "force on mount x (N, + rearward)",
+             "mount_force_y_N": "force on mount y (N, + outboard)",
+             "mount_force_z_N": "force on mount z (N, + up)",
+             "couple_Nm": "couple on pivot (N·m)",
              "worse_bearing_N": "worse bearing (N)",
              "pushrod_out_of_plane_deg": "pushrod out of rocker plane (°)",
              "spring_out_of_plane_deg": "spring out of rocker plane (°)",
@@ -3116,7 +3120,8 @@ def _rocker_mount_table(hp_obj, fz, sp, tr):
 def _render_rocker_mount_loads():
     """Rocker mount loads over travel for the current corner (pure vertical wheel load)."""
     with st.expander("Rocker mount loads over travel", expanded=False):
-        st.caption("Pushrod, spring and pivot forces, the bending couple on the rocker "
+        st.caption("Pushrod, spring and pivot forces, the force on the rocker mount by "
+                   "direction (x rearward, y outboard, z up), the bending couple on the rocker "
                    "pivot and the load on the worse of the two rocker bearings, at droop, "
                    "static and bump, for a vertical load at the contact patch. Quasi-static, "
                    "rigid links. Scale to your case: loads are linear in the wheel load.")
