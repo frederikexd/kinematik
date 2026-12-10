@@ -38,7 +38,6 @@ import numpy as np
 
 from . import loadpath as lp
 from .dynamics import VehicleDynamics, VehicleParams
-from .kinematics import SuspensionKinematics
 
 G = 9.81
 LINKS = ("UF", "UR", "LF", "LR", "TR", "PR")
