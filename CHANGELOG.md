@@ -1,6 +1,11 @@
 # Changelog
 
 
+## Unreleased
+
+**Feature reports: tables named, and nothing carried between workspaces.** The Link loads panel now names each of its four tables (Table 1 and Table 2, front and rear corner) for the feature report. Before, the front and rear tables had the same shape and merged into one, and a table from an earlier run with other links shown stayed in the report beside the current one. Captured feature results are also dropped when you switch workspace: they lived in the session, so a report made in one workspace could carry another workspace's tables under its name.
+
+
 ## 1.7.14 (2026-12-09)
 
 **Link loads: the force in every link per kN and per g, for strain-gauge predictions.** A new panel at the bottom of the Compliance tab gives, for the front and rear corners entered in the app, the axial force in each link (N, + tension) per 1 kN of vertical, lateral and braking load at the tyre (brakes on the upright, or inboard brakes and drive at the wheel centre) and per kg of downforce, then at steady cornering and braking g from the car's mass, CG, weight split, brake bias and roll stiffness (spring and anti-roll bar rates, air springs at their sag point, or a front share). Outer and inner wheel, absolute and as the change from static. Static camber and toe can be built in by turning the wheel about the ball joints. It checks that the reactions balance the tyre load and that the lateral transfer adds up to m·a·h, shows ride frequencies, exports a CSV and a JSON record, and prints the record's sha256 to publish before a test. Reproduces the registered team prediction (benchmarks/team_gauged_links) exactly. `suspension/link_loads.py`, tests in `tests/test_link_loads.py`.

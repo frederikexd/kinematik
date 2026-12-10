@@ -2391,6 +2391,13 @@ def get_store():
         cached = _make_store()
         st.session_state["_project_store"] = cached
         st.session_state["_project_store_ws"] = ws_key
+        if _switching:
+            # Captured feature results (the tables and numbers a feature report
+            # is built from) live in the session, not the workspace. Left in
+            # place, one team's link loads printed in another workspace's
+            # report under that team's name. Everything else is
+            # workspace-scoped, so these are too.
+            st.session_state.pop(_FEATURE_RESULTS_KEY, None)
         # Integration ledger seeding — LOCAL (no-tenancy) mode only. When a
         # workspace context is active, the ledger is a CROSS-WORKSPACE shared
         # surface and is seeded by get_shared_store() instead, so switching

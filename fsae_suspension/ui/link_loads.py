@@ -21,6 +21,17 @@ _ROLL_MODES = {
 }
 
 
+def _head(st, title: str) -> None:
+    """Name the next table for the feature report (unitless bookkeeping).
+
+    A heading labels the table in the report, and headed tables are replaced by their latest version instead of
+    piling up beside older runs whose shape differed (another set of links shown) or merging with the other corner's
+    table of the same shape.
+    """
+    from suspension.report_capture import HEADING_KEY
+    st.session_state[HEADING_KEY] = title
+
+
 def _parse_g(text: str) -> tuple:
     """Lateral and braking g levels (g) from '0.5, 1.0, 1.5'; values outside 0-3 g are dropped."""
     out = []
@@ -108,6 +119,7 @@ def render(front_kin, rear_kin, vp, rear_is_own: bool = True):
         st.markdown("**Table 1: N in the link per 1 kN at the tyre**")
         for axle in ("front", "rear"):
             st.caption(axle.title() + " corner")
+            _head(st, "Link loads, Table 1, " + axle + " corner: N in the link per 1 kN at the tyre")
             st.dataframe(_table1_frame(ll, tabs[axle], links), hide_index=True, use_container_width=True)
             if tabs[axle]["_model"] == "wishbone-pushrod":
                 st.caption("The pushrod sits on a wishbone, so how that wishbone's load splits between its two legs "
@@ -168,6 +180,8 @@ def render(front_kin, rear_kin, vp, rear_is_own: bool = True):
                           key="ll_delta")
         for axle in ("front", "rear"):
             st.caption(axle.title() + " corner (right-hand side)")
+            _head(st, "Link loads, Table 2, " + axle + " corner (right-hand side): N in the link at steady g"
+                  + (", change from static" if delta else ""))
             st.dataframe(_table2_frame(t2[axle], links, delta), hide_index=True, use_container_width=True)
         st.caption("Lateral: outer wheel in a left turn (force inboard), inner wheel in a right turn (force outboard), "
                    "each tyre's lateral force = g × its load. Braking: fore-aft transfer m·a·h/L added, brake force "

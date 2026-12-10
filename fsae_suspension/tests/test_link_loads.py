@@ -157,3 +157,41 @@ def test_g_levels_are_parsed_forgivingly():
     from ui.link_loads import _parse_g
     assert _parse_g("1.0, 0.5; 0.5, x, 9") == (0.5, 1.0)
     assert _parse_g("nothing") == (0.5, 1.0, 1.5)
+
+
+def test_each_table_is_named_for_the_feature_report():
+    """Front and rear tables of the same shape used to merge in the report, and a table from an earlier run with
+    other links shown stayed beside the current one. Each table is now headed, so the latest version replaces it."""
+    at = _panel(extra=(
+        "import streamlit as st\n"
+        "_orig = st.dataframe\n"
+        "def _rec(*a, **k):\n"
+        "    st.session_state.setdefault('heads', []).append(st.session_state.pop('_ax_next_heading', None))\n"
+        "    return _orig(*a, **k)\n"
+        "st.dataframe = _rec\n"))
+    heads = at.session_state["heads"]
+    assert len(heads) == 4 and len(set(heads)) == 4 and all(heads)
+    assert sum("front corner" in h for h in heads) == 2 and sum("rear corner" in h for h in heads) == 2
+    assert sum("Table 1" in h for h in heads) == 2 and sum("Table 2" in h for h in heads) == 2
+
+
+def test_switching_workspace_drops_captured_feature_results():
+    """Captured results feed the feature report; they must not follow the user into another workspace."""
+    import ast
+    from pathlib import Path
+    from types import SimpleNamespace
+    src = (Path(__file__).resolve().parents[1] / "streamlit_app.py").read_text()
+    fn = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "get_store")
+    ns = {"st": SimpleNamespace(session_state={}), "_FEATURE_RESULTS_KEY": "_kinematik_feature_results",
+          "_in_preview": lambda: False, "_make_store": lambda: SimpleNamespace(ledger={})}
+    ws = {"id": "manchester"}
+    ns["_active_workspace_ctx"] = lambda: SimpleNamespace(workspace_id=ws["id"])
+    exec(compile(ast.Module([fn], []), "<get_store>", "exec"), ns)
+    ss = ns["st"].session_state
+    ns["get_store"]()
+    ss["_kinematik_feature_results"] = {"compliance": {"artifacts": [{"title": "team data"}]}}
+    ns["get_store"]()                                        # same workspace: kept
+    assert "_kinematik_feature_results" in ss
+    ws["id"] = "another team"
+    ns["get_store"]()                                        # switched: gone
+    assert "_kinematik_feature_results" not in ss
