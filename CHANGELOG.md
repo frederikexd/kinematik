@@ -1,6 +1,13 @@
 # Changelog
 
 
+## 1.7.14 (2026-12-09)
+
+**Link loads: the force in every link per kN and per g, for strain-gauge predictions.** A new panel at the bottom of the Compliance tab gives, for the front and rear corners entered in the app, the axial force in each link (N, + tension) per 1 kN of vertical, lateral and braking load at the tyre (brakes on the upright, or inboard brakes and drive at the wheel centre) and per kg of downforce, then at steady cornering and braking g from the car's mass, CG, weight split, brake bias and roll stiffness (spring and anti-roll bar rates, air springs at their sag point, or a front share). Outer and inner wheel, absolute and as the change from static. Static camber and toe can be built in by turning the wheel about the ball joints. It checks that the reactions balance the tyre load and that the lateral transfer adds up to m·a·h, shows ride frequencies, exports a CSV and a JSON record, and prints the record's sha256 to publish before a test. Reproduces the registered team prediction (benchmarks/team_gauged_links) exactly. `suspension/link_loads.py`, tests in `tests/test_link_loads.py`.
+
+**Fix: the inner wheel's cornering force pointed the wrong way.** `compliance.corner_wheel_load(..., outer=False)` pushed the inner tyre inboard, as if the car were turning the other way; it now points toward the turn centre, outboard on the inner wheel. The Compliance tab only uses the outer wheel, so no number shown in the app changes.
+
+
 ## 1.7.13 (2026-12-09)
 
 **Radiator rating checked against two measured car radiators: a narrow miss.** With UA set at 3 m/s of air, the heat rejected at 2 and 4 m/s is within 11.4 % (registered limit 10 %; 3 of 16 points over). A fixed UA over-predicts heat rejection at lower air flow, the unsafe side, so enter the UA for the air and coolant flow you will run (`benchmarks/radiator_measured`). New: give the flows the UA was rated at (`radiator_ua_air_flow_kg_s`, `radiator_ua_coolant_flow_kg_s`) and it is scaled to the operating flows with textbook exponents; on the same radiators (a hindcast) the air-speed error drops to 5.1 %, while a coolant-flow change still reads up to 15 % low on one core. Then scored blind on a radiator it never saw, a manufacturer's wind-tunnel curve (Rosa et al. 2009): within 7.6 % from 1 to 10 kg/m²s of air (registered limit 10 %).
