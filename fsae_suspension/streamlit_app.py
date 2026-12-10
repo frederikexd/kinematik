@@ -28524,6 +28524,14 @@ with tab5c:
                     'corner. It is not a transient or NVH model: no damper dynamics, no '
                     'modal response, no kerb strikes.</p>', unsafe_allow_html=True)
 
+  # --- Link loads: the force in every link per kN and per g (ui/link_loads.py). --- #
+  if _topo == "double_wishbone":
+    try:
+      from ui import link_loads as _link_loads_ui
+      _link_loads_ui.render(kin, rear_kin, veh.p, rear_is_own=rear_kin is not kin)
+    except Exception as _ll_err:          # noqa: BLE001 — a broken panel must not kill the tab
+      st.error(f"Link loads failed to render: {_ll_err}")
+
 # ----------------------------- TAB 6 --------------------------------------- #
 with tab6:
   try:
