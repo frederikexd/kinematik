@@ -123,5 +123,18 @@ def _cases(tmp):
     yield "tables", [C._STATUS, C._ORDER, {k: list(v) for k, v in C._FAIL_ON.items()}, [list(e) for e in C._EVIDENCE]]
 
 
+def _unversion(x, v=None):
+    """The report prints the tool version; the golden stores "<version>" so a release does not break it."""
+    v = v or C.tool_version()
+    if isinstance(x, str):
+        return x.replace(f"Tool version {v}.", "Tool version <version>.").replace(
+            f'"version": "{v}"', '"version": "<version>"')
+    if isinstance(x, (list, tuple)):
+        return [_unversion(i, v) for i in x]
+    if isinstance(x, dict):
+        return {k: ("<version>" if k == "version" and i == v else _unversion(i, v)) for k, i in x.items()}
+    return x
+
+
 def test_every_load_and_board_check(tmp_path):
-    check_lazy("consistency_check", _cases(tmp_path))
+    check_lazy("consistency_check", ((k, _unversion(plain(v))) for k, v in _cases(tmp_path)))
