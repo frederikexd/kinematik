@@ -7137,10 +7137,10 @@ null,
 ]
 ],
 "layout": [
-"a2e44989c7a90798f3af",
-21,
-6504.55,
-1395.3559405940593
+"96c60be4c3e9622f0527",
+20,
+6404.55,
+1678.5242574257427
 ],
 "n": 77,
 "boxes": {
@@ -89397,10 +89397,10 @@ null,
 ]
 ],
 "layout": [
-"a2f2803d5297f92dcde3",
-18,
-12504.55,
-3565.6529702970292
+"f4db675a3505235afc8d",
+17,
+12004.55,
+4847.831188118811
 ],
 "n": 122,
 "boxes": {
@@ -96325,10 +96325,10 @@ null,
 ]
 ],
 "layout": [
-"db1cec48170627e302de",
-22,
-12204.55,
-4976.544059405941
+"972fa4fa09df20a6d209",
+21,
+12004.55,
+5176.544059405941
 ],
 "n": 93,
 "boxes": {
@@ -98139,10 +98139,10 @@ null,
 ]
 ],
 "layout": [
-"db1cec48170627e302de",
-22,
-12204.55,
-4976.544059405941
+"972fa4fa09df20a6d209",
+21,
+12004.55,
+5176.544059405941
 ],
 "n": 93,
 "boxes": {
@@ -115063,7 +115063,50 @@ null,
 228.0
 ]
 },
-"CornerState(travel=0.0, upper_outer=array([ 12., 540., 300.]), lower_outer=array([ -5., 575., 110.]), tie_rod_outer=array([ 90., 560., 150.]), wheel_center=array([-1.24344979e-14,  6.00000000e+02,  2.28000000e+02]), contact_patch=array([ 1.15463195e-14,  6.05000000e+02, -1.42108547e-14]), camber=np.float64(-1.4999999999999998), toe=np.float64(1.2326927239182136e-15), caster=np.float64(5.112849779882466), kpi=np.float64(10.43747535111818), scrub_radius=9.736842105263122, instant_center=array([-2712.93577982,   194.17115596]), roll_center_height=nan, pushrod_outer=array([ -5., 408., 120.]), converged=True)"
+{
+"travel": 0.0,
+"upper_outer": [
+12.0,
+540.0,
+300.0
+],
+"lower_outer": [
+-5.0,
+575.0,
+110.0
+],
+"tie_rod_outer": [
+90.0,
+560.0,
+150.0
+],
+"wheel_center": [
+0.0,
+600.0,
+228.0
+],
+"contact_patch": [
+0.0,
+605.0,
+0.0
+],
+"camber": -1.5,
+"toe": 0.0,
+"caster": 5.11285,
+"kpi": 10.437475,
+"scrub_radius": 9.736842,
+"instant_center": [
+-2712.93578,
+194.171156
+],
+"roll_center_height": null,
+"pushrod_outer": [
+-5.0,
+408.0,
+120.0
+],
+"converged": true
+}
 ],
 "solved_drop": [
 {
@@ -115118,7 +115161,46 @@ null,
 228.0
 ]
 },
-"CornerState(travel=0.0, upper_outer=array([ 12., 540., 300.]), lower_outer=array([ -5., 575., 110.]), tie_rod_outer=array([ 90., 560., 150.]), wheel_center=array([-1.24344979e-14,  6.00000000e+02,  2.28000000e+02]), contact_patch=array([ 1.15463195e-14,  6.05000000e+02, -1.42108547e-14]), camber=np.float64(-1.4999999999999998), toe=np.float64(1.2326927239182136e-15), caster=np.float64(5.112849779882466), kpi=np.float64(10.43747535111818), scrub_radius=9.736842105263122, instant_center=array([-2712.93577982,   194.17115596]), roll_center_height=nan, pushrod_outer=None, converged=True)"
+{
+"travel": 0.0,
+"upper_outer": [
+12.0,
+540.0,
+300.0
+],
+"lower_outer": [
+-5.0,
+575.0,
+110.0
+],
+"tie_rod_outer": [
+90.0,
+560.0,
+150.0
+],
+"wheel_center": [
+0.0,
+600.0,
+228.0
+],
+"contact_patch": [
+0.0,
+605.0,
+0.0
+],
+"camber": -1.5,
+"toe": 0.0,
+"caster": 5.11285,
+"kpi": 10.437475,
+"scrub_radius": 9.736842,
+"instant_center": [
+-2712.93578,
+194.171156
+],
+"roll_center_height": null,
+"pushrod_outer": null,
+"converged": true
+}
 ],
 "solved_int": [
 {
@@ -115198,7 +115280,50 @@ null,
 228.0
 ]
 },
-"CornerState(travel=0.0, upper_outer=array([ 12., 540., 300.]), lower_outer=array([ -5., 575., 110.]), tie_rod_outer=array([ 90., 560., 150.]), wheel_center=array([-1.24344979e-14,  6.00000000e+02,  2.28000000e+02]), contact_patch=array([ 1.15463195e-14,  6.05000000e+02, -1.42108547e-14]), camber=np.float64(-1.4999999999999998), toe=np.float64(1.2326927239182136e-15), caster=np.float64(5.112849779882466), kpi=np.float64(10.43747535111818), scrub_radius=9.736842105263122, instant_center=array([-1349.36056838,   159.26363055]), roll_center_height=nan, pushrod_outer=array([ -5., 408., 120.]), converged=True)"
+{
+"travel": 0.0,
+"upper_outer": [
+12.0,
+540.0,
+300.0
+],
+"lower_outer": [
+-5.0,
+575.0,
+110.0
+],
+"tie_rod_outer": [
+90.0,
+560.0,
+150.0
+],
+"wheel_center": [
+0.0,
+600.0,
+228.0
+],
+"contact_patch": [
+0.0,
+605.0,
+0.0
+],
+"camber": -1.5,
+"toe": 0.0,
+"caster": 5.11285,
+"kpi": 10.437475,
+"scrub_radius": 9.736842,
+"instant_center": [
+-1349.360568,
+159.263631
+],
+"roll_center_height": null,
+"pushrod_outer": [
+-5.0,
+408.0,
+120.0
+],
+"converged": true
+}
 ],
 "swept": [
 [

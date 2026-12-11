@@ -3,6 +3,7 @@ every layer off, highlight, focus, heat map, part edits, custom parts, suppressi
 name, size and a SHA-256 of its rounded data, plus every helper's output for every part and subsystem. Regenerate
 with KINEMATIK_REGOLD=1 only after reading the diff."""
 import base64
+import dataclasses
 import hashlib
 import json
 import math
@@ -23,6 +24,8 @@ GOLD = Path(__file__).parent / "golden" / "fullcar3d.json"
 
 
 def _r(x):
+    if dataclasses.is_dataclass(x) and not isinstance(x, type):   # by field, so 1e-15 noise rounds away instead of
+        return {f.name: _r(getattr(x, f.name)) for f in dataclasses.fields(x)}   # changing a repr string
     if isinstance(x, dict):
         return {str(k): _r(v) for k, v in sorted(x.items(), key=lambda kv: str(kv[0]))}
     if isinstance(x, (list, tuple)):

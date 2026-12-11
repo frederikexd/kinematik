@@ -108,8 +108,10 @@ def _units_axis_cfg(title_txt, lo_mm, hi_mm):
             mag = 10.0 ** np.floor(np.log10(max(raw, 1e-9)))
             step = min((s for s in (1 * mag, 2 * mag, 5 * mag, 10 * mag)
                         if s >= raw), default=mag)  # pragma: no mutate (10 * mag >= raw always, so the generator is never empty)
-            t0 = np.floor(lo / factor / step) * step
-            vals = np.arange(t0, hi / factor + step, step)
+            # 1e-6 of a step either way: an extent a round-off away from a tick (z lo = -1e-8 for 0) gives the
+            # same ticks on every CPU instead of gaining or losing one
+            t0 = np.floor(lo / factor / step + 1e-6) * step
+            vals = np.arange(t0, hi / factor + step * (1 - 1e-6), step)
             base["tickvals"] = [float(v) * factor for v in vals]  # mm coords
             base["ticktext"] = [f"{v:g}" for v in vals]           # unit labels
     except Exception:
