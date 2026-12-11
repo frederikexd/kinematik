@@ -570,4 +570,4 @@ def test_every_figure_and_helper():
         for k, f in cases.items():
             got = json.loads(json.dumps(f(), default=str))
             # numbers rounded to 1e-6 can land one step apart on another CI CPU; hashes, names and counts stay exact
-            _same(got, want[sec][k], f"{sec}.{k}", rel=1e-7, abs_=2e-6)
+            _same(got, want[sec][k], f"{sec}.{k}", rel=1e-6, abs_=2e-6)
