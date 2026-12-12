@@ -465,7 +465,7 @@ class Mechanism:
             if isinstance(c, OnLine):
                 c._e1, c._e2 = c._frame()
             if isinstance(c, ThroughLine):
-                d = _unit(self.points[c.b].pos - self.points[c.a].pos)
+                d = _unit(self.points[c.b].pos - self.points[c.a].pos)  # pragma: no mutate (only picks a reference not parallel to the line; any such reference gives the same residual zeros)
                 c._ref = _EY if abs(np.dot(_EX, d)) > 0.9 else _EX  # pragma: no mutate (any reference not parallel to d works)
             if isinstance(c, InPlane):
                 n = _unit(_float_array(c.normal))

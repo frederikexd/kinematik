@@ -176,3 +176,9 @@ def test_macpherson_strut_swivels_about_its_top_mount():
     # a strut kept at a fixed direction would give ~9.5 deg of camber at 100 mm droop on this corner; the swivelling
     # strut gives ~1.4 deg
     assert 1.3 < GenericKinematics._camber(m.solve(-100.0)["spin_axis"]) < 1.5
+
+
+def test_through_line_is_two_equations():
+    """The strut-through-top-mount constraint removes two degrees of freedom (the two perpendicular offsets)."""
+    from suspension.topology import ThroughLine
+    assert ThroughLine(p="st", a="sl", b="sa").n_eq == 2
