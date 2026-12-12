@@ -1,0 +1,26 @@
+{
+ "source": "Brebner & Wyatt, Low speed wind tunnel tests on a series of rectangular wings of varying aspect ratio and aerofoil section, ARC CP-916 (1967); inputs from Section 2 only",
+ "model": "KinematiK vortex lattice, thin flat rectangle, free air, 40 x 10 panels, +/-1 deg",
+ "predictions": {
+  "4.0": {
+   "lift_slope_per_rad": 3.6766,
+   "lift_slope_per_deg": 0.06417
+  },
+  "2.5": {
+   "lift_slope_per_rad": 2.8986,
+   "lift_slope_per_deg": 0.05059
+  },
+  "1.4": {
+   "lift_slope_per_rad": 1.9616,
+   "lift_slope_per_deg": 0.03424
+  },
+  "1.0": {
+   "lift_slope_per_rad": 1.4944,
+   "lift_slope_per_deg": 0.02608
+  },
+  "0.5": {
+   "lift_slope_per_rad": 0.7928,
+   "lift_slope_per_deg": 0.01384
+  }
+ }
+}
