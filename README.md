@@ -280,6 +280,9 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
 - Omar Mia, BCU Racing, shared the team's front suspension points and photos of a rocker mount that bulged the
   chassis at scrutineering, and his reading of the rocker shaped the rocker mount check
   ([case study](docs/case-studies/bcu-rocker-mount.md)).
+- Sam Burnell, Manchester Stinger Motorsports (University of Manchester), shared the team's suspension geometry, setup
+  and damper data for link-load predictions that were registered before the team's strain-gauge testing
+  ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)).
 
 Acknowledgment records feedback received and does not imply endorsement.
 
