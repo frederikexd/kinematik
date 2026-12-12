@@ -136,3 +136,41 @@ def render_m1():
         st.warning(f"**Scope of this check.** {ecu_pins_m1.CAVEAT}")
         st.download_button("Download report (.txt)", ecu_pins_m1.format_report(rep),
                            file_name="ecu_pin_check_m1.txt", mime="text/plain", key="ecu_pins_m1_dl")
+
+
+def render_harness_export():
+    """Checks on a harness tool's wire list (harness.design's 'All' sheet), with the drawing's parts list if given."""
+    import streamlit as st
+
+    from suspension import harness_export
+    from suspension.ecu_pins import table_rows
+
+    with st.expander("🧵 Wire list check — a harness tool's export (gauge, contacts, lengths, names, twists)",
+                     expanded=False):
+        st.caption(
+            "Upload the wiring table a harness tool exports (harness.design: the workbook's 'All' sheet) and, if you "
+            "have it, the drawing PDF with its parts list, which gives each contact's rated wire range. Checks: wire "
+            "gauge against the contact, wires with no length, connectors sharing a name, differential pairs not marked "
+            "twisted, and a gauge change across mated connectors. Each finding is a prompt to look. Files are read in "
+            "memory and not saved to the project.")
+        table = st.file_uploader("Wiring table (.xlsx or .csv)", type=["xlsx", "xlsm", "csv"], key="harness_export_table")
+        drawing = st.file_uploader("Drawing with parts list (.pdf, optional)", type=["pdf"], key="harness_export_pdf")
+        if not table:
+            st.info("Add a wiring table to run the check.")
+            return
+        wires = harness_export.read_wires(table_rows(table.name, table.getvalue()))
+        if not wires:
+            st.error("No wire list found: the table needs From, To and Gauge columns.")
+            return
+        ranges = {}
+        if drawing:
+            from suspension.ecu_pins_m1 import pdf_text
+            ranges = harness_export.contact_ranges(pdf_text(drawing.getvalue()))
+        st.markdown(f"**Wires read:** {len(wires)} · **contact ratings found:** {len(ranges)}")
+        findings = harness_export.check(wires, ranges)
+        for f in findings:
+            getattr(st, _LEVEL_STYLE[f.level])(f"{f.level}: {f.message}")
+        if not findings:
+            st.success("No finding in the wire list.")
+        if not ranges:
+            st.warning("Gauge against contact was not checked: add the drawing PDF with the parts list.")

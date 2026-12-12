@@ -34154,6 +34154,7 @@ with tab_pcb:
     from ui import ecu_pins as _ecu_pins_ui
     _ecu_pins_ui.render()
     _ecu_pins_ui.render_m1()
+    _ecu_pins_ui.render_harness_export()
   except Exception as _ecu_err:          # noqa: BLE001 — a broken panel must not kill the tab
     st.error(f"ECU pin check failed to render: {_ecu_err}")
 
