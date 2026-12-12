@@ -1,0 +1,494 @@
+{
+ "source": "Öhammar, Grundén, Jaleby, Arvidsson, Hellsten, Medbo, 'Design and 3D Printing of Down-scaled Passenger Vehicle Chassis', Chalmers bachelor's thesis 2017:04, Appendix A.2 (inputs only)",
+ "scale": "1:5, mm; travel = vertical wheel-centre travel from the static position, + = jounce",
+ "static_camber_deg_from_axis": -0.4903,
+ "assumed_tyre_radius_mm": 63.0,
+ "predictions": [
+  {
+   "travel_mm": -40.0,
+   "camber_deg": 2.6042,
+   "toe_deg": 4.2213,
+   "converged": true
+  },
+  {
+   "travel_mm": -39.0,
+   "camber_deg": 2.5568,
+   "toe_deg": 4.0542,
+   "converged": true
+  },
+  {
+   "travel_mm": -38.0,
+   "camber_deg": 2.5074,
+   "toe_deg": 3.8935,
+   "converged": true
+  },
+  {
+   "travel_mm": -37.0,
+   "camber_deg": 2.4562,
+   "toe_deg": 3.7386,
+   "converged": true
+  },
+  {
+   "travel_mm": -36.0,
+   "camber_deg": 2.4033,
+   "toe_deg": 3.5893,
+   "converged": true
+  },
+  {
+   "travel_mm": -35.0,
+   "camber_deg": 2.3486,
+   "toe_deg": 3.445,
+   "converged": true
+  },
+  {
+   "travel_mm": -34.0,
+   "camber_deg": 2.2923,
+   "toe_deg": 3.3053,
+   "converged": true
+  },
+  {
+   "travel_mm": -33.0,
+   "camber_deg": 2.2344,
+   "toe_deg": 3.1701,
+   "converged": true
+  },
+  {
+   "travel_mm": -32.0,
+   "camber_deg": 2.1749,
+   "toe_deg": 3.0389,
+   "converged": true
+  },
+  {
+   "travel_mm": -31.0,
+   "camber_deg": 2.1139,
+   "toe_deg": 2.9115,
+   "converged": true
+  },
+  {
+   "travel_mm": -30.0,
+   "camber_deg": 2.0514,
+   "toe_deg": 2.7877,
+   "converged": true
+  },
+  {
+   "travel_mm": -29.0,
+   "camber_deg": 1.9874,
+   "toe_deg": 2.6672,
+   "converged": true
+  },
+  {
+   "travel_mm": -28.0,
+   "camber_deg": 1.922,
+   "toe_deg": 2.5498,
+   "converged": true
+  },
+  {
+   "travel_mm": -27.0,
+   "camber_deg": 1.8551,
+   "toe_deg": 2.4353,
+   "converged": true
+  },
+  {
+   "travel_mm": -26.0,
+   "camber_deg": 1.7869,
+   "toe_deg": 2.3235,
+   "converged": true
+  },
+  {
+   "travel_mm": -25.0,
+   "camber_deg": 1.7172,
+   "toe_deg": 2.2144,
+   "converged": true
+  },
+  {
+   "travel_mm": -24.0,
+   "camber_deg": 1.6462,
+   "toe_deg": 2.1076,
+   "converged": true
+  },
+  {
+   "travel_mm": -23.0,
+   "camber_deg": 1.5737,
+   "toe_deg": 2.0031,
+   "converged": true
+  },
+  {
+   "travel_mm": -22.0,
+   "camber_deg": 1.5,
+   "toe_deg": 1.9007,
+   "converged": true
+  },
+  {
+   "travel_mm": -21.0,
+   "camber_deg": 1.4248,
+   "toe_deg": 1.8004,
+   "converged": true
+  },
+  {
+   "travel_mm": -20.0,
+   "camber_deg": 1.3482,
+   "toe_deg": 1.702,
+   "converged": true
+  },
+  {
+   "travel_mm": -19.0,
+   "camber_deg": 1.2703,
+   "toe_deg": 1.6053,
+   "converged": true
+  },
+  {
+   "travel_mm": -18.0,
+   "camber_deg": 1.191,
+   "toe_deg": 1.5104,
+   "converged": true
+  },
+  {
+   "travel_mm": -17.0,
+   "camber_deg": 1.1103,
+   "toe_deg": 1.417,
+   "converged": true
+  },
+  {
+   "travel_mm": -16.0,
+   "camber_deg": 1.0282,
+   "toe_deg": 1.3252,
+   "converged": true
+  },
+  {
+   "travel_mm": -15.0,
+   "camber_deg": 0.9447,
+   "toe_deg": 1.2347,
+   "converged": true
+  },
+  {
+   "travel_mm": -14.0,
+   "camber_deg": 0.8598,
+   "toe_deg": 1.1456,
+   "converged": true
+  },
+  {
+   "travel_mm": -13.0,
+   "camber_deg": 0.7735,
+   "toe_deg": 1.0577,
+   "converged": true
+  },
+  {
+   "travel_mm": -12.0,
+   "camber_deg": 0.6857,
+   "toe_deg": 0.971,
+   "converged": true
+  },
+  {
+   "travel_mm": -11.0,
+   "camber_deg": 0.5964,
+   "toe_deg": 0.8854,
+   "converged": true
+  },
+  {
+   "travel_mm": -10.0,
+   "camber_deg": 0.5056,
+   "toe_deg": 0.8009,
+   "converged": true
+  },
+  {
+   "travel_mm": -9.0,
+   "camber_deg": 0.4133,
+   "toe_deg": 0.7174,
+   "converged": true
+  },
+  {
+   "travel_mm": -8.0,
+   "camber_deg": 0.3195,
+   "toe_deg": 0.6347,
+   "converged": true
+  },
+  {
+   "travel_mm": -7.0,
+   "camber_deg": 0.2241,
+   "toe_deg": 0.5529,
+   "converged": true
+  },
+  {
+   "travel_mm": -6.0,
+   "camber_deg": 0.1271,
+   "toe_deg": 0.472,
+   "converged": true
+  },
+  {
+   "travel_mm": -5.0,
+   "camber_deg": 0.0285,
+   "toe_deg": 0.3917,
+   "converged": true
+  },
+  {
+   "travel_mm": -4.0,
+   "camber_deg": -0.0718,
+   "toe_deg": 0.3122,
+   "converged": true
+  },
+  {
+   "travel_mm": -3.0,
+   "camber_deg": -0.1738,
+   "toe_deg": 0.2333,
+   "converged": true
+  },
+  {
+   "travel_mm": -2.0,
+   "camber_deg": -0.2775,
+   "toe_deg": 0.155,
+   "converged": true
+  },
+  {
+   "travel_mm": -1.0,
+   "camber_deg": -0.383,
+   "toe_deg": 0.0773,
+   "converged": true
+  },
+  {
+   "travel_mm": 0.0,
+   "camber_deg": -0.4903,
+   "toe_deg": -0.0,
+   "converged": true
+  },
+  {
+   "travel_mm": 1.0,
+   "camber_deg": -0.5995,
+   "toe_deg": -0.0768,
+   "converged": true
+  },
+  {
+   "travel_mm": 2.0,
+   "camber_deg": -0.7105,
+   "toe_deg": -0.1532,
+   "converged": true
+  },
+  {
+   "travel_mm": 3.0,
+   "camber_deg": -0.8235,
+   "toe_deg": -0.2292,
+   "converged": true
+  },
+  {
+   "travel_mm": 4.0,
+   "camber_deg": -0.9386,
+   "toe_deg": -0.305,
+   "converged": true
+  },
+  {
+   "travel_mm": 5.0,
+   "camber_deg": -1.0556,
+   "toe_deg": -0.3804,
+   "converged": true
+  },
+  {
+   "travel_mm": 6.0,
+   "camber_deg": -1.1748,
+   "toe_deg": -0.4556,
+   "converged": true
+  },
+  {
+   "travel_mm": 7.0,
+   "camber_deg": -1.2962,
+   "toe_deg": -0.5307,
+   "converged": true
+  },
+  {
+   "travel_mm": 8.0,
+   "camber_deg": -1.4198,
+   "toe_deg": -0.6056,
+   "converged": true
+  },
+  {
+   "travel_mm": 9.0,
+   "camber_deg": -1.5457,
+   "toe_deg": -0.6803,
+   "converged": true
+  },
+  {
+   "travel_mm": 10.0,
+   "camber_deg": -1.674,
+   "toe_deg": -0.7551,
+   "converged": true
+  },
+  {
+   "travel_mm": 11.0,
+   "camber_deg": -1.8047,
+   "toe_deg": -0.8298,
+   "converged": true
+  },
+  {
+   "travel_mm": 12.0,
+   "camber_deg": -1.938,
+   "toe_deg": -0.9045,
+   "converged": true
+  },
+  {
+   "travel_mm": 13.0,
+   "camber_deg": -2.0739,
+   "toe_deg": -0.9793,
+   "converged": true
+  },
+  {
+   "travel_mm": 14.0,
+   "camber_deg": -2.2125,
+   "toe_deg": -1.0542,
+   "converged": true
+  },
+  {
+   "travel_mm": 15.0,
+   "camber_deg": -2.3538,
+   "toe_deg": -1.1293,
+   "converged": true
+  },
+  {
+   "travel_mm": 16.0,
+   "camber_deg": -2.498,
+   "toe_deg": -1.2046,
+   "converged": true
+  },
+  {
+   "travel_mm": 17.0,
+   "camber_deg": -2.6453,
+   "toe_deg": -1.2801,
+   "converged": true
+  },
+  {
+   "travel_mm": 18.0,
+   "camber_deg": -2.7956,
+   "toe_deg": -1.3559,
+   "converged": true
+  },
+  {
+   "travel_mm": 19.0,
+   "camber_deg": -2.9491,
+   "toe_deg": -1.4321,
+   "converged": true
+  },
+  {
+   "travel_mm": 20.0,
+   "camber_deg": -3.1059,
+   "toe_deg": -1.5087,
+   "converged": true
+  },
+  {
+   "travel_mm": 21.0,
+   "camber_deg": -3.2662,
+   "toe_deg": -1.5857,
+   "converged": true
+  },
+  {
+   "travel_mm": 22.0,
+   "camber_deg": -3.4301,
+   "toe_deg": -1.6632,
+   "converged": true
+  },
+  {
+   "travel_mm": 23.0,
+   "camber_deg": -3.5977,
+   "toe_deg": -1.7413,
+   "converged": true
+  },
+  {
+   "travel_mm": 24.0,
+   "camber_deg": -3.7691,
+   "toe_deg": -1.82,
+   "converged": true
+  },
+  {
+   "travel_mm": 25.0,
+   "camber_deg": -3.9446,
+   "toe_deg": -1.8994,
+   "converged": true
+  },
+  {
+   "travel_mm": 26.0,
+   "camber_deg": -4.1243,
+   "toe_deg": -1.9796,
+   "converged": true
+  },
+  {
+   "travel_mm": 27.0,
+   "camber_deg": -4.3083,
+   "toe_deg": -2.0605,
+   "converged": true
+  },
+  {
+   "travel_mm": 28.0,
+   "camber_deg": -4.4969,
+   "toe_deg": -2.1423,
+   "converged": true
+  },
+  {
+   "travel_mm": 29.0,
+   "camber_deg": -4.6903,
+   "toe_deg": -2.2251,
+   "converged": true
+  },
+  {
+   "travel_mm": 30.0,
+   "camber_deg": -4.8887,
+   "toe_deg": -2.3089,
+   "converged": true
+  },
+  {
+   "travel_mm": 31.0,
+   "camber_deg": -5.0922,
+   "toe_deg": -2.3938,
+   "converged": true
+  },
+  {
+   "travel_mm": 32.0,
+   "camber_deg": -5.3012,
+   "toe_deg": -2.4799,
+   "converged": true
+  },
+  {
+   "travel_mm": 33.0,
+   "camber_deg": -5.516,
+   "toe_deg": -2.5673,
+   "converged": true
+  },
+  {
+   "travel_mm": 34.0,
+   "camber_deg": -5.7367,
+   "toe_deg": -2.6561,
+   "converged": true
+  },
+  {
+   "travel_mm": 35.0,
+   "camber_deg": -5.9637,
+   "toe_deg": -2.7464,
+   "converged": true
+  },
+  {
+   "travel_mm": 36.0,
+   "camber_deg": -6.1973,
+   "toe_deg": -2.8383,
+   "converged": true
+  },
+  {
+   "travel_mm": 37.0,
+   "camber_deg": -6.4379,
+   "toe_deg": -2.932,
+   "converged": true
+  },
+  {
+   "travel_mm": 38.0,
+   "camber_deg": -6.6858,
+   "toe_deg": -3.0275,
+   "converged": true
+  },
+  {
+   "travel_mm": 39.0,
+   "camber_deg": -6.9414,
+   "toe_deg": -3.125,
+   "converged": true
+  },
+  {
+   "travel_mm": 40.0,
+   "camber_deg": -7.2051,
+   "toe_deg": -3.2246,
+   "converged": true
+  }
+ ]
+}
