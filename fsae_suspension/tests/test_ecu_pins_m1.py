@@ -122,7 +122,7 @@ def test_panel_asks_for_files_before_checking():
     at = AppTest.from_string(f"import sys\nsys.path.insert(0, {root!r})\nfrom ui import ecu_pins\n"
                              f"ecu_pins.render_m1()\n")
     at.run()
-    assert not at.exception and any("Add a Wiring Summary" in i.value for i in at.info)
+    assert not at.exception and any("Add at least one wiring table" in i.value for i in at.info)
 
 
 # A few rows re-typed in the layout of MoTeC's M1 GPR Package datasheet (part 23072): a page header, a section per
@@ -192,3 +192,17 @@ def test_command_line_section(tmp_path, capsys):
                         ["W2", "ECU A33", "TACHO.1"]]))
     assert m1.main(["--section", "M130", str(s), str(h)]) == 0
     assert m1.main([str(s), str(h), "--section"]) == 2
+
+
+def test_pin_column_table_is_read_and_audited_without_a_summary():
+    """A harness kept as one row per ECU pin: wired pins come from the pin column, collisions are reported."""
+    table = [["Pin Number", "Designation", "Function", "Sensor Pin Number", "ENGINE BulkHead Position",
+              "Description"],
+             ["A19", "INJ_PH1", "Injector 1", "1 - INJ1", "26", "Injector 1"],
+             ["A26", "BAT_POS", "Battery +12V", "2 - INJ1", "26", "Injector 1 feed"],
+             ["B12", "BAT_BAK", "NOT USED", "", "", ""]]
+    rep = m1.run(None, [("loom.csv", _csv(table))])
+    assert set(rep.wired) == {("A", 19), ("A", 26)} and rep.inputs[0][0] == "loom.csv"
+    (f,) = rep.problems
+    assert f.message.startswith("bulkhead position used by more than one circuit: 26:")
+    assert "none given (wiring tables audited alone)" in m1.format_report(rep)

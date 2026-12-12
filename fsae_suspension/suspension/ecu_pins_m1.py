@@ -28,6 +28,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from suspension import harness_audit
 from suspension.ecu_pins import EcuPinReport, Finding, relay_chains, table_rows, wiring_label
 
 Pin = tuple[str, int]
@@ -280,29 +281,54 @@ def format_report(rep: EcuPinReport) -> str:
         out.append("Inputs (SHA-256):")
         out += [f"  {name}  {digest}" for name, digest in rep.inputs]
         out.append("")
-    out.append(f"Pins in the Wiring Summary: {len(rep.names)}")
+    out.append(f"Pins in the package's pin list: {len(rep.names) or 'none given (wiring tables audited alone)'}")
     out.append(f"ECU pins referenced by the wiring tables: {len(rep.wired)}")
     out.append("")
     out += [f"[{f.level}] {f.message}" for f in rep.findings]
     if not rep.problems:
-        out.append("No disagreement between the Wiring Summary and the wiring tables.")
+        out.append("No disagreement between the pin list and the wiring tables, and no collision in the tables.")
     out += ["", CONFIRM, "", CAVEAT]
     return "\n".join(out)
 
 
-def run(summary: tuple[str, bytes], tables: list[tuple[str, bytes]], section: str | None = None) -> EcuPinReport:
-    """The whole check from file names and bytes, with each input's SHA-256 and the tool version (unitless)."""
-    pins = read_wiring_summary(*summary, section=section)
+def table_pins(rows) -> tuple[dict[Pin, list[str]], list[Finding]]:
+    """The ECU pins a wiring table wires, and its harness collisions (unitless).
+
+    A table with the ECU pin in its own column (pin, designation, function... and branch rows under a pin) is read
+    by suspension.harness_audit, which also reports connector pins and bulkhead positions two circuits claim; any
+    other table is searched for 'ECU A12'-style references.
+    """
+    hrows, findings = harness_audit.audit(rows)
+    if not hrows:
+        return harness_pins(rows), []
     wired: dict[Pin, list[str]] = {}
-    chains: list[Finding] = []
+    for r in hrows:
+        if r.ecu_pin and not re.fullmatch(r"(?i)\s*not used\s*", r.function or r.description):
+            text = " | ".join(x for x in (r.function, r.description, r.connector_text) if x)
+            wired.setdefault(r.ecu_pin, []).append(text or r.label)
+    return wired, findings
+
+
+def run(summary: tuple[str, bytes] | None, tables: list[tuple[str, bytes]],
+        section: str | None = None) -> EcuPinReport:
+    """The whole check from file names and bytes, with each input's SHA-256 and the tool version (unitless).
+
+    With no summary, only the wiring tables are audited (relay chains, connector and bulkhead collisions).
+    """
+    wired: dict[Pin, list[str]] = {}
+    extra: list[Finding] = []
     for name, data in tables:
         rows = list(table_rows(name, data))
-        for pin, texts in harness_pins(rows).items():
+        pins_here, collisions = table_pins(rows)
+        for pin, texts in pins_here.items():
             wired.setdefault(pin, []).extend(texts)
-        chains += relay_chains(rows)
-    rep = check(pins, wired)
-    rep.findings += chains
-    rep.inputs = [(n, hashlib.sha256(d).hexdigest()) for n, d in [summary, *tables]]
+        extra += collisions + relay_chains(rows)
+    if summary is None:
+        rep = EcuPinReport({}, wired)
+    else:
+        rep = check(read_wiring_summary(*summary, section=section), wired)
+    rep.findings += extra
+    rep.inputs = [(n, hashlib.sha256(d).hexdigest()) for n, d in ([summary] if summary else []) + list(tables)]
     from suspension.consistency_check import tool_version
     rep.version = tool_version()
     return rep

@@ -101,36 +101,37 @@ def render_m1():
             "In M1 Tune, open Help » Package Wiring and save or copy the Wiring Summary (text, CSV, Excel, HTML or "
             "PDF), or upload a MoTeC package datasheet with example pinouts (such as the M1 GPR Package datasheet). "
             "The check compares each pin's name in the summary with every ECU pin your wiring tables reference "
-            "('ECU A12', 'M150 C07'). The Wiring Summary reader is not yet tested on a real one. Files are read in "
-            "memory for this "
-            "check and are not saved to the project.")
+            "('ECU A12', 'M150 C07', or a table with the pin in its own column). Tables are also audited on their own "
+            "for connector pins and bulkhead positions claimed by two circuits, so the pin list is optional. The "
+            "Wiring Summary reader is not yet tested on a real one. Files are read in memory for this check and "
+            "are not saved to the project.")
         summary = st.file_uploader("M1 Wiring Summary or datasheet (.txt, .csv, .xlsx, .html or .pdf)",
                                    type=["txt", "csv", "xlsx", "xlsm", "htm", "html", "pdf"],
                                    key="ecu_pins_m1_summary")
         tables = st.file_uploader("Wiring tables (.xlsx or .csv, one or more)", type=["xlsx", "xlsm", "csv"],
                                   accept_multiple_files=True, key="ecu_pins_m1_tables")
-        if not summary or not tables:
-            st.info("Add a Wiring Summary and at least one wiring table to run the check.")
+        if not tables:
+            st.info("Add at least one wiring table, and a Wiring Summary to compare it with, to run the check.")
             return
         section = None
         try:
-            if summary.name.lower().endswith((".pdf", ".txt")):
+            if summary and summary.name.lower().endswith((".pdf", ".txt")):
                 text = (ecu_pins_m1.pdf_text(summary.getvalue()) if summary.name.lower().endswith(".pdf")
                         else summary.getvalue().decode("utf-8-sig", errors="replace"))
                 sections = list(ecu_pins_m1.datasheet_sections(text))
                 if len(sections) > 1:
                     section = st.selectbox("Example pinout", sections, key="ecu_pins_m1_section")
-            rep = ecu_pins_m1.run((summary.name, summary.getvalue()), [(t.name, t.getvalue()) for t in tables],
-                                  section)
+            rep = ecu_pins_m1.run((summary.name, summary.getvalue()) if summary else None,
+                                  [(t.name, t.getvalue()) for t in tables], section)
         except ValueError as err:
             st.error(f"Could not read the pin list: {err}")
             return
-        st.markdown(f"**Pins in the Wiring Summary:** {len(rep.names)} · "
+        st.markdown(f"**Pins in the package's pin list:** {len(rep.names) or 'none given'} · "
                     f"**ECU pins referenced by the wiring tables:** {len(rep.wired)}")
         for f in rep.findings:
             getattr(st, _LEVEL_STYLE[f.level])(f"{f.level}: {f.message}")
         if not rep.problems:
-            st.success("No disagreement between the Wiring Summary and the wiring tables.")
+            st.success("No disagreement between the pin list and the wiring tables, and no collision in the tables.")
         st.markdown(ecu_pins_m1.CONFIRM)
         st.warning(f"**Scope of this check.** {ecu_pins_m1.CAVEAT}")
         st.download_button("Download report (.txt)", ecu_pins_m1.format_report(rep),
