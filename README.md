@@ -283,6 +283,9 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
 - Sam Burnell, Manchester Stinger Motorsports (University of Manchester), shared the team's suspension geometry, setup
   and damper data for link-load predictions that were registered before the team's strain-gauge testing
   ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)).
+- Jack Chester, MEng ACGI AMIMechE, Technical Manager at Procter & Chester (Measurements) Ltd (PCM), reviewed the
+  measurement side of an earlier draft of the methodology paper, and his review shaped the gauged-link design module
+  ([PCM Formula Student support](https://www.pcm-uk.com/about/formula-student)).
 
 Acknowledgment records feedback received and does not imply endorsement.
 
