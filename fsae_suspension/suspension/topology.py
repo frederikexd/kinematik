@@ -271,6 +271,29 @@ class OnLine(Constraint):
 
 
 @dataclass
+class ThroughLine(Constraint):
+    """Fixed point ``p`` lies on the line through moving points ``a`` and ``b`` (both carried by one body). The
+    MacPherson strut: the strut axis is fixed in the knuckle and passes through the top mount, so it swivels about the
+    mount as the wheel moves instead of keeping a fixed direction in the car. Two scalar equations (the two
+    components of the perpendicular offset)."""
+    p: str = ""
+    a: str = ""
+    b: str = ""
+    _ref: np.ndarray | None = None     # a direction not parallel to the static line, frozen at compile
+
+    def __post_init__(self):
+        self.n_eq = 2
+
+    def residual(self, ctx):
+        """The perpendicular offset of ``p`` from the line, mm, as two components."""
+        d = _unit(ctx.P(self.b) - ctx.P(self.a))
+        e1 = _unit(np.cross(d, self._ref))
+        e2 = np.cross(d, e1)
+        v = ctx.P(self.p) - ctx.P(self.a)
+        return np.array([np.dot(v, e1), np.dot(v, e2)])
+
+
+@dataclass
 class InPlane(Constraint):
     """Point ``p`` stays in a plane through ``base`` with unit normal ``normal``
     (a planar joint half, a leaf-spring shackle approximation, a body kept in a
@@ -441,6 +464,9 @@ class Mechanism:
                 c.length = float(np.linalg.norm(self.points[c.a].pos - self.points[c.b].pos))
             if isinstance(c, OnLine):
                 c._e1, c._e2 = c._frame()
+            if isinstance(c, ThroughLine):
+                d = _unit(self.points[c.b].pos - self.points[c.a].pos)
+                c._ref = _EY if abs(np.dot(_EX, d)) > 0.9 else _EX  # pragma: no mutate (any reference not parallel to d works)
             if isinstance(c, InPlane):
                 n = _unit(_float_array(c.normal))
                 c.offset = float(np.dot(self.points[c.p].pos - self.points[c.base].pos, n))
@@ -660,6 +686,10 @@ class MechanismBuilder:
 
     def on_line(self, p, base, axis):
         self.constraints.append(OnLine(p=p, base=base, axis=_vec(axis))); return self
+
+    def through_line(self, p, a, b):
+        """Fixed point ``p`` on the line through body points ``a`` and ``b`` (names; positions in mm)."""
+        self.constraints.append(ThroughLine(p=p, a=a, b=b)); return self
 
     def in_plane(self, p, base, normal):
         self.constraints.append(InPlane(p=p, base=base, normal=_vec(normal))); return self

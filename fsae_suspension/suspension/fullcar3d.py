@@ -542,7 +542,7 @@ def _extract_corner(corner, ride_drop_mm, color_registry):
         "lfi": "Lower front pickup", "lri": "Lower rear pickup",
         "uo": "Upper ball joint", "lo": "Lower ball joint",
         "tri": "Tie rod inner", "tro": "Tie rod outer",
-        "st": "Strut top", "sl": "Strut lower", "wc": "Wheel centre",
+        "st": "Strut top", "sl": "Strut lower", "sa": "Strut axis at top mount", "wc": "Wheel centre",
         "cp": "Contact patch",
     }
     markers = [(_AGN.get(str(k).lower(),

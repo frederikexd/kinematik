@@ -139,3 +139,40 @@ def test_list_templates_and_examples():
             continue
         m = T.example(n)
         assert m._compiled
+
+
+def test_macpherson_strut_swivels_about_its_top_mount():
+    """The strut axis is fixed in the knuckle and passes through the top mount, so it tilts with travel. Checked
+    against an independent rigid-knuckle solve (6 pose unknowns, scipy) on the Chalmers 2017 MacPherson corner."""
+    from scipy.optimize import least_squares
+    from scipy.spatial.transform import Rotation
+    from suspension.adapter import GenericKinematics
+    from suspension.topologies import macpherson_strut
+    k = lambda X, Y, Z: np.array([X, -Y, Z], float)
+    st, lfi, lri = k(1566.861, -589.724, 815.471), k(1531.2, -373, 161), k(1815, -408, 168)
+    lo, sl = k(1500.4, -767.7, 126.5), k(1510.8, -649, 285.717)
+    tri, tro = k(1708, -370, 223.5), k(1664.5, -732.3, 205.5)
+    wc = k(1513.32, -845.793, 247.864)
+    m = macpherson_strut(st, lfi, lri, lo, sl, tri, tro, wc, wc - np.array([0, 0, 310.0]),
+                         static_camber=-0.9, static_toe=0.0)
+    ax = (sl - st) / np.linalg.norm(sl - st)
+    L1, L2, Lt = (np.linalg.norm(lo - lfi), np.linalg.norm(lo - lri), np.linalg.norm(tro - tri))
+
+    def res(x, t):
+        R = Rotation.from_rotvec(x[:3])
+        f = lambda p: R.apply(p - lo) + lo + x[3:]
+        LO, SL, A = f(lo), f(sl), R.apply(ax)
+        d = st - SL
+        perp = d - np.dot(d, A) * A
+        return [np.linalg.norm(LO - lfi) - L1, np.linalg.norm(LO - lri) - L2, *perp,
+                np.linalg.norm(f(tro) - tri) - Lt, LO[2] - (lo[2] + t)]
+
+    spin0 = m.solve(0.0)["spin_axis"]
+    for t in (-100.0, -50.0, 50.0, 100.0):
+        x = least_squares(res, np.zeros(6), args=(t,), xtol=1e-15, ftol=1e-15, gtol=1e-15).x
+        want = GenericKinematics._camber(Rotation.from_rotvec(x[:3]).apply(spin0))
+        got = GenericKinematics._camber(m.solve(t)["spin_axis"])
+        assert abs(got - want) < 1e-6, (t, got, want)
+    # a strut kept at a fixed direction would give ~9.5 deg of camber at 100 mm droop on this corner; the swivelling
+    # strut gives ~1.4 deg
+    assert 1.3 < GenericKinematics._camber(m.solve(-100.0)["spin_axis"]) < 1.5

@@ -92,9 +92,12 @@ def macpherson_strut(
     guide. The knuckle slides/rotates about the strut axis; the tie rod sets toe.
 
     Modelled as: lower ball joint on the two lower-arm spheres; a strut node
-    ``sl`` carried by the knuckle and held on the line from ``strut_top`` along
-    the strut axis (OnLine = the prismatic strut). The knuckle is the carrier
-    body defined by the lower ball joint, the strut node, and the tie-rod outer.
+    ``sl`` on the knuckle, and a second knuckle-fixed point ``sa`` on the strut
+    axis at the static top-mount position. The strut axis (``sl`` to ``sa``) is
+    fixed in the knuckle and must pass through ``strut_top`` (ThroughLine), so it
+    slides through and swivels about the top mount as the wheel moves. The knuckle
+    is the carrier body defined by the lower ball joint, the strut node, and the
+    tie-rod outer.
     """
     b = MechanismBuilder(label)
     b.ground("lfi", lower_front_inner); b.ground("lri", lower_rear_inner)
@@ -103,11 +106,11 @@ def macpherson_strut(
     b.body("knuckle", ["lo", "sl", "tro"])
     b.carried("wc", "knuckle", wheel_center)
     b.carried("cp", "knuckle", contact_patch)
+    b.carried("sa", "knuckle", strut_top)  # strut-axis point fixed in the knuckle
     # lower control arm (two legs to the same ball joint)
     b.link("lo", "lfi", "LF"); b.link("lo", "lri", "LR")
-    # strut: knuckle strut-point slides along the strut axis through the top mount
-    axis = _v(strut_lower) - _v(strut_top)
-    b.on_line("sl", "st", axis)            # prismatic strut guide
+    # strut: the knuckle-fixed strut axis passes through the top mount (slides and swivels there)
+    b.through_line("st", "sl", "sa")
     b.link("sl", "lo", "strut_body")       # strut is rigid to the knuckle (length)
     # tie rod sets toe; tro rigid to the knuckle
     b.link("tro", "tri", "TR")
