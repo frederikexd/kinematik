@@ -88,3 +88,50 @@ def render():
                                mime="application/pdf", key="ecu_pins_pdf")
         except Exception as err:                 # noqa: BLE001 — the .txt is still there
             c2.caption(f"PDF not available: {err}")
+
+
+def render_m1():
+    """The same check for MoTeC M1 ECUs: the package's Wiring Summary against the wiring tables."""
+    import streamlit as st
+
+    from suspension import ecu_pins_m1
+
+    with st.expander("🔌 ECU pin check — MoTeC M1 Wiring Summary against the harness wiring tables", expanded=False):
+        st.caption(
+            "In M1 Tune, open Help » Package Wiring and save or copy the Wiring Summary (text, CSV, Excel, HTML or "
+            "PDF), or upload a MoTeC package datasheet with example pinouts (such as the M1 GPR Package datasheet). "
+            "The check compares each pin's name in the summary with every ECU pin your wiring tables reference "
+            "('ECU A12', 'M150 C07'). The Wiring Summary reader is not yet tested on a real one. Files are read in "
+            "memory for this "
+            "check and are not saved to the project.")
+        summary = st.file_uploader("M1 Wiring Summary or datasheet (.txt, .csv, .xlsx, .html or .pdf)",
+                                   type=["txt", "csv", "xlsx", "xlsm", "htm", "html", "pdf"],
+                                   key="ecu_pins_m1_summary")
+        tables = st.file_uploader("Wiring tables (.xlsx or .csv, one or more)", type=["xlsx", "xlsm", "csv"],
+                                  accept_multiple_files=True, key="ecu_pins_m1_tables")
+        if not summary or not tables:
+            st.info("Add a Wiring Summary and at least one wiring table to run the check.")
+            return
+        section = None
+        try:
+            if summary.name.lower().endswith((".pdf", ".txt")):
+                text = (ecu_pins_m1.pdf_text(summary.getvalue()) if summary.name.lower().endswith(".pdf")
+                        else summary.getvalue().decode("utf-8-sig", errors="replace"))
+                sections = list(ecu_pins_m1.datasheet_sections(text))
+                if len(sections) > 1:
+                    section = st.selectbox("Example pinout", sections, key="ecu_pins_m1_section")
+            rep = ecu_pins_m1.run((summary.name, summary.getvalue()), [(t.name, t.getvalue()) for t in tables],
+                                  section)
+        except ValueError as err:
+            st.error(f"Could not read the pin list: {err}")
+            return
+        st.markdown(f"**Pins in the Wiring Summary:** {len(rep.names)} · "
+                    f"**ECU pins referenced by the wiring tables:** {len(rep.wired)}")
+        for f in rep.findings:
+            getattr(st, _LEVEL_STYLE[f.level])(f"{f.level}: {f.message}")
+        if not rep.problems:
+            st.success("No disagreement between the Wiring Summary and the wiring tables.")
+        st.markdown(ecu_pins_m1.CONFIRM)
+        st.warning(f"**Scope of this check.** {ecu_pins_m1.CAVEAT}")
+        st.download_button("Download report (.txt)", ecu_pins_m1.format_report(rep),
+                           file_name="ecu_pin_check_m1.txt", mime="text/plain", key="ecu_pins_m1_dl")
