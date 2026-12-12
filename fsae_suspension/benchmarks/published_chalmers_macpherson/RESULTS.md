@@ -31,3 +31,13 @@ verdicts above stand.
 
 **What this shows.** On a physical, hand-measured scale model, KinematiK's corrected MacPherson kinematics predicted
 static and jounce camber within 0.5° and missed rebound by 1.1°. It does not test loads, compliance or a full-size car.
+
+**After the result: a rebound check (not part of the registered comparison).** Worked out after the MacPherson
+column was read, so it changes no verdict. It asks whether the 1:5 model being built slightly off its drawings could
+explain the miss ([`rebound_sensitivity.py`](rebound_sensitivity.py), every hardpoint moved by a random build error,
+200 builds per size). It could not: the predicted rebound camber change moves by only ±0.04° at 0.5 mm per coordinate
+and ±0.08° at 1.0 mm, and none of the 600 builds reaches the measured +1.86°. Matching it on the nominal curve would
+need 17.5 mm of rebound instead of the reported 11.75 mm, and the thesis says the travel values were rounded up, which
+points the other way. So the rebound miss is not explained by build error or rounded travel. Jounce agrees within
+0.07° from static, so it is specific to full rebound. Something the rigid model leaves out, such as play or binding in
+the printed joints at full extension or a top mount that doesn't swivel freely, is a candidate, not a finding.

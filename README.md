@@ -62,8 +62,8 @@ comparisons include misses, all published: two Lotus SHARK studies, MathWorks' K
 
 | | | Maturity |
 |---|---|---|
-| **Suspension** | 3D constraint solver: double wishbone, MacPherson, multi-link, solid axle. Camber gain, bump steer, roll-center migration, load transfer, link loads. | **Most benchmarked.** Checked against Adams View, Simscape, Chrono and Lotus; load transfer against OpenSees, tyre forces against MFeval; misses published |
-| **Aero** | Underfloor duct model, vortex lattice for wings, source-panel method for bluff bodies. Upload an STL, get a ride-height sweep. | **Benchmarked for prevalidation.** Wing within 9 % of a wind tunnel at moderate ride heights. The underfloor model ranks designs right (91 % of pairs against a measured diffuser body) but its downforce is 6 to 47 times too high, so every floor result says to confirm the number with CFD or a tunnel. Neither model shows the loss of downforce right at the ground. No whole-car comparison |
+| **Suspension** | 3D constraint solver: double wishbone, MacPherson, multi-link, solid axle. Camber gain, bump steer, roll-center migration, load transfer, link loads. | **Most benchmarked.** Checked against Adams View, Simscape, Chrono and Lotus; load transfer against OpenSees, tyre forces against MFeval; camber blind-tested against a measured 1:5 scale model (static and jounce within 0.5°, rebound missed by up to 1.1°); misses published |
+| **Aero** | Underfloor duct model, vortex lattice for wings, source-panel method for bluff bodies. Upload an STL, get a ride-height sweep. | **Benchmarked for prevalidation.** Wing within 9 % of a wind tunnel at moderate ride heights; lift slope blind-tested against five wind-tunnel wings (within 4 % at aspect ratio 2.5 and 4, 14 % high at 0.5). The underfloor model ranks designs right (91 % of pairs against a measured diffuser body) but its downforce is 6 to 47 times too high, so every floor result says to confirm the number with CFD or a tunnel. Neither model shows the loss of downforce right at the ground. No whole-car comparison |
 | **Brakes** | Bias, lock-up, hydraulic sizing, rotor thermal and fade. | **Partly benchmarked.** Torque and the rotor solver against published examples and Ansys; rotor cooling from a measured FSAE car (one car); rotor temperature against a railway dyno, one stop just misses |
 | **Accumulator** | Cell sizing, pack topology, FSAE-EV rules checks, thermal model. | **Partly benchmarked.** Pack electrics and thermal model against PyBaMM, liionpack and ngspice; parallel current split against measured modules. Pack temperature out of the box reads 56 to 83 % **low** against a measured air-cooled pack (I²R with a datasheet resistance understates the heat). Calibrated to the cell (one heat test, one pack run) it matched held-out charge rates within 8 %, so calibrate before quoting temperatures |
 | **Chassis** | Frame graph with triangulation and load-path audit, bracket factor of safety, weight and CG ledger. | **Benchmarked against other tools.** Whole-frame torsion and the frame solver against OpenSees and Ansys verification problems; bracket bending against commercial solvers; welds, bolted joints, bearing and tear-out against Shigley and AISC. Not against a measured frame (a built frame is softer: joints, tabs, bends) |
@@ -109,11 +109,23 @@ injected code faults that the tests catch).
 | Brackets and plate FE | Published verification problems of Ansys, MSC Nastran, Creo Simulate, Autodesk Nastran and Abaqus (above); scikit-fem, SfePy and OpenSees | Bracket root-bending stress equals each manual's theory value; the plate solver (MorphMesh) within 0.01–0.71 % of the tools' published deflections |
 | Powertrain | NREL FASTSim 3.1.0, five published GT-SUITE studies, MathWorks' Formula Student model (blind: 7 cases sealed on GitHub before they ran), Argonne dyno data | FASTSim 20 of 20 within 0.04 %; GT-SUITE 41 of 44 within 5 %; blind 28 of 39 within 3 %; dyno energy 3.7 % on average |
 | Electrics | KiCad 7 and 9, Altium Designer 26, SPICE (ngspice), PyBaMM, liionpack | Board reading matched KiCad and Altium on every count tested (30 of 30 on native Altium boards); precharge within 0.001 %; net resistance with copper pours 203 of 204 within 2 % |
+| Real cars | Official Formula Student skidpad and acceleration times (FSG 2023 to 2026, FS Czech, FS Italy), predicted from each team's public car data. Hindcasts: the results were public, but the protocol and calibration were registered first | Registered tests on FSG 2023 and 2024: skidpad 4.8 % mean error (17 of 26 within 5 %), acceleration 7.1 % (17 of 29). Autocross pace did not beat a spec-blind baseline |
 | Wrong inputs | Sealed rounds of realistic input errors (pounds for kilograms, percent for fraction, typos) | 64 of 83 harmful errors caught at entry on two cars the checks were never written against, 0 false alarms on the valid inputs in those rounds |
+
+### Blind tests against measured data
+
+Each prediction was committed and pushed to GitHub before the measurements were read, with its pass bands set in the
+same commit. The verdicts stand as registered, misses included.
+
+| Test | Measured data | Result |
+|---|---|---|
+| Double-wishbone camber | 1:5 scale model, hand-measured (Öhammar et al., Chalmers 2017) | 2 hits, 1 partial: rebound off by 0.59° ([details](fsae_suspension/benchmarks/published_chalmers_scale/RESULTS.md)) |
+| MacPherson camber | The same thesis's MacPherson model | 2 hits, 1 miss: rebound off by 1.11°. Preparing the test found a strut that couldn't tilt, fixed before the results were read ([details](fsae_suspension/benchmarks/published_chalmers_macpherson/RESULTS.md)) |
+| Wing lift-curve slope | Wind tunnel, five rectangular wings (Brebner and Wyatt, ARC CP-916, 1967) | 2 hits, 2 partials, 1 miss: within 4 % at aspect ratios 4 and 2.5, 14 % high at 0.5 ([details](fsae_suspension/benchmarks/published_arc_cp916/RESULTS.md)) |
 
 Full tables, limits and links to each run: [BENCHMARK.md](BENCHMARK.md), [VALIDATION.md](VALIDATION.md),
 [powertrain](docs/POWERTRAIN_VALIDATION.md), [electrical](docs/ELECTRICAL_BENCHMARK.md),
-[wrong inputs](docs/GIGO_BENCHMARK_PLAN.md).
+[wrong inputs](docs/GIGO_BENCHMARK_PLAN.md), [real cars](docs/PREDICTION_LEDGER.md).
 
 ### What missed
 
@@ -123,12 +135,21 @@ Full tables, limits and links to each run: [BENCHMARK.md](BENCHMARK.md), [VALIDA
 - **MathWorks' K&C rig:** caster, kingpin inclination and trail (and rear scrub) miss, because MathWorks estimates them from the
   steering test ([details](fsae_suspension/benchmarks/knc_simscape/README.md)).
 - **MathWorks' Formula Student model, blind:** 11 of 39 metrics outside 3 %.
+- **Blind tests against measured data:** rebound camber on both Chalmers scale models (a partial and a miss) and
+  the aspect-ratio 0.5 wing (+13.8 %). A check made after the results finds that build error could explain the
+  double-wishbone partial but not the MacPherson miss.
 - **Net resistance:** the first SPICE round missed its 2 % limit (four connectivity flaws, fixed); on held-out team
   boards the 2-D copper solve still reads high on 13 % of nets.
 - **Bugs the benchmarks found:** the 500-corner Chrono run found a rocker-solve bug, the SPICE runs four connectivity
   flaws, the solder-bridge screen two missed custom pads. All fixed and re-run.
 - **Brackets:** at a fully fixed root, 3D FEA puts the stress 12–47 % above the hand calculation, so a tab whose root
   governs still needs FEA.
+- **Other misses:** the underfloor model's downforce is 6 to 47 times a measured diffuser
+  body's; pack temperature with a datasheet resistance reads 56 to 83 % low against a measured air-cooled pack; the
+  even parallel-cell split misses 52 of 54 measured modules (a resistive ladder halves the error and still misses);
+  vented-rotor cooling with the default area reads 57 to 66 % low against CFD; autocross pace from public specs did
+  not beat a spec-blind baseline. Details and fixes are in [BENCHMARK.md](BENCHMARK.md) and
+  [VALIDATION.md](VALIDATION.md).
 
 These comparisons test implementation and agreement on specified cases. They do not establish accuracy on a real
 vehicle or show that the checks catch every important design error. See [Known limitations](#known-limitations).
@@ -247,8 +268,8 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
 - **Pre-validation, not correlation.** KinematiK checks designs before there is a car. Its comparisons test
   implementation and agreement on specified cases (above); they do not establish accuracy on a real vehicle. It is not a substitute for test data
   once a car exists: treat every number as a starting point for your own test day.
-- **Not correlated with a measured car.** Nothing has been compared with an instrumented vehicle, a K&C rig or a wind
-  tunnel. Agreement with Adams View, Simscape and Chrono supports implementation correctness for the tested cases; it does
+- **Not correlated with a measured car.** Nothing has been compared with an instrumented vehicle or a K&C rig. The
+  measured comparisons are a hand-measured 1:5 scale model and wind-tunnel wings, not a whole car. Agreement with Adams View, Simscape and Chrono supports implementation correctness for the tested cases; it does
   not establish agreement with a real car.
 - **Powertrain heat and lap time.** Pack and motor heat are over-predicted by 3.5–14 % against Simscape; lap
   time has not been compared with a real car; a Formula Student engine's fuel map and coolant

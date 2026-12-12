@@ -23,7 +23,9 @@ feature, is in [BENCHMARK.md](BENCHMARK.md).
 | Final corners | Re-solved from the manifests | Match the recorded outputs | `scripts/verify_run.py`, weekly in CI |
 | Statics and load cases | Virtual work, global equilibrium, closed-form beams | Pass | §32.1, `tests/test_load_case_physics.py` |
 | Panel method | Sphere in potential flow | Cp minimum −1.248 against −1.250; mean error 0.009, largest 0.028 | `scripts/aero_closed_form.py` |
-| Vortex lattice | Rectangular AR 8 wing | C_L 11% under lifting-line, 4% under an independent lattice (open, see below) | `scripts/aero_closed_form.py` |
+| Vortex lattice | Tuck's (1993) lifting-surface values and an independent lattice, rectangular wings of aspect ratio 1 to 8 | Lift slope within 2.4 % of Tuck, within 0.1 % of the independent lattice (see [Aero](#aero)) | `scripts/vortex_lattice_benchmark.py`, `scripts/aero_closed_form.py` |
+| Vortex lattice, measured | Wind tunnel, five rectangular wings (ARC CP-916, 1967), predictions pushed before the results were read | 2 hits, 2 partials, 1 miss: +3.9 % and +3.0 % at aspect ratio 4.0 and 2.5, +13.8 % at 0.5 | `benchmarks/published_arc_cp916/predict.py` |
+| Suspension kinematics, measured | 1:5 scale double-wishbone and MacPherson models, hand-measured (Chalmers 2017), predictions pushed before the results were read | Static and jounce camber within 0.5° on both (4 hits); rebound 0.59° (partial) and 1.11° (miss) | `benchmarks/published_chalmers_scale/predict.py`, `benchmarks/published_chalmers_macpherson/predict.py` |
 | Code | About 3,500 tests, lint, CodeQL, dependency audit, bandit | Green on every push | badges in the README |
 | The tests themselves | Mutation testing of every physics module; property-based invariants on random corners | every physics module at 99% or better on its own (83 files in 80 groups, 60,223 of 60,443 mutants caught; kinematics and statics 100%); 14 laws hold on 100 random cases each; core solvers and seven physics, model and workbook modules at 100% statement and branch coverage | `.github/workflows/mutation.yml`, `tests/test_invariants_property.py` |
 
@@ -192,6 +194,12 @@ less trustworthy than lift. Both solvers are
 inviscid: no separation, stall or profile drag. Compare designs with them; do not
 quote absolute downforce.
 
+**Against measured wings, blind.** Five rectangular wings from a wind tunnel (Brebner and Wyatt, ARC CP-916, 1967),
+aspect ratio 4.0 to 0.5, predicted from the report's wing geometry only and pushed before any result was read. The
+lift slope over-predicts, as registered: +3.9 % and +3.0 % at aspect ratio 4.0 and 2.5 (hits), +5.2 % and +8.3 % at
+1.4 and 1.0 (partials), +13.8 % at 0.5 (miss). The report's own lifting-surface method over-predicts as well
+([results](fsae_suspension/benchmarks/published_arc_cp916/RESULTS.md)).
+
 ## Electrical: KiCad, SPICE and a field solver
 
 [docs/ELECTRICAL_BENCHMARK.md](docs/ELECTRICAL_BENCHMARK.md) gives the cases and limits, all set before the runs.
@@ -232,8 +240,9 @@ registered first, factors from the other FSG year): skidpad 4.6 % (17 of 26 with
 
 ## Not validated yet
 
-- **No measured car.** Nothing has been correlated with an instrumented vehicle,
-  a K&C rig or a wind tunnel.
+- **No measured car.** Nothing has been correlated with an instrumented vehicle
+  or a K&C rig. The measured comparisons are parts of the problem: a hand-measured 1:5 scale suspension model,
+  wind-tunnel wings, measured radiators, brake rotors, cells, packs and engines, and official event times (the ledger).
 - **Tyre data.** The default tyre is a synthetic Magic Formula set, not a TTC fit.
   Load your own coefficients for real numbers.
 - **Quasi-static.** Lap time, load transfer and thermal models are quasi-static or
