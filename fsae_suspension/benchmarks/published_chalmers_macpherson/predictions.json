@@ -1,0 +1,557 @@
+{
+ "source": "Öhammar, Grundén, Jaleby, Arvidsson, Hellsten, Medbo, 'Design and 3D Printing of Down-scaled Passenger Vehicle Chassis', Chalmers bachelor's thesis 2017:04, Appendix A.1 (inputs only)",
+ "travel": "travel_*: lower-ball-joint vertical travel (the template's drive); wheel_centre_travel_*: vertical wheel-centre travel; both from static, + = jounce",
+ "static_camber_deg_from_axis": -0.9003,
+ "assumed_tyre_radius_mm": 310.0,
+ "predictions": [
+  {
+   "travel_full_mm": -150.0,
+   "travel_1to5_mm": -30.0,
+   "wheel_centre_travel_full_mm": -155.425,
+   "wheel_centre_travel_1to5_mm": -31.085,
+   "camber_deg": 3.1063,
+   "toe_deg": -0.4154,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -145.0,
+   "travel_1to5_mm": -29.0,
+   "wheel_centre_travel_full_mm": -150.15,
+   "wheel_centre_travel_1to5_mm": -30.03,
+   "camber_deg": 2.9182,
+   "toe_deg": -0.4153,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -140.0,
+   "travel_1to5_mm": -28.0,
+   "wheel_centre_travel_full_mm": -144.883,
+   "wheel_centre_travel_1to5_mm": -28.977,
+   "camber_deg": 2.734,
+   "toe_deg": -0.4147,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -135.0,
+   "travel_1to5_mm": -27.0,
+   "wheel_centre_travel_full_mm": -139.623,
+   "wheel_centre_travel_1to5_mm": -27.925,
+   "camber_deg": 2.5537,
+   "toe_deg": -0.4135,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -130.0,
+   "travel_1to5_mm": -26.0,
+   "wheel_centre_travel_full_mm": -134.37,
+   "wheel_centre_travel_1to5_mm": -26.874,
+   "camber_deg": 2.3772,
+   "toe_deg": -0.4117,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -125.0,
+   "travel_1to5_mm": -25.0,
+   "wheel_centre_travel_full_mm": -129.124,
+   "wheel_centre_travel_1to5_mm": -25.825,
+   "camber_deg": 2.2046,
+   "toe_deg": -0.4092,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -120.0,
+   "travel_1to5_mm": -24.0,
+   "wheel_centre_travel_full_mm": -123.884,
+   "wheel_centre_travel_1to5_mm": -24.777,
+   "camber_deg": 2.0358,
+   "toe_deg": -0.4059,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -115.0,
+   "travel_1to5_mm": -23.0,
+   "wheel_centre_travel_full_mm": -118.651,
+   "wheel_centre_travel_1to5_mm": -23.73,
+   "camber_deg": 1.8707,
+   "toe_deg": -0.4019,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -110.0,
+   "travel_1to5_mm": -22.0,
+   "wheel_centre_travel_full_mm": -113.425,
+   "wheel_centre_travel_1to5_mm": -22.685,
+   "camber_deg": 1.7094,
+   "toe_deg": -0.397,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -105.0,
+   "travel_1to5_mm": -21.0,
+   "wheel_centre_travel_full_mm": -108.205,
+   "wheel_centre_travel_1to5_mm": -21.641,
+   "camber_deg": 1.5517,
+   "toe_deg": -0.3913,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -100.0,
+   "travel_1to5_mm": -20.0,
+   "wheel_centre_travel_full_mm": -102.992,
+   "wheel_centre_travel_1to5_mm": -20.598,
+   "camber_deg": 1.3977,
+   "toe_deg": -0.3847,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -95.0,
+   "travel_1to5_mm": -19.0,
+   "wheel_centre_travel_full_mm": -97.785,
+   "wheel_centre_travel_1to5_mm": -19.557,
+   "camber_deg": 1.2474,
+   "toe_deg": -0.3771,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -90.0,
+   "travel_1to5_mm": -18.0,
+   "wheel_centre_travel_full_mm": -92.584,
+   "wheel_centre_travel_1to5_mm": -18.517,
+   "camber_deg": 1.1007,
+   "toe_deg": -0.3686,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -85.0,
+   "travel_1to5_mm": -17.0,
+   "wheel_centre_travel_full_mm": -87.389,
+   "wheel_centre_travel_1to5_mm": -17.478,
+   "camber_deg": 0.9577,
+   "toe_deg": -0.359,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -80.0,
+   "travel_1to5_mm": -16.0,
+   "wheel_centre_travel_full_mm": -82.2,
+   "wheel_centre_travel_1to5_mm": -16.44,
+   "camber_deg": 0.8183,
+   "toe_deg": -0.3483,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -75.0,
+   "travel_1to5_mm": -15.0,
+   "wheel_centre_travel_full_mm": -77.017,
+   "wheel_centre_travel_1to5_mm": -15.403,
+   "camber_deg": 0.6826,
+   "toe_deg": -0.3366,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -70.0,
+   "travel_1to5_mm": -14.0,
+   "wheel_centre_travel_full_mm": -71.841,
+   "wheel_centre_travel_1to5_mm": -14.368,
+   "camber_deg": 0.5506,
+   "toe_deg": -0.3237,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -65.0,
+   "travel_1to5_mm": -13.0,
+   "wheel_centre_travel_full_mm": -66.67,
+   "wheel_centre_travel_1to5_mm": -13.334,
+   "camber_deg": 0.4222,
+   "toe_deg": -0.3096,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -60.0,
+   "travel_1to5_mm": -12.0,
+   "wheel_centre_travel_full_mm": -61.506,
+   "wheel_centre_travel_1to5_mm": -12.301,
+   "camber_deg": 0.2975,
+   "toe_deg": -0.2943,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -55.0,
+   "travel_1to5_mm": -11.0,
+   "wheel_centre_travel_full_mm": -56.347,
+   "wheel_centre_travel_1to5_mm": -11.269,
+   "camber_deg": 0.1765,
+   "toe_deg": -0.2777,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -50.0,
+   "travel_1to5_mm": -10.0,
+   "wheel_centre_travel_full_mm": -51.194,
+   "wheel_centre_travel_1to5_mm": -10.239,
+   "camber_deg": 0.0592,
+   "toe_deg": -0.2598,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -45.0,
+   "travel_1to5_mm": -9.0,
+   "wheel_centre_travel_full_mm": -46.048,
+   "wheel_centre_travel_1to5_mm": -9.21,
+   "camber_deg": -0.0543,
+   "toe_deg": -0.2406,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -40.0,
+   "travel_1to5_mm": -8.0,
+   "wheel_centre_travel_full_mm": -40.907,
+   "wheel_centre_travel_1to5_mm": -8.181,
+   "camber_deg": -0.164,
+   "toe_deg": -0.22,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -35.0,
+   "travel_1to5_mm": -7.0,
+   "wheel_centre_travel_full_mm": -35.772,
+   "wheel_centre_travel_1to5_mm": -7.154,
+   "camber_deg": -0.2699,
+   "toe_deg": -0.1979,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -30.0,
+   "travel_1to5_mm": -6.0,
+   "wheel_centre_travel_full_mm": -30.644,
+   "wheel_centre_travel_1to5_mm": -6.129,
+   "camber_deg": -0.372,
+   "toe_deg": -0.1744,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -25.0,
+   "travel_1to5_mm": -5.0,
+   "wheel_centre_travel_full_mm": -25.521,
+   "wheel_centre_travel_1to5_mm": -5.104,
+   "camber_deg": -0.4701,
+   "toe_deg": -0.1494,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -20.0,
+   "travel_1to5_mm": -4.0,
+   "wheel_centre_travel_full_mm": -20.405,
+   "wheel_centre_travel_1to5_mm": -4.081,
+   "camber_deg": -0.5643,
+   "toe_deg": -0.1228,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -15.0,
+   "travel_1to5_mm": -3.0,
+   "wheel_centre_travel_full_mm": -15.294,
+   "wheel_centre_travel_1to5_mm": -3.059,
+   "camber_deg": -0.6544,
+   "toe_deg": -0.0947,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -10.0,
+   "travel_1to5_mm": -2.0,
+   "wheel_centre_travel_full_mm": -10.19,
+   "wheel_centre_travel_1to5_mm": -2.038,
+   "camber_deg": -0.7405,
+   "toe_deg": -0.0648,
+   "converged": true
+  },
+  {
+   "travel_full_mm": -5.0,
+   "travel_1to5_mm": -1.0,
+   "wheel_centre_travel_full_mm": -5.092,
+   "wheel_centre_travel_1to5_mm": -1.018,
+   "camber_deg": -0.8225,
+   "toe_deg": -0.0333,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 0.0,
+   "travel_1to5_mm": 0.0,
+   "wheel_centre_travel_full_mm": 0.0,
+   "wheel_centre_travel_1to5_mm": 0.0,
+   "camber_deg": -0.9003,
+   "toe_deg": -0.0,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 5.0,
+   "travel_1to5_mm": 1.0,
+   "wheel_centre_travel_full_mm": 5.085,
+   "wheel_centre_travel_1to5_mm": 1.017,
+   "camber_deg": -0.9738,
+   "toe_deg": 0.0351,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 10.0,
+   "travel_1to5_mm": 2.0,
+   "wheel_centre_travel_full_mm": 10.164,
+   "wheel_centre_travel_1to5_mm": 2.033,
+   "camber_deg": -1.0429,
+   "toe_deg": 0.072,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 15.0,
+   "travel_1to5_mm": 3.0,
+   "wheel_centre_travel_full_mm": 15.237,
+   "wheel_centre_travel_1to5_mm": 3.047,
+   "camber_deg": -1.1077,
+   "toe_deg": 0.1109,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 20.0,
+   "travel_1to5_mm": 4.0,
+   "wheel_centre_travel_full_mm": 20.302,
+   "wheel_centre_travel_1to5_mm": 4.06,
+   "camber_deg": -1.1679,
+   "toe_deg": 0.1517,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 25.0,
+   "travel_1to5_mm": 5.0,
+   "wheel_centre_travel_full_mm": 25.361,
+   "wheel_centre_travel_1to5_mm": 5.072,
+   "camber_deg": -1.2235,
+   "toe_deg": 0.1945,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 30.0,
+   "travel_1to5_mm": 6.0,
+   "wheel_centre_travel_full_mm": 30.414,
+   "wheel_centre_travel_1to5_mm": 6.083,
+   "camber_deg": -1.2744,
+   "toe_deg": 0.2394,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 35.0,
+   "travel_1to5_mm": 7.0,
+   "wheel_centre_travel_full_mm": 35.459,
+   "wheel_centre_travel_1to5_mm": 7.092,
+   "camber_deg": -1.3205,
+   "toe_deg": 0.2864,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 40.0,
+   "travel_1to5_mm": 8.0,
+   "wheel_centre_travel_full_mm": 40.497,
+   "wheel_centre_travel_1to5_mm": 8.099,
+   "camber_deg": -1.3617,
+   "toe_deg": 0.3357,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 45.0,
+   "travel_1to5_mm": 9.0,
+   "wheel_centre_travel_full_mm": 45.527,
+   "wheel_centre_travel_1to5_mm": 9.105,
+   "camber_deg": -1.3979,
+   "toe_deg": 0.3872,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 50.0,
+   "travel_1to5_mm": 10.0,
+   "wheel_centre_travel_full_mm": 50.55,
+   "wheel_centre_travel_1to5_mm": 10.11,
+   "camber_deg": -1.4289,
+   "toe_deg": 0.4411,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 55.0,
+   "travel_1to5_mm": 11.0,
+   "wheel_centre_travel_full_mm": 55.566,
+   "wheel_centre_travel_1to5_mm": 11.113,
+   "camber_deg": -1.4546,
+   "toe_deg": 0.4974,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 60.0,
+   "travel_1to5_mm": 12.0,
+   "wheel_centre_travel_full_mm": 60.574,
+   "wheel_centre_travel_1to5_mm": 12.115,
+   "camber_deg": -1.4749,
+   "toe_deg": 0.5562,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 65.0,
+   "travel_1to5_mm": 13.0,
+   "wheel_centre_travel_full_mm": 65.573,
+   "wheel_centre_travel_1to5_mm": 13.115,
+   "camber_deg": -1.4896,
+   "toe_deg": 0.6175,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 70.0,
+   "travel_1to5_mm": 14.0,
+   "wheel_centre_travel_full_mm": 70.565,
+   "wheel_centre_travel_1to5_mm": 14.113,
+   "camber_deg": -1.4986,
+   "toe_deg": 0.6815,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 75.0,
+   "travel_1to5_mm": 15.0,
+   "wheel_centre_travel_full_mm": 75.548,
+   "wheel_centre_travel_1to5_mm": 15.11,
+   "camber_deg": -1.5017,
+   "toe_deg": 0.7483,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 80.0,
+   "travel_1to5_mm": 16.0,
+   "wheel_centre_travel_full_mm": 80.522,
+   "wheel_centre_travel_1to5_mm": 16.104,
+   "camber_deg": -1.4987,
+   "toe_deg": 0.8179,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 85.0,
+   "travel_1to5_mm": 17.0,
+   "wheel_centre_travel_full_mm": 85.487,
+   "wheel_centre_travel_1to5_mm": 17.097,
+   "camber_deg": -1.4894,
+   "toe_deg": 0.8904,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 90.0,
+   "travel_1to5_mm": 18.0,
+   "wheel_centre_travel_full_mm": 90.443,
+   "wheel_centre_travel_1to5_mm": 18.089,
+   "camber_deg": -1.4738,
+   "toe_deg": 0.9659,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 95.0,
+   "travel_1to5_mm": 19.0,
+   "wheel_centre_travel_full_mm": 95.389,
+   "wheel_centre_travel_1to5_mm": 19.078,
+   "camber_deg": -1.4514,
+   "toe_deg": 1.0446,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 100.0,
+   "travel_1to5_mm": 20.0,
+   "wheel_centre_travel_full_mm": 100.325,
+   "wheel_centre_travel_1to5_mm": 20.065,
+   "camber_deg": -1.4222,
+   "toe_deg": 1.1265,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 105.0,
+   "travel_1to5_mm": 21.0,
+   "wheel_centre_travel_full_mm": 105.251,
+   "wheel_centre_travel_1to5_mm": 21.05,
+   "camber_deg": -1.3859,
+   "toe_deg": 1.2118,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 110.0,
+   "travel_1to5_mm": 22.0,
+   "wheel_centre_travel_full_mm": 110.166,
+   "wheel_centre_travel_1to5_mm": 22.033,
+   "camber_deg": -1.3422,
+   "toe_deg": 1.3005,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 115.0,
+   "travel_1to5_mm": 23.0,
+   "wheel_centre_travel_full_mm": 115.071,
+   "wheel_centre_travel_1to5_mm": 23.014,
+   "camber_deg": -1.291,
+   "toe_deg": 1.3929,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 120.0,
+   "travel_1to5_mm": 24.0,
+   "wheel_centre_travel_full_mm": 119.963,
+   "wheel_centre_travel_1to5_mm": 23.993,
+   "camber_deg": -1.2319,
+   "toe_deg": 1.4891,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 125.0,
+   "travel_1to5_mm": 25.0,
+   "wheel_centre_travel_full_mm": 124.844,
+   "wheel_centre_travel_1to5_mm": 24.969,
+   "camber_deg": -1.1646,
+   "toe_deg": 1.5891,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 130.0,
+   "travel_1to5_mm": 26.0,
+   "wheel_centre_travel_full_mm": 129.712,
+   "wheel_centre_travel_1to5_mm": 25.942,
+   "camber_deg": -1.0888,
+   "toe_deg": 1.6932,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 135.0,
+   "travel_1to5_mm": 27.0,
+   "wheel_centre_travel_full_mm": 134.567,
+   "wheel_centre_travel_1to5_mm": 26.913,
+   "camber_deg": -1.0043,
+   "toe_deg": 1.8015,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 140.0,
+   "travel_1to5_mm": 28.0,
+   "wheel_centre_travel_full_mm": 139.408,
+   "wheel_centre_travel_1to5_mm": 27.882,
+   "camber_deg": -0.9107,
+   "toe_deg": 1.9142,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 145.0,
+   "travel_1to5_mm": 29.0,
+   "wheel_centre_travel_full_mm": 144.236,
+   "wheel_centre_travel_1to5_mm": 28.847,
+   "camber_deg": -0.8075,
+   "toe_deg": 2.0315,
+   "converged": true
+  },
+  {
+   "travel_full_mm": 150.0,
+   "travel_1to5_mm": 30.0,
+   "wheel_centre_travel_full_mm": 149.048,
+   "wheel_centre_travel_1to5_mm": 29.81,
+   "camber_deg": -0.6945,
+   "toe_deg": 2.1536,
+   "converged": true
+  }
+ ]
+}
