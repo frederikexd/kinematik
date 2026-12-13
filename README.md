@@ -13,25 +13,49 @@
 [![mutation](https://github.com/frederikexd/kinematik/actions/workflows/mutation.yml/badge.svg?branch=main)](https://github.com/frederikexd/kinematik/actions/workflows/mutation.yml)
 [![DOI](https://zenodo.org/badge/1264704197.svg)](https://doi.org/10.5281/zenodo.23450788)
 
-Pre-build checks for Formula Student and Formula SAE teams: suspension geometry and loads, and circuit boards before
-first power-up, so the hours on the bench and in CAD go to the parts most likely to be wrong. *Pre-validation* here
-means checking a design before the car is built or the board is first powered; it does not replace testing afterwards ([Known limitations](#known-limitations)).
-
-> **Suspension: what it can and cannot do.** It can correct and synthesize suspension geometry for part design and setup
-> decisions, and give motion ratios and link and pickup forces, within the vehicle's operating range. The kinematics and
-> pickup loads assume rigid links; the Compliance tab adds link, joint and pickup stiffness, checked against two
-> independent solvers but not yet against a measured K&C test. It cannot model transients, and absolute grip depends on
-> the tire data you load. Whole-car results use a separate rear corner once you enter one
->
-> **Chassis: what it can and cannot do.** It provides suspension-derived pickup loads as inputs to chassis design; those
-> loads have been checked against Adams View and an independent static solver for the benchmark cases below. The
-> frame-triangulation audit and bracket checks are early screening tools, not a full chassis structural analysis.
-> 
-> **Boards: what it can and cannot do.** It reads the copper and the gaps from the board file. It cannot see whether a
-> bridge formed, a part is missing or rotated, or a signal is wrong.
+Checks a Formula Student car's design before it is built: suspension geometry and loads, harness wiring against the
+ECU, and circuit boards before first power-up, so the hours on the bench and in CAD go to the parts most likely to be
+wrong. It does not replace testing afterwards ([Known limitations](#known-limitations)).
 
 **[Open the app](https://kinematik-ijzpvutb92x7n3yzo7sdqc.streamlit.app/)** · free for student teams · no install ·
 open source ([AGPL-3.0](#license))
+
+## What it has found on real cars
+
+- **Calvin Racing.** Checked the team's PE3 ECU tune against three harness wiring tables before power-up. Every wired
+  pin matched; it flagged a fan relay whose coil was fed through another relay's output, which the team plans to move
+  ([case study](docs/case-studies/calvin-harness-ecu.md)).
+- **BCU Racing.** Explained why a rocker mount bulged the chassis: the mount carries a bending couple, and the 1 mm
+  aluminium sheet could not take the pull. The team has since reinforced the area. This explains a known failure after
+  the fact; it was not a blind prediction ([case study](docs/case-studies/bcu-rocker-mount.md)).
+- **Manchester Stinger Motorsports.** Link loads predicted and registered before the team's strain-gauge testing;
+  the comparison follows the test ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)).
+
+## How it is tested
+
+- **Blind, against measurements.** Predictions pushed to GitHub before the data were read, pass limits set in the same
+  commit: 6 hits, 3 partials and 2 misses on a 1:5 scale suspension model and five wind-tunnel wings
+  ([table](#blind-tests-against-measured-data)).
+- **Against established solvers.** Suspension angles within 0.00003° of Adams View over ±25 mm of wheel travel, and link
+  forces within 0.0009 N across three corners and four load cases, with pass limits written down before the runs.
+  These are solver-agreement results, not measured-car accuracy.
+- **Misses are published,** including two Lotus SHARK studies, MathWorks' K&C rig and 11 of 39 metrics in a blind
+  powertrain test ([what missed](#what-missed)).
+
+## What it can and cannot do
+
+> **Suspension.** It can correct and synthesize suspension geometry for part design and setup
+> decisions, and give motion ratios and link and pickup forces, within the vehicle's operating range. The kinematics and
+> pickup loads assume rigid links; the Compliance tab adds link, joint and pickup stiffness, checked against two
+> independent solvers but not yet against a measured K&C test. It cannot model transients, and absolute grip depends on
+> the tire data you load. Whole-car results use a separate rear corner once you enter one.
+>
+> **Chassis.** It provides suspension-derived pickup loads as inputs to chassis design; those
+> loads have been checked against Adams View and an independent static solver for the benchmark cases below. The
+> frame-triangulation audit and bracket checks are early screening tools, not a full chassis structural analysis.
+> 
+> **Boards.** It reads the copper and the gaps from the board file. It cannot see whether a
+> bridge formed, a part is missing or rotated, or a signal is wrong.
 
 ## Example: a team board, checked after the fact
 
@@ -50,14 +74,6 @@ power-up.
   selected screening threshold, and it does not replace inspection after reflow. Whether the listed places match where that team's bridges really
   were has not been confirmed yet.
 
-## The evidence, in two lines
-
-In the reported benchmark cases, suspension angles agree with Adams View within 0.00003° over ±25 mm of wheel
-travel, and link forces within 0.0009 N across three corners and four load cases, with pass limits written down before
-the runs. These are solver-agreement results, not measured-car accuracy. Other
-comparisons include misses, all published: two Lotus SHARK studies, MathWorks' K&C rig, and 11 of 39 metrics in a blind powertrain test
-([details](#what-missed)).
-
 ## What it does
 
 | | | Maturity |
@@ -67,7 +83,7 @@ comparisons include misses, all published: two Lotus SHARK studies, MathWorks' K
 | **Brakes** | Bias, lock-up, hydraulic sizing, rotor thermal and fade. | **Partly benchmarked.** Torque and the rotor solver against published examples and Ansys; rotor cooling from a measured FSAE car (one car); rotor temperature against a railway dyno, one stop just misses |
 | **Accumulator** | Cell sizing, pack topology, FSAE-EV rules checks, thermal model. | **Partly benchmarked.** Pack electrics and thermal model against PyBaMM, liionpack and ngspice; parallel current split against measured modules. Pack temperature out of the box reads 56 to 83 % **low** against a measured air-cooled pack (I²R with a datasheet resistance understates the heat). Calibrated to the cell (one heat test, one pack run) it matched held-out charge rates within 8 %, so calibrate before quoting temperatures |
 | **Chassis** | Frame graph with triangulation and load-path audit, bracket factor of safety, weight and CG ledger. | **Benchmarked against other tools.** Whole-frame torsion and the frame solver against OpenSees and Ansys verification problems; bracket bending against commercial solvers; welds, bolted joints, bearing and tear-out against Shigley and AISC. Not against a measured frame (a built frame is softer: joints, tabs, bends) |
-| **Electrics** | Import a routed board (KiCad, Altium) and check current capacity, voltage drop, clearance and impedance. | **Benchmarked.** Board reading checked against KiCad and Altium, resistance against SPICE; misses published |
+| **Electrics** | Import a routed board (KiCad, Altium) and check current capacity, voltage drop, clearance and impedance. Check a harness's wiring tables against the ECU tune (Performance Electronics PE3). | **Benchmarked.** Board reading checked against KiCad and Altium, resistance against SPICE; misses published. Harness check used on one team's car ([Calvin Racing](docs/case-studies/calvin-harness-ecu.md)) |
 | **Powertrain** | Compare predicted event performance across motor architectures and flag configurations that exceed modeled fuse limits. | **Benchmarked.** FASTSim, GT-SUITE studies and a blind MathWorks model; lap time against TUM's simulator; engine heat against two measured engines; lap time not against a car |
 | **Integration** | Every subsystem declares mass, CG, torque, heat and load into one ledger. Change a number, see which other subsystems it moves. | **Early.** Bookkeeping across subsystems; no outside benchmark |
 
