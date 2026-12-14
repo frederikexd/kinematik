@@ -20,6 +20,9 @@ wrong. It does not replace testing afterwards ([Known limitations](#known-limita
 **[Open the app](https://kinematik-ijzpvutb92x7n3yzo7sdqc.streamlit.app/)** · free for student teams · no install ·
 open source ([AGPL-3.0](#license))
 
+Rather send your files? **[Run a check with KinematiK](docs/RUN_A_CHECK.md)**: what to send for each check, what
+comes back, and how your files are handled.
+
 ## What it has found on real cars
 
 - **Calvin Racing.** Checked the team's PE3 ECU tune against three harness wiring tables before power-up. Every wired
