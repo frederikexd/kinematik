@@ -8,7 +8,9 @@ Coolant temperature over a run: a lumped transient model of a liquid cooling loo
 
 The loop is one thermal mass C (J/K: the coolant plus the metal it wets) at one temperature T, taken as the radiator
 inlet. Heat goes in from the power trace and leaves through the radiator, rated by effectiveness-NTU
-(cooling.radiator_heat_w) with the UA scaled to the moment's air and coolant flows (cooling.ua_at_flow):
+(cooling.radiator_heat_w) with the UA scaled to the moment's air and coolant flows (cooling.ua_at_flow), or, for a
+radiator with no rating, worked out from its core geometry at each moment's flows and temperatures
+(radiator_geometry.ua_from_geometry):
 
     C dT/dt = Q_in(t) - eps * C_min * (T - T_air)
 
@@ -31,6 +33,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from suspension.cooling import coolant, radiator_heat_w, ua_at_flow
+from suspension.radiator_geometry import FlatTubeCore, ua_from_geometry
 
 #: Specific heats of the metals a loop is usually made of, J/kg·K.
 METAL_CP_J_KGK = {"aluminium": 900.0, "steel": 490.0, "copper": 385.0, "cast_iron": 460.0}
@@ -65,6 +68,13 @@ class TransientLoop:
     min_air_speed_m_s: float = 0.0        # with a fan running, air never drops below this
     arrangement: str = "both_unmixed"
     notes: list[str] = field(default_factory=list)
+    core: FlatTubeCore | dict | None = None   # core geometry: rates the UA from it (ua_ref fields then unused)
+
+    def __post_init__(self) -> None:
+        if isinstance(self.core, dict):
+            self.core = FlatTubeCore(**self.core)
+        if self.core is not None:
+            self.core_face_area_m2 = self.core.face_area_m2
 
 
 def _step(t_c: float, q_in: float, k: float, t_air: float, c: float, dt: float) -> float:
@@ -95,8 +105,13 @@ def simulate(loop: TransientLoop, time_s, heat_w, speed_m_s, ambient_c, start_c:
         m_air = rho * loop.core_face_area_m2 * v_core
         if m_air <= 0.0:
             return 0.0, dict(q_w=0.0, coolant_out_c=t_c)
-        m_air_ref = rho * loop.core_face_area_m2 * loop.ua_ref_air_speed_m_s
-        ua = ua_at_flow(loop.ua_ref_w_per_k, m_air_ref, m_air, m_cool_ref, m_cool)
+        if loop.core is not None:
+            if loop.coolant_key != "water":
+                raise ValueError("the geometry rating has water properties only")
+            ua = ua_from_geometry(loop.core, m_air, m_cool, amb[i], t_c)["ua_w_per_k"]
+        else:
+            m_air_ref = rho * loop.core_face_area_m2 * loop.ua_ref_air_speed_m_s
+            ua = ua_at_flow(loop.ua_ref_w_per_k, m_air_ref, m_air, m_cool_ref, m_cool)
         r = radiator_heat_w(ua_w_per_k=ua, air_mass_flow_kg_s=m_air, coolant_mass_flow_kg_s=m_cool,
                             coolant_cp_j_kgk=cl.cp_j_kgk, coolant_in_c=t_c, air_in_c=amb[i],
                             arrangement=loop.arrangement)
