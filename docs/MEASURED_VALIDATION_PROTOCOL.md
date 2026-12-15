@@ -122,6 +122,18 @@ run.md --plot run.png`, or in the app: Powertrain tab, EV, the 'Score a logged c
 **Acceptance (fixed per registration; these are the defaults).** Peak within 3 K a hit and 6 K a partial; RMS over
 the run within 3 K a hit and 5 K a partial. The report also shows how far a ±30 s shift of the clock sync moves both.
 
+**Before the comparison goes to the team** (each step learned on the first team test):
+
+1. Confirm the clock sync with the team in writing, one moment on both clocks, and check it against any plot of
+   theirs.
+2. Give the radiator-outlet column too (`log_columns.outlet_c`). The report flags labels that look swapped and a gap
+   that collapses while the car moves; settle a flag with the team before scoring against either column.
+3. Treat the energy balance as a pointer, not a result. Its offset is taken with the car still at the start of the
+   window, never from a stretch before the pump runs.
+4. Every number sent comes from this command's report, not a separate script.
+5. Publish the result only after the team approves the exact text, and record it: a team's `RESULTS.md` must carry
+   "Published with the team's written consent, YYYY-MM-DD." (`tests/test_team_results_consent.py` fails without it).
+
 ## Reporting
 
 Publish the logs, the config, the report and any miss in BENCHMARK.md, with the team or lab that ran the test

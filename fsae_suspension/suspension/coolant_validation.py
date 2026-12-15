@@ -11,13 +11,20 @@
 The run config (JSON): "loop" (cooling_transient.TransientLoop fields, "core" geometry included), "window_s"
 [start, end] on the trace's clock, "start_c", "ambient_c", "trace_columns" {time_s, power_w, speed_m_s}, "power"
 {"kind": "heat"} (the column is already heat into the coolant) or {"kind": "battery", "motor_eff", "inverter_eff",
-"coolant_fraction"}, "log_columns" {time, coolant_c}, "log_sync" [log time, trace time] (one moment on both
-clocks), and optionally "limits" {peak_hit_k, peak_partial_k, rms_hit_k, rms_partial_k} (default 3 and 6 K for the
+"coolant_fraction"}, "log_columns" {time, coolant_c, and optionally outlet_c: the radiator outlet}, "log_sync"
+[log time, trace time] (one moment on both clocks), and optionally "limits" {peak_hit_k, peak_partial_k, rms_hit_k, rms_partial_k} (default 3 and 6 K for the
 peak, 3 and 5 K for the RMS) and "sync_check_s" (default 30 s). Log time may be seconds or hh:mm:ss.fff.
 
 The prediction is cooling_transient.simulate over the window; the logged samples inside it are compared with the
 prediction interpolated linearly in time. Peak and RMS are each graded hit, partial or miss, and the report shows how
 far a shift of the clock sync moves them. A miss is reported as a miss.
+
+With a radiator-outlet column too, the report adds checks that a first blind test needed by hand: whether the two
+sensor labels look swapped, whether the inlet-outlet gap collapses while the car moves (a pump stopping, or a sensor
+transient), and an energy balance from the two sensors, kept apart from the score: the heat the radiator actually
+shed, so the heat that reached the coolant, against the model's heat and against the model's radiator at the logged
+temperatures. The sensors' offset is taken where the car is still at the start of the window, after the coolant is
+already inside it, so a reading from before the pump runs is never used as the offset.
 """
 from __future__ import annotations
 
@@ -67,7 +74,54 @@ def predict_coolant(config: dict, trace_text: str) -> dict:
     loop = ct.TransientLoop(**config["loop"])
     res = ct.simulate(loop, t[m], np.abs(pw[m]) * share, v[m], float(config["ambient_c"]), float(config["start_c"]))
     return {"time_s": np.asarray(res["time_s"], float), "coolant_c": np.asarray(res["coolant_c"], float),
-            "mean_heat_w": float(np.mean(np.abs(pw[m]) * share)), "heat_share": share}
+            "speed_m_s": v[m], "mean_heat_w": float(np.mean(np.abs(pw[m]) * share)), "heat_share": share}
+
+
+STILL_M_S = 0.5      # car still, m/s
+MOVING_M_S = 2.0     # car running, m/s
+
+
+def radiator_balance(config: dict, pred: dict, t: np.ndarray, t_in: np.ndarray, t_out: np.ndarray) -> dict:
+    """Checks and an energy balance from logged radiator inlet and outlet temperatures (degC) at trace times t (s):
+    the sensors' offset (K), mean heat shed (W), heat stored (W), the heat that reached the coolant (W), the model's
+    radiator at the logged temperatures (W), and warnings. Not part of the registered score."""
+    from . import cooling_transient as ct
+    from .cooling import coolant
+    loop = ct.TransientLoop(**config["loop"])
+    cl = coolant(loop.coolant_key)
+    m_cool = loop.flow_lpm / 60.0 / 1000.0 * cl.rho_kg_m3
+    v = np.interp(t, pred["time_s"], pred["speed_m_s"])
+    gap = t_in - t_out
+    warnings = []
+    moving = v > MOVING_M_S
+    first_move = t[moving][0] if moving.any() else t[-1]
+    still = (v < STILL_M_S) & (t < first_move)
+    if still.sum() < 10 or moving.sum() < 10:
+        return {"warnings": ["not enough logged samples with the car still at the start and then moving: no "
+                             "energy balance"]}
+    offset = float(gap[still].mean())
+    run_gap = float(gap[moving].mean())
+    if run_gap < offset - 0.05:
+        warnings.append(f"the inlet column reads {offset - run_gap:.2f} K cooler, relative to the outlet, while the "
+                        "car runs than while it is still: a radiator's inlet warms relative to its outlet as it "
+                        "sheds heat, so the two labels may be swapped. Check which sensor is which before scoring; "
+                        "no balance is drawn from sensors that may be swapped.")
+        return {"offset_k": offset, "running_gap_k": run_gap, "warnings": warnings}
+    collapsed = moving & (gap < offset - 0.1)
+    if collapsed.mean() > 0.01 * moving.mean():
+        ts = t[collapsed]
+        warnings.append(f"the inlet-outlet gap falls below its still reading while the car moves for "
+                        f"{collapsed.sum()} samples, between {ts[0]:g} and {ts[-1]:g} s: a pump stopping or a sensor "
+                        "transient. The balance includes them.")
+    shed = (gap - offset) * m_cool * cl.cp_j_kgk
+    dur = float(t[-1] - t[0])
+    stored = loop.thermal_mass_j_k * float(t_in[-1] - t_in[0]) / dur if dur > 0 else 0.0
+    idx = np.linspace(0, len(t) - 1, min(len(t), 2000)).astype(int)
+    amb = float(config["ambient_c"])
+    model_q = [ct.simulate(loop, [t[i]], [0.0], [v[i]], amb, float(t_in[i]))["q_rad_w"][0] for i in idx]
+    return {"offset_k": offset, "running_gap_k": run_gap, "shed_w": float(shed.mean()), "stored_w": stored,
+            "heat_in_w": float(shed.mean()) + stored, "model_heat_w": pred["mean_heat_w"],
+            "model_radiator_w": float(np.mean(model_q)), "warnings": warnings}
 
 
 def validate_coolant(config: dict, trace_text: str, log_text: str) -> dict:
@@ -98,6 +152,12 @@ def validate_coolant(config: dict, trace_text: str, log_text: str) -> dict:
                 "t": ts[m], "logged": mm}
 
     s0 = _score(0.0)
+    balance = None
+    if lc.get("outlet_c"):
+        out_c = _col(rows, lc["outlet_c"])
+        ts0 = sync_trace + (t_log - sync_log)
+        mb = (ts0 >= tp[0]) & (ts0 <= tp[-1])
+        balance = radiator_balance(config, pred, ts0[mb], meas[mb], out_c[mb])
     d = float(config.get("sync_check_s", 30.0))
     shifted = [_score(-d), _score(d)]
     return {"kind": "coolant", "window_s": [float(tp[0]), float(tp[-1])], "samples": s0["samples"],
@@ -112,6 +172,7 @@ def validate_coolant(config: dict, trace_text: str, log_text: str) -> dict:
             "mean_heat_w": pred["mean_heat_w"], "heat_share": pred["heat_share"], "limits": lim,
             "passed": (_grade(s0["peak_err_k"], lim["peak_hit_k"], lim["peak_partial_k"]) == "hit"
                        and _grade(s0["rms_k"], lim["rms_hit_k"], lim["rms_partial_k"]) == "hit"),
+            "balance": balance,
             "_series": {"pred_t": tp, "pred_c": cp, "log_t": s0["t"], "log_c": s0["logged"]}}
 
 
@@ -156,6 +217,20 @@ def render(result: dict) -> str:
           f"{result['rms_range_k'][0]:.2f} to {result['rms_range_k'][1]:.2f} K.", "",
           f"Limits (fixed before the data): peak within {lim['peak_hit_k']:g} K a hit, {lim['peak_partial_k']:g} K "
           f"a partial; RMS within {lim['rms_hit_k']:g} K a hit, {lim['rms_partial_k']:g} K a partial.", ""]
+    bal = result.get("balance")
+    if bal:
+        L += ["## Radiator energy balance from the two sensors (not part of the score)", ""]
+        L += [f"- **Check:** {w}" for w in bal["warnings"]] + ([""] if bal["warnings"] else [])
+        if "shed_w" in bal:
+            L += [f"Sensor offset (car still at the start): {bal['offset_k']:.2f} K; mean gap while running "
+                  f"{bal['running_gap_k']:.2f} K.", "",
+                  "| | From the sensors | KinematiK |", "|---|---|---|",
+                  f"| Heat shed by the radiator | {bal['shed_w']:.0f} W | {bal['model_radiator_w']:.0f} W at the logged "
+                  "temperatures |",
+                  f"| Heat into the coolant | {bal['heat_in_w']:.0f} W (shed + {bal['stored_w']:.0f} W stored) | "
+                  f"{bal['model_heat_w']:.0f} W |", "",
+                  "These rest on the two sensors agreeing once the offset is removed; treat them as a pointer to "
+                  "the error, not a result.", ""]
     return "\n".join(L)
 
 

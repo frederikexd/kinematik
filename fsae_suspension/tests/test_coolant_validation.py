@@ -6,6 +6,7 @@
 """coolant_validation scores KinematiK's coolant temperature against a logged run: a log the model reproduces is a
 hit, offsets grade partial then miss, clock times and the sync check work, and bad input says why."""
 import json
+import sys
 
 import numpy as np
 import pytest
@@ -121,3 +122,69 @@ def test_app_template_is_a_valid_run():
                log_columns={"time": "clock", "coolant_c": "temp_c"})
     r = cv.validate_coolant(cfg, _trace(), _coolant_log(cfg))
     assert r["rms_k"] < 1e-9
+
+
+# --- two sensors: swapped labels, a collapsing gap and the energy balance ---------------------------------------
+
+def _two_sensor_log(cfg, offset_k=0.2, swap=False, collapse=None):
+    from suspension import cooling_transient as ct
+    trace = _trace()
+    pred = cv.predict_coolant(cfg, trace)
+    loop = ct.TransientLoop(**cfg["loop"])
+    t, c, v = pred["time_s"], pred["coolant_c"], pred["speed_m_s"]
+    rows = [r.split(",") for r in trace.splitlines()[1:]]
+    heat = np.interp(t, [float(r[0]) for r in rows], [float(r[1]) for r in rows])
+    res = ct.simulate(loop, list(t), list(heat), list(v), cfg["ambient_c"], cfg["start_c"])
+    out = np.array(res["radiator_out_c"]) - offset_k
+    lines = ["clock,in_c,out_c"]
+    for i in range(0, len(t), 5):
+        a, b = (out[i], c[i]) if swap else (c[i], out[i])
+        if collapse and collapse[0] <= t[i] <= collapse[1]:
+            b = a + 0.5
+        lines.append(f"{t[i] - 100.0},{a},{b}")
+    return "\n".join(lines) + "\n"
+
+
+def _still_start_trace():
+    t = np.arange(0.0, 800.0, 0.5)
+    lines = ["time_s,heat_w,speed_m_s"]
+    for x in t:
+        moving = x >= 160.0
+        lines.append(f"{x},{(800.0 if (x // 60) % 2 == 0 else 200.0) if moving else 0.0},{12.0 if moving else 0.0}")
+    return "\n".join(lines) + "\n"
+
+
+def _balance_cfg():
+    return _coolant_cfg(log_columns={"time": "clock", "coolant_c": "in_c", "outlet_c": "out_c"})
+
+
+def test_balance_recovers_the_model_heat_and_radiator_from_a_consistent_log(monkeypatch):
+    monkeypatch.setattr(sys.modules[__name__], "_trace", _still_start_trace)
+    cfg = _balance_cfg()
+    r = cv.validate_coolant(cfg, _trace(), _two_sensor_log(cfg))
+    b = r["balance"]
+    assert b["warnings"] == []
+    assert b["offset_k"] == pytest.approx(0.2, abs=0.02)
+    assert b["shed_w"] == pytest.approx(b["model_radiator_w"], rel=0.1)
+    assert b["heat_in_w"] == pytest.approx(r["mean_heat_w"] * (540 / 600), rel=0.15)
+    assert "energy balance" in cv.render(r)
+
+
+def test_swapped_labels_are_flagged_and_no_balance_is_drawn(monkeypatch):
+    monkeypatch.setattr(sys.modules[__name__], "_trace", _still_start_trace)
+    cfg = _balance_cfg()
+    b = cv.validate_coolant(cfg, _trace(), _two_sensor_log(cfg, swap=True))["balance"]
+    assert any("swapped" in w for w in b["warnings"]) and "shed_w" not in b
+
+
+def test_a_gap_collapsing_while_moving_is_flagged(monkeypatch):
+    monkeypatch.setattr(sys.modules[__name__], "_trace", _still_start_trace)
+    cfg = _balance_cfg()
+    b = cv.validate_coolant(cfg, _trace(), _two_sensor_log(cfg, collapse=(500.0, 560.0)))["balance"]
+    assert any("pump stopping" in w for w in b["warnings"])
+
+
+def test_no_still_start_means_no_balance():
+    cfg = _balance_cfg()
+    b = cv.validate_coolant(cfg, _trace(), _two_sensor_log(cfg))["balance"]
+    assert "shed_w" not in b and "not enough" in b["warnings"][0]
