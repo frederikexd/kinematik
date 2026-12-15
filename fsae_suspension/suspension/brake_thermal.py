@@ -362,6 +362,71 @@ def convective_area_m2(diameter_mm: float, *, hat_clearance_mm: float = 40.0,
 
 
 # ---------------------------------------------------------------------------
+# Options: heat split from the materials, a parked rotor under a blower, a surface-layer mass. None of them is a
+# default: the published brake results were scored with the defaults above, and each option has to earn its place on
+# data the model has not seen (register first, then compare).
+# ---------------------------------------------------------------------------
+AIR_DENSITY_KG_M3 = 1.2   # dry air near 20 °C at sea level
+
+# Where this model is least certain, largest first. Neither has been tested on its own against measurements.
+LARGEST_UNCERTAINTIES = (
+    "convection from the vanes of a vented rotor: vane designs differ widely and only CFD or a test resolves them",
+    "natural convection of a parked rotor: the air around it heats up and its properties change as it does",
+)
+
+
+def effusivity(k_w_mK: float, rho_kg_m3: float, cp_j_kgK: float) -> float:
+    """Thermal effusivity sqrt(k·ρ·c), W·s^0.5/(m²·K): how readily a surface takes in heat. k in W/(m·K), ρ in kg/m³,
+    c in J/(kg·K)."""
+    if k_w_mK <= 0 or rho_kg_m3 <= 0 or cp_j_kgK <= 0:
+        raise ValueError("conductivity, density and specific heat must all be positive")
+    return math.sqrt(k_w_mK * rho_kg_m3 * cp_j_kgK)
+
+
+def heat_partition_rotor(*, rotor_effusivity: float, rotor_area_m2: float,
+                         pad_effusivity: float, pad_area_m2: float) -> float:
+    """Share of the friction heat that goes into the rotor rather than the pads, from the two surfaces' effusivities
+    and areas: e_r·A_r / (e_r·A_r + e_p·A_p) (the classic two-body split, e.g. Limpert, Brake Design and Safety).
+
+    rotor_area_m2: the rotor's rubbed area, both faces; pad_area_m2: the pads' contact area, all pads on the rotor.
+    It splits the heat between rotor and pads only: heat to the caliper, hub and air during the stop is not in it.
+    An option for BrakeThermalParams.heat_to_rotor, not its default (0.90)."""
+    if rotor_effusivity <= 0 or pad_effusivity <= 0 or rotor_area_m2 <= 0 or pad_area_m2 <= 0:
+        raise ValueError("effusivities and areas must all be positive")
+    r = rotor_effusivity * rotor_area_m2
+    return float(r / (r + pad_effusivity * pad_area_m2))
+
+
+def h_parked_blower(diameter_mm: float, *, air_speed_ms: float | None = None,
+                    mass_flow_kg_s: float | None = None, flow_area_m2: float | None = None,
+                    air_density_kg_m3: float = AIR_DENSITY_KG_M3,
+                    t_disc_c: float = 100.0, t_amb_c: float = 25.0) -> float:
+    """Convection coefficient (W/m²K) of a parked rotor with a blower on its duct: forced convection from the air
+    speed over the rotor, with no pumping term because the rotor is not spinning, and never below still air.
+
+    Give the air speed over the rotor, or the blower's mass flow and the flow area it passes through
+    (speed = mass flow / (density · area)). The cross-flow correlation is h_rotating_disc's, at zero wheel speed."""
+    if (air_speed_ms is None) == (mass_flow_kg_s is None):
+        raise ValueError("give either the air speed or the mass flow, not both")
+    if air_speed_ms is None:
+        if flow_area_m2 is None or flow_area_m2 <= 0 or air_density_kg_m3 <= 0:
+            raise ValueError("a mass flow needs a positive flow area and air density")
+        air_speed_ms = float(mass_flow_kg_s) / (air_density_kg_m3 * flow_area_m2)
+    if air_speed_ms < 0:
+        raise ValueError("the air speed must not be negative")
+    return h_rotating_disc(diameter_mm, 0.0, crossflow_ms=float(air_speed_ms), t_disc_c=t_disc_c, t_amb_c=t_amb_c)
+
+
+def surface_layer_mass_kg(*, rho_kg_m3: float, rubbed_area_m2: float, layer_mm: float) -> float:
+    """Mass of a surface layer of the rotor (density · rubbed area of both faces · layer thickness), for when the
+    surface heats faster than the bulk over a short stop. The layer thickness is a modelling choice, not a measured
+    property: fix it before comparing with data, never fit it to the data being compared."""
+    if rho_kg_m3 <= 0 or rubbed_area_m2 <= 0 or layer_mm <= 0:
+        raise ValueError("density, area and layer thickness must all be positive")
+    return float(rho_kg_m3 * rubbed_area_m2 * layer_mm / 1000.0)
+
+
+# ---------------------------------------------------------------------------
 # Results
 # ---------------------------------------------------------------------------
 @dataclass

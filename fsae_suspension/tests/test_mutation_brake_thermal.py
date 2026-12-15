@@ -696,3 +696,78 @@ def test_the_start_temperature_may_equal_ambient_but_not_go_below():
     assert r.simulate([0.0], 0.1, T_initial_c=30.0).T_surface_c == [30.0]
     with pytest.raises(ValueError, match=r"^T_initial_c must be at or above the ambient temperature$"):
         r.simulate([0.0], 0.1, T_initial_c=29.999)
+
+
+# ---- options from a brake engineer's review: heat split, parked rotor under a blower, surface-layer mass ----
+
+def test_effusivity_and_the_heat_split_from_the_materials():
+    iron = bt.material("grey_cast_iron")
+    e_r = bt.effusivity(iron.k_w_mK, iron.rho_kg_m3, iron.cp_j_kgK)
+    assert e_r == pytest.approx(math.sqrt(52.0 * 7150.0 * 460.0), rel=1e-12)
+    e_p = bt.effusivity(1.2, 2500.0, 900.0)
+    assert e_p == pytest.approx(math.sqrt(2.7e6), rel=1e-12)
+    # equal surfaces split the heat evenly; the split follows effusivity times area on each side
+    assert bt.heat_partition_rotor(rotor_effusivity=3.0, rotor_area_m2=2.0, pad_effusivity=3.0,
+                                   pad_area_m2=2.0) == pytest.approx(0.5, rel=1e-12)
+    got = bt.heat_partition_rotor(rotor_effusivity=e_r, rotor_area_m2=0.045, pad_effusivity=e_p, pad_area_m2=0.006)
+    assert got == pytest.approx(e_r * 0.045 / (e_r * 0.045 + e_p * 0.006), rel=1e-12)
+    assert bt.heat_partition_rotor(rotor_effusivity=2.0, rotor_area_m2=3.0, pad_effusivity=5.0,
+                                   pad_area_m2=7.0) == pytest.approx(6.0 / 41.0, rel=1e-12)
+    for bad in [dict(k_w_mK=0.0, rho_kg_m3=1.0, cp_j_kgK=1.0), dict(k_w_mK=1.0, rho_kg_m3=0.0, cp_j_kgK=1.0),
+                dict(k_w_mK=1.0, rho_kg_m3=1.0, cp_j_kgK=0.0)]:
+        with pytest.raises(ValueError, match=r"^conductivity, density and specific heat must all be positive$"):
+            bt.effusivity(**bad)
+    ok = dict(rotor_effusivity=1.0, rotor_area_m2=1.0, pad_effusivity=1.0, pad_area_m2=1.0)
+    for key in ok:
+        with pytest.raises(ValueError, match=r"^effusivities and areas must all be positive$"):
+            bt.heat_partition_rotor(**{**ok, key: 0.0})
+
+
+def _flat_plate_h(D_m, v):
+    re = v * D_m / bt._AIR_NU
+    return 0.037 * re ** 0.8 * bt._AIR_PR ** (1.0 / 3.0) * bt._AIR_K / D_m
+
+
+def test_a_parked_rotor_under_a_blower():
+    assert bt.AIR_DENSITY_KG_M3 == 1.2
+    assert bt.LARGEST_UNCERTAINTIES[0].startswith("convection from the vanes")
+    assert bt.LARGEST_UNCERTAINTIES[1].startswith("natural convection of a parked rotor")
+    assert len(bt.LARGEST_UNCERTAINTIES) == 2
+    # forced convection over the faces, no pumping (the rotor is not spinning), never below still air
+    h = bt.h_parked_blower(220.0, air_speed_ms=10.0)
+    assert h == pytest.approx(_flat_plate_h(0.22, 10.0), rel=1e-12)
+    assert h > bt.h_still_air_disc(220.0)
+    assert bt.h_parked_blower(220.0, air_speed_ms=0.0) == pytest.approx(bt.h_still_air_disc(220.0), rel=1e-12)
+    assert bt.h_parked_blower(220.0, air_speed_ms=0.0, t_disc_c=300.0, t_amb_c=20.0) == pytest.approx(
+        bt.h_still_air_disc(220.0, 300.0, 20.0), rel=1e-12)
+    # from the blower's mass flow: speed = mdot / (rho A), at the default air density and at a given one
+    assert bt.h_parked_blower(220.0, mass_flow_kg_s=0.06, flow_area_m2=0.005) == pytest.approx(
+        _flat_plate_h(0.22, 10.0), rel=1e-12)
+    assert bt.h_parked_blower(220.0, mass_flow_kg_s=0.05, flow_area_m2=0.005, air_density_kg_m3=1.0) == \
+        pytest.approx(_flat_plate_h(0.22, 10.0), rel=1e-12)
+    with pytest.raises(ValueError, match=r"^give either the air speed or the mass flow, not both$"):
+        bt.h_parked_blower(220.0)
+    with pytest.raises(ValueError, match=r"^give either the air speed or the mass flow, not both$"):
+        bt.h_parked_blower(220.0, air_speed_ms=5.0, mass_flow_kg_s=0.01)
+    for kw in [dict(), dict(flow_area_m2=0.0), dict(flow_area_m2=0.01, air_density_kg_m3=0.0)]:
+        with pytest.raises(ValueError, match=r"^a mass flow needs a positive flow area and air density$"):
+            bt.h_parked_blower(220.0, mass_flow_kg_s=0.01, **kw)
+    with pytest.raises(ValueError, match=r"^the air speed must not be negative$"):
+        bt.h_parked_blower(220.0, air_speed_ms=-1.0)
+
+
+def test_the_surface_layer_mass():
+    assert bt.surface_layer_mass_kg(rho_kg_m3=7150.0, rubbed_area_m2=0.045, layer_mm=8.0) == pytest.approx(
+        7150.0 * 0.045 * 0.008, rel=1e-12)
+    ok = dict(rho_kg_m3=1.0, rubbed_area_m2=1.0, layer_mm=1.0)
+    for key in ok:
+        with pytest.raises(ValueError, match=r"^density, area and layer thickness must all be positive$"):
+            bt.surface_layer_mass_kg(**{**ok, key: 0.0})
+
+
+def test_the_option_checks_accept_small_positive_values():
+    # the guards reject zero and below only: anything positive, however small, is valid input
+    assert bt.effusivity(0.5, 0.5, 0.5) == pytest.approx(math.sqrt(0.125), rel=1e-12)
+    assert bt.heat_partition_rotor(rotor_effusivity=0.5, rotor_area_m2=0.5, pad_effusivity=0.5,
+                                   pad_area_m2=0.25) == pytest.approx(2.0 / 3.0, rel=1e-12)
+    assert bt.surface_layer_mass_kg(rho_kg_m3=0.5, rubbed_area_m2=0.5, layer_mm=0.5) == pytest.approx(1.25e-4, rel=1e-12)
