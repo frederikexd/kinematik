@@ -757,6 +757,7 @@ files = ["suspension/hardpoint_import.py"]
 tests = [
     "tests/test_mutation_hardpoint_import.py",
     "tests/test_hardpoint_import.py",
+    "tests/test_optimumk_export.py",
 ]
 deselect = []
 

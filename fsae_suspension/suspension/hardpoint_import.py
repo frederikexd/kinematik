@@ -193,6 +193,10 @@ def parse_tabular(data: bytes, filename: str = "") -> tuple[list[RawPoint], str 
         # try both — xlsx magic is a zip ("PK")
         rows = _rows_from_xlsx(data) if data[:2] == b"PK" else _rows_from_csv(data)
 
+    from . import optimumk_export as _ok
+    if _ok.is_export(rows):
+        return _ok.parse_rows(rows, lambda n, x, y, z, sh, r: RawPoint(n, x, y, z, sheet=sh, row=r))
+
     points: list[RawPoint] = []
     unit_hint: str | None = None
     cols: dict | None = None  # pragma: no mutate ({name: i, x: i, y: i, z: i}; the first row's sheet always differs from cur_sheet and resets it)
@@ -460,7 +464,11 @@ def map_names(points: list[RawPoint]
     unmapped: list[RawPoint] = []
     ambiguous: list[tuple] = []
 
+    from .optimumk_export import key_for as _ok_key
     for p in points:
+        if _ok_key(p.name):
+            claims.setdefault(_ok_key(p.name), []).append(p)
+            continue
         toks = _tokens(p.name)
         # Numbered links resolve by ordinal first: a name that reads as a
         # link/arm end (has "link" concept + inner|outer) and carries an ordinal
@@ -634,6 +642,8 @@ def build_result(points: list[RawPoint], *,
             res.reorigined = True
             res.reorigin_shift = (dx, 0.0, dz)
 
+    from .optimumk_export import set_rocker_axis
+    set_rocker_axis(conv, mapped_pts, res.warnings)
     res.mapped = conv
     res.details = [MappedPoint(k, mapped_pts[k], tuple(conv[k]))
                    for k in conv]

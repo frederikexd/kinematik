@@ -3275,6 +3275,13 @@ def _render_hp_import_wishbone():
                     st.caption("Not recognised (ignored): " + ", ".join(
                         p.name for p in _res.unmapped[:10]) +
                         (" …" if len(_res.unmapped) > 10 else ""))
+                from suspension.optimumk_export import settings_from_file as _ok_settings
+                _ok_set = _ok_settings(_hpi_file.getvalue(), _hpi_file.name)
+                if _ok_set.get("pushrod_attach"):
+                    st.caption("From the OptimumK attachment table: the pushrod rides on the "
+                               + {"upper": "upper wishbone", "lower": "lower wishbone",
+                                  "upright": "upright"}[_ok_set["pushrod_attach"]]
+                               + " (applied with the points).")
                 if _res.ok:
                     st.dataframe(
                         [{"hardpoint": d.key,
@@ -3288,6 +3295,8 @@ def _render_hp_import_wishbone():
                                  f"to the editor", key="_hpi_apply"):
                         for _k, _xyz in _res.mapped.items():
                             st.session_state.hp[_k] = list(_xyz)
+                        for _k, _v in _ok_set.items():
+                            st.session_state.hp[_k] = _v
                         # A new import replaces the geometry, so the notes an
                         # earlier import left in the reports (its mirror or
                         # frame warnings, its "Imported ..." line) no longer
