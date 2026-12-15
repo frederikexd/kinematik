@@ -106,6 +106,22 @@ heated to about 90 °C with a hair dryer or heat gun; a kitchen probe taped to t
 every 15 s down to within 10 °C of ambient; ambient noted. Predictions are committed before the first heating, and
 every run is reported.
 
+## E. Coolant temperature over a track run
+
+Registered per run in its own benchmark folder before the logged temperatures are sent (first:
+`fsae_suspension/benchmarks/team_cooling_trace/REGISTRATION.md`).
+
+**Files.** The power and speed trace (CSV, the team's own column names), the logged coolant temperature (CSV, time in
+seconds or hh:mm:ss.fff), and `run.json`: the loop (`cooling_transient.TransientLoop` fields, core geometry included),
+the window, start and ambient temperature, how the power column becomes heat, the column names, and one moment on
+both clocks (`log_sync`).
+
+**Command.** `python -m suspension.coolant_validation --config run.json --trace power.csv --log temps.csv --report
+run.md --plot run.png`, or in the app: Powertrain tab, EV, the 'Score a logged cooling run' panel.
+
+**Acceptance (fixed per registration; these are the defaults).** Peak within 3 K a hit and 6 K a partial; RMS over
+the run within 3 K a hit and 5 K a partial. The report also shows how far a ±30 s shift of the clock sync moves both.
+
 ## Reporting
 
 Publish the logs, the config, the report and any miss in BENCHMARK.md, with the team or lab that ran the test

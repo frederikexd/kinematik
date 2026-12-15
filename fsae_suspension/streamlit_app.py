@@ -22456,6 +22456,13 @@ with tab_ev:
             except Exception as _se:
                 st.warning(f"Couldn't build the spec sheet: {_se}")
 
+    # --- Score a logged cooling run against KinematiK's coolant temperature (ui/coolant_validation.py). --- #
+    try:
+      from ui import coolant_validation as _cv_ui
+      _cv_ui.render()
+    except Exception as _cv_err:          # noqa: BLE001 — a broken panel must not kill the tab
+      st.error(f"Cooling run check failed to render: {_cv_err}")
+
   except _PowertrainModeSkip:
     pass
   except Exception as _eev:
