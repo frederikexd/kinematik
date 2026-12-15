@@ -168,7 +168,8 @@ def test_forces_on_the_chassis_balance_the_wheel_load(hp, t, L):
     cp = np.asarray(s.contact_patch, float)
     F = sum(mf.pickup_forces.values()) - mf.forces["PR"] * mf.axes["PR"]
     M = sum(np.cross(np.asarray(getattr(hp, k), float) - cp, v) for k, v in mf.pickup_forces.items())
-    M = M + np.cross(np.asarray(hp.rocker_pushrod, float) - cp, -mf.forces["PR"] * mf.axes["PR"])
+    # the pushrod acts along its line to the rocker point as turned at this travel, not where it sits at ride height
+    M = M + np.cross(np.asarray(kin.actuation_inner_at(s), float) - cp, -mf.forces["PR"] * mf.axes["PR"])
     scale = 1.0 + np.abs(L.force()).sum()
     assert np.allclose(F, L.force(), atol=1e-6 * scale)
     assert np.allclose(M, lp._applied_moment(s, L, cp), atol=1e-3 * scale)
