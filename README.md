@@ -31,6 +31,9 @@ comes back, and how your files are handled.
 - **BCU Racing.** Explained why a rocker mount bulged the chassis: the mount carries a bending couple, and the 1 mm
   aluminium sheet could not take the pull. The team has since reinforced the area. This explains a known failure after
   the fact; it was not a blind prediction ([case study](docs/case-studies/bcu-rocker-mount.md)).
+- **UoN Racing.** A blind prediction of coolant temperature on a logged track run, registered before the log was
+  seen, missed: a peak of 28.8 °C predicted against 17.1 °C logged. The miss showed less heat reaching the coolant and
+  a stronger radiator than modelled ([case study](docs/case-studies/uon-cooling-blind-miss.md)).
 - **Manchester Stinger Motorsports.** Link loads predicted and registered before the team's strain-gauge testing;
   the comparison follows the test ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)).
 
@@ -320,6 +323,9 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
 - Omar Mia, BCU Racing, shared the team's front suspension points and photos of a rocker mount that bulged the
   chassis at scrutineering, and his reading of the rocker shaped the rocker mount check
   ([case study](docs/case-studies/bcu-rocker-mount.md)).
+- Echo Newbery, UoN Racing, shared a logged run's power and speed trace and radiator details, held the coolant
+  temperatures back for a blind test, and checked the comparison
+  ([case study](docs/case-studies/uon-cooling-blind-miss.md)).
 - Sam Burnell, Manchester Stinger Motorsports (University of Manchester), shared the team's suspension geometry, setup
   and damper data for link-load predictions that were registered before the team's strain-gauge testing
   ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)).
