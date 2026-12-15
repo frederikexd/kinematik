@@ -1,9 +1,9 @@
-# A blind coolant prediction that missed: UoN Racing
+# A blind coolant prediction that missed: University of Nottingham Racing
 
 **Team data:** the team's power and speed trace, radiator details and logged temperatures are not published, not
 stored in the KinematiK repository and not available on request. They were used only for this test.
 
-Echo Newbery, cooling lead at UoN Racing, has been correlating his own Simulink cooling model against track data.
+Echo Newbery, cooling lead at University of Nottingham Racing, has been correlating his own Simulink cooling model against track data.
 He offered a blind test of KinematiK's cooling model: he sent the battery power and vehicle speed from a test day,
 the cooling loop (one pump, motor, inverter and radiator, no fan, pure water at 4.3 L/min, the sensor at the radiator
 inlet), the radiator's core geometry, the loop's thermal mass and the ambient temperature (10 °C), and kept the
