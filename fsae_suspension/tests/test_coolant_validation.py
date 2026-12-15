@@ -133,8 +133,9 @@ def _two_sensor_log(cfg, offset_k=0.2, swap=False, collapse=None):
     loop = ct.TransientLoop(**cfg["loop"])
     t, c, v = pred["time_s"], pred["coolant_c"], pred["speed_m_s"]
     rows = [r.split(",") for r in trace.splitlines()[1:]]
-    heat = np.interp(t, [float(r[0]) for r in rows], [float(r[1]) for r in rows])
+    heat = np.interp(t, [float(r[0]) for r in rows], [float(r[1]) for r in rows]) * cfg.get("heat_scale", 1.0)
     res = ct.simulate(loop, list(t), list(heat), list(v), cfg["ambient_c"], cfg["start_c"])
+    c = np.array(res["coolant_c"])
     out = np.array(res["radiator_out_c"]) - offset_k
     lines = ["clock,in_c,out_c"]
     for i in range(0, len(t), 5):
@@ -188,3 +189,39 @@ def test_no_still_start_means_no_balance():
     cfg = _balance_cfg()
     b = cv.validate_coolant(cfg, _trace(), _two_sensor_log(cfg))["balance"]
     assert "shed_w" not in b and "not enough" in b["warnings"][0]
+
+
+# --- calibration from the two sensors, and the in-sample label ------------------------------------------------
+
+def test_calibration_recovers_heat_and_radiator_scales(monkeypatch):
+    monkeypatch.setattr(sys.modules[__name__], "_trace", _still_start_trace)
+    truth = _balance_cfg()
+    truth["heat_scale"] = 0.5
+    truth["loop"] = {**truth["loop"], "ua_scale": 1.4}
+    log = _two_sensor_log(truth)
+    cal = cv.calibrate(_balance_cfg(), _trace(), log)
+    assert cal["heat_scale"] == pytest.approx(0.5, rel=0.12)
+    assert cal["loop"]["ua_scale"] == pytest.approx(1.4, rel=0.15)
+    r = cv.validate_coolant(cal, _trace(), log)
+    assert r["in_sample"] and "NOT A TEST" in cv.render(r) and "in-sample" in cv.summary(r)
+    assert r["rms_k"] < 0.5
+
+
+def test_calibration_needs_an_outlet_column():
+    with pytest.raises(ValueError, match="outlet"):
+        cv.calibrate(_coolant_cfg(), _trace(), _coolant_log(_coolant_cfg()))
+
+
+def test_calibrated_settings_on_another_window_are_not_in_sample():
+    cfg = _coolant_cfg(calibration={"from_window_s": [5000.0, 6000.0]})
+    assert not cv.validate_coolant(cfg, _trace(), _coolant_log(cfg))["in_sample"]
+
+
+def test_ua_scale_scales_the_radiator_and_must_be_positive():
+    from suspension import cooling_transient as ct
+    base = dict(LOOP)
+    q1 = ct.simulate(ct.TransientLoop(**base), [0.0], [0.0], [10.0], 20.0, 60.0)["q_rad_w"][0]
+    q2 = ct.simulate(ct.TransientLoop(**base, ua_scale=2.0), [0.0], [0.0], [10.0], 20.0, 60.0)["q_rad_w"][0]
+    assert q2 > q1
+    with pytest.raises(ValueError):
+        ct.TransientLoop(**base, ua_scale=0.0)

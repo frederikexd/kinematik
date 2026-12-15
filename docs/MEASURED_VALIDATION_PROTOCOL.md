@@ -134,6 +134,12 @@ the run within 3 K a hit and 5 K a partial. The report also shows how far a ±30
 5. Publish the result only after the team approves the exact text, and record it: a team's `RESULTS.md` must carry
    "Published with the team's written consent, YYYY-MM-DD." (`tests/test_team_results_consent.py` fails without it).
 
+**After a miss: calibrate, then test blind again.** `--calibrate run_calibrated.json` (or the app's "Download the
+calibrated settings") takes a heat scale and a radiator UA scale from the run's two sensors: the heat they say reached
+the coolant, and the UA at which the model's radiator sheds what they say it shed. Neither is fitted to the
+temperature curve. Scoring the same run with them is an in-sample check, and the report says so. The test is a
+prediction for another run with the calibrated settings, registered before that run's temperatures are seen.
+
 ## Reporting
 
 Publish the logs, the config, the report and any miss in BENCHMARK.md, with the team or lab that ran the test

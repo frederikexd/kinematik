@@ -25,6 +25,12 @@ transient), and an energy balance from the two sensors, kept apart from the scor
 shed, so the heat that reached the coolant, against the model's heat and against the model's radiator at the logged
 temperatures. The sensors' offset is taken where the car is still at the start of the window, after the coolant is
 already inside it, so a reading from before the pump runs is never used as the offset.
+
+Calibration (`--calibrate OUT.json`): from that energy balance, a heat scale (the heat the sensors say reached the
+coolant over the heat the model put in) and a radiator scale (the UA multiplier at which the model's radiator, at the
+logged temperatures, sheds what the sensors say it shed). It writes the run settings with both applied. The run it was
+taken from is no test of it: a calibration is tested by a prediction for another run, registered before that run's
+temperatures are seen. Config keys: "heat_scale" (default 1) and loop "ua_scale" (default 1).
 """
 from __future__ import annotations
 
@@ -71,6 +77,7 @@ def predict_coolant(config: dict, trace_text: str) -> dict:
         share = (1.0 - float(power["motor_eff"]) * float(power["inverter_eff"])) * float(power["coolant_fraction"])
     else:
         raise ValueError("power kind must be 'heat' or 'battery'")
+    share *= float(config.get("heat_scale", 1.0))
     loop = ct.TransientLoop(**config["loop"])
     res = ct.simulate(loop, t[m], np.abs(pw[m]) * share, v[m], float(config["ambient_c"]), float(config["start_c"]))
     return {"time_s": np.asarray(res["time_s"], float), "coolant_c": np.asarray(res["coolant_c"], float),
@@ -118,10 +125,54 @@ def radiator_balance(config: dict, pred: dict, t: np.ndarray, t_in: np.ndarray, 
     stored = loop.thermal_mass_j_k * float(t_in[-1] - t_in[0]) / dur if dur > 0 else 0.0
     idx = np.linspace(0, len(t) - 1, min(len(t), 2000)).astype(int)
     amb = float(config["ambient_c"])
-    model_q = [ct.simulate(loop, [t[i]], [0.0], [v[i]], amb, float(t_in[i]))["q_rad_w"][0] for i in idx]
+    model_q = _model_radiator_w(config["loop"], t[idx], v[idx], t_in[idx], amb)
     return {"offset_k": offset, "running_gap_k": run_gap, "shed_w": float(shed.mean()), "stored_w": stored,
             "heat_in_w": float(shed.mean()) + stored, "model_heat_w": pred["mean_heat_w"],
-            "model_radiator_w": float(np.mean(model_q)), "warnings": warnings}
+            "model_radiator_w": model_q, "warnings": warnings,
+            "_points": (t[idx], v[idx], t_in[idx], amb)}
+
+
+def _model_radiator_w(loop_cfg: dict, t, v, t_in, amb: float) -> float:
+    """Mean heat (W) the model's radiator sheds at logged coolant temperatures (degC) and speeds (m/s)."""
+    from . import cooling_transient as ct
+    loop = ct.TransientLoop(**loop_cfg)
+    return float(np.mean([ct.simulate(loop, [t[i]], [0.0], [v[i]], amb, float(t_in[i]))["q_rad_w"][0]
+                          for i in range(len(t))]))
+
+
+def calibrate(config: dict, trace_text: str, log_text: str) -> dict:
+    """Heat scale and radiator UA scale (dimensionless) from a logged run's two radiator sensors, with the run
+    settings both applied. Raises ValueError when the log gives no clean energy balance."""
+    import copy
+    res = validate_coolant(config, trace_text, log_text)
+    bal = res.get("balance")
+    if not bal or "shed_w" not in bal:
+        why = "; ".join(bal["warnings"]) if bal else "the log has no radiator-outlet column (log_columns.outlet_c)"
+        raise ValueError(f"no clean energy balance to calibrate from: {why}")
+    if bal["shed_w"] <= 0.0 or bal["heat_in_w"] <= 0.0:
+        raise ValueError("the sensors show no heat shed: nothing to calibrate from")
+    heat_scale = bal["heat_in_w"] / bal["model_heat_w"] * float(config.get("heat_scale", 1.0))
+    t, v, t_in, amb = bal["_points"]
+    base = float(config["loop"].get("ua_scale", 1.0))
+
+    def _shed_at(scale: float) -> float:
+        loop_cfg = {**copy.deepcopy(config["loop"]), "ua_scale": scale}
+        return _model_radiator_w(loop_cfg, t, v, t_in, amb)
+
+    lo, hi = base / 10.0, base * 10.0
+    if not _shed_at(lo) <= bal["shed_w"] <= _shed_at(hi):
+        raise ValueError("the radiator would need more than a tenfold change to match the sensors: check the inputs")
+    for _ in range(40):
+        mid = (lo * hi) ** 0.5
+        lo, hi = (mid, hi) if _shed_at(mid) < bal["shed_w"] else (lo, mid)
+    ua_scale = (lo * hi) ** 0.5
+    out = copy.deepcopy(config)
+    out["heat_scale"] = round(heat_scale, 4)
+    out["loop"]["ua_scale"] = round(ua_scale, 4)
+    out["calibration"] = {"from_window_s": res["window_s"], "heat_into_coolant_w": round(bal["heat_in_w"], 1),
+                          "radiator_shed_w": round(bal["shed_w"], 1), "sensor_offset_k": round(bal["offset_k"], 3),
+                          "note": "calibrated on this window; test it on another run, registered first"}
+    return out
 
 
 def validate_coolant(config: dict, trace_text: str, log_text: str) -> dict:
@@ -173,7 +224,13 @@ def validate_coolant(config: dict, trace_text: str, log_text: str) -> dict:
             "passed": (_grade(s0["peak_err_k"], lim["peak_hit_k"], lim["peak_partial_k"]) == "hit"
                        and _grade(s0["rms_k"], lim["rms_hit_k"], lim["rms_partial_k"]) == "hit"),
             "balance": balance,
+            "in_sample": bool(config.get("calibration")) and _overlaps(config["calibration"].get("from_window_s"),
+                                                                        [float(tp[0]), float(tp[-1])]),
             "_series": {"pred_t": tp, "pred_c": cp, "log_t": s0["t"], "log_c": s0["logged"]}}
+
+
+def _overlaps(a, b) -> bool:
+    return bool(a) and float(a[0]) <= float(b[1]) and float(b[0]) <= float(a[1])
 
 
 def coolant_figure(result: dict) -> dict:
@@ -195,14 +252,19 @@ def coolant_figure(result: dict) -> dict:
 
 def summary(result: dict) -> str:
     """One line: the peak difference and RMS (Kelvin) with their grades."""
-    return (f"Peak {result['peak_err_k']:+.1f} K ({result['peak_verdict']}), "
+    line = (f"Peak {result['peak_err_k']:+.1f} K ({result['peak_verdict']}), "
             f"RMS {result['rms_k']:.1f} K ({result['rms_verdict']})")
+    return line + (" (in-sample: calibrated on this run, not a test)" if result.get("in_sample") else "")
 
 
 def render(result: dict) -> str:
     """The scored run as a Markdown report (temperatures in degC, differences in Kelvin)."""
     verdict = "PASS: within the registered limits" if result["passed"] else "MISS: outside the registered limits"
     L = ["# KinematiK measured validation: coolant", "", f"**{verdict}**", ""]
+    if result.get("in_sample"):
+        L = ["# KinematiK measured validation: coolant", "",
+             "**IN-SAMPLE CHECK, NOT A TEST: these settings were calibrated on this run.** A calibration is tested by "
+             "a prediction for another run, registered before that run's temperatures are seen.", ""]
     lim = result["limits"]
     L += ["| Metric | KinematiK | Logged | Difference | Result |", "|---|---|---|---|---|",
           f"| Peak | {result['predicted_peak_c']:.1f} °C | {result['logged_peak_c']:.1f} °C | "
@@ -243,6 +305,7 @@ def main(argv=None) -> int:
     ap.add_argument("--log", required=True)
     ap.add_argument("--report")
     ap.add_argument("--plot", help="write the comparison chart: .png, or .html for an interactive one")
+    ap.add_argument("--calibrate", help="write the run settings calibrated from this run's two sensors to this file")
     a = ap.parse_args(argv)
     try:
         res = validate_coolant(json.loads(Path(a.config).read_text(encoding="utf-8")),
@@ -259,6 +322,10 @@ def main(argv=None) -> int:
                 if png is None:
                     raise ValueError("no renderer for a PNG here: use --plot NAME.html")
                 Path(a.plot).write_bytes(png)
+        if a.calibrate:
+            cal = calibrate(json.loads(Path(a.config).read_text(encoding="utf-8")),
+                            Path(a.trace).read_text(encoding="utf-8-sig"), Path(a.log).read_text(encoding="utf-8-sig"))
+            Path(a.calibrate).write_text(json.dumps(cal, indent=1), encoding="utf-8")
     except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as e:
         print(f"coolant_validation: {e}", file=sys.stderr)
         return 2

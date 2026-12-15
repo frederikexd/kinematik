@@ -65,3 +65,13 @@ def render():
         st.download_button("Download the report (.md)", report, file_name="coolant_run.md", key="cv_report")
         st.download_button("Download the chart (.html)", fig.to_html(include_plotlyjs="cdn"),
                            file_name="coolant_run.html", mime="text/html", key="cv_html")
+        if res.get("balance") and "shed_w" in res["balance"]:
+            st.caption("Calibrate the heat and the radiator from this run's two sensors. The calibrated settings are "
+                       "tested by a prediction for another run, registered before that run's temperatures are seen; "
+                       "scoring this same run with them is only an in-sample check.")
+            try:
+                cal = cv.calibrate(json.loads(_text(cfg_up)), _text(trace_up), _text(log_up))
+                st.download_button("Download the calibrated settings (run_calibrated.json)", json.dumps(cal, indent=1),
+                                   file_name="run_calibrated.json", mime="application/json", key="cv_cal")
+            except ValueError as e:
+                st.info(f"No calibration from this run: {e}")

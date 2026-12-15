@@ -69,8 +69,11 @@ class TransientLoop:
     arrangement: str = "both_unmixed"
     notes: list[str] = field(default_factory=list)
     core: FlatTubeCore | dict | None = None   # core geometry: rates the UA from it (ua_ref fields then unused)
+    ua_scale: float = 1.0                     # multiplies the UA: 1 as rated; a calibration from a logged run sets it
 
     def __post_init__(self) -> None:
+        if not self.ua_scale > 0.0:
+            raise ValueError("ua_scale must be positive")
         if isinstance(self.core, dict):
             self.core = FlatTubeCore(**self.core)
         if self.core is not None:
@@ -112,6 +115,7 @@ def simulate(loop: TransientLoop, time_s, heat_w, speed_m_s, ambient_c, start_c:
         else:
             m_air_ref = rho * loop.core_face_area_m2 * loop.ua_ref_air_speed_m_s
             ua = ua_at_flow(loop.ua_ref_w_per_k, m_air_ref, m_air, m_cool_ref, m_cool)
+        ua *= loop.ua_scale
         r = radiator_heat_w(ua_w_per_k=ua, air_mass_flow_kg_s=m_air, coolant_mass_flow_kg_s=m_cool,
                             coolant_cp_j_kgk=cl.cp_j_kgk, coolant_in_c=t_c, air_in_c=amb[i],
                             arrangement=loop.arrangement)
