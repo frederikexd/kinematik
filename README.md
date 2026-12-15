@@ -37,7 +37,8 @@ comes back, and how your files are handled.
 ## How it is tested
 
 - **Blind, against measurements.** Predictions pushed to GitHub before the data were read, pass limits set in the same
-  commit: 6 hits, 3 partials and 2 misses on a 1:5 scale suspension model and five wind-tunnel wings
+  commit: 6 hits, 3 partials and 4 misses on a 1:5 scale suspension model, five wind-tunnel wings and a team's cooling
+  loop on track
   ([table](#blind-tests-against-measured-data)).
 - **Against established solvers.** Suspension angles within 0.00003° of Adams View over ±25 mm of wheel travel, and link
   forces within 0.0009 N across three corners and four load cases, with pass limits written down before the runs.
@@ -141,6 +142,7 @@ same commit. The verdicts stand as registered, misses included.
 | Double-wishbone camber | 1:5 scale model, hand-measured (Öhammar et al., Chalmers 2017) | 2 hits, 1 partial: rebound off by 0.59° ([details](fsae_suspension/benchmarks/published_chalmers_scale/RESULTS.md)) |
 | MacPherson camber | The same thesis's MacPherson model | 2 hits, 1 miss: rebound off by 1.11°. Preparing the test found a strut that couldn't tilt, fixed before the results were read ([details](fsae_suspension/benchmarks/published_chalmers_macpherson/RESULTS.md)) |
 | Wing lift-curve slope | Wind tunnel, five rectangular wings (Brebner and Wyatt, ARC CP-916, 1967) | 2 hits, 2 partials, 1 miss: within 4 % at aspect ratios 4 and 2.5, 14 % high at 0.5 ([details](fsae_suspension/benchmarks/published_arc_cp916/RESULTS.md)) |
+| Coolant temperature on track | A UK Formula Student team's logged radiator-inlet temperature, one 31-minute run | 2 misses: peak 11.8 K high, RMS 8.7 K. The heat reaching the coolant, estimated from battery power and component efficiencies, was about three times too high ([details](fsae_suspension/benchmarks/team_cooling_trace/RESULTS.md)) |
 
 Full tables, limits and links to each run: [BENCHMARK.md](BENCHMARK.md), [VALIDATION.md](VALIDATION.md),
 [powertrain](docs/POWERTRAIN_VALIDATION.md), [electrical](docs/ELECTRICAL_BENCHMARK.md),
