@@ -21414,6 +21414,12 @@ with tab_ev:
   try:
     _subsystem_cad_import("powertrain", key_prefix="ev")       # engine or motor CAD: both car types
     _subsystem_cad_import("cooling", key_prefix="ev_cooling")
+    # --- Radiator design check from core size at a design point (ui/radiator_check.py): EV and ICE alike. --- #
+    try:
+      from ui import radiator_check as _rc_ui
+      _rc_ui.render()
+    except Exception as _rc_err:          # noqa: BLE001 — a broken panel must not kill the tab
+      st.error(f"Radiator design check failed to render: {_rc_err}")
     if _ice_mode:
       raise _PowertrainModeSkip
     st.markdown(
