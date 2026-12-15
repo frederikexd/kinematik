@@ -31,7 +31,7 @@ comes back, and how your files are handled.
 - **BCU Racing.** Explained why a rocker mount bulged the chassis: the mount carries a bending couple, and the 1 mm
   aluminium sheet could not take the pull. The team has since reinforced the area. This explains a known failure after
   the fact; it was not a blind prediction ([case study](docs/case-studies/bcu-rocker-mount.md)).
-- **UoN Racing.** A blind prediction of coolant temperature on a logged track run, registered before the log was
+- **University of Nottingham Racing.** A blind prediction of coolant temperature on a logged track run, registered before the log was
   seen, missed: a peak of 28.8 °C predicted against 17.1 °C logged. The miss showed less heat reaching the coolant and
   a stronger radiator than modelled ([case study](docs/case-studies/uon-cooling-blind-miss.md)).
 - **Manchester Stinger Motorsports.** Link loads predicted and registered before the team's strain-gauge testing;
