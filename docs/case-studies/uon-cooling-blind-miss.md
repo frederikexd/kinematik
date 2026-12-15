@@ -60,5 +60,5 @@ testing supported. The two findings above come from this one run and are not yet
 
 Next: build both findings into the model and lock a new prediction for a run it hasn't seen, scored the same way.
 
-**Credits.** Echo Newbery, UoN Racing, shared the data, held the temperatures back for a blind test and checked the
+**Credits.** Echo Newbery, University of Nottingham Racing, shared the data, held the temperatures back for a blind test and checked the
 comparison. Credit records his contribution and does not imply endorsement.
