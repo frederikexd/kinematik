@@ -142,7 +142,7 @@ def _member_geometry(kin, state):
         "TR": (state.tie_rod_outer, _vec(hp.tie_rod_inner)),
     }
     if kin.actuation_inner() is not None and state.pushrod_outer is not None:
-        g["PR"] = (_vec(state.pushrod_outer), kin.actuation_inner())   # direct-acting: PR is the damper
+        g["PR"] = (_vec(state.pushrod_outer), kin.actuation_inner_at(state))   # direct-acting: PR is the damper
     return g
 
 
@@ -276,7 +276,7 @@ def _solve_wishbone_pushrod(kin, state, load: WheelLoad) -> MemberForces:
     x = np.linalg.solve(A, b)
     B = x[3:]                                              # force of the wishbone on the upright, at the ball joint
     P = _vec(state.pushrod_outer)
-    u_pr = _unit(kin.actuation_inner() - P)
+    u_pr = _unit(kin.actuation_inner_at(state) - P)
     ax = _unit(ri - fi)
     T_pr = -float(ax @ np.cross(bj - fi, -B)) / float(ax @ np.cross(P - fi, u_pr))
     # wishbone: -B at the ball joint, T_pr u_pr at the mount, pivot reactions RF at fi and RR at ri

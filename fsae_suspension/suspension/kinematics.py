@@ -780,6 +780,18 @@ class SuspensionKinematics:
             return _vec(self.hp.rocker_pushrod)
         return None
 
+    def actuation_inner_at(self, state: CornerState):
+        """Chassis-side end of the pushrod at a solved corner state, in mm (corner frame): the rocker's pushrod point
+        turned with the rocker to where the pushrod outer has moved it, or a direct-acting damper's chassis mount. At
+        static ride height it is actuation_inner(); away from it the rocker has rotated, and the pushrod's line of
+        action follows it. None when neither is defined."""
+        if self._has_direct:
+            return _vec(self.hp.spring_inner)
+        if self._has_rocker:
+            _length, theta, _ok = self.spring_length_at(state)
+            return self._rotate_about_axis(_vec(self.hp.rocker_pushrod), theta)
+        return None
+
     def wheel_rate(self, spring_rate_N_per_mm: float) -> float:
         """
         Vertical wheel rate (N/mm) from the spring rate, through the real motion

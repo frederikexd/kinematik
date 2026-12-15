@@ -145,3 +145,74 @@ def test_cornering_aligning_moment_follows_the_tire():
     st = 300.0 * 9.81 * 0.52 / 2.0
     assert r["1.5g braking"].Fz < st and r["combined 1.06g"].Fz < st + 0.47 * 300.0 * 9.81 * 1.06 * 280.0 / 1210.0
     assert vehicle_load_cases(axle="front", aligning_torque_Nm=50.0)[0].mz_Nmm == -50000.0   # declared value kept
+
+
+# --- away from ride height the pushrod's line follows the rotated rocker ----------------------------------------
+
+def _independent_forces(kin, state, load):
+    """Six two-force members on the upright at a solved state, the pushrod toward the ROTATED rocker point: the
+    reference the solver must match once the wheel has moved."""
+    from suspension.kinematics import Hardpoints  # noqa: F401
+    hp = kin.hp
+    _l, theta, _ok = kin.spring_length_at(state)
+    rp = kin._rotate_about_axis(np.asarray(hp.rocker_pushrod, float), theta)
+    members = {"UF": (hp.upper_front_inner, state.upper_outer), "UR": (hp.upper_rear_inner, state.upper_outer),
+               "LF": (hp.lower_front_inner, state.lower_outer), "LR": (hp.lower_rear_inner, state.lower_outer),
+               "TR": (hp.tie_rod_inner, state.tie_rod_outer), "PR": (rp, state.pushrod_outer)}
+    A = np.zeros((6, 6))
+    cp = np.asarray(state.contact_patch, float)
+    for j, (a, b) in enumerate(members.values()):
+        a, b = np.asarray(a, float), np.asarray(b, float)
+        u = (a - b) / np.linalg.norm(a - b)
+        A[:3, j], A[3:, j] = u, np.cross(b - cp, u)
+    F = load.force()
+    x = np.linalg.solve(A, -np.concatenate([F, np.cross(np.asarray(state.contact_patch, float) - cp, F)
+                                             + np.array([0.0, 0.0, load.Mz])]))
+    return dict(zip(members, x))
+
+
+@pytest.mark.parametrize("travel", [-25.0, 15.0, 30.0])
+def test_pushrod_line_follows_the_rotated_rocker(travel):
+    from dataclasses import replace
+    from suspension.kinematics import Hardpoints
+    kin = SuspensionKinematics(Hardpoints.default())
+    s = kin.solve_at_travel(travel)
+    inner = kin.actuation_inner_at(s)
+    assert np.linalg.norm(inner - s.pushrod_outer) == pytest.approx(kin.L_pushrod, abs=1e-6)
+    assert np.linalg.norm(inner - kin.actuation_inner()) > 1.0          # the rocker has turned
+    assert kin.actuation_inner_at(kin.solve_at_travel(0.0)) == pytest.approx(kin.actuation_inner(), abs=1e-6)
+    up = SuspensionKinematics(replace(Hardpoints.default(), pushrod_attach="upright"))
+    st = up.solve_at_travel(travel)
+    load = lp.WheelLoad(Fx=800.0, Fy=-1400.0, Fz=1500.0, Mz=-15000.0)
+    got = lp.solve_member_forces(up, st, load).forces
+    ref = _independent_forces(up, st, load)
+    for m in ref:
+        assert got[m] == pytest.approx(ref[m], rel=1e-7, abs=1e-6), m
+
+
+def test_wishbone_pushrod_in_bump_uses_the_rotated_rocker_too():
+    """With the pushrod mounted at the ball joint, the wishbone model and the two-force model are the same structure,
+    in bump as at ride height."""
+    from dataclasses import replace
+    from suspension.kinematics import Hardpoints
+    base = Hardpoints.default()
+    at_bj = np.asarray(base.lower_outer, float) + np.array([0.0, 0.0, 0.01])
+    wish = SuspensionKinematics(replace(base, pushrod_outer=at_bj, pushrod_attach="lower"))
+    two = SuspensionKinematics(replace(base, pushrod_outer=at_bj, pushrod_attach="upright"))
+    load = lp.WheelLoad(Fx=600.0, Fy=-1200.0, Fz=1600.0)
+    a = lp.solve_member_forces(wish, wish.solve_at_travel(25.0), load).forces
+    b = lp.solve_member_forces(two, two.solve_at_travel(25.0), load).forces
+    for m in ("UF", "UR", "LF", "LR", "TR", "PR"):
+        assert a[m] == pytest.approx(b[m], rel=2e-3, abs=0.5), m
+
+
+def test_actuation_inner_at_for_direct_and_missing_actuation():
+    from dataclasses import replace
+    from suspension.kinematics import Hardpoints
+    base = Hardpoints.default()
+    direct = SuspensionKinematics(replace(base, actuation="direct", pushrod_attach="lower",
+                                          pushrod_outer=np.asarray(base.lower_outer, float) + [0.0, -40.0, 10.0]))
+    assert direct.actuation_inner_at(direct.solve_at_travel(10.0)) == pytest.approx(np.asarray(base.spring_inner))
+    none = SuspensionKinematics(replace(base, rocker_pivot=None, rocker_axis=None, rocker_pushrod=None,
+                                        rocker_spring=None, spring_inner=None, pushrod_outer=None))
+    assert none.actuation_inner_at(none.solve_at_travel(0.0)) is None

@@ -615,11 +615,9 @@ def rocker_mount_loads(hp: Hardpoints, travels_mm=(-25.0, 0.0, 25.0), Fz_N: floa
         po = _vec(st.pushrod_outer)
         rp = piv + _turn(rp0, a)
         rs = piv + _turn(rs0, a)
-        # The member solve aims the pushrod at the rocker's pushrod point; at travel that point has
-        # turned with the rocker, so solve with it where it now is (at static height this is the same).
-        kin_t = SuspensionKinematics(Hardpoints.from_dict({**hp.as_dict(), "rocker_pushrod": list(rp)})) \
-            if a else kin  # pragma: no mutate (at zero rotation both give the same solve)
-        mf = _lp.solve_member_forces(kin_t, st, _lp.WheelLoad(Fz=Fz_N))
+        # The member solve aims the pushrod at the rocker's pushrod point turned with the rocker
+        # (SuspensionKinematics.actuation_inner_at), the same point as rp here.
+        mf = _lp.solve_member_forces(kin, st, _lp.WheelLoad(Fz=Fz_N))
         T = float(mf.forces["PR"])
         Fp = -T * _vec(mf.axes["PR"])
         es = (si - rs) / np.linalg.norm(si - rs)
