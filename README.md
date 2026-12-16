@@ -324,17 +324,15 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
   Formula SAE), shared their PE3 tune and harness wiring tables, and Nicholas's feedback shaped the ECU pin check
   ([case study](docs/case-studies/calvin-harness-ecu.md)). Performance Electronics support confirmed how output names
   are read from the tune and recommended the Output Diagnostics step.
-- Omar Mia, BCU Racing, shared the team's front suspension points and photos of a rocker mount that bulged the
+- Omar Mia (Suspension Lead), BCU Racing, shared the team's front suspension points and photos of a rocker mount that bulged the
   chassis at scrutineering, and his reading of the rocker shaped the rocker mount check
   ([case study](docs/case-studies/bcu-rocker-mount.md)).
-- Echo Newbery, UoN Racing, shared a logged run's power and speed trace and radiator details, held the coolant
-  temperatures back for a blind test, and checked the comparison
+- Echo Newbery (Cooling Lead), University of Nottingham Racing, shared a logged run's power and speed trace and radiator details, held    the coolant temperatures back for a blind test, and checked the comparison
   ([case study](docs/case-studies/uon-cooling-blind-miss.md)).
-- Sam Burnell, Manchester Stinger Motorsports (University of Manchester), shared the team's suspension geometry, setup
+- Sam Burnell (Mechanical Lead), Manchester Stinger Motorsports (University of Manchester), shared the team's suspension geometry, setup
   and damper data for link-load predictions that were registered before the team's strain-gauge testing
   ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)).
-- Ignacio Herrera Luna, Cordoba Racing Team, shared the team's radiator and cooling design point, and his question led
-  to the radiator design check ([case study](docs/case-studies/cordoba-radiator-design-check.md)).
+- Ignacio Herrera Luna (Head of Powertrain), Cordoba Racing Team, shared the team's radiator and cooling design point, and his question   led to the radiator design check ([case study](docs/case-studies/cordoba-radiator-design-check.md)).
 - Jack Chester, MEng ACGI AMIMechE, Technical Manager at Procter & Chester (Measurements) Ltd (PCM), reviewed the
   measurement side of an earlier draft of the methodology paper, and his review shaped the gauged-link design module
   ([PCM Formula Student support](https://www.pcm-uk.com/about/formula-student)).
