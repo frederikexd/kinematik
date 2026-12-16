@@ -241,3 +241,52 @@ def test_a_parked_rotor_cools_by_still_air_and_blends_to_the_measured_line():
     assert bt.h_rotating_disc(220.0, 4.5) == pytest.approx(line) and bt.h_rotating_disc(220.0, 10.0) == pytest.approx(40.4)
     # A dyno with no air flow sheds still air, not the old 12 W/m²K floor.
     assert bt.h_rotating_disc(220.0, 0.0, crossflow_ms=0.0) == pytest.approx(still)
+
+
+# --- the optional heat-split, parked-blower and surface-layer helpers, against their closed forms ---------------------
+
+def test_effusivity_is_sqrt_k_rho_c():
+    assert bt.effusivity(50.0, 7850.0, 460.0) == pytest.approx((50.0 * 7850.0 * 460.0) ** 0.5, rel=1e-12)
+    for bad in ((0.0, 7850.0, 460.0), (50.0, -1.0, 460.0), (50.0, 7850.0, 0.0)):
+        with pytest.raises(ValueError, match="must all be positive"):
+            bt.effusivity(*bad)
+
+
+def test_the_rotor_share_is_the_two_body_split():
+    share = bt.heat_partition_rotor(rotor_effusivity=13000.0, rotor_area_m2=0.023,
+                                    pad_effusivity=1000.0, pad_area_m2=0.004)
+    assert share == pytest.approx(13000.0 * 0.023 / (13000.0 * 0.023 + 1000.0 * 0.004), rel=1e-12)
+    assert bt.heat_partition_rotor(rotor_effusivity=1.0, rotor_area_m2=1.0, pad_effusivity=1.0,
+                                   pad_area_m2=1.0) == pytest.approx(0.5)
+    for key in ("rotor_effusivity", "rotor_area_m2", "pad_effusivity", "pad_area_m2"):
+        kw = dict(rotor_effusivity=1.0, rotor_area_m2=1.0, pad_effusivity=1.0, pad_area_m2=1.0)
+        kw[key] = 0.0
+        with pytest.raises(ValueError, match="must all be positive"):
+            bt.heat_partition_rotor(**kw)
+
+
+def test_a_parked_blower_is_cross_flow_at_zero_wheel_speed():
+    want = bt.h_rotating_disc(220.0, 0.0, crossflow_ms=6.0, t_disc_c=150.0, t_amb_c=25.0)
+    assert bt.h_parked_blower(220.0, air_speed_ms=6.0, t_disc_c=150.0, t_amb_c=25.0) == pytest.approx(want)
+    by_flow = bt.h_parked_blower(220.0, mass_flow_kg_s=1.2 * 0.01 * 6.0, flow_area_m2=0.01, air_density_kg_m3=1.2,
+                                 t_disc_c=150.0, t_amb_c=25.0)
+    assert by_flow == pytest.approx(want)
+    with pytest.raises(ValueError, match="not both"):
+        bt.h_parked_blower(220.0)
+    with pytest.raises(ValueError, match="not both"):
+        bt.h_parked_blower(220.0, air_speed_ms=6.0, mass_flow_kg_s=0.07)
+    for area, rho in ((None, 1.2), (0.0, 1.2), (0.01, 0.0)):
+        with pytest.raises(ValueError, match="positive flow area"):
+            bt.h_parked_blower(220.0, mass_flow_kg_s=0.07, flow_area_m2=area, air_density_kg_m3=rho)
+    with pytest.raises(ValueError, match="must not be negative"):
+        bt.h_parked_blower(220.0, air_speed_ms=-1.0)
+
+
+def test_the_surface_layer_mass_is_density_times_area_times_thickness():
+    assert bt.surface_layer_mass_kg(rho_kg_m3=7850.0, rubbed_area_m2=0.023, layer_mm=0.5) == pytest.approx(
+        7850.0 * 0.023 * 0.0005, rel=1e-12)
+    for kw in (dict(rho_kg_m3=0.0, rubbed_area_m2=0.023, layer_mm=0.5),
+               dict(rho_kg_m3=7850.0, rubbed_area_m2=0.0, layer_mm=0.5),
+               dict(rho_kg_m3=7850.0, rubbed_area_m2=0.023, layer_mm=0.0)):
+        with pytest.raises(ValueError, match="must all be positive"):
+            bt.surface_layer_mass_kg(**kw)
