@@ -36,6 +36,10 @@ comes back, and how your files are handled.
   a stronger radiator than modelled ([case study](docs/case-studies/uon-cooling-blind-miss.md)).
 - **Manchester Stinger Motorsports.** Link loads predicted and registered before the team's strain-gauge testing;
   the comparison follows the test ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)).
+- **Cordoba Racing Team.** Checked from its core size whether a radiator with no supplier rating could reject a 32 kW
+  target: probably not at the design point (about 23 to 24 kW), with the air flow through the core the largest
+  uncertainty. A design check before the build, not a validation
+  ([case study](docs/case-studies/cordoba-radiator-design-check.md)).
 
 ## How it is tested
 
@@ -329,6 +333,8 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
 - Sam Burnell, Manchester Stinger Motorsports (University of Manchester), shared the team's suspension geometry, setup
   and damper data for link-load predictions that were registered before the team's strain-gauge testing
   ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)).
+- Ignacio Herrera Luna, Cordoba Racing Team, shared the team's radiator and cooling design point, and his question led
+  to the radiator design check ([case study](docs/case-studies/cordoba-radiator-design-check.md)).
 - Jack Chester, MEng ACGI AMIMechE, Technical Manager at Procter & Chester (Measurements) Ltd (PCM), reviewed the
   measurement side of an earlier draft of the methodology paper, and his review shaped the gauged-link design module
   ([PCM Formula Student support](https://www.pcm-uk.com/about/formula-student)).
