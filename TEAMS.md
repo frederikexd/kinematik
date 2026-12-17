@@ -1,8 +1,9 @@
-# Teams Using KinematiK
+# Who has tried KinematiK
 
-KinematiK is currently being tested by members from 42 FSAE teams across six continents.
+Members of 30+ Formula Student teams have tried KinematiK. No team runs it in its own design cycle yet.
 
-These teams use KinematiK for documenting and prevalidating potential design choices by observing how they could affect another subsystem in real time, effectively reducing the garbage in, garbage out phenomenon before validating them in established softwares such as ADAMS, Solidworks and ANSYS as part of their active build cycles.
+Where KinematiK has been checked against a team's real car, the results are written up as case studies, misses
+included: [What it has found on real cars](README.md#what-it-has-found-on-real-cars).
 
-If your team wants access, the repo is open and the app is live.
-For workspace setup, open an issue or contact the maintainer.
+Want an independent check on your own design? See [Run a check with KinematiK](docs/RUN_A_CHECK.md). The repo is
+open and the app is live.
