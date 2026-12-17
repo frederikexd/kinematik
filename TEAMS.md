@@ -6,4 +6,4 @@ Where KinematiK has been checked against a team's real car, the results are writ
 included: [What it has found on real cars](README.md#what-it-has-found-on-real-cars).
 
 Want an independent check on your own design? See [Run a check with KinematiK](docs/RUN_A_CHECK.md). The repo is
-open and the app is live.
+open and the app is live
