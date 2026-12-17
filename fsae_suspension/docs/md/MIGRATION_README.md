@@ -1,6 +1,6 @@
 # CAD Library → Workspace Migration
 
-`migrate_cad_to_workspace.py` moves the Team CAD library (and optionally the
+`scripts/migrate_cad_to_workspace.py` moves the Team CAD library (and optionally the
 whole project ledger) from the legacy single-tenant store into a
 workspace-scoped store, so nothing published before the accounts/invite-link
 cutover drops off once tenancy is switched on.
@@ -51,19 +51,19 @@ below. (Local/`--source-json` runs don't need any of this.)
 
 ### 1. See where you can write
 ```
-python migrate_cad_to_workspace.py --list-workspaces
+python scripts/migrate_cad_to_workspace.py --list-workspaces
 ```
 Lists local workspace folders and, if Supabase creds are set, the
 `workspace_id`s your JWT can see.
 
 ### 2. Preview the move (writes nothing)
 ```
-python migrate_cad_to_workspace.py --workspace <WS_ID> --dry-run
+python scripts/migrate_cad_to_workspace.py --workspace <WS_ID> --dry-run
 ```
 
 ### 2b. Preflight — will the write actually be allowed?
 ```
-python migrate_cad_to_workspace.py --preflight --workspace <WS_ID> \
+python scripts/migrate_cad_to_workspace.py --preflight --workspace <WS_ID> \
        --email you@team.com --password '••••'
 ```
 Instead of extracting a JWT by hand, pass `--email`/`--password` (or set
@@ -81,13 +81,13 @@ problem is reported in plain language instead of a raw database error.
 
 ### 3. Migrate
 ```
-python migrate_cad_to_workspace.py --workspace <WS_ID>            # CAD library only
-python migrate_cad_to_workspace.py --workspace <WS_ID> --full     # + ledger (into empty sections only)
+python scripts/migrate_cad_to_workspace.py --workspace <WS_ID>            # CAD library only
+python scripts/migrate_cad_to_workspace.py --workspace <WS_ID> --full     # + ledger (into empty sections only)
 ```
 
 ### 4. Verify before decommissioning the old row
 ```
-python migrate_cad_to_workspace.py --verify --workspace <WS_ID>
+python scripts/migrate_cad_to_workspace.py --verify --workspace <WS_ID>
 ```
 Exit code 0 = destination is a complete copy (safe to remove legacy data);
 1 = incomplete, re-run first. Good for a CI/one-off gate.

@@ -26,8 +26,14 @@ It produces three things into an output folder:
 
   3. README.txt — what each file is and how to load it.
 
-Run:  python gen_windtunnel_demo_csv.py [output_dir]
+Run:  python demos/gen_windtunnel_demo_csv.py [output_dir]
 """
+
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above this one) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 import csv
 import os

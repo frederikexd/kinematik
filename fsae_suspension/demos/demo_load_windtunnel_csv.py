@@ -74,7 +74,7 @@ def main():
     fluent_dir = os.path.join(csv_dir, "fluent_runs")
     if not os.path.isfile(phys_path):
         sys.exit(f"No physical_aero_map.csv in {csv_dir}. Run "
-                 f"gen_windtunnel_demo_csv.py {csv_dir} first.")
+                 f"demos/gen_windtunnel_demo_csv.py {csv_dir} first.")
 
     pm = load_physical_map(phys_path)
     print("=" * 78)
