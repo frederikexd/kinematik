@@ -8,11 +8,17 @@ Build the dynamic whole-car 3D model from corner geometry + vehicle params + a
 populated integration ledger, and write it to interactive HTML. Run again with
 different ledger numbers and the car visibly changes — that's the point.
 
-    python demo_fullcar3d.py [output.html]
+    python demos/demo_fullcar3d.py [output.html]
 
 This uses exactly the renderer the Streamlit "FULL CAR 3D" tab uses
 (suspension.fullcar3d.build_full_car_figure).
 """
+
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above demos/) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 import sys
 

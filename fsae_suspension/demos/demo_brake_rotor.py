@@ -14,8 +14,14 @@ into every corner and shed on every straight, then let the tool mill the rotor a
 light as the peak temperature allows — while proving the pad never fades and the
 caliper fluid never boils. All in software, before anyone cuts metal.
 
-Run:  python demo_brake_rotor.py
+Run:  python demos/demo_brake_rotor.py
 """
+
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above demos/) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 import numpy as np
 

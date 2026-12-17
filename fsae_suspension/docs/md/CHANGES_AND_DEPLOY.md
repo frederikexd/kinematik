@@ -18,7 +18,7 @@ contact patch, clamp force from `F = T/(K_eff·d)`, preload bearing-capped at
 the reduced contact area. Tests: `tests/test_risk_engine.py`.
 
 ### 🔒 Multi-tenant workspace isolation (`suspension/workspace.py`,
-`suspension/workspace_isolation.sql`)
+`docs/sql/workspace_isolation.sql`)
 Strict per-workspace sandboxing of accounts, parameters, configurations and
 vehicle ledgers. SQL: `workspaces` + `workspace_members` spine, tenant-scoped
 `kinematik_workspace_projects` (PK `(workspace_id, id)`), RLS ENABLED + FORCED
@@ -26,7 +26,7 @@ on every tenant table, membership-gated policies with `WITH CHECK`, legacy
 table frozen, anon revoked. Python: query-side workspace filtering (defense in
 depth over RLS), service-role key REFUSED, foreign-`workspace_id` payloads
 rejected (`CrossWorkspaceViolation`), per-workspace local JSON fallback.
-Run `suspension/workspace_isolation.sql` in Supabase (idempotent).
+Run `docs/sql/workspace_isolation.sql` in Supabase (idempotent).
 Tests: `tests/test_workspace.py`.
 
 ### ✅ Manufacturing-Release Gate (`suspension/release_gate.py`)
@@ -179,7 +179,7 @@ when the Powertrain Drive & Thermal panel is rendered.
 1. **Push all files together.** `streamlit_app.py`, `suspension/__init__.py`,
    `suspension/aero/__init__.py`, `suspension/tubeframe.py`,
    `powertrain/__init__.py`, and `powertrain/engine.py` are a matched set.
-2. **Run `suspension/analytics_hardening.sql` in Supabase** (safe to re-run,
+2. **Run `docs/sql/analytics_hardening.sql` in Supabase** (safe to re-run,
    idempotent). No new SQL views in this release.
 3. **Confirm** build stamp in Usage section reads `0.22.0-unified` and
    streamlit runtime reads `>= 1.58.0`.

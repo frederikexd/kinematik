@@ -1,5 +1,5 @@
 import ast, importlib.util, os, sys
-ROOT = os.path.abspath("fsae_suspension")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # fsae_suspension/
 sys.path.insert(0, ROOT)
 spec = importlib.util.spec_from_file_location(
     "_audit", os.path.join(ROOT, "tests", "test_repo_accuracy_audit.py"))

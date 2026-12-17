@@ -19523,7 +19523,7 @@ with tab_car:
                         if getattr(_cad_store, "cad_offload_error", None):
                             _tail += ("  \n_Stored inside the project rather than in "
                                       "file storage (" + _cad_store.cad_offload_error
-                                      + "); run suspension/cad_storage.sql once to "
+                                      + "); run docs/sql/cad_storage.sql once to "
                                       "enable it._")
                         st.success(f"Published {_up.name} "
                                    f"({cadshare_mod.human_size(len(_bytes))})."
@@ -29240,7 +29240,7 @@ with tab7:
 
     # ---------------- Project history: who changed what, and restore -------- #
     # The database keeps the last 20 versions of the project (server-side
-    # trigger — see suspension/project_history.sql). This panel turns that
+    # trigger — see docs/sql/project_history.sql). This panel turns that
     # into the audit trail: a timeline of "what changed between saves", and a
     # one-click restore that goes through the optimistic lock (so it can't
     # clobber a teammate's newer work, and is itself undoable).
@@ -35255,7 +35255,7 @@ with tab_registry:
 # =========================================================================== #
 #  📊  ANALYTICS — usage telemetry & ROI dashboard                            #
 # --------------------------------------------------------------------------- #
-#  Reads the metric views defined in suspension/analytics_schema.sql and turns #
+#  Reads the metric views defined in docs/sql/analytics_schema.sql and turns   #
 #  months of real event data into the board slide: foot traffic, individual   #
 #  use, latency, error rate, retention, time-to-first-result, the adoption    #
 #  funnel, and the headline hours-saved -> dollars. Degrades gracefully with  #

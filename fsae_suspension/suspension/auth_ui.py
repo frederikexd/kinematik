@@ -444,7 +444,7 @@ def render_workspace_oversight(st, session: Session | None = None) -> None:
         # Most common cause: workspace_oversight.sql not run yet.
         st.warning(f"Couldn't load the oversight view: {e}\n\n"
                    "If this deployment predates it, run "
-                   "`suspension/workspace_oversight.sql` in the Supabase "
+                   "`docs/sql/workspace_oversight.sql` in the Supabase "
                    "SQL editor.")
         return
 
@@ -491,7 +491,7 @@ def render_workspace_oversight(st, session: Session | None = None) -> None:
             if not roster:
                 st.caption("No roster to show yet — or this deployment "
                            "predates the roster-status view (run "
-                           "`suspension/workspace_roster_status.sql`).")
+                           "`docs/sql/workspace_roster_status.sql`).")
             else:
                 _not_signed = [m for m in roster if not m.get("signed_up")]
                 _signed_idle = [m for m in roster

@@ -5,7 +5,7 @@
 --  This is a convenience wrapper that runs the existing analytics SQL in the
 --  ONE correct order and then pins the two settings the dashboard assumes.
 --  It does NOT invent new schema — every object here already exists in
---  suspension/analytics_schema.sql; this file just guarantees ordering and
+--  docs/sql/analytics_schema.sql; this file just guarantees ordering and
 --  the labour-rate / baseline consistency the tiles depend on.
 --
 --  WHY ORDER MATTERS (the footgun this file removes):
@@ -21,12 +21,12 @@
 
 -- ----------------------------------------------------------------------------
 --  STEP 1 — Base schema (tables, seed baselines, all metric views, RLS)
---  Run the existing file first:  suspension/analytics_schema.sql
+--  Run the existing file first:  docs/sql/analytics_schema.sql
 --  (creates analytics_events, feature_baselines, feature_releases,
 --   analytics_config, and the v_* views incl. v_hours_saved_by_feature,
 --   v_roi_summary, v_retention, v_error_rate). Do this before the steps below.
 -- ----------------------------------------------------------------------------
--- >>> RUN suspension/analytics_schema.sql NOW, then continue. <<<
+-- >>> RUN docs/sql/analytics_schema.sql NOW, then continue. <<<
 
 
 -- ----------------------------------------------------------------------------

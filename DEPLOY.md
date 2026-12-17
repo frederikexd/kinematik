@@ -3,7 +3,7 @@
 
 ## Database setup
 
-Run `suspension/analytics_hardening.sql` in Supabase once. Safe to re-run (drop-then-create, idempotent grants). This creates the analytics views
+Run `docs/sql/analytics_hardening.sql` in Supabase once. Safe to re-run (drop-then-create, idempotent grants). This creates the analytics views
 
 Then run these four, in this order. All are idempotent.
 
@@ -20,7 +20,7 @@ Then run these four, in this order. All are idempotent.
 
 1. Push `streamlit_app.py`, `project.py` and `coordinate_frames.py` together — the handover builder gained a `frame_tag` parameter that the app passes, so they are a matched set.
 2. Push `suspension/analytics.py` with `streamlit_app.py` as before — still a matched pair.
-3. Run `suspension/analytics_hardening.sql` in Supabase.
+3. Run `docs/sql/analytics_hardening.sql` in Supabase.
 4. Push `suspension/pcb_doctor.py`, `suspension/pcb_altium.py` and `suspension/pcb_altium_binary.py` together — `parse_board()` dispatches to both readers, so they are a matched set. `olefile` must be in `requirements.txt` for the binary reader; without it a native `.PcbDoc` falls back to the ASCII export instructions rather than raising.
 5. Confirm the build stamp in the Usage section matches the version at the top of this file, and the Streamlit runtime reads `>= 1.58.0`.
 

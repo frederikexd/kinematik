@@ -7,14 +7,20 @@
 """
 demo_run_log.py — consolidate the wings team's ANSYS run log.
 
-    python demo_run_log.py                      # built-in demo sheet
-    python demo_run_log.py sample.xlsx          # your own export
-    python demo_run_log.py sample.xlsx -o out/  # choose the output folder
+    python demos/demo_run_log.py                      # built-in demo sheet
+    python demos/demo_run_log.py sample.xlsx          # your own export
+    python demos/demo_run_log.py sample.xlsx -o out/  # choose the output folder
 
 Reads the run log the aero team keeps, screens every row against the physics and
 mesh-quality criteria in ScreenConfig, averages what survives per operating point,
 and writes an organised workbook plus a CSV bundle.
 """
+
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above demos/) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 import argparse
 import os

@@ -10,10 +10,10 @@ files individually; you run the app.
 
 | # | File | What it does | Required? |
 |---|------|--------------|-----------|
-| 1 | `suspension/analytics_schema.sql` | Tables, all `v_*` views, RLS. Foundation. | **Yes** |
+| 1 | `docs/sql/analytics_schema.sql` | Tables, all `v_*` views, RLS. Foundation. | **Yes** |
 | 2 | `set_labour_rate.sql` | Sets rate to $65/hr (default is $30). | **Yes** |
 | 3 | `analytics_baseline.sql` | Loads the 778/482 pre-purge snapshot. | Yes (keep baseline) |
-| 4 | `suspension/analytics_hardening.sql` | Debug/diagnostic views for `?debug=1`. | Optional |
+| 4 | `docs/sql/analytics_hardening.sql` | Debug/diagnostic views for `?debug=1`. | Optional |
 | 5 | `analytics_hard_cap.sql` | 30-day + 3000-row cap. Prevents another purge. | **Yes — run LAST** |
 | 6 | `analytics_verify.sql` | Read-only check that views expose the right columns. | Recommended |
 

@@ -7,7 +7,7 @@
 FlexGen demo — design a titanium flexure blade to replace a lower ball joint,
 headless, in well under a second.
 
-    python3 demo_flexgen.py
+    python demos/demo_flexgen.py
 
 Walks the full loop: synthesize the lightest blade that survives the declared
 corner case, sweep it through travel, read the equivalent-spring rate the
@@ -15,6 +15,12 @@ blade contributes, downsize the coilover accordingly, and write the STEP/STL
 blank plus the review report next to this script.
 """
 from __future__ import annotations
+
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above demos/) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 from suspension.flexgen import (
     BladeLoadCase, PRBChain, coilover_downsize, equivalent_spring,

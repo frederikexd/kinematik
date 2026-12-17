@@ -11,12 +11,18 @@ shaped to templates, release-barriered, hand-laid in two stages, coated and
 flatted — all in one build day, with supplies ordered "asap for next week".
 This demo turns every one of those sentences into a number:
 
-    python demo_plug_builder.py
+    python demos/demo_plug_builder.py
 
 Writes:  plug_build_order.csv          (the ordering list)
          nosecone_layer_01_template.svg (one example 1:1 template)
          plug_build_plan.txt            (the full report)
 """
+
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above demos/) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 from suspension.aero import (
     NoseconeBody, FoamSheet, SlicePlan, LayupRecipe, MaterialsEstimate,

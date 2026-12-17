@@ -19,7 +19,7 @@ patch: **1111 passed, 0 failed** (was 41 failed / 1060 passed).
    banner + one-click reload in save_store). `tests/test_optimistic_locking.py`
    simulates two editors and locks the contract in.
 
-3. **Server-side snapshot history** — `suspension/project_history.sql`
+3. **Server-side snapshot history** — `docs/sql/project_history.sql`
    snapshots every overwritten project blob via a Postgres trigger (last 20
    versions per project, member-readable under RLS). Recovery no longer
    depends on the app having behaved.
@@ -29,7 +29,7 @@ patch: **1111 passed, 0 failed** (was 41 failed / 1060 passed).
 
 ## Deploy order (matters)
 
-1. Run `suspension/project_history.sql` in the Supabase SQL editor
+1. Run `docs/sql/project_history.sql` in the Supabase SQL editor
    (idempotent; AFTER workspace_isolation.sql — check the two policy lines
    if your membership helper is named differently).
 2. Push the Python files together: `suspension/__init__.py`,

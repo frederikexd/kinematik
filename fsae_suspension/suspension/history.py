@@ -102,7 +102,7 @@ def fetch_history(backend, limit: int = 20) -> tuple[list[Snapshot], str | None]
         rows = resp.data or []
     except Exception as e:
         return [], (f"Couldn't read the history table "
-                    f"({type(e).__name__}) — has suspension/project_history.sql "
+                    f"({type(e).__name__}) — has docs/sql/project_history.sql "
                     f"been run in Supabase?")
     out = [Snapshot(hist_id=r.get("hist_id"),
                     replaced_at=str(r.get("replaced_at") or ""),

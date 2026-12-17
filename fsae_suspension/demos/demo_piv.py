@@ -30,8 +30,14 @@ No laser, no camera, no solver needed: the plan is written for real and the redu
 + correlation run on synthetic frames/fields you'd otherwise bring back from the lab
 and the cluster.
 
-Run:  python demo_piv.py
+Run:  python demos/demo_piv.py
 """
+
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above demos/) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 import tempfile
 

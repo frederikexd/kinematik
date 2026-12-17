@@ -9,7 +9,7 @@
 --  depends on the app having done the right thing. Keeps the last 20 versions
 --  per project (a blob is ~1 MB, so worst case ~20 MB/project — bounded).
 --
---  Run order: AFTER suspension/workspace_isolation.sql (needs its tables +
+--  Run order: AFTER docs/sql/workspace_isolation.sql (needs its tables +
 --  the is_workspace_member() helper it defines; if your helper is named
 --  differently, adjust the two policy lines marked below).
 -- ============================================================================

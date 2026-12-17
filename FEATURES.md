@@ -239,7 +239,7 @@ Generative design is the industry's shiniest demo and its most reliable scrap-bi
 
 Verdicts: **FORGEABLE / COARSENED / UNBUILDABLE / LOAD_STARVED / SOLVER_LIMITED**. Scope, honestly: a 2D plate idealisation of tabs and webs (the fan's dropped out-of-plane share is reported; a genuinely 3D fan earns a warning, not silence), a screening FoS, and a morphological length-scale audit — the shape is the *input* to the FEA queue and the CAD seat, not their replacement.
 
-All of it lives in `suspension/morphmesh.py` — pure Python + scipy, headless, deterministic, self-tested (`python3 -m suspension.morphmesh`), UI in `ui/morphmesh.py`, demo in `demo_morphmesh.py`.
+All of it lives in `suspension/morphmesh.py` — pure Python + scipy, headless, deterministic, self-tested (`python3 -m suspension.morphmesh`), UI in `ui/morphmesh.py`, demo in `demos/demo_morphmesh.py`.
 
 ---
 

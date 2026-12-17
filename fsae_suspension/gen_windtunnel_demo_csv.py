@@ -139,7 +139,7 @@ by loading them back through KinematiK's own readers.
        amap = AeroMap.from_csv(open("physical_aero_map.csv").read(),
                                reference_area_m2=1.0, reference_length_m=1.55)
    (For the full tunnel-provenance object, rebuild a PhysicalAeroMap and
-    add_measurement() per row — see demo_virtual_windtunnel.py.)
+    add_measurement() per row — see demos/demo_virtual_windtunnel.py.)
 
 2) fluent_runs/<case>_coeffs.csv  — PER-CASE ANSYS FLUENT VERIFICATION EXPORTS
    One file per ride-height point, named exactly as KinematiK names the case, with
@@ -157,7 +157,7 @@ WHAT THESE ARE FOR
    The physical map is the ruler; the Fluent exports are the digital run at the SAME
    operating points. VirtualWindTunnel.correlate() pairs them like-for-like and tells
    you whether the solver reproduced the tunnel inside tolerance. See
-   demo_load_windtunnel_csv.py for a runnable end-to-end load + correlate.
+   demos/demo_load_windtunnel_csv.py for a runnable end-to-end load + correlate.
 """
 
 

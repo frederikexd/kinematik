@@ -30,8 +30,14 @@ from a KNOWN truth (clearly flagged synthetic) so you can watch the VI recover i
 Swap SyntheticDAQ for a nidaqmx/Scanivalve/Chell backend and the same VI runs the
 real tunnel.
 
-Run:  python demo_virtual_instrument.py
+Run:  python demos/demo_virtual_instrument.py
 """
+
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above demos/) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 import numpy as np
 

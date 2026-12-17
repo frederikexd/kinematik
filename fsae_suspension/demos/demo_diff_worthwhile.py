@@ -6,8 +6,14 @@
 #  $2,600 / $3,025 with the Mk2.5 external preload adjuster, 8.9 lb) against an
 #  open diff and a spool, using the new driveline + trade modules.
 #
-#  Run:  python demo_diff_worthwhile.py
+#  Run:  python demos/demo_diff_worthwhile.py
 # ============================================================================
+
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above demos/) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 from suspension.dynamics import VehicleParams
 from suspension import lapsim

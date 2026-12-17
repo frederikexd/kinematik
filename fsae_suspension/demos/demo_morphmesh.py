@@ -14,9 +14,14 @@ hand-weld limits REJECT what the floor can't build, and prints the premium of
 buildability — then re-grows the same tab for a CNC shop and shows what the
 jig money buys.
 
-Run:  python demo_morphmesh.py        (about a minute on a laptop)
+Run:  python demos/demo_morphmesh.py        (about a minute on a laptop)
 """
 
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above demos/) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 from suspension.kinematics import Hardpoints
 from suspension.compliance import CompliantCorner

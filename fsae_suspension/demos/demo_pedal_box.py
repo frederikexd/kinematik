@@ -27,8 +27,14 @@ three coupled checks together:
                     pedal travel -- because a shorter box with a pedal on the
                     floor, or a bias the bar cannot reach, is not a solution.
 
-Run:  python demo_pedal_box.py
+Run:  python demos/demo_pedal_box.py
 """
+
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above demos/) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 from suspension import pedal_box as pb
 

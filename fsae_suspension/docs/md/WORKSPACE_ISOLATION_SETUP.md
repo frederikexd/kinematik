@@ -22,9 +22,9 @@ table stays frozen, which is why you saw the `permission denied` error before.
 
 In the Supabase SQL editor, run in order:
 `analytics_schema.sql` (if used) → `myth_schema.sql` (if used) →
-`suspension/workspace_isolation.sql`. It's idempotent.
+`docs/sql/workspace_isolation.sql`. It's idempotent.
 
-Then run `suspension/workspace_members_rpc.sql` (also idempotent). This adds the
+Then run `docs/sql/workspace_members_rpc.sql` (also idempotent). This adds the
 member-management functions the app's Members panel calls — they resolve emails
 to users server-side (something the client can't do) while re-checking
 owner/lead permission inside each function.

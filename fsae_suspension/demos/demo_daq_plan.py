@@ -5,10 +5,16 @@
 #  meeting leaves behind: a wish list of sensors, a datasheet nobody has read
 #  yet, and a review checklist that nothing enforces.
 # ============================================================================
-"""Run me:  python demo_daq_plan.py
+"""Run me:  python demos/demo_daq_plan.py
 
 Five acts, in the order the problems actually surface.
 """
+
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above demos/) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 from suspension import daq_plan as dp
 from suspension.interfaces import Severity

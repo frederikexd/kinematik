@@ -5,8 +5,14 @@
 # ============================================================================
 """Frame Planner demo — the 06/29 chassis meeting, computed end to end.
 
-Run:  python demo_frame_planner.py
+Run:  python demos/demo_frame_planner.py
 """
+
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above demos/) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 from suspension import tubeframe as tf
 

@@ -11,8 +11,14 @@ just at rest, but while the loaded link DEFLECTS. This script carves the rigid
 motion envelope and the compliance-warped one, measures the growth, and answers
 the mount clearance query with full attribution.
 
-Run:  python demo_phantom_envelope.py
+Run:  python demos/demo_phantom_envelope.py
 """
+
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above demos/) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 import numpy as np
 

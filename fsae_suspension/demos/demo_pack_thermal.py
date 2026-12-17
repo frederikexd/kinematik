@@ -12,8 +12,14 @@ predict which lithium-ion cells climb toward their limit FIRST given an airflow
 map, then let the tool pick the cooling-fan placement that keeps the hottest cell
 coolest — all in software.
 
-Run:  python demo_pack_thermal.py
+Run:  python demos/demo_pack_thermal.py
 """
+
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above demos/) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 import numpy as np
 

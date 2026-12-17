@@ -24,8 +24,14 @@ The story:
      like-for-like calibration loop as before, now runnable end-to-end with no
      external solver in the room.
 
-Run:  python demo_virtual_windtunnel.py
+Run:  python demos/demo_virtual_windtunnel.py
 """
+
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above demos/) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 import os
 import tempfile

@@ -1,6 +1,6 @@
 -- ============================================================================
 --  KinematiK — Reset analytics views before re-running the schema
---  Run in: Supabase SQL Editor, IMMEDIATELY BEFORE suspension/analytics_schema.sql
+--  Run in: Supabase SQL Editor, IMMEDIATELY BEFORE docs/sql/analytics_schema.sql
 --
 --  WHY: `CREATE OR REPLACE VIEW` cannot change a view's column set — Postgres
 --  raises "42P16: cannot drop columns from view" when an existing view has a

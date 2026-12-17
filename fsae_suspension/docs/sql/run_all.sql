@@ -36,7 +36,7 @@
 -- ==============================================================================
 -- Base analytics tables/views. Independent. Runs first so later scripts can
 -- build on analytics_events and retrofit workspace_id.
--- source file: suspension/analytics_schema.sql
+-- source file: docs/sql/analytics_schema.sql
 -- ------------------------------------------------------------------------------
 
 -- ============================================================================
@@ -540,7 +540,7 @@ on conflict (feature) do nothing;
 -- workspaces combined, same for every user. Includes an RLS-proof SECURITY
 -- DEFINER accessor so the global total survives even if analytics_events is
 -- ever scoped later. Run AFTER analytics_schema.sql.
--- source file: suspension/analytics_global_counter.sql
+-- source file: docs/sql/analytics_global_counter.sql
 -- ------------------------------------------------------------------------------
 
 -- ============================================================================
@@ -628,7 +628,7 @@ grant execute on function global_events_30d() to anon, authenticated;
 -- ==============================================================================
 -- Base myth-engine tables. Independent. Retrofitted with workspace_id by the
 -- isolation script, so it must exist first.
--- source file: suspension/myth_schema.sql
+-- source file: docs/sql/myth_schema.sql
 -- ------------------------------------------------------------------------------
 
 -- ============================================================================
@@ -987,7 +987,7 @@ on conflict (slug) do nothing;
 -- is_workspace_member()/workspace_role() helpers, and RLS on the myth/project
 -- tables. Does NOT scope analytics_events, so the global counter stays
 -- global. Run AFTER analytics_schema.sql / myth_schema.sql.
--- source file: suspension/workspace_isolation.sql
+-- source file: docs/sql/workspace_isolation.sql
 -- ------------------------------------------------------------------------------
 
 -- ============================================================================
@@ -1231,7 +1231,7 @@ end $$;
 -- ==============================================================================
 -- add/list/change-role/remove-by-email RPCs (incl. _require_member_admin).
 -- Run AFTER workspace_isolation.sql.
--- source file: suspension/workspace_members_rpc.sql
+-- source file: docs/sql/workspace_members_rpc.sql
 -- ------------------------------------------------------------------------------
 
 -- ============================================================================
@@ -1400,7 +1400,7 @@ grant execute on function
 -- ==============================================================================
 -- Self-serve invite-link RPCs. Calls _require_member_admin() from step 5, so
 -- run AFTER workspace_isolation.sql AND workspace_members_rpc.sql.
--- source file: suspension/workspace_invites.sql
+-- source file: docs/sql/workspace_invites.sql
 -- ------------------------------------------------------------------------------
 
 -- ============================================================================
@@ -1567,7 +1567,7 @@ grant execute on function revoke_workspace_invite(uuid) to authenticated;
 -- ==============================================================================
 -- Server-side snapshot trigger keeping the last 20 versions of the project
 -- blob. Run AFTER workspace_isolation.sql (needs is_workspace_member()).
--- source file: suspension/project_history.sql
+-- source file: docs/sql/project_history.sql
 -- ------------------------------------------------------------------------------
 
 -- ============================================================================
@@ -1581,7 +1581,7 @@ grant execute on function revoke_workspace_invite(uuid) to authenticated;
 --  depends on the app having done the right thing. Keeps the last 20 versions
 --  per project (a blob is ~1 MB, so worst case ~20 MB/project — bounded).
 --
---  Run order: AFTER suspension/workspace_isolation.sql (needs its tables +
+--  Run order: AFTER docs/sql/workspace_isolation.sql (needs its tables +
 --  the is_workspace_member() helper it defines; if your helper is named
 --  differently, adjust the two policy lines marked below).
 -- ============================================================================
@@ -1676,7 +1676,7 @@ grant  select on kinematik_project_history to authenticated;
 -- ==============================================================================
 -- Versioned assembly / CAD-part tables. Run AFTER workspace_isolation.sql.
 -- Only needed if you use the master-assembly feature; harmless otherwise.
--- source file: suspension/master_assembly_schema.sql
+-- source file: docs/sql/master_assembly_schema.sql
 -- ------------------------------------------------------------------------------
 
 -- ============================================================================
@@ -1927,7 +1927,7 @@ end $$;
 -- Patches analytics_schema.sql (data-quality guards, view fixes, the
 -- known_features allow-list incl. docs & frames). Run any time after step 1.
 -- Only needed if you use the analytics dashboards.
--- source file: suspension/analytics_hardening.sql
+-- source file: docs/sql/analytics_hardening.sql
 -- ------------------------------------------------------------------------------
 
 -- ============================================================================

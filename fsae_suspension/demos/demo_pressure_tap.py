@@ -31,8 +31,14 @@ The story, on a two-element front wing:
 No DAQ, no transducer, no solver needed: the raw volts are synthesised from a known
 C_p distribution so you can watch the reduction recover it exactly.
 
-Run:  python demo_pressure_tap.py
+Run:  python demos/demo_pressure_tap.py
 """
+
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above demos/) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 import numpy as np
 

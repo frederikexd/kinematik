@@ -12,8 +12,14 @@ brake-to-throttle pitch/dive, and a kerb strike — plus the transient-vs-QSS
 corner settling comparison, and renders the millisecond-resolution traces that
 the QSS point-mass model structurally cannot produce.
 
-Run:  python demo_transient.py   ->  writes transient_demo.png and prints a summary.
+Run:  python demos/demo_transient.py   ->  writes transient_demo.png and prints a summary.
 """
+
+import os as _os
+import sys as _sys
+
+# Run from anywhere: put fsae_suspension/ (the folder above demos/) on the import path.
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 
 import os
 import sys
@@ -25,7 +31,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-_ROOT = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # fsae_suspension/
 
 
 def _load_engine():
