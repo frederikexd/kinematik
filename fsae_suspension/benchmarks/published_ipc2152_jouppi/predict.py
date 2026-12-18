@@ -49,7 +49,7 @@ def main() -> None:
             for r in RISES_C for a in AREAS_MIL2]
     out = {"source": "Jouppi, 'The Value of IPC-2152', IPC APEX 2010, S22-03, Figure 4 (inputs only)",
            "chart": "IPC-2152 baseline: 1 oz, internal, still air, 0.070 in polyimide, no copper planes",
-           "model": "suspension/electronics.py Trace.temp_rise_c, k = %.4f, I = k dT^0.44 A^0.725" % IPC_K,
+           "model": f"suspension/electronics.py Trace.temp_rise_c, k = {IPC_K:.4f}, I = k dT^0.44 A^0.725",
            "units": "rise C, cross-section sq mil, current A",
            "predictions": rows}
     path = Path(__file__).with_name("predictions.json")
