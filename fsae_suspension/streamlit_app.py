@@ -17755,6 +17755,13 @@ with tab1:
             st.dataframe(_pd_rml.DataFrame(_rml), hide_index=True, width="stretch")
             st.caption("Quasi-static, rigid links; loads are linear in the wheel load. Set the load, bearing "
                        "spacing and travel under Edit suspension geometry → Pushrod & rocker.")
+    # --- Third element: a heave spring between the rockers (ui/third_element.py). --- #
+    if _topo == "double_wishbone":
+        try:
+            from ui import third_element as _third_element_ui
+            _third_element_ui.render(kin, rear_kin)
+        except Exception as _te_err:          # noqa: BLE001 — a broken panel must not kill the tab
+            st.error(f"Third element failed to render: {_te_err}")
 
 # ----------------------------- TAB 2 --------------------------------------- #
 with tab2:

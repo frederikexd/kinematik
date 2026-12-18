@@ -3,6 +3,15 @@
 
 ## Unreleased
 
+**Third element: a heave spring between the rockers.** A team adding its first aero package asked for it.
+`suspension/third_element.py` takes the right corner's pushrod and rocker and a point on the rocker, mirrors it to
+the left, and gives the element's length over heave and roll, its heave motion ratio (element mm per wheel mm) and the
+wheel rate an element rate adds per wheel (0.5·k·MR²). Roll adds no rate at static, since the ends are mirror images;
+the second-order stroke in roll is reported. Tests check the length against a hand-written rocker rotation and the
+rate against the curvature of the element's stored energy; mutation score 100 %. A panel under Kinematics draws it
+(`ui/third_element.py`). Not covered yet: a separate heave rocker or shuttle, an asymmetric car, preload and bump-stop
+gaps.
+
 **Private mode: run it on your own computer, with nothing sent anywhere.** `kinematik-local` (from
 `kinematik/fsae_suspension` after `pip install -r requirements.txt -e .`) serves the app to this computer only, with
 accounts, usage analytics, web fonts and Streamlit's usage statistics off. The app process refuses every connection and

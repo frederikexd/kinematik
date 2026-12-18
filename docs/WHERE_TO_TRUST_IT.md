@@ -41,7 +41,8 @@ its joints. A built frame is softer than its model.
 ## Not compared with a measurement yet
 
 Brake bias and lock-up, harness voltage drop, and suspension compliance are checked against other tools or published
-worked examples only. The integration ledger (bookkeeping across subsystems) has no outside check at all. Use them to
+worked examples only. The third element between the rockers is checked against hand-written rotation and its own
+stored energy, not yet against a team's layout or a measured car. The integration ledger (bookkeeping across subsystems) has no outside check at all. Use them to
 organise and compare, and check any number that matters.
 
 ## What would move a row up

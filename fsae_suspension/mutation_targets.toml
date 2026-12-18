@@ -1191,3 +1191,9 @@ deselect = [
     "tests/test_private_mode.py::test_the_whole_app_runs_in_private_mode_without_reaching_out",
     "tests/test_private_mode.py::test_outside_private_mode_the_page_is_unchanged",
 ]
+
+[[group]]
+name = "third_element"
+files = ["suspension/third_element.py"]
+tests = ["tests/test_third_element.py"]
+deselect = []
