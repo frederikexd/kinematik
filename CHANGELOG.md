@@ -3,6 +3,10 @@
 
 ## Unreleased
 
+**A second acceleration blind test missed, the other way.** The SC18's logged run (PoliTo thesis): KinematiK reaches
+40 to 100 km/h 34 to 37 % sooner than the car did, where the W-FS-18 test ran 7.5 to 10.1 % slow. The absolute
+standing-start time is not reliable from a car's published limits alone; the guide says to compare setups instead.
+
 **Where to trust it.** `docs/WHERE_TO_TRUST_IT.md` sorts each area by its evidence: numbers to use as they are,
 numbers for comparing options, numbers to check another way first, and areas not yet compared with a measurement. Linked
 from the README. `benchmarks/published_waikato_accel/NEXT_TEST_TEMPLATE.md` fixes how the next acceleration test is

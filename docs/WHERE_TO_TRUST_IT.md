@@ -24,7 +24,7 @@ its joints. A built frame is softer than its model.
 
 | Area | What the evidence shows |
 |---|---|
-| Acceleration with different gearings | One car's runs, blind: the order of three final drives right, every time 7.5 to 10.1 % slow ([result](../fsae_suspension/benchmarks/published_waikato_accel/RESULTS.md)). The FS results ledger, a hindcast: acceleration 7.1 % and skidpad 4.8 % mean error |
+| Acceleration with different gearings on one car | Blind on one car's runs: the order of three final drives right, every time 7.5 to 10.1 % slow ([result](../fsae_suspension/benchmarks/published_waikato_accel/RESULTS.md)). Blind on a second car, an EV: about 35 % fast ([result](../fsae_suspension/benchmarks/published_polito_sc18_accel/RESULTS.md)). So the absolute time can miss either way; compare setups, don't quote the time. The FS results ledger, a hindcast: acceleration 7.1 % and skidpad 4.8 % mean error |
 | Underfloor and diffuser designs | Ranks designs right in 91 % of pairs against a measured body, but the downforce is 6 to 47 times too high: confirm any number with CFD or a tunnel |
 | Wings | Lift slope within 4 % of a wind tunnel at aspect ratios 2.5 and 4, blind; 14 % high at 0.5 |
 

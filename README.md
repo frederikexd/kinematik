@@ -44,8 +44,8 @@ comes back, and how your files are handled.
 ## How it is tested
 
 - **Blind, against measurements.** Predictions pushed to GitHub before the data were read, pass limits set in the same
-  commit: 6 hits, 3 partials and 7 misses on a 1:5 scale suspension model, five wind-tunnel wings, a team's
-  logged track run and a car's logged acceleration runs; one team's strain-gauge test is registered and waiting for its data
+  commit: 6 hits, 3 partials and 11 misses on a 1:5 scale suspension model, five wind-tunnel wings, a team's
+  logged track run and two cars' logged acceleration runs; one team's strain-gauge test is registered and waiting for its data
   ([table](#blind-tests-against-measured-data)).
 - **Against established solvers.** Suspension angles within 0.00003° of Adams View over ±25 mm of wheel travel, and link
   forces within 0.0009 N across three corners and four load cases, with pass limits written down before the runs.
@@ -95,7 +95,7 @@ power-up.
 | **Accumulator** | Cell sizing, pack topology, FSAE-EV rules checks, thermal model. | **Partly benchmarked.** Pack electrics and thermal model against PyBaMM, liionpack and ngspice; parallel current split against measured modules. Pack temperature out of the box reads 56 to 83 % **low** against a measured air-cooled pack (I²R with a datasheet resistance understates the heat). Calibrated to the cell (one heat test, one pack run) it matched held-out charge rates within 8 %, so calibrate before quoting temperatures |
 | **Chassis** | Frame graph with triangulation and load-path audit, bracket factor of safety, weight and CG ledger. | **Benchmarked against other tools.** Whole-frame torsion and the frame solver against OpenSees and Ansys verification problems; bracket bending against commercial solvers; welds, bolted joints, bearing and tear-out against Shigley and AISC. Not against a measured frame (a built frame is softer: joints, tabs, bends) |
 | **Electrics** | Import a routed board (KiCad, Altium) and check current capacity, voltage drop, clearance and impedance. Check a harness's wiring tables against the ECU tune (Performance Electronics PE3). | **Benchmarked.** Board reading checked against KiCad and Altium, resistance against SPICE; misses published. Harness check used on one team's car ([Calvin Racing](docs/case-studies/calvin-harness-ecu.md)) |
-| **Powertrain** | Compare predicted event performance across motor architectures and flag configurations that exceed modeled fuse limits. | **Benchmarked.** FASTSim, GT-SUITE studies and a blind MathWorks model; lap time against TUM's simulator; engine heat against two measured engines; standing starts blind against one car's runs (order of three gearings right, times 7.5 to 10.1 % slow); lap time not against a car |
+| **Powertrain** | Compare predicted event performance across motor architectures and flag configurations that exceed modeled fuse limits. | **Benchmarked.** FASTSim, GT-SUITE studies and a blind MathWorks model; lap time against TUM's simulator; engine heat against two measured engines; standing starts blind against two cars: one 7.5 to 10.1 % slow with the order of three gearings right, the other about 35 % fast; lap time not against a car |
 | **Integration** | Every subsystem declares mass, CG, torque, heat and load into one ledger. Change a number, see which other subsystems it moves. | **Early.** Bookkeeping across subsystems; no outside benchmark |
 
 Most tabs export a DXF you can open in SolidWorks as a 2D sketch. Full list: [FEATURES.md](FEATURES.md).
@@ -153,6 +153,7 @@ same commit. The verdicts stand as registered, misses included.
 | Wing lift-curve slope | Wind tunnel, five rectangular wings (Brebner and Wyatt, ARC CP-916, 1967) | 2 hits, 2 partials, 1 miss: within 4 % at aspect ratios 4 and 2.5, 14 % high at 0.5 ([details](fsae_suspension/benchmarks/published_arc_cp916/RESULTS.md)) |
 | Coolant temperature on track | A team's logged run (University of Nottingham Racing) | 2 misses: peak 28.8 °C predicted against 17.1 °C logged, RMS 8.1 K against a 3 K limit ([case study](docs/case-studies/uon-cooling-blind-miss.md)) |
 | Standing-start 75 m times | A car's timed runs with three gearings (Waikato W-FS-18, Piebenga 2021 thesis) | 3 misses: 7.5 to 10.1 % slower than the measured means; the order of the gearings right ([details](fsae_suspension/benchmarks/published_waikato_accel/RESULTS.md)) |
+| Standing start, speed against time | An EV's logged run (Squadra Corse PoliTo SC18, Marongiu thesis) | 4 misses: each speed from 40 to 100 km/h reached 34 to 37 % sooner than logged; the car slipped its tyres more than the default tyre allows ([details](fsae_suspension/benchmarks/published_polito_sc18_accel/RESULTS.md)) |
 | Suspension link forces | A team's strain-gauged links (Manchester Stinger Motorsports) | Registered 2026-12-09, waiting for the team's test ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)) |
 
 One more test passed but is listed apart, because the commit history cannot show its order: parked-rotor cooling

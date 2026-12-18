@@ -1,0 +1,32 @@
+{
+ "points": [
+  {
+   "quantity": "t_0_40_kmh_s",
+   "measured": 1.116,
+   "predicted": 0.7,
+   "difference_pct": -37.28,
+   "verdict": "miss"
+  },
+  {
+   "quantity": "t_0_60_kmh_s",
+   "measured": 1.644,
+   "predicted": 1.031,
+   "difference_pct": -37.29,
+   "verdict": "miss"
+  },
+  {
+   "quantity": "t_0_80_kmh_s",
+   "measured": 2.252,
+   "predicted": 1.441,
+   "difference_pct": -36.01,
+   "verdict": "miss"
+  },
+  {
+   "quantity": "t_0_100_kmh_s",
+   "measured": 3.093,
+   "predicted": 2.042,
+   "difference_pct": -33.98,
+   "verdict": "miss"
+  }
+ ]
+}
