@@ -158,7 +158,8 @@ rules and the model's checksum were written down before the thesis was opened, b
 the result, not pushed first ([BENCHMARK.md](BENCHMARK.md), `benchmarks/rotor_standstill/registration_galindo.json`).
 
 Against another team's calculation rather than a measurement: link forces from a team's own load calculator, scored
-per link with no team numbers published ([results](fsae_suspension/benchmarks/team_link_crosscheck/RESULTS.md)).
+per link, mostly misses; the result is published once the team approves the text
+([registration](fsae_suspension/benchmarks/team_link_crosscheck/REGISTRATION.md)).
 
 Full tables, limits and links to each run: [BENCHMARK.md](BENCHMARK.md), [VALIDATION.md](VALIDATION.md),
 [powertrain](docs/POWERTRAIN_VALIDATION.md), [electrical](docs/ELECTRICAL_BENCHMARK.md),
