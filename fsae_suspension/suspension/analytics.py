@@ -313,7 +313,11 @@ def _sset(key, value):
 
 
 def _opted_out() -> bool:
-    """Allow a global kill-switch via env/secret for privacy-conscious teams."""
+    """Allow a global kill-switch via env/secret for privacy-conscious teams.
+    Private mode (`kinematik-local`) is always opted out: nothing is recorded."""
+    from .private_mode import is_private
+    if is_private():
+        return True
     try:
         from .project import _read_credential
         val = _read_credential("KINEMATIK_ANALYTICS")
@@ -438,6 +442,9 @@ def _emit(event_type: str, *, feature: str | None = None,
           value_payload: dict | None = None,
           is_new_member: bool = False) -> None:
     if not _sget("enabled", True):
+        return
+    from .private_mode import is_private
+    if is_private():          # private mode records nothing, even if init() never ran
         return
     if event_type not in _EVENT_TYPES:
         return

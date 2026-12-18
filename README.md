@@ -236,12 +236,22 @@ pytest tests/test_gold_standard_benchmark.py tests/test_ansys_vm16_benchmark.py
 
 ## Run it locally
 
+To keep your car's data on your own computer, run it in private mode:
+
 ```bash
 git clone https://github.com/frederikexd/kinematik.git
-cd kinematik
-pip install -r requirements.txt
-streamlit run fsae_suspension/streamlit_app.py
+cd kinematik/fsae_suspension
+pip install -r requirements.txt -e .
+kinematik-local
 ```
+
+Private mode serves the app to this computer only and keeps projects in a local file. Accounts, usage analytics, web
+fonts and Streamlit's own usage statistics are off. The app also refuses every network connection and name lookup that
+is not for this computer, and ignores proxy settings, so nothing you enter or upload is sent anywhere.
+`tests/test_private_mode.py` runs the whole app with that guard on and checks that it never tries.
+
+To run it the ordinary way instead, from `kinematik`: `pip install -r requirements.txt`, then
+`streamlit run fsae_suspension/streamlit_app.py`.
 
 Python 3.12 or newer. The hosted app needs no install.
 

@@ -66,6 +66,11 @@ def _drop_stale_suspension_modules() -> bool:
 
 _drop_stale_suspension_modules()
 
+# Private mode (`kinematik-local`, suspension/private_mode.py): before anything else can open a connection, refuse
+# every connection and name lookup that is not for this computer. A no-op unless KINEMATIK_PRIVATE=1.
+from suspension import private_mode as _private_mode   # noqa: E402  stdlib only
+_PRIVATE = _private_mode.install_network_guard()
+
 # --------------------------------------------------------------------------- #
 #  Feature flag: part-import / part-drop tools.
 #
@@ -1612,9 +1617,12 @@ _mem.memory_guard()
 #  Aesthetic: technical instrument panel. Dark carbon, amber/cyan telemetry,
 #  monospace data, a single high-contrast accent. No generic dashboard look.
 # --------------------------------------------------------------------------- #
+# Web fonts come from Google; private mode leaves them out and the system fonts below take over.
+_GOOGLE_FONTS = ("@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800"
+                 "&family=JetBrains+Mono:wght@400;600&display=swap');")
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap');
+__FONT_IMPORT__
 
 :root{
   --bg:#0b0d10; --panel:#13171c; --panel2:#171c22;
@@ -1866,7 +1874,7 @@ hr{ border-color:var(--line);}
 }
 .stFileUploader > div{ background:var(--panel2)!important; border-color:var(--line)!important; }
 </style>
-""", unsafe_allow_html=True)
+""".replace("__FONT_IMPORT__", "" if _PRIVATE else _GOOGLE_FONTS), unsafe_allow_html=True)
 
 # Shell paints here — header on screen before state init, imports, or the
 # kinematics solve run. (Moved up from below the solve block; single source.)
@@ -2860,7 +2868,7 @@ def _read_flag(name: str) -> bool:
     return str(val).strip().lower() in ("1", "true", "yes", "on") if val is not None else False
 
 
-ENABLE_LOGIN = _read_flag("KINEMATIK_ENABLE_LOGIN")
+ENABLE_LOGIN = _read_flag("KINEMATIK_ENABLE_LOGIN") and not _PRIVATE   # private mode: no accounts
 
 _workspace_ctx = _auth_ui.require_workspace(st) if ENABLE_LOGIN else None
 
@@ -2872,6 +2880,9 @@ from suspension import preview_lock as _preview_lock
 st.session_state[_pv_lock.LOCK_KEY] = bool(ENABLE_LOGIN and _workspace_ctx is None
                                            and _pv_lock.active(st.session_state))
 _preview_lock.install(st)
+
+if _PRIVATE:   # say so on screen, so a team can see their data is staying on this computer
+    st.caption("🔒 " + _private_mode.NOTE)
 
 
 # --------------------------------------------------------------------------- #
@@ -9119,8 +9130,15 @@ def _briefing_unified_html(_bf, _speech_text, _figs_html=None):
 
     _payload = _json.dumps(_sp)
     _uid = "kku_" + str(abs(hash(_sp)) % (10 ** 8))
-    _plotly_cdn = ('<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" '
-                   'charset="utf-8"></script>') if _figs_html else ""
+    from suspension.private_mode import is_private as _is_private
+    if not _figs_html:
+        _plotly_cdn = ""
+    elif _is_private():   # private mode: the plotting library goes inline instead of coming from its CDN
+        from plotly.offline import get_plotlyjs as _get_plotlyjs
+        _plotly_cdn = '<script type="text/javascript">' + _get_plotlyjs() + '</script>'
+    else:
+        _plotly_cdn = ('<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" '
+                       'charset="utf-8"></script>')
     _tpl = """
 __PLOTLY__
 <div id="__ROOT__" style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;

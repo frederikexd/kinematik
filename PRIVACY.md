@@ -41,10 +41,10 @@ Until 18 October 2026, two local log files of usage events (`analytics_buffer.js
 
 These files are no longer tracked and cannot be committed again, but they remain in the repository's earlier commits and in the archived releases (v1.0.0 and v1.1.0). I have not rewritten the history, because doing so would break every published commit and release reference, including the ones that the reproducibility records point to. If you have a question about this, or want to ask for it to be removed, email the address above.
 
-If you would rather not create an account at all, the full code is open source. You can run KinematiK on your own computer from https://github.com/frederikexd/kinematik, and nothing leaves your machine.
+If you would rather not create an account at all, the full code is open source. You can run KinematiK on your own computer from https://github.com/frederikexd/kinematik with `kinematik-local` (see "Run it locally" in the README). In that private mode nothing leaves your machine: there are no accounts, no usage analytics and no web fonts, Streamlit's own usage statistics are off, and the app refuses every network connection that is not to your own computer. The test suite runs the whole app with that guard on.
 
 ## Changes
 
 If this page changes, the date below changes with it, and the history is in the repository.
 
-Last updated: 18 October 2026
+Last updated: 18 December 2026

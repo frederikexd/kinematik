@@ -502,3 +502,19 @@ def test_unified_briefing_embeds_diagrams_when_given():
     # no figures -> no CDN weight added
     html2 = uni(bf, speech, {})
     assert "cdn.plot.ly" not in html2
+
+
+def test_private_mode_briefing_carries_plotly_inline(monkeypatch):
+    """In private mode (kinematik-local) the briefing must not fetch plotly.js from its CDN: it goes inline."""
+    from suspension import private_mode
+    ns = _load_build_briefing()
+    opts = {k: (lab, ids) for k, lab, ids in ns["_brief_goal_options"](["powertrain"])}
+    synth = next(k for k, (lab, ids) in opts.items() if "genesis_fc" in ids)
+    bf = ns["_build_briefing"](["powertrain"], "design", [synth], "", style="visual", proficiency="intermediate")
+    _md, speech = ns["_briefing_to_text"](bf)
+    monkeypatch.setenv(private_mode.ENV, "1")
+    html = ns["_briefing_unified_html"](bf, speech, {"ev": '<div id="bfig_ev">FIG_EV</div>'})
+    # plotly.js itself names a CDN for world-map data, which a plain chart never fetches; what must be gone is the
+    # script tag that loads the library from the CDN
+    assert "FIG_EV" in html and '<script src="https://cdn.plot.ly' not in html and "<script src=" not in html
+    assert html.lstrip().startswith('<script type="text/javascript">/**\n* plotly.js')

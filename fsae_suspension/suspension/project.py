@@ -549,7 +549,13 @@ def _read_credential(name: str):
     `st.secrets`, NOT `os.environ`, so an env-only lookup misses them and the app
     silently falls back to ephemeral local storage. Check both. Importing
     streamlit here (not at module top) keeps this module usable in plain
-    scripts/tests with no Streamlit installed."""
+    scripts/tests with no Streamlit installed.
+
+    In private mode (suspension/private_mode.py) every credential reads as
+    absent, so no account backend, sync or analytics service is ever reached."""
+    from .private_mode import is_private
+    if is_private():
+        return None
     val = os.environ.get(name)
     if val:
         return val

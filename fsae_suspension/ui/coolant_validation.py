@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import json
 
+from suspension import private_mode
+
 TEMPLATE = {
     "loop": {"thermal_mass_j_k": 6000.0, "ua_ref_w_per_k": 0.0, "ua_ref_air_speed_m_s": 1.0, "core_face_area_m2": 0.0,
              "flow_lpm": 5.0, "coolant_key": "water", "air_speed_ratio": 1.0, "min_air_speed_m_s": 0.0,
@@ -63,7 +65,7 @@ def render():
         fig = go.Figure(cv.coolant_figure(res))
         st.plotly_chart(fig, use_container_width=True, key="cv_chart")
         st.download_button("Download the report (.md)", report, file_name="coolant_run.md", key="cv_report")
-        st.download_button("Download the chart (.html)", fig.to_html(include_plotlyjs="cdn"),
+        st.download_button("Download the chart (.html)", fig.to_html(include_plotlyjs=private_mode.plotly_js_mode()),
                            file_name="coolant_run.html", mime="text/html", key="cv_html")
         if res.get("balance") and "shed_w" in res["balance"]:
             st.caption("Calibrate the heat and the radiator from this run's two sensors. The calibrated settings are "

@@ -34,6 +34,8 @@ dependencies = [
 kinematik-check = "suspension.consistency_check:main"
 # Score the model against a measured pack or trace (suspension/thermal_validation.py).
 kinematik-validate = "suspension.thermal_validation:main"
+# Run the app on this computer only, with nothing sent anywhere (suspension/private_mode.py).
+kinematik-local = "suspension.private_mode:main"
 
 [project.optional-dependencies]
 # Each extra unlocks one lazily-imported feature; the app boots without them.

@@ -35,7 +35,10 @@ from suspension import drive_oauth as ox
 
 
 def _read_credential(name):
-    """Mirror the app's secret lookup (st.secrets first, then env)."""
+    """Mirror the app's secret lookup (st.secrets first, then env). Absent in private mode."""
+    from suspension.private_mode import is_private
+    if is_private():
+        return None
     try:
         if st is not None:
             v = st.secrets.get(name)

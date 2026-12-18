@@ -3,6 +3,14 @@
 
 ## Unreleased
 
+**Private mode: run it on your own computer, with nothing sent anywhere.** `kinematik-local` (from
+`kinematik/fsae_suspension` after `pip install -r requirements.txt -e .`) serves the app to this computer only, with
+accounts, usage analytics, web fonts and Streamlit's usage statistics off. The app process refuses every connection and
+name lookup that is not for this computer, so a code path that would reach the internet fails instead of sending
+anything, and downloaded charts carry plotly.js inline. Proxy settings are cleared too: the test suite's own proxy, on
+this computer, first carried a request straight past the guard. `tests/test_private_mode.py` runs the whole app with
+the guard on and checks that it tries to reach nothing (`suspension/private_mode.py`).
+
 **Acceleration results say how far to trust them.** The combustion launch panel and the acceleration check under
 Validation now offer the FSAE staging (0.30 m, rule D.9.2.3) and state the blind-test evidence beside the time: it
 missed both ways on two cars, so compare setups rather than quote the time. Nothing in the model is tuned to those

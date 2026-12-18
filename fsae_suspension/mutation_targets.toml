@@ -1181,3 +1181,13 @@ deselect = []
 # # the full audit of a corrected file is half of every mutant's test time; the word-for-word
 # # workbook goldens and the reader-audit test cover the same behavior.
 # deselect = ["tests/test_ev_excel_roundtrip.py::test_the_audit_finds_nothing_left_to_fix_in_a_corrected_file"]
+
+[[group]]
+name = "private_mode"
+files = ["suspension/private_mode.py"]
+tests = ["tests/test_private_mode.py"]
+# The two whole-app runs take seconds each and pin the app's wiring, not this module's lines.
+deselect = [
+    "tests/test_private_mode.py::test_the_whole_app_runs_in_private_mode_without_reaching_out",
+    "tests/test_private_mode.py::test_outside_private_mode_the_page_is_unchanged",
+]
