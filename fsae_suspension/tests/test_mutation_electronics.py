@@ -850,3 +850,28 @@ def test_characterized_branches():
         b.set_aggressor(Aggressor(name, "powertrain", path_mm=[(0, y), (20, y)]))
     check("electronics_branches", {"traces": [f.as_dict() for f in b.check_traces(cur)],
                                    "si": [f.as_dict() for f in b.check_signal_integrity()]})
+
+
+# ---------------------------------------- IPC-2152 baseline (second opinion) ---- #
+
+def test_ipc2152_baseline_rise_and_area_closed_forms():
+    from suspension.electronics import (IPC2152_BASE_AREA_EXP, IPC2152_BASE_DT_EXP, IPC2152_BASE_K,
+                                        ipc2152_baseline_area_mil2, ipc2152_baseline_rise_c)
+    for current_a, area_mil2 in ((0.5, 0.5), (3.0, 100.0), (12.0, 700.0)):
+        want = (current_a / (IPC2152_BASE_K * area_mil2 ** IPC2152_BASE_AREA_EXP)) ** (1.0 / IPC2152_BASE_DT_EXP)
+        assert ipc2152_baseline_rise_c(current_a, area_mil2) == pytest.approx(want, rel=1e-12)
+        assert want > 0.0
+    for current_a, rise_c in ((2.0, 10.0), (9.0, 45.0)):
+        want = (current_a / (IPC2152_BASE_K * rise_c ** IPC2152_BASE_DT_EXP)) ** (1.0 / IPC2152_BASE_AREA_EXP)
+        area = ipc2152_baseline_area_mil2(current_a, rise_c)
+        assert area == pytest.approx(want, rel=1e-12)
+        assert ipc2152_baseline_rise_c(current_a, area) == pytest.approx(rise_c, rel=1e-9)
+
+
+def test_ipc2152_baseline_rise_guards_and_cap():
+    from suspension.electronics import ipc2152_baseline_rise_c
+    assert ipc2152_baseline_rise_c(0.0, 100.0) == 0.0
+    assert ipc2152_baseline_rise_c(-1.0, 100.0) == 0.0
+    assert ipc2152_baseline_rise_c(3.0, 0.0) == 0.0
+    assert ipc2152_baseline_rise_c(3.0, -5.0) == 0.0
+    assert ipc2152_baseline_rise_c(1e6, 1.0) == 1063.0

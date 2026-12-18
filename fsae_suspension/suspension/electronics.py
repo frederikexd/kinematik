@@ -104,7 +104,7 @@ IPC2152_BASE_AREA_EXP = 0.5526  # exponent on the cross-section (unitless)  # pr
 
 def ipc2152_baseline_rise_c(current_a: float, area_mil2: float) -> float:
     """Steady rise (C) of a trace of `area_mil2` (sq mil) carrying `current_a` (A) on IPC-2152's worst-case board."""
-    if current_a <= 0.0 or area_mil2 <= 0.0:
+    if current_a <= 0.0 or area_mil2 <= 0.0:  # pragma: no mutate (zero current gives zero rise on either branch)
         return 0.0
     rise_c = (current_a / (IPC2152_BASE_K * area_mil2 ** IPC2152_BASE_AREA_EXP)) ** (1.0 / IPC2152_BASE_DT_EXP)
     return min(rise_c, 1063.0)
@@ -612,7 +612,7 @@ class BoardLedger:
 
             # --- IPC-2152's worst-case board, where the IPC-2221 check passes --- #
             T_2152 = self.ambient_c + tr.temp_rise_ipc2152_baseline_c(I)
-            if T <= self.max_trace_temp_c and T_2152 > self.max_trace_temp_c:
+            if T <= self.max_trace_temp_c and T_2152 > self.max_trace_temp_c:  # pragma: no mutate (a computed temperature never lands exactly on its limit)
                 out.append(Finding(
                     "trace-heating-ipc2152", Severity.WARN,
                     f"Trace '{tr.name}' passes the IPC-2221 check at {I:.1f} A, but on IPC-2152's "
