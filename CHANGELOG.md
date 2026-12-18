@@ -3,6 +3,13 @@
 
 ## Unreleased
 
+**Coolant model: the motor and inverter can hold heat, after the Nottingham blind miss.** `TransientLoop` takes an
+optional thermal mass for the parts that make the heat and a conductance to the coolant
+(`parts_thermal_mass_j_k`, `parts_to_coolant_w_per_k`). Their loss heats them first and reaches the coolant with a lag,
+as in a potted motor, which the team named as the likely reason the blind prediction ran too hot. Off unless both are
+given; with a tight conductance it reduces to the one-mass loop. Nothing is tuned to that run, whose data were deleted
+after the test, so it is not re-scored; the radiator rating is unchanged until independent data show why it read low.
+
 **A second opinion on trace heating from IPC-2152, after the blind miss.** `electronics.ipc2152_baseline_rise_c`
 is IPC-2152's worst-case board (no copper planes, 0.070 in polyimide, still air), I = 0.0730 ΔT^0.5355 A^0.5526, fitted
 to the chart KinematiK missed, so it is a calibration and not yet validated. The trace checks still use IPC-2221 and

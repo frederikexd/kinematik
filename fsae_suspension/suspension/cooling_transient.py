@@ -19,8 +19,18 @@ face area. Between samples the inputs are held at the earlier sample, and each s
 approach to that step's equilibrium), so it is stable at any sample rate and conserves energy:
 the heat in, minus the heat out, equals C times the temperature change.
 
+Optionally, the parts that make the heat (motor and inverter) get a thermal mass of their own, joined to the coolant
+by a conductance. Their loss then heats them first and reaches the coolant with a lag; a potted motor, whose potting
+conducts poorly, keeps much of a run's heat. Added after a blind prediction for a team's run assumed all the loss
+reached the coolant at once and ran too hot (docs/case-studies/uon-cooling-blind-miss.md). Off unless both fields are
+given; nothing is tuned to that run.
+
+    C_parts dT_parts/dt = Q_in(t) - G (T_parts - T)
+    C dT/dt             = G (T_parts - T) - eps * C_min * (T - T_air)
+
 What it leaves out, by design: the time the coolant takes to travel round the loop, the temperature differences
-inside the motor and inverter, heat lost from housings and hoses, and the fan's own map. Each one is a reason a
+inside the motor and inverter (beyond the optional lumped parts), heat lost from housings and hoses, and the fan's
+own map. Each one is a reason a
 logged trace can differ from this one. Written before any team's logged temperatures were received.
 """
 from __future__ import annotations
@@ -70,6 +80,8 @@ class TransientLoop:
     notes: list[str] = field(default_factory=list)
     core: FlatTubeCore | dict | None = None   # core geometry: rates the UA from it (ua_ref fields then unused)
     ua_scale: float = 1.0                     # multiplies the UA: 1 as rated; a calibration from a logged run sets it
+    parts_thermal_mass_j_k: float | None = None      # motor + inverter heat capacity, J/K (None: heat goes straight in)
+    parts_to_coolant_w_per_k: float | None = None    # conductance from those parts to the coolant, W/K
 
     def __post_init__(self) -> None:
         if not self.ua_scale > 0.0:
@@ -78,6 +90,16 @@ class TransientLoop:
             self.core = FlatTubeCore(**self.core)
         if self.core is not None:
             self.core_face_area_m2 = self.core.face_area_m2
+        parts = (self.parts_thermal_mass_j_k, self.parts_to_coolant_w_per_k)
+        if (parts[0] is None) != (parts[1] is None):
+            raise ValueError("give both parts_thermal_mass_j_k and parts_to_coolant_w_per_k, or neither")
+        if parts[0] is not None and not (parts[0] > 0.0 and parts[1] > 0.0):
+            raise ValueError("the parts' thermal mass and conductance must be positive")
+
+    @property
+    def has_parts(self) -> bool:
+        """True when the motor and inverter carry their own thermal mass."""
+        return self.parts_thermal_mass_j_k is not None
 
 
 def _step(t_c: float, q_in: float, k: float, t_air: float, c: float, dt: float) -> float:
@@ -86,6 +108,18 @@ def _step(t_c: float, q_in: float, k: float, t_air: float, c: float, dt: float) 
         return t_c + q_in * dt / c
     t_eq = t_air + q_in / k
     return t_eq + (t_c - t_eq) * math.exp(-k * dt / c)
+
+
+def _step_two(t_parts_c: float, t_c: float, q_in: float, g: float, k: float, t_air: float,
+              c_parts: float, c: float, dt: float) -> tuple[float, float]:
+    """Exact update over dt (s) of the parts and coolant temperatures (°C) for the two-node loop (W, W/K, J/K)."""
+    import numpy as np
+    from scipy.linalg import expm
+    a = np.array([[-g / c_parts, g / c_parts, q_in / c_parts],
+                  [g / c, -(g + k) / c, k * t_air / c],
+                  [0.0, 0.0, 0.0]])
+    x = expm(a * dt) @ np.array([t_parts_c, t_c, 1.0])
+    return float(x[0]), float(x[1])
 
 
 def simulate(loop: TransientLoop, time_s, heat_w, speed_m_s, ambient_c, start_c: float) -> dict:
@@ -123,6 +157,7 @@ def simulate(loop: TransientLoop, time_s, heat_w, speed_m_s, ambient_c, start_c:
         return k, r
 
     temps, outs, q_rad = [float(start_c)], [], []
+    parts = [float(start_c)]
     e_in = e_out = 0.0
     for i in range(n):
         k, r = rating(i, temps[-1])
@@ -133,12 +168,22 @@ def simulate(loop: TransientLoop, time_s, heat_w, speed_m_s, ambient_c, start_c:
         dt = float(time_s[i + 1]) - float(time_s[i])
         if dt < 0:
             raise ValueError("time must not go backwards")
-        t_new = _step(temps[-1], float(heat_w[i]), k, amb[i], loop.thermal_mass_j_k, dt)
+        stored_j = 0.0
+        if loop.has_parts:
+            p_new, t_new = _step_two(parts[-1], temps[-1], float(heat_w[i]), loop.parts_to_coolant_w_per_k, k,
+                                     amb[i], loop.parts_thermal_mass_j_k, loop.thermal_mass_j_k, dt)
+            stored_j = loop.parts_thermal_mass_j_k * (p_new - parts[-1])
+            parts.append(p_new)
+        else:
+            t_new = _step(temps[-1], float(heat_w[i]), k, amb[i], loop.thermal_mass_j_k, dt)
         e_in += float(heat_w[i]) * dt
-        e_out += float(heat_w[i]) * dt - loop.thermal_mass_j_k * (t_new - temps[-1])
+        e_out += float(heat_w[i]) * dt - loop.thermal_mass_j_k * (t_new - temps[-1]) - stored_j
         temps.append(t_new)
-    return dict(time_s=[float(t) for t in time_s], coolant_c=temps, radiator_out_c=outs, q_rad_w=q_rad,
-                energy_in_j=e_in, energy_out_j=e_out)
+    out = dict(time_s=[float(t) for t in time_s], coolant_c=temps, radiator_out_c=outs, q_rad_w=q_rad,
+               energy_in_j=e_in, energy_out_j=e_out)
+    if loop.has_parts:
+        out["parts_c"] = parts
+    return out
 
 
 def read_trace_csv(data: bytes) -> dict[str, list[float]]:

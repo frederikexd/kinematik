@@ -106,3 +106,43 @@ def test_command_line(tmp_path, capsys):
     out = capsys.readouterr().out.splitlines()
     assert out[0] == "time_s,coolant_c,radiator_out_c,q_rad_w" and len(out) == 3
     assert ct.main([]) == 2
+
+
+# ---- optional thermal mass for the motor and inverter (added after the Nottingham blind miss) ---- #
+
+_BASE = dict(thermal_mass_j_k=20000.0, ua_ref_w_per_k=300.0, ua_ref_air_speed_m_s=10.0, core_face_area_m2=0.1,
+             flow_lpm=4.3)
+
+
+def _run(**extra):
+    t = [float(i) for i in range(601)]
+    return ct.simulate(ct.TransientLoop(**_BASE, **extra), t, [3000.0] * 601, [12.0] * 601, 10.0, 10.0)
+
+
+def test_parts_need_both_fields_and_positive_values():
+    with pytest.raises(ValueError):
+        ct.TransientLoop(**_BASE, parts_thermal_mass_j_k=15000.0)
+    with pytest.raises(ValueError):
+        ct.TransientLoop(**_BASE, parts_thermal_mass_j_k=15000.0, parts_to_coolant_w_per_k=0.0)
+    assert "parts_c" not in _run()
+
+
+def test_tight_parts_behave_as_one_mass():
+    joined = ct.simulate(ct.TransientLoop(**{**_BASE, "thermal_mass_j_k": 35000.0}), [float(i) for i in range(601)],
+                         [3000.0] * 601, [12.0] * 601, 10.0, 10.0)
+    tight = _run(parts_thermal_mass_j_k=15000.0, parts_to_coolant_w_per_k=1e6)
+    assert max(abs(a - b) for a, b in zip(tight["coolant_c"], joined["coolant_c"])) < 0.01
+
+
+def test_loose_parts_keep_heat_from_the_coolant():
+    peaks = [max(_run(parts_thermal_mass_j_k=15000.0, parts_to_coolant_w_per_k=g)["coolant_c"]) for g in (200, 50, 10)]
+    assert peaks[0] > peaks[1] > peaks[2]
+    loose = _run(parts_thermal_mass_j_k=15000.0, parts_to_coolant_w_per_k=10.0)
+    assert max(loose["parts_c"]) > max(loose["coolant_c"])
+
+
+def test_two_node_energy_balance():
+    r = _run(parts_thermal_mass_j_k=15000.0, parts_to_coolant_w_per_k=50.0)
+    stored_j = 20000.0 * (r["coolant_c"][-1] - 10.0) + 15000.0 * (r["parts_c"][-1] - 10.0)
+    assert r["energy_in_j"] == pytest.approx(3000.0 * 600)
+    assert r["energy_in_j"] - r["energy_out_j"] == pytest.approx(stored_j, rel=1e-9)
