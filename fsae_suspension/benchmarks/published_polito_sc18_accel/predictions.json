@@ -1,0 +1,25 @@
+{
+ "source": "Marongiu, Politecnico di Torino thesis (SC18): sections 2.1, 3.2 (CG table, powertrain), 4.1 (inputs only)",
+ "primary": {
+  "mass_kg": 268.0,
+  "t_75m_s": 3.41,
+  "speed_75m_kmh": 120.58,
+  "t_0_40_kmh_s": 0.7,
+  "t_0_60_kmh_s": 1.031,
+  "t_0_80_kmh_s": 1.441,
+  "t_0_100_kmh_s": 2.042,
+  "warning": ""
+ },
+ "reported_not_scored": {
+  "if 200 kg already includes the driver": {
+   "mass_kg": 200.0,
+   "t_75m_s": 3.269,
+   "speed_75m_kmh": 120.58,
+   "t_0_40_kmh_s": 0.673,
+   "t_0_60_kmh_s": 0.971,
+   "t_0_80_kmh_s": 1.277,
+   "t_0_100_kmh_s": 1.723,
+   "warning": ""
+  }
+ }
+}
