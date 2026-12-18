@@ -178,6 +178,8 @@ _ABS_ALLOW = {
         "dy",
     },
     "suspension/ghost_topology.py": {"dy"},     # same guard, same reason
+    # lever: only in the `< 1e-6` guard for a tie rod through the kingpin axis; the division uses the signed value
+    "suspension/statics_check.py": {"lever"},
     "suspension/hardpoint_import.py": {
         # `abs(dx) > 1e-9 or abs(dz) > 1e-9` is a "did anything move?" test; the
         # signed dx/dz are then applied to the coordinates. Reviewed 2026-08.

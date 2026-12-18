@@ -51,7 +51,7 @@ travel; rocker and mount loads, including any bending couple at the mount. Examp
 
 **What it cannot do:** the loads assume rigid links and quasi-static load cases; they are a check on your own design
 loads, not a replacement for them. Check them against your hand calculations, your simulation and, where you have
-it, test data.
+it, test data. The tie-rod force can be checked with a pencil: [Check a tie-rod force by hand](HAND_CHECK_LINK_LOADS.md).
 
 ## A blind prediction before your test
 

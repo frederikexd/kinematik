@@ -3,6 +3,15 @@
 
 ## Unreleased
 
+**Check a tie-rod force by hand, and in code.** `suspension/statics_check.py` holds a corner's link forces to two
+sums that need no solver. The kingpin sum: ball joints carry no moment, so about the line through them every wishbone
+force drops out (a pushrod on a wishbone too) and the tie-rod force is the moment of the wheel loads about that line
+divided by the tie rod's lever (`tie_rod_from_kingpin_N`, `check_tie_rod`). The force balance: the link forces on the
+upright plus the wheel load sum to zero (`force_balance_residual_N`), which shows at once when a set of forces belongs
+to another wheel or another load. Both work on KinematiK's results (`self_check`) and on a team's. Tests work a corner
+by hand and hold the solver to the kingpin sum at bump, ride height and rebound on seven loads (`tests/test_statics_check.py`).
+`docs/HAND_CHECK_LINK_LOADS.md` walks through the sum on the default corner, step by step.
+
 
 ## 1.8.0 (2026-12-16)
 
