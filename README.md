@@ -44,8 +44,8 @@ comes back, and how your files are handled.
 ## How it is tested
 
 - **Blind, against measurements.** Predictions pushed to GitHub before the data were read, pass limits set in the same
-  commit: 6 hits, 3 partials and 4 misses on a 1:5 scale suspension model, five wind-tunnel wings and a team's
-  logged track run; one team's strain-gauge test is registered and waiting for its data
+  commit: 6 hits, 3 partials and 7 misses on a 1:5 scale suspension model, five wind-tunnel wings, a team's
+  logged track run and a car's logged acceleration runs; one team's strain-gauge test is registered and waiting for its data
   ([table](#blind-tests-against-measured-data)).
 - **Against established solvers.** Suspension angles within 0.00003° of Adams View over ±25 mm of wheel travel, and link
   forces within 0.0009 N across three corners and four load cases, with pass limits written down before the runs.
@@ -150,6 +150,7 @@ same commit. The verdicts stand as registered, misses included.
 | MacPherson camber | The same thesis's MacPherson model | 2 hits, 1 miss: rebound off by 1.11°. Preparing the test found a strut that couldn't tilt, fixed before the results were read ([details](fsae_suspension/benchmarks/published_chalmers_macpherson/RESULTS.md)) |
 | Wing lift-curve slope | Wind tunnel, five rectangular wings (Brebner and Wyatt, ARC CP-916, 1967) | 2 hits, 2 partials, 1 miss: within 4 % at aspect ratios 4 and 2.5, 14 % high at 0.5 ([details](fsae_suspension/benchmarks/published_arc_cp916/RESULTS.md)) |
 | Coolant temperature on track | A team's logged run (University of Nottingham Racing) | 2 misses: peak 28.8 °C predicted against 17.1 °C logged, RMS 8.1 K against a 3 K limit ([case study](docs/case-studies/uon-cooling-blind-miss.md)) |
+| Standing-start 75 m times | A car's timed runs with three gearings (Waikato W-FS-18, Piebenga 2021 thesis) | 3 misses: 7.5 to 10.1 % slower than the measured means; the order of the gearings right ([details](fsae_suspension/benchmarks/published_waikato_accel/RESULTS.md)) |
 | Suspension link forces | A team's strain-gauged links (Manchester Stinger Motorsports) | Registered 2026-12-09, waiting for the team's test ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)) |
 
 One more test passed but is listed apart, because the commit history cannot show its order: parked-rotor cooling

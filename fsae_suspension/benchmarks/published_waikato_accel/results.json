@@ -1,0 +1,29 @@
+{
+ "points": [
+  {
+   "rear_sprocket": 48,
+   "quantity": "t_75m_s",
+   "measured": 4.4998,
+   "predicted": 4.836,
+   "difference_pct": 7.47,
+   "verdict": "miss"
+  },
+  {
+   "rear_sprocket": 44,
+   "quantity": "t_75m_s",
+   "measured": 4.3793,
+   "predicted": 4.759,
+   "difference_pct": 8.67,
+   "verdict": "miss"
+  },
+  {
+   "rear_sprocket": 39,
+   "quantity": "t_75m_s",
+   "measured": 4.245,
+   "predicted": 4.672,
+   "difference_pct": 10.06,
+   "verdict": "miss"
+  }
+ ],
+ "order_spearman": 1.0
+}
