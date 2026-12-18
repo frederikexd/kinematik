@@ -117,6 +117,44 @@ def force_balance_residual_N(load: WheelLoad, link_forces_on_upright_N) -> np.nd
     return total
 
 
+LINKS = ("UF", "UR", "LF", "LR", "TR", "PR")
+
+
+def check_link_forces(kin, state, load: WheelLoad, forces_N: dict, rel_tol: float = 0.10,
+                      abs_tol_N: float = 100.0) -> dict:
+    """Hold a set of link forces (N, tension positive, keyed UF UR LF LR TR PR), a team's or anyone's, to the two
+    sums on this corner's geometry, and set KinematiK's own forces beside them.
+
+    Returns:
+      balance_N: the net force (N) that the given forces and the wheel load leave on the corner, each force taken
+        along its link as KinematiK places it; balance_share is its size over the wheel load's. Exact for two-force
+        links. When the pushrod rides on a wishbone away from its ball joint, that wishbone's legs also bend, so the
+        axial balance is then approximate (balance_exact says which).
+      tie_rod: check_tie_rod on the given tie-rod force, or None if none was given.
+      links: per link, the given force, KinematiK's, and the difference (N, and % of the given force).
+    """
+    from .loadpath import solve_member_forces
+    mf = solve_member_forces(kin, state, load)
+    given = {m: float(forces_N[m]) for m in LINKS if forces_N.get(m) is not None and m in mf.axes}
+    bal = force_balance_residual_N(load, [given[m] * mf.axes[m] for m in given])
+    wheel = float(np.linalg.norm(_v(load.force())))
+    exact = mf.model == "two-force"
+    if not exact and state.pushrod_outer is not None:
+        bj = _v(state.upper_outer if getattr(kin, "_pushrod_body", None) == "upper" else state.lower_outer)
+        exact = float(np.linalg.norm(_v(state.pushrod_outer) - bj)) < 1.0   # pragma: no mutate (mm threshold)
+    links = {}
+    for m in [x for x in LINKS if x in mf.forces]:
+        g, k = given.get(m), float(mf.forces[m])
+        links[m] = {"given_N": g, "kinematik_N": k,
+                    "difference_N": None if g is None else k - g,
+                    "difference_pct": None if not g else 100.0 * (k - g) / abs(g)}
+    tie = (check_tie_rod(kin, state, load, given["TR"], given.get("PR"), rel_tol, abs_tol_N)
+           if "TR" in given else None)
+    return {"balance_N": bal, "balance_share": float(np.linalg.norm(bal)) / wheel if wheel else 0.0,
+            "balance_exact": exact, "all_links": set(given) == set(mf.axes), "tie_rod": tie, "links": links,
+            "model": mf.model}
+
+
 def self_check(kin, state, load: WheelLoad) -> dict:
     """Solve the corner with KinematiK and hold its tie-rod force (N) to the kingpin moment balance, to 1e-6 N."""
     from .loadpath import solve_member_forces

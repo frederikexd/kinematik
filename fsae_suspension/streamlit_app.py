@@ -28565,6 +28565,12 @@ with tab5c:
       _link_loads_ui.render(kin, rear_kin, veh.p, rear_is_own=rear_kin is not kin)
     except Exception as _ll_err:          # noqa: BLE001 — a broken panel must not kill the tab
       st.error(f"Link loads failed to render: {_ll_err}")
+    # --- Check your own link forces: force balance and the tie rod by hand (ui/link_check.py). --- #
+    try:
+      from ui import link_check as _link_check_ui
+      _link_check_ui.render(kin, rear_kin)
+    except Exception as _lc_err:          # noqa: BLE001 — a broken panel must not kill the tab
+      st.error(f"Link force check failed to render: {_lc_err}")
 
 # ----------------------------- TAB 6 --------------------------------------- #
 with tab6:

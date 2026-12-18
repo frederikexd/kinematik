@@ -118,3 +118,50 @@ def test_force_balance_catches_the_other_wheel():
     # the same forces against the other wheel's load are off by the difference between the two loads
     off = sc.force_balance_residual_N(inner, on_upright) - sc.force_balance_residual_N(outer, on_upright)
     assert off == pytest.approx(inner.force() - outer.force())
+
+
+def _upright_pushrod_corner():
+    hp = Hardpoints.default()
+    return SuspensionKinematics(replace(hp, pushrod_attach="upright",
+                                        pushrod_outer=hp.lower_outer + np.array([0.0, -30.0, 40.0])))
+
+
+def test_check_link_forces_passes_kinematiks_own_forces():
+    kin = _upright_pushrod_corner()
+    st, load = kin.solve_at_travel(0.0), LOADS[-1]
+    own = lp.solve_member_forces(kin, st, load).forces
+    res = sc.check_link_forces(kin, st, load, own)
+    assert res["balance_exact"] and res["all_links"]
+    assert res["balance_share"] < 1e-9
+    assert res["tie_rod"]["passes"]
+    assert all(abs(v["difference_N"]) < 1e-6 for v in res["links"].values())
+
+
+def test_check_link_forces_flags_the_other_wheel_and_a_low_tie_rod():
+    kin = _upright_pushrod_corner()
+    st = kin.solve_at_travel(0.0)
+    outer = lp.WheelLoad(Fx=1129.0, Fy=-1523.0, Fz=1360.0, Mz=-23_900.0)
+    inner = lp.WheelLoad(Fx=1129.0, Fy=-396.0, Fz=698.0, Mz=-2_400.0)
+    inner_forces = lp.solve_member_forces(kin, st, inner).forces
+    res = sc.check_link_forces(kin, st, outer, inner_forces)          # forces for one wheel, load of the other
+    assert res["balance_share"] > 0.3
+    own = dict(lp.solve_member_forces(kin, st, outer).forces)
+    own["TR"] *= 0.03
+    low = sc.check_link_forces(kin, st, outer, own)
+    assert not low["tie_rod"]["passes"]
+    assert abs(low["links"]["TR"]["difference_pct"]) == pytest.approx(100.0 * (1 / 0.03 - 1), rel=1e-9)
+
+
+def test_check_link_forces_with_missing_links_and_a_bending_wishbone():
+    kin = SuspensionKinematics(Hardpoints.default())                  # pushrod on the lower wishbone, off the joint
+    st, load = kin.solve_at_travel(0.0), LOADS[-1]
+    res = sc.check_link_forces(kin, st, load, {"UF": 100.0, "LR": -800.0, "TR": None})
+    assert res["tie_rod"] is None and not res["all_links"]
+    assert res["links"]["UR"]["given_N"] is None and res["links"]["UR"]["difference_pct"] is None
+    assert res["model"] == "wishbone-pushrod" and not res["balance_exact"]
+    near = Hardpoints.default()
+    kin2 = SuspensionKinematics(replace(near, pushrod_attach="upper", pushrod_outer=near.upper_outer + 0.01))
+    st2 = kin2.solve_at_travel(0.0)
+    assert sc.check_link_forces(kin2, st2, load, lp.solve_member_forces(kin2, st2, load).forces)["balance_exact"]
+    zero = sc.check_link_forces(kin, st, lp.WheelLoad(), {})
+    assert zero["balance_share"] == 0.0

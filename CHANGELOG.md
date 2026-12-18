@@ -12,6 +12,18 @@ to another wheel or another load. Both work on KinematiK's results (`self_check`
 by hand and hold the solver to the kingpin sum at bump, ride height and rebound on seven loads (`tests/test_statics_check.py`).
 `docs/HAND_CHECK_LINK_LOADS.md` walks through the sum on the default corner, step by step.
 
+**Check your own link forces in the app.** A panel under Link loads (Compliance tab, `ui/link_check.py`) takes the six
+link forces from a team's own load calculator, in N or lbf, with the wheel load and the corner's travel and steer, and
+runs both sums through `statics_check.check_link_forces`: whether the forces balance that wheel load, and whether the
+tie rod reacts the moment about the kingpin, with KinematiK's forces beside them. Where the pushrod rides on a
+wishbone away from its ball joint, the wishbone's legs also bend, so the force balance is not judged there and the
+panel says so; the tie-rod check still holds. Nothing typed into it is stored or sent. Tests in
+`tests/test_link_check.py`.
+
+**README: every blind test against measured data in one table.** The coolant run on Nottingham's car (two misses) and
+Manchester's registered strain-gauge test join the scale-model and wing tests; the parked-rotor pass is listed apart,
+because its registration was committed together with its result.
+
 
 ## 1.8.0 (2026-12-16)
 
