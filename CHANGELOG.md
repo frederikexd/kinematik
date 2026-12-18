@@ -3,6 +3,13 @@
 
 ## Unreleased
 
+**A second opinion on trace heating from IPC-2152, after the blind miss.** `electronics.ipc2152_baseline_rise_c`
+is IPC-2152's worst-case board (no copper planes, 0.070 in polyimide, still air), I = 0.0730 ΔT^0.5355 A^0.5526, fitted
+to the chart KinematiK missed, so it is a calibration and not yet validated. The trace checks still use IPC-2221 and
+now flag where IPC-2152's baseline disagrees: the integration ledger warns when a trace passes the temperature ceiling
+by IPC-2221 but not on that board (`trace-heating-ipc2152`), and PCB Doctor adds a note when a net meets its rise
+budget by IPC-2221 but not by IPC-2152, with the width that would. Nothing that passed before now fails.
+
 **A blind test against IPC-2152 missed.** Predictions for the 1-oz internal-conductor chart printed in Jouppi,
 *The Value of IPC-2152* (APEX 2010), were pushed before the chart was read (`benchmarks/published_ipc2152_jouppi`).
 23 of 68 points fall in the registered band. KinematiK's trace equation (IPC-2221's form) allows more current than the

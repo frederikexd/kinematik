@@ -91,6 +91,29 @@ EPS0 = 8.854e-12  # pragma: no mutate
 # not a validation.
 IPC_K = 0.048 * 0.975  # pragma: no mutate
 
+# IPC-2152's baseline board: a conductor inside a 0.070 in polyimide board with no copper planes, in still air, its
+# worst case. I = k dT^a A^b fitted to the 1-oz internal chart printed in Jouppi, "The Value of IPC-2152" (APEX 2010,
+# Fig. 4): 68 points, 100 to 700 sq mil, 1 to 100 C rise, every point within 5.5 % in current (rms 1.7 %). Added
+# after KinematiK's IPC-2221 equation missed a blind test against that chart (benchmarks/published_ipc2152_jouppi),
+# so the chart is its calibration, not a test of it. Used only to warn where the IPC-2221 check passes a trace that
+# this worst-case board would run past the ceiling; outside 100 to 700 sq mil it is an extrapolation.
+IPC2152_BASE_K = 0.0730        # A per (C^a sq mil^b)  # pragma: no mutate
+IPC2152_BASE_DT_EXP = 0.5355   # exponent on the rise (unitless)  # pragma: no mutate
+IPC2152_BASE_AREA_EXP = 0.5526  # exponent on the cross-section (unitless)  # pragma: no mutate
+
+
+def ipc2152_baseline_rise_c(current_a: float, area_mil2: float) -> float:
+    """Steady rise (C) of a trace of `area_mil2` (sq mil) carrying `current_a` (A) on IPC-2152's worst-case board."""
+    if current_a <= 0.0 or area_mil2 <= 0.0:
+        return 0.0
+    rise_c = (current_a / (IPC2152_BASE_K * area_mil2 ** IPC2152_BASE_AREA_EXP)) ** (1.0 / IPC2152_BASE_DT_EXP)
+    return min(rise_c, 1063.0)
+
+
+def ipc2152_baseline_area_mil2(current_a: float, rise_c: float) -> float:
+    """Cross-section (sq mil) that keeps `current_a` (A) within `rise_c` (C) on IPC-2152's worst-case board."""
+    return (current_a / (IPC2152_BASE_K * rise_c ** IPC2152_BASE_DT_EXP)) ** (1.0 / IPC2152_BASE_AREA_EXP)
+
 
 @dataclass
 class Trace:
@@ -196,6 +219,14 @@ class Trace:
         dT = float((current_a / (k * self.area_mil2 ** 0.725)) ** (1.0 / 0.44))
         # copper melts ~1083 °C; cap reported rise there (chart is invalid above)
         return min(dT, 1063.0)
+
+    def temp_rise_ipc2152_baseline_c(self, current_a: float) -> float:
+        """Steady rise (C) at `current_a` (A) on IPC-2152's worst-case board: no copper planes, polyimide, still air.
+
+        A second opinion beside `temp_rise_c`, which follows IPC-2221: for wide traces at low rises IPC-2152's
+        baseline runs hotter (benchmarks/published_ipc2152_jouppi). A board with copper planes runs cooler than this.
+        """
+        return ipc2152_baseline_rise_c(current_a, self.area_mil2)
 
     def fusing_current_a(self, t_s: float = 10.0, ambient_c: float = 25.0) -> float:
         """
@@ -578,6 +609,19 @@ class BoardLedger:
                     subsystems=pair,
                     detail=dict(trace=tr.name, current_a=I, temp_c=T,
                                 ceiling_c=self.max_trace_temp_c, estimate=est)))
+
+            # --- IPC-2152's worst-case board, where the IPC-2221 check passes --- #
+            T_2152 = self.ambient_c + tr.temp_rise_ipc2152_baseline_c(I)
+            if T <= self.max_trace_temp_c and T_2152 > self.max_trace_temp_c:
+                out.append(Finding(
+                    "trace-heating-ipc2152", Severity.WARN,
+                    f"Trace '{tr.name}' passes the IPC-2221 check at {I:.1f} A, but on IPC-2152's "
+                    f"worst-case board (no copper planes) it would reach {T_2152:.0f} °C, past the "
+                    f"{self.max_trace_temp_c:.0f} °C ceiling. A plane nearby runs it cooler; confirm "
+                    f"with IPC-2152's corrections or widen it{tag}.",
+                    subsystems=pair,
+                    detail=dict(trace=tr.name, current_a=I, temp_c_ipc2152_baseline=T_2152,
+                                temp_c_ipc2221=T, ceiling_c=self.max_trace_temp_c, estimate=est)))
 
             # --- IR drop / ECU brown-out --- #
             # use the hot resistance, not the 20 °C value — drop is worse when warm

@@ -103,7 +103,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from .interfaces import Finding, Severity
-from .electronics import (OZ_TO_UM, RHO_CU_20C, ALPHA_CU, Trace, IPC_K,
+from .electronics import (OZ_TO_UM, RHO_CU_20C, ALPHA_CU, Trace, IPC_K, ipc2152_baseline_area_mil2,
                           min_parallel_distance_mm, parallel_run_length_mm)
 
 MM2_TO_MIL2 = 39.3701 ** 2          # mm² → mil²
@@ -2232,6 +2232,23 @@ def _diagnose_2(st):
                               f"widening to {w_new:g} mm would leave {max(clash[1], 0):.2f} mm to "
                               f"'{clash[0]}' (needs {clash[2]:g} mm): not applied — reroute "
                               f"this segment, or move the net to 2 oz copper" if clash else "")))
+
+        # -- IPC-2152's worst-case board, where the IPC-2221 check passes ---------- #
+        rise_2152 = eq.temp_rise_ipc2152_baseline_c(cur)
+        passed_2221 = t_run <= max_temp_c and bn.width_mm >= req_w * 0.999  # pragma: no mutate (a computed temperature or width never lands exactly on its limit)
+        if passed_2221 and rise_2152 > dT_budget_c:  # pragma: no mutate (a computed rise never lands exactly on its budget)
+            t_mm = board.copper_oz * OZ_TO_UM / 1000.0
+            w_2152 = ipc2152_baseline_area_mil2(cur, dT_budget_c) / MM2_TO_MIL2 / t_mm
+            F.append(Finding(
+                check=f"IPC-2152 worst case — {name}", severity=Severity.INFO,
+                subsystems=["electrics"],
+                message=(f"'{name}' meets the {dT_budget_c:g} °C rise budget by IPC-2221 "
+                         f"(rise ≈{rise:.0f} °C at {cur:g} A). On IPC-2152's worst-case board "
+                         f"(no copper planes, 0.070 in polyimide, still air) its {bn.width_mm:.2f} mm "
+                         f"bottleneck would rise ≈{rise_2152:.0f} °C: KinematiK's IPC-2221 equation "
+                         f"allows more current than IPC-2152 on wide traces. A plane under it or "
+                         f"thicker FR-4 runs cooler; if neither applies, widen to ≥{w_2152:.2f} mm."),
+                detail={"rise_c_ipc2152_baseline": rise_2152, "required_width_mm_ipc2152_baseline": w_2152}))
 
         # -- fusing margin -------------------------------------------------------- #
         if fuse_i < fuse_sf * cur:  # pragma: no mutate (a computed fusing current never lands exactly on its limit)

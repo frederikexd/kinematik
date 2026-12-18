@@ -162,6 +162,23 @@
    ]
   },
   {
+   "check": "trace-heating-ipc2152",
+   "detail": {
+    "ceiling_c": 105.0,
+    "current_a": 28.0,
+    "estimate": true,
+    "temp_c_ipc2152_baseline": 131.37694676604096,
+    "temp_c_ipc2221": 94.52346350277989,
+    "trace": "t2"
+   },
+   "message": "Trace 't2' passes the IPC-2221 check at 28.0 A, but on IPC-2152's worst-case board (no copper planes) it would reach 131 °C, past the 105 °C ceiling. A plane nearby runs it cooler; confirm with IPC-2152's corrections or widen it (estimated geometry).",
+   "severity": "warning",
+   "subsystems": [
+    "cooling",
+    "electrics"
+   ]
+  },
+  {
    "check": "trace-fusing",
    "detail": {
     "current_a": 30.0,

@@ -44,3 +44,10 @@ like the baseline, KinematiK's trace check can pass a wide trace that IPC-2152 w
 
 Nothing in the model was changed for this result. Any change to the trace model is a separate commit, says it was
 made after this test, and is not scored against this chart.
+
+## After this result
+
+Added in a later commit, after this test: a second opinion from IPC-2152's baseline, I = 0.0730 ΔT^0.5355 A^0.5526,
+fitted to this chart (every point within 5.5 % in current). The trace checks keep IPC-2221 and now flag a trace that
+passes it but would run past the limit on IPC-2152's worst-case board. Because the fit was made on this chart, the
+chart cannot test it; that needs another IPC-2152 chart, registered first. This result stays a miss.
