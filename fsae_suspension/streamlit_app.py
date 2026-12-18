@@ -32136,7 +32136,10 @@ with tab12:
                     coeffs=dict(st.session_state.tire_coeffs),
                     FNOMIN=st.session_state.tire_fnomin)
                 _pt_v = lap_mod.Powertrain()
-                _acc = lap_mod.acceleration_time(_veh_val, _pt_v, distance_m=75.0)
+                _staged_v = st.checkbox("My time is from an FSAE event (car staged 0.30 m behind the line, "
+                                        "clock starts at the line: rule D.9.2.3)", value=False, key="val_acc_staged")
+                _acc = lap_mod.acceleration_time(_veh_val, _pt_v, distance_m=75.0,
+                                                 staged_m=0.30 if _staged_v else 0.0)
                 pred_t = float(_acc.lap_time_s)
                 if _acc.warning:
                     st.warning(f"⚠ {_acc.warning}")
@@ -32153,6 +32156,9 @@ with tab12:
             st.markdown(_verdict_tag(rep.overall_within_tol), unsafe_allow_html=True)
             st.markdown(_channel_table(rep), unsafe_allow_html=True)
             st.markdown(f'<p class="hint">{rep.summary}</p>', unsafe_allow_html=True)
+            st.caption("The standing-start time comes from the car's limits alone. In two blind tests it missed both "
+                       "ways (7.5 to 10.1 % slow on one car, about 35 % fast on another), so a gap here is expected: "
+                       "use it to compare setups on the same car. See docs/WHERE_TO_TRUST_IT.md.")
 
         # --------------------------- SPEED TRACE ------------------------------ #
         elif vsub == "Speed trace (datalogger)":

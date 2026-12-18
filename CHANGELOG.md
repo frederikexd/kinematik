@@ -3,6 +3,11 @@
 
 ## Unreleased
 
+**Acceleration results say how far to trust them.** The combustion launch panel and the acceleration check under
+Validation now offer the FSAE staging (0.30 m, rule D.9.2.3) and state the blind-test evidence beside the time: it
+missed both ways on two cars, so compare setups rather than quote the time. Nothing in the model is tuned to those
+tests (`tests/test_ui_ice_launch.py`).
+
 **A second acceleration blind test missed, the other way.** The SC18's logged run (PoliTo thesis): KinematiK reaches
 40 to 100 km/h 34 to 37 % sooner than the car did, where the W-FS-18 test ran 7.5 to 10.1 % slow. The absolute
 standing-start time is not reliable from a car's published limits alone; the guide says to compare setups instead.

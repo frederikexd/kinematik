@@ -146,7 +146,10 @@ def render():
                    f"Ratios: {gb.source}.")
 
     with tabs[2]:
-        res = ice.simulate_launch(eng, gb, veh, fuel_key=fuel_key, bte=bte, launch_rpm=launch_rpm)
+        staged = st.checkbox("Time it as at an FSAE event (car staged 0.30 m behind the line, clock starts at the "
+                             "line: rule D.9.2.3)", value=False, key="ice_staged")
+        staged_m = 0.30 if staged else 0.0
+        res = ice.simulate_launch(eng, gb, veh, fuel_key=fuel_key, bte=bte, launch_rpm=launch_rpm, staged_m=staged_m)
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("75 m", gv(res.time_s, "s"))
         m2.metric("Trap speed", gv(res.trap_speed_kmh, "km/h"))
@@ -156,8 +159,13 @@ def render():
                                    index=res.t_s), x_label="time (s)")
         for w in res.warnings:
             st.caption("⚠️ " + w)
+        st.caption("Use this to compare final drives and gear sets on the same car, not as an absolute time. In two "
+                   "blind tests the predicted standing start missed both ways: 7.5 to 10.1 % too slow on one car "
+                   "(with the order of its gearings right) and about 35 % too fast on another. Grip, wheel slip, "
+                   "traction control and the driver's launch are not modelled. See docs/WHERE_TO_TRUST_IT.md.")
         if st.button("Sweep the final drive", key="ice_sweep"):
-            sw = ice.sweep_final_drive(eng, gb, veh, fuel_key=fuel_key, bte=bte, launch_rpm=launch_rpm)
+            sw = ice.sweep_final_drive(eng, gb, veh, fuel_key=fuel_key, bte=bte, launch_rpm=launch_rpm,
+                                       staged_m=staged_m)
             st.dataframe(pd.DataFrame(sw.as_table()).round(3), hide_index=True)
             st.success(f"Fastest 75 m at a final drive of {round(sw.best_ratio, 2)}: {gv(sw.times_s.min(), 's')}.")
 
