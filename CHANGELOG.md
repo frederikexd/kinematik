@@ -9,6 +9,10 @@ optional thermal mass for the parts that make the heat and a conductance to the 
 as in a potted motor, which the team named as the likely reason the blind prediction ran too hot. Off unless both are
 given; with a tight conductance it reduces to the one-mass loop. Nothing is tuned to that run, whose data were deleted
 after the test, so it is not re-scored; the radiator rating is unchanged until independent data show why it read low.
+`docs/COOLANT_PARTS_MASS.md` says what to enter for the two fields and how to check them (time constant = mass /
+conductance); tests hold the model to a general ODE solver step by step and over a whole run, and to that time
+constant. `benchmarks/team_cooling_trace/NEXT_RUN_TEMPLATE.md` fixes how the next blind run is registered: with and
+without the parts' mass, both scored, inputs never from the logged temperatures.
 
 **A second opinion on trace heating from IPC-2152, after the blind miss.** `electronics.ipc2152_baseline_rise_c`
 is IPC-2152's worst-case board (no copper planes, 0.070 in polyimide, still air), I = 0.0730 ΔT^0.5355 A^0.5526, fitted

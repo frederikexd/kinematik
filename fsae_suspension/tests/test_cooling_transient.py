@@ -146,3 +146,48 @@ def test_two_node_energy_balance():
     stored_j = 20000.0 * (r["coolant_c"][-1] - 10.0) + 15000.0 * (r["parts_c"][-1] - 10.0)
     assert r["energy_in_j"] == pytest.approx(3000.0 * 600)
     assert r["energy_in_j"] - r["energy_out_j"] == pytest.approx(stored_j, rel=1e-9)
+
+
+def test_two_node_step_matches_a_general_ode_solver():
+    """_step_two (matrix exponential) against scipy's solve_ivp on the same two equations, over a range of values."""
+    from scipy.integrate import solve_ivp
+    for c_parts, g, k, q, dt in ((6000.0, 8.0, 150.0, 2500.0, 600.0), (15000.0, 50.0, 40.0, 4000.0, 30.0),
+                                 (2000.0, 500.0, 300.0, 800.0, 5.0), (9000.0, 3.0, 0.0, 1500.0, 900.0)):
+        c, t_air, tp0, tc0 = 20000.0, 12.0, 35.0, 20.0
+
+        def rhs(_t, y, c_parts=c_parts, g=g, k=k, q=q):
+            tp, tc = y
+            return [(q - g * (tp - tc)) / c_parts, (g * (tp - tc) - k * (tc - t_air)) / c]
+        ref = solve_ivp(rhs, (0.0, dt), [tp0, tc0], rtol=1e-11, atol=1e-11).y[:, -1]
+        got = ct._step_two(tp0, tc0, q, g, k, t_air, c_parts, c, dt)
+        assert got == pytest.approx(tuple(ref), abs=1e-6)
+
+
+def test_full_run_matches_a_general_ode_solver():
+    """A whole run with a changing heat input and speed held constant (so the radiator's eps*C_min is constant)."""
+    from scipy.integrate import solve_ivp
+    loop = ct.TransientLoop(**_BASE, parts_thermal_mass_j_k=7000.0, parts_to_coolant_w_per_k=12.0)
+    t = [float(i) * 2.0 for i in range(901)]
+    heat = [4000.0 if (i // 60) % 2 == 0 else 500.0 for i in range(901)]    # 2-minute pushes and rests
+    res = ct.simulate(loop, t, heat, [12.0] * 901, 10.0, 10.0)
+    k = _k(ct.TransientLoop(**_BASE), 12.0, 10.0)
+
+    def rhs(time, y):
+        q = heat[min(int(time // 2.0), 900)]
+        tp, tc = y
+        return [(q - 12.0 * (tp - tc)) / 7000.0, (12.0 * (tp - tc) - k * (tc - 10.0)) / 20000.0]
+    ref = solve_ivp(rhs, (0.0, t[-1]), [10.0, 10.0], t_eval=t, max_step=1.0, rtol=1e-10, atol=1e-10)
+    assert max(abs(a - b) for a, b in zip(res["coolant_c"], ref.y[1])) < 1e-4
+    assert max(abs(a - b) for a, b in zip(res["parts_c"], ref.y[0])) < 1e-4
+
+
+def test_parts_time_constant_is_mass_over_conductance():
+    """Hold the coolant near ambient (a huge coolant mass): the parts rise to Q/G with time constant C_parts/G."""
+    c_parts, g, q = 6600.0, 8.0, 400.0
+    loop = ct.TransientLoop(**{**_BASE, "thermal_mass_j_k": 1e12}, parts_thermal_mass_j_k=c_parts,
+                            parts_to_coolant_w_per_k=g)
+    tau = c_parts / g
+    t = [0.0, tau, 5.0 * tau]
+    r = ct.simulate(loop, t, [q] * 3, [12.0] * 3, 10.0, 10.0)
+    assert r["parts_c"][1] - 10.0 == pytest.approx(q / g * (1.0 - math.exp(-1.0)), rel=1e-3)
+    assert r["parts_c"][2] - 10.0 == pytest.approx(q / g * (1.0 - math.exp(-5.0)), rel=1e-3)
