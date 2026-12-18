@@ -17,12 +17,31 @@ from tests._golden import check, plain
 HP = Hardpoints.default()
 
 
+def _address_space_now() -> int:
+    """This process's virtual address space in bytes (Linux), or 0 where /proc is not available."""
+    try:
+        with open("/proc/self/status") as f:
+            for line in f:
+                if line.startswith("VmSize:"):
+                    return int(line.split()[1]) * 1024
+    except OSError:
+        pass
+    return 0
+
+
 @pytest.fixture(autouse=True)
 def _bounded_memory():
-    """Cap the address space so a runaway sampling grid raises MemoryError instead of tripping the OOM killer."""
+    """Cap the address space so a runaway sampling grid raises MemoryError instead of tripping the OOM killer.
+
+    The cap is 2 GB above what the process already holds, not a fixed 2.5 GB: in the full suite, earlier tests (the
+    Streamlit panel tests start threads and import the app stack) leave the process near 2 GB of address space, and a
+    fixed cap then failed the first ordinary allocation here."""
     import resource
     old = resource.getrlimit(resource.RLIMIT_AS)
-    resource.setrlimit(resource.RLIMIT_AS, (2_500_000_000, old[1]))
+    cap = max(2_500_000_000, _address_space_now() + 2_000_000_000)
+    if old[1] != resource.RLIM_INFINITY:
+        cap = min(cap, old[1])
+    resource.setrlimit(resource.RLIMIT_AS, (cap, old[1]))
     yield
     resource.setrlimit(resource.RLIMIT_AS, old)
 
