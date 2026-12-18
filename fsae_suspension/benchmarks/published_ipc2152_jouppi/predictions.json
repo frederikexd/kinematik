@@ -1,0 +1,408 @@
+{
+ "source": "Jouppi, 'The Value of IPC-2152', IPC APEX 2010, S22-03, Figure 4 (inputs only)",
+ "chart": "IPC-2152 baseline: 1 oz, internal, still air, 0.070 in polyimide, no copper planes",
+ "model": "suspension/electronics.py Trace.temp_rise_c, k = 0.0468, I = k dT^0.44 A^0.725",
+ "units": "rise C, cross-section sq mil, current A",
+ "predictions": [
+  {
+   "rise_c": 1,
+   "area_mil2": 100,
+   "current_a": 1.319
+  },
+  {
+   "rise_c": 1,
+   "area_mil2": 200,
+   "current_a": 2.1802
+  },
+  {
+   "rise_c": 1,
+   "area_mil2": 300,
+   "current_a": 2.9252
+  },
+  {
+   "rise_c": 1,
+   "area_mil2": 400,
+   "current_a": 3.6036
+  },
+  {
+   "rise_c": 1,
+   "area_mil2": 500,
+   "current_a": 4.2364
+  },
+  {
+   "rise_c": 1,
+   "area_mil2": 600,
+   "current_a": 4.8351
+  },
+  {
+   "rise_c": 1,
+   "area_mil2": 700,
+   "current_a": 5.4068
+  },
+  {
+   "rise_c": 1,
+   "area_mil2": 800,
+   "current_a": 5.9564
+  },
+  {
+   "rise_c": 2,
+   "area_mil2": 100,
+   "current_a": 1.7894
+  },
+  {
+   "rise_c": 2,
+   "area_mil2": 200,
+   "current_a": 2.9576
+  },
+  {
+   "rise_c": 2,
+   "area_mil2": 300,
+   "current_a": 3.9684
+  },
+  {
+   "rise_c": 2,
+   "area_mil2": 400,
+   "current_a": 4.8887
+  },
+  {
+   "rise_c": 2,
+   "area_mil2": 500,
+   "current_a": 5.7471
+  },
+  {
+   "rise_c": 2,
+   "area_mil2": 600,
+   "current_a": 6.5593
+  },
+  {
+   "rise_c": 2,
+   "area_mil2": 700,
+   "current_a": 7.3349
+  },
+  {
+   "rise_c": 2,
+   "area_mil2": 800,
+   "current_a": 8.0805
+  },
+  {
+   "rise_c": 5,
+   "area_mil2": 100,
+   "current_a": 2.6779
+  },
+  {
+   "rise_c": 5,
+   "area_mil2": 200,
+   "current_a": 4.4263
+  },
+  {
+   "rise_c": 5,
+   "area_mil2": 300,
+   "current_a": 5.9389
+  },
+  {
+   "rise_c": 5,
+   "area_mil2": 400,
+   "current_a": 7.3162
+  },
+  {
+   "rise_c": 5,
+   "area_mil2": 500,
+   "current_a": 8.6009
+  },
+  {
+   "rise_c": 5,
+   "area_mil2": 600,
+   "current_a": 9.8164
+  },
+  {
+   "rise_c": 5,
+   "area_mil2": 700,
+   "current_a": 10.9771
+  },
+  {
+   "rise_c": 5,
+   "area_mil2": 800,
+   "current_a": 12.093
+  },
+  {
+   "rise_c": 10,
+   "area_mil2": 100,
+   "current_a": 3.6328
+  },
+  {
+   "rise_c": 10,
+   "area_mil2": 200,
+   "current_a": 6.0047
+  },
+  {
+   "rise_c": 10,
+   "area_mil2": 300,
+   "current_a": 8.0567
+  },
+  {
+   "rise_c": 10,
+   "area_mil2": 400,
+   "current_a": 9.9252
+  },
+  {
+   "rise_c": 10,
+   "area_mil2": 500,
+   "current_a": 11.6681
+  },
+  {
+   "rise_c": 10,
+   "area_mil2": 600,
+   "current_a": 13.317
+  },
+  {
+   "rise_c": 10,
+   "area_mil2": 700,
+   "current_a": 14.8916
+  },
+  {
+   "rise_c": 10,
+   "area_mil2": 800,
+   "current_a": 16.4054
+  },
+  {
+   "rise_c": 20,
+   "area_mil2": 100,
+   "current_a": 4.9283
+  },
+  {
+   "rise_c": 20,
+   "area_mil2": 200,
+   "current_a": 8.146
+  },
+  {
+   "rise_c": 20,
+   "area_mil2": 300,
+   "current_a": 10.9298
+  },
+  {
+   "rise_c": 20,
+   "area_mil2": 400,
+   "current_a": 13.4646
+  },
+  {
+   "rise_c": 20,
+   "area_mil2": 500,
+   "current_a": 15.829
+  },
+  {
+   "rise_c": 20,
+   "area_mil2": 600,
+   "current_a": 18.0659
+  },
+  {
+   "rise_c": 20,
+   "area_mil2": 700,
+   "current_a": 20.202
+  },
+  {
+   "rise_c": 20,
+   "area_mil2": 800,
+   "current_a": 22.2556
+  },
+  {
+   "rise_c": 30,
+   "area_mil2": 100,
+   "current_a": 5.8909
+  },
+  {
+   "rise_c": 30,
+   "area_mil2": 200,
+   "current_a": 9.737
+  },
+  {
+   "rise_c": 30,
+   "area_mil2": 300,
+   "current_a": 13.0645
+  },
+  {
+   "rise_c": 30,
+   "area_mil2": 400,
+   "current_a": 16.0943
+  },
+  {
+   "rise_c": 30,
+   "area_mil2": 500,
+   "current_a": 18.9205
+  },
+  {
+   "rise_c": 30,
+   "area_mil2": 600,
+   "current_a": 21.5943
+  },
+  {
+   "rise_c": 30,
+   "area_mil2": 700,
+   "current_a": 24.1477
+  },
+  {
+   "rise_c": 30,
+   "area_mil2": 800,
+   "current_a": 26.6023
+  },
+  {
+   "rise_c": 45,
+   "area_mil2": 100,
+   "current_a": 7.0414
+  },
+  {
+   "rise_c": 45,
+   "area_mil2": 200,
+   "current_a": 11.6387
+  },
+  {
+   "rise_c": 45,
+   "area_mil2": 300,
+   "current_a": 15.6161
+  },
+  {
+   "rise_c": 45,
+   "area_mil2": 400,
+   "current_a": 19.2377
+  },
+  {
+   "rise_c": 45,
+   "area_mil2": 500,
+   "current_a": 22.6158
+  },
+  {
+   "rise_c": 45,
+   "area_mil2": 600,
+   "current_a": 25.8118
+  },
+  {
+   "rise_c": 45,
+   "area_mil2": 700,
+   "current_a": 28.8639
+  },
+  {
+   "rise_c": 45,
+   "area_mil2": 800,
+   "current_a": 31.798
+  },
+  {
+   "rise_c": 60,
+   "area_mil2": 100,
+   "current_a": 7.9916
+  },
+  {
+   "rise_c": 60,
+   "area_mil2": 200,
+   "current_a": 13.2093
+  },
+  {
+   "rise_c": 60,
+   "area_mil2": 300,
+   "current_a": 17.7233
+  },
+  {
+   "rise_c": 60,
+   "area_mil2": 400,
+   "current_a": 21.8336
+  },
+  {
+   "rise_c": 60,
+   "area_mil2": 500,
+   "current_a": 25.6676
+  },
+  {
+   "rise_c": 60,
+   "area_mil2": 600,
+   "current_a": 29.2949
+  },
+  {
+   "rise_c": 60,
+   "area_mil2": 700,
+   "current_a": 32.7588
+  },
+  {
+   "rise_c": 60,
+   "area_mil2": 800,
+   "current_a": 36.0888
+  },
+  {
+   "rise_c": 75,
+   "area_mil2": 100,
+   "current_a": 8.816
+  },
+  {
+   "rise_c": 75,
+   "area_mil2": 200,
+   "current_a": 14.572
+  },
+  {
+   "rise_c": 75,
+   "area_mil2": 300,
+   "current_a": 19.5518
+  },
+  {
+   "rise_c": 75,
+   "area_mil2": 400,
+   "current_a": 24.0861
+  },
+  {
+   "rise_c": 75,
+   "area_mil2": 500,
+   "current_a": 28.3156
+  },
+  {
+   "rise_c": 75,
+   "area_mil2": 600,
+   "current_a": 32.3171
+  },
+  {
+   "rise_c": 75,
+   "area_mil2": 700,
+   "current_a": 36.1384
+  },
+  {
+   "rise_c": 75,
+   "area_mil2": 800,
+   "current_a": 39.8119
+  },
+  {
+   "rise_c": 100,
+   "area_mil2": 100,
+   "current_a": 10.0057
+  },
+  {
+   "rise_c": 100,
+   "area_mil2": 200,
+   "current_a": 16.5384
+  },
+  {
+   "rise_c": 100,
+   "area_mil2": 300,
+   "current_a": 22.1901
+  },
+  {
+   "rise_c": 100,
+   "area_mil2": 400,
+   "current_a": 27.3363
+  },
+  {
+   "rise_c": 100,
+   "area_mil2": 500,
+   "current_a": 32.1365
+  },
+  {
+   "rise_c": 100,
+   "area_mil2": 600,
+   "current_a": 36.678
+  },
+  {
+   "rise_c": 100,
+   "area_mil2": 700,
+   "current_a": 41.0149
+  },
+  {
+   "rise_c": 100,
+   "area_mil2": 800,
+   "current_a": 45.1841
+  }
+ ]
+}
