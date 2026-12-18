@@ -51,3 +51,9 @@ Added in a later commit, after this test: a second opinion from IPC-2152's basel
 fitted to this chart (every point within 5.5 % in current). The trace checks keep IPC-2221 and now flag a trace that
 passes it but would run past the limit on IPC-2152's worst-case board. Because the fit was made on this chart, the
 chart cannot test it; that needs another IPC-2152 chart, registered first. This result stays a miss.
+
+Hold-out checks on the same chart (`tests/test_ipc2152_jouppi_benchmark.py`): refitted without each rise curve in
+turn, the formula predicts the left-out curve within 6.2 % in current, every point in the band; fitted on traces up
+to 400 sq mil it predicts 500 to 700 within 5.1 %; fitted on rises up to 20 °C it predicts 30 to 100 °C within 6.5 %.
+IPC-2221's form, with its constant refitted the same way, fails the narrow-to-wide check. These test the formula's
+shape on IPC-2152's own chart; they do not test it on real boards.
