@@ -95,10 +95,12 @@ power-up.
 | **Accumulator** | Cell sizing, pack topology, FSAE-EV rules checks, thermal model. | **Partly benchmarked.** Pack electrics and thermal model against PyBaMM, liionpack and ngspice; parallel current split against measured modules. Pack temperature out of the box reads 56 to 83 % **low** against a measured air-cooled pack (I²R with a datasheet resistance understates the heat). Calibrated to the cell (one heat test, one pack run) it matched held-out charge rates within 8 %, so calibrate before quoting temperatures |
 | **Chassis** | Frame graph with triangulation and load-path audit, bracket factor of safety, weight and CG ledger. | **Benchmarked against other tools.** Whole-frame torsion and the frame solver against OpenSees and Ansys verification problems; bracket bending against commercial solvers; welds, bolted joints, bearing and tear-out against Shigley and AISC. Not against a measured frame (a built frame is softer: joints, tabs, bends) |
 | **Electrics** | Import a routed board (KiCad, Altium) and check current capacity, voltage drop, clearance and impedance. Check a harness's wiring tables against the ECU tune (Performance Electronics PE3). | **Benchmarked.** Board reading checked against KiCad and Altium, resistance against SPICE; misses published. Harness check used on one team's car ([Calvin Racing](docs/case-studies/calvin-harness-ecu.md)) |
-| **Powertrain** | Compare predicted event performance across motor architectures and flag configurations that exceed modeled fuse limits. | **Benchmarked.** FASTSim, GT-SUITE studies and a blind MathWorks model; lap time against TUM's simulator; engine heat against two measured engines; lap time not against a car |
+| **Powertrain** | Compare predicted event performance across motor architectures and flag configurations that exceed modeled fuse limits. | **Benchmarked.** FASTSim, GT-SUITE studies and a blind MathWorks model; lap time against TUM's simulator; engine heat against two measured engines; standing starts blind against one car's runs (order of three gearings right, times 7.5 to 10.1 % slow); lap time not against a car |
 | **Integration** | Every subsystem declares mass, CG, torque, heat and load into one ledger. Change a number, see which other subsystems it moves. | **Early.** Bookkeeping across subsystems; no outside benchmark |
 
 Most tabs export a DXF you can open in SolidWorks as a 2D sketch. Full list: [FEATURES.md](FEATURES.md).
+
+Which numbers to use as they are, which to compare with, and which to check first: [Where to trust KinematiK](docs/WHERE_TO_TRUST_IT.md).
 
 ## Screenshots
 

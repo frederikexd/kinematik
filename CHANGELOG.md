@@ -3,6 +3,11 @@
 
 ## Unreleased
 
+**Where to trust it.** `docs/WHERE_TO_TRUST_IT.md` sorts each area by its evidence: numbers to use as they are,
+numbers for comparing options, numbers to check another way first, and areas not yet compared with a measurement. Linked
+from the README. `benchmarks/published_waikato_accel/NEXT_TEST_TEMPLATE.md` fixes how the next acceleration test is
+registered: from rest and staged, both scored.
+
 **Standing starts: a staged start, and a launch held at the redline.** `ice_powertrain.simulate_launch` and the EV's
 `laptime.acceleration_time` take `staged_m`: Formula SAE stages the car 0.30 m behind the line and starts timing at the line (FSAE Rules 2024, D.9.2.3),
 so an official 75 m time includes that roll. It defaults to 0, so existing results, the prediction ledger's included,
