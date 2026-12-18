@@ -39,3 +39,12 @@ python -m suspension.registration_scope registration.json
 
 It refuses a registration without the four lines and a dated team confirmation. Registrations locked before this
 step existed are left as they were.
+
+## Registering from a paper's figures
+
+A paper's plots set the range and origin, not the registration. One registration predicted changes from a
+reference position at fixed travels; the thesis plotted other ranges, with axes that did not share the CAD's origin,
+and nothing could be scored ([result](../fsae_suspension/benchmarks/published_polito_bench/RESULTS.md)). So a
+registration from figures states a rule that works on whatever is plotted: for example, the change of each curve
+across its plotted range, with the travel read from the plot's own axis. It also names the source of any geometry
+the paper gives twice, and what happens if the two disagree.
