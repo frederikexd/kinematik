@@ -3,6 +3,14 @@
 
 ## Unreleased
 
+**Standing starts: a staged start, and a launch held at the redline.** `ice_powertrain.simulate_launch` and the EV's
+`laptime.acceleration_time` take `staged_m`: Formula SAE stages the car 0.30 m behind the line and starts timing at the line (FSAE Rules 2024, D.9.2.3),
+so an official 75 m time includes that roll. It defaults to 0, so existing results, the prediction ledger's included,
+are unchanged; using it in the ledger is a new protocol version, registered before an event. A launch rpm above
+the engine's redline, which made no torque and left the car standing, is now held at the redline with a warning.
+Both were found while preparing the W-FS-18 blind test (`benchmarks/published_waikato_accel`), which missed and is
+not re-scored.
+
 **Coolant model: the motor and inverter can hold heat, after the Nottingham blind miss.** `TransientLoop` takes an
 optional thermal mass for the parts that make the heat and a conductance to the coolant
 (`parts_thermal_mass_j_k`, `parts_to_coolant_w_per_k`). Their loss heats them first and reaches the coolant with a lag,

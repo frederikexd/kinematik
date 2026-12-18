@@ -497,9 +497,15 @@ _ACCEL_STEPS = 4000
 
 
 def acceleration_time(veh: VehicleDynamics, pt: Powertrain | None = None,
-                      distance_m: float = 75.0, dv_steps: int = _ACCEL_STEPS) -> LapResult:
+                      distance_m: float = 75.0, dv_steps: int = _ACCEL_STEPS,
+                      staged_m: float = 0.0) -> LapResult:
     """
     Time for a standing-start straight-line acceleration over `distance_m`.
+
+    `staged_m` (m): the car starts this far behind the start line and the clock starts when it crosses it.
+    Formula SAE stages the car 0.30 m behind the line and starts timing at the line (FSAE Rules 2024, D.9.2.3), so
+    an official 75 m time includes that short roll. 0 (the default) times the run from rest. The traces `s` and
+    `v` run from rest either way.
 
     `simulate_lap` is built for CLOSED laps — it seeds the forward pass from the
     corner ceiling and closes the loop, so it does not model a run from rest and
@@ -514,26 +520,32 @@ def acceleration_time(veh: VehicleDynamics, pt: Powertrain | None = None,
         if not (math.isfinite(distance_m) and distance_m > 0):
             return _safe_lap(warning="acceleration distance invalid; check inputs")
         max_lat_g, grip_is_fallback = _max_lat_g_flagged(veh)          # only used as the grip ceiling
+        staged = staged_m if (math.isfinite(staged_m) and staged_m > 0) else 0.0  # pragma: no mutate (a zero staging is no staging)
+        end = distance_m + staged
         s = 0.0
         v = 0.1                               # tiny seed to avoid F_power = P/0
         t = 0.0
-        ds = distance_m / max(int(dv_steps), 50)
+        t_start = 0.0                         # when the car crosses the start line
+        ds = end / max(int(dv_steps), 50)
         s_trace, v_trace = [0.0], [0.0]
-        while s < distance_m:  # pragma: no mutate (a fixed ds per step: always reaches the line)
+        while s < end:  # pragma: no mutate (a fixed ds per step: always reaches the line)
             a = _accel_long(veh, v, pt, max_lat_g, lat_used_g=0.0)
             if not math.isfinite(a):
                 a = 0.0
             v_next = math.sqrt(max(v * v + 2.0 * a * ds, 1e-4))
             v_mean = max(0.5 * (v + v_next), 0.05)
+            if s < staged <= s + ds:  # pragma: no mutate (the step that crosses the line; at 0 staging t_start stays 0, and a computed distance never lands exactly on it)
+                t_start = t + (staged - s) / v_mean
             t += ds / v_mean
             s += ds
             v = v_next
-            s_trace.append(min(s, distance_m))
+            s_trace.append(min(s, end))
             v_trace.append(v)
+        t -= t_start
         warning = ("grip fell back to the default lateral-g value — verify tire/geometry"
                    if grip_is_fallback else "")
         return LapResult(lap_time_s=float(t),
-                         avg_speed_ms=float(distance_m / t),    # t > 0: every step adds ds / v_mean
+                         avg_speed_ms=float(distance_m / t),    # t > 0: every step after the line adds ds / v_mean
                          top_speed_ms=float(v), min_speed_ms=0.0,
                          distance_m=float(distance_m),
                          s=s_trace, v=v_trace, warning=warning)

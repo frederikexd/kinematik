@@ -393,10 +393,12 @@ class LaunchResult:
     distance_m: float = 75.0
     finished: bool = True
     warnings: list = field(default_factory=list)
+    t_start_s: float = 0.0              # when the timed run starts: 0, or the moment a staged car crosses the line
 
     @property
     def time_s(self) -> float:
-        return float(self.t_s[-1]) if self.finished else math.inf
+        """Timed run, s: from the start line to distance_m beyond it."""
+        return float(self.t_s[-1]) - self.t_start_s if self.finished else math.inf
 
     @property
     def trap_speed_kmh(self) -> float:
@@ -410,15 +412,28 @@ _LAUNCH_T_MAX = 20.0
 
 def simulate_launch(eng: EngineMap, gb: Gearbox, veh: ICEVehicle | None = None, *, fuel_key: str = "gasoline",
                     bte: float = 0.30, launch_rpm: float = 9000.0, clutch_capacity_nm: float = math.inf,
-                    distance_m: float = 75.0, dt: float = _LAUNCH_DT, t_max_s: float = _LAUNCH_T_MAX) -> LaunchResult:
+                    distance_m: float = 75.0, dt: float = _LAUNCH_DT, t_max_s: float = _LAUNCH_T_MAX,
+                    staged_m: float = 0.0) -> LaunchResult:
     """Standing start: the engine is held at launch_rpm while the clutch slips (transmitting the lesser of the
     engine's torque there and the clutch capacity), locks when the wheel speed brings the gearbox input up to
     launch_rpm, and upshifts at the gearbox's shift speeds with the drive cut for shift_time_s. Each step:
         N_rear   = m g w_r + m a_prev h / L + 1/2 rho ClA v^2 x rear share
         F        = min(F_drive, mu N_rear)
         a        = (F - 1/2 rho CdA v^2 - Crr m g) / m_eff        (engine inertia counted only when coupled)
-    Semi-implicit Euler, as engine.simulate_launch for the EV."""
+    Semi-implicit Euler, as engine.simulate_launch for the EV.
+
+    staged_m (m): the car starts this far behind the start line and the clock starts when it crosses it. Formula SAE
+    stages the car 0.30 m behind the line and starts timing at the line (FSAE Rules 2024, D.9.2.3), so an official
+    75 m time includes that short roll; 0 times the run from rest. A launch_rpm above the redline would make no
+    torque, so it is held at the redline, with a warning."""
     veh = veh or ICEVehicle()
+    notes = []
+    if launch_rpm > eng.redline_rpm:
+        notes.append(f"launch rpm {launch_rpm:.0f} is above the redline; launched at the redline "
+                     f"({eng.redline_rpm:.0f} rpm)")
+        launch_rpm = eng.redline_rpm
+    end_m = distance_m + max(staged_m, 0.0)
+    t_start = 0.0 if staged_m <= 0.0 else None
     f = fuel(fuel_key)
     r = gb.tire_radius_m
     shift_v = gb.shift_speeds(eng)
@@ -427,7 +442,7 @@ def simulate_launch(eng: EngineMap, gb: Gearbox, veh: ICEVehicle | None = None, 
     v = x = t = a_prev = 0.0
     gear, slipping, shift_left, next_gear = 0, True, 0.0, 0  # pragma: no mutate
     fuel_kg, clutch_j, shifts, i = 0.0, 0.0, [], 0
-    while x < distance_m and i < n_cap - 1:  # pragma: no mutate
+    while x < end_m and i < n_cap - 1:  # pragma: no mutate
         overall = gb.overall(gear)
         rpm_in = gb.rpm_at(v, gear)
         if slipping and rpm_in >= launch_rpm:  # pragma: no mutate
@@ -475,12 +490,15 @@ def simulate_launch(eng: EngineMap, gb: Gearbox, veh: ICEVehicle | None = None, 
         v = max(v + a * dt, 0.0)
         x += v * dt
         t += dt
+        if t_start is None and x >= staged_m:  # pragma: no mutate (a computed distance never lands exactly on the line)
+            t_start = t
         a_prev = a
         i += 1
     s = slice(0, max(i, 1))  # pragma: no mutate
     res = LaunchResult(T[s].copy(), X[s].copy(), V[s].copy(), A[s].copy(), RPM[s].copy(), GR[s].astype(int),
                        FW[s].copy(), FT[s].copy(), SL[s].astype(bool), shifts, fuel_kg * 1e3, clutch_j / 1e3,
-                       distance_m, finished=x >= distance_m)
+                       distance_m, finished=x >= end_m, t_start_s=t_start or 0.0)
+    res.warnings.extend(notes)
     if not res.finished:
         res.warnings.append(f"did not reach {distance_m:.0f} m in {t_max_s:.0f} s; check the curve and the ratios")
     if eng.source.startswith("representative"):

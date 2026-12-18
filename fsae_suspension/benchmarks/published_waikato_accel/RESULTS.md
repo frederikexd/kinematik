@@ -32,3 +32,18 @@ ratios. Candidates, each declared in the registration as an assumption:
 
 Changing any of these now, to match these runs, would be tuning to this data. A change, if one is made, is a separate
 commit and is scored on runs it has not seen.
+
+## After this result
+
+Added in a later commit, after this test, and not scored against it:
+
+- **The staged start.** Formula SAE stages the car 0.30 m behind the start line and starts the clock as it crosses
+  the line (FSAE Rules 2024, D.9.2.3), so an official 75 m time includes a short roll. `simulate_launch` (and the EV's
+  `acceleration_time`) now take `staged_m` for that; it defaults to 0, so every existing result, this registration's included, is unchanged.
+  With 0.30 m the same model gives 4.42, 4.51 and 4.59 s for the 39, 44 and 48-tooth sprockets. That is shown for
+  information only: the thesis does not say how its runs were staged or timed, and a rule that would have scored
+  better is not swapped in after the data.
+- **A launch above the redline.** The default launch rpm (9000) made no torque on an engine whose limiter is lower,
+  such as this one, so the car never moved. The launch is now held at the redline, with a warning.
+
+Grip and the launch rpm stay as declared. Testing either needs runs the model has not seen.

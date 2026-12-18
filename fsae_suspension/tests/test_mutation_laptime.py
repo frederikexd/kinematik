@@ -728,3 +728,34 @@ def test_compare_line_guards():
         lt.compare_line_vs_centerline(car, [0.0, 1.0], [0.0, 1.0], track_width_m=0.0)
     _says(e, "track width (m): must be above zero, got 0")
     assert math.isnan(lt.compare_line_vs_centerline(car, [], [])["time_gained_s"])
+
+
+# ------------------------------------------------------------ staged start ---- #
+
+def test_acceleration_staged_start_times_from_the_line():
+    from suspension.dynamics import VehicleDynamics, VehicleParams
+    from suspension.laptime import Powertrain, acceleration_time
+    from suspension.tiremodel import default_tire
+    veh, pt = VehicleDynamics(VehicleParams(), tire=default_tire()), Powertrain()
+    rest = acceleration_time(veh, pt, distance_m=75.0, dv_steps=3000)
+    for bad in (0.0, -1.0, float("nan"), float("inf")):
+        same = acceleration_time(veh, pt, distance_m=75.0, dv_steps=3000, staged_m=bad)
+        assert same.lap_time_s == rest.lap_time_s and same.s == rest.s
+    staged = acceleration_time(veh, pt, distance_m=75.0, dv_steps=3000, staged_m=0.30)
+    # From rest to 75.3 m minus from rest to 0.3 m, each by the trapezoid on the same steps
+    full = acceleration_time(veh, pt, distance_m=75.3, dv_steps=3000)
+    ds = 75.3 / 3000
+    v = full.v
+    t_cross, s = 0.0, 0.0
+    for k in range(1, len(v)):
+        v_mean = max(0.5 * (max(v[k - 1], 0.1 if k == 1 else v[k - 1]) + v[k]), 0.05)
+        if s + ds >= 0.30:
+            t_cross += (0.30 - s) / v_mean
+            break
+        t_cross += ds / v_mean
+        s += ds
+    assert staged.lap_time_s == pytest.approx(full.lap_time_s - t_cross, rel=1e-9)
+    assert 0.1 < rest.lap_time_s - staged.lap_time_s < 0.5
+    assert staged.distance_m == 75.0
+    assert staged.avg_speed_ms == pytest.approx(75.0 / staged.lap_time_s, rel=1e-12)
+    assert staged.s[-1] == pytest.approx(75.3, abs=1e-9)

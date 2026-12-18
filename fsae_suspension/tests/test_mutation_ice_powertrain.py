@@ -1101,3 +1101,44 @@ def test_a_fuel_map_that_cannot_be_fitted_says_why():
         ice.fuel_map_from_csv(_sweep(wl) + "\n7000,50,1e-300", 599.0, 43.0)
     _says(e, "the fuel map could not be fitted: check for a fuel or power value that is zero, negative or far out of "
              "range")
+
+
+# ------------------------------------------------- staged start and launch rpm ---- #
+
+def _short_engine():
+    """A flat 60 N·m engine with an 8000 rpm limiter, below the 9000 rpm default launch."""
+    return ice.EngineMap(rpm=[3000.0, 8000.0], torque_nm=[60.0, 60.0], redline_rpm=8000.0)
+
+
+def test_unstaged_launch_is_unchanged_and_starts_the_clock_at_zero():
+    eng, gb = ice.EngineMap.representative_600_i4(), ice.Gearbox()
+    a = ice.simulate_launch(eng, gb, dt=2e-3, distance_m=40.0)
+    b = ice.simulate_launch(eng, gb, dt=2e-3, distance_m=40.0, staged_m=0.0)
+    assert a.t_start_s == 0.0 and b.t_start_s == 0.0
+    assert a.time_s == b.time_s == pytest.approx(float(a.t_s[-1]), abs=0.0)
+    assert np.array_equal(a.x_m, b.x_m)
+
+
+def test_staged_launch_times_from_the_line():
+    eng, gb = ice.EngineMap.representative_600_i4(), ice.Gearbox()
+    rest = ice.simulate_launch(eng, gb, dt=2e-3, distance_m=40.0)
+    staged = ice.simulate_launch(eng, gb, dt=2e-3, distance_m=40.0, staged_m=0.30)
+    assert staged.finished
+    assert staged.x_m[-1] < 40.30 <= staged.x_m[-1] + staged.v_ms[-1] * 2e-3 + 1e-9
+    crossing = int(np.nonzero(staged.x_m >= 0.30)[0][0])          # the step that first logs x past the line
+    assert staged.t_start_s == pytest.approx(float(staged.t_s[crossing]), abs=1e-12)
+    assert 0.0 < staged.t_start_s < 1.0
+    assert staged.time_s == pytest.approx(float(staged.t_s[-1]) - staged.t_start_s, abs=1e-12)
+    assert staged.time_s < rest.time_s
+    assert staged.trap_speed_kmh > rest.trap_speed_kmh
+    unfinished = ice.simulate_launch(eng, gb, dt=2e-3, distance_m=40.0, staged_m=0.30, t_max_s=0.5)
+    assert not unfinished.finished and unfinished.time_s == math.inf
+
+
+def test_launch_above_the_redline_is_held_at_the_redline():
+    gb = ice.Gearbox()
+    high = ice.simulate_launch(_short_engine(), gb, dt=2e-3, distance_m=30.0, launch_rpm=9000.0)
+    at = ice.simulate_launch(_short_engine(), gb, dt=2e-3, distance_m=30.0, launch_rpm=8000.0)
+    assert high.finished and high.time_s == at.time_s
+    assert any("above the redline" in w and "8000" in w for w in high.warnings)
+    assert not any("above the redline" in w for w in at.warnings)
