@@ -3,6 +3,12 @@
 
 ## Unreleased
 
+**A blind test against IPC-2152 missed.** Predictions for the 1-oz internal-conductor chart printed in Jouppi,
+*The Value of IPC-2152* (APEX 2010), were pushed before the chart was read (`benchmarks/published_ipc2152_jouppi`).
+23 of 68 points fall in the registered band. KinematiK's trace equation (IPC-2221's form) allows more current than the
+chart at 65 of 68 points, and the gap grows with cross-section: 28 to 105 % at 700 sq mil. The chart is IPC-2152's
+worst-case board (polyimide, no copper planes, still air). The model is unchanged; any fix comes separately.
+
 **Check a tie-rod force by hand, and in code.** `suspension/statics_check.py` holds a corner's link forces to two
 sums that need no solver. The kingpin sum: ball joints carry no moment, so about the line through them every wishbone
 force drops out (a pushrod on a wishbone too) and the tie-rod force is the moment of the wheel loads about that line

@@ -185,7 +185,9 @@ Full tables, limits and links to each run: [BENCHMARK.md](BENCHMARK.md), [VALIDA
 - **Other misses:** the underfloor model's downforce is 6 to 47 times a measured diffuser
   body's; pack temperature with a datasheet resistance reads 56 to 83 % low against a measured air-cooled pack; the
   even parallel-cell split misses 52 of 54 measured modules (a resistive ladder halves the error and still misses);
-  vented-rotor cooling with the default area reads 57 to 66 % low against CFD; autocross pace from public specs did
+  vented-rotor cooling with the default area reads 57 to 66 % low against CFD; a blind test against IPC-2152's 1-oz internal chart
+  missed (23 of 68 points): KinematiK's trace check allows more current than IPC-2152's worst-case board, up to twice as
+  much on wide traces at low rises ([results](fsae_suspension/benchmarks/published_ipc2152_jouppi/RESULTS.md)); autocross pace from public specs did
   not beat a spec-blind baseline. Details and fixes are in [BENCHMARK.md](BENCHMARK.md) and
   [VALIDATION.md](VALIDATION.md).
 

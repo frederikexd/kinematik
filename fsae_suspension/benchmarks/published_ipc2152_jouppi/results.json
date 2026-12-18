@@ -1,0 +1,687 @@
+{
+ "points": [
+  {
+   "rise_c": 1.0,
+   "area_mil2": 100.0,
+   "chart_current_a": 0.984,
+   "kinematik_current_a": 1.319,
+   "current_difference_pct": 34.0,
+   "kinematik_rise_at_chart_current_c": 0.51,
+   "tolerance_c": 2.0,
+   "passes": true
+  },
+  {
+   "rise_c": 1.0,
+   "area_mil2": 200.0,
+   "chart_current_a": 1.402,
+   "kinematik_current_a": 2.18,
+   "current_difference_pct": 55.5,
+   "kinematik_rise_at_chart_current_c": 0.37,
+   "tolerance_c": 2.0,
+   "passes": true
+  },
+  {
+   "rise_c": 1.0,
+   "area_mil2": 300.0,
+   "chart_current_a": 1.718,
+   "kinematik_current_a": 2.925,
+   "current_difference_pct": 70.3,
+   "kinematik_rise_at_chart_current_c": 0.3,
+   "tolerance_c": 2.0,
+   "passes": true
+  },
+  {
+   "rise_c": 1.0,
+   "area_mil2": 400.0,
+   "chart_current_a": 1.973,
+   "kinematik_current_a": 3.604,
+   "current_difference_pct": 82.6,
+   "kinematik_rise_at_chart_current_c": 0.25,
+   "tolerance_c": 2.0,
+   "passes": true
+  },
+  {
+   "rise_c": 1.0,
+   "area_mil2": 500.0,
+   "chart_current_a": 2.227,
+   "kinematik_current_a": 4.236,
+   "current_difference_pct": 90.2,
+   "kinematik_rise_at_chart_current_c": 0.23,
+   "tolerance_c": 2.0,
+   "passes": true
+  },
+  {
+   "rise_c": 1.0,
+   "area_mil2": 600.0,
+   "chart_current_a": 2.441,
+   "kinematik_current_a": 4.835,
+   "current_difference_pct": 98.1,
+   "kinematik_rise_at_chart_current_c": 0.21,
+   "tolerance_c": 2.0,
+   "passes": true
+  },
+  {
+   "rise_c": 1.0,
+   "area_mil2": 700.0,
+   "chart_current_a": 2.635,
+   "kinematik_current_a": 5.407,
+   "current_difference_pct": 105.2,
+   "kinematik_rise_at_chart_current_c": 0.2,
+   "tolerance_c": 2.0,
+   "passes": true
+  },
+  {
+   "rise_c": 2.0,
+   "area_mil2": 100.0,
+   "chart_current_a": 1.412,
+   "kinematik_current_a": 1.789,
+   "current_difference_pct": 26.7,
+   "kinematik_rise_at_chart_current_c": 1.17,
+   "tolerance_c": 2.0,
+   "passes": true
+  },
+  {
+   "rise_c": 2.0,
+   "area_mil2": 200.0,
+   "chart_current_a": 2.013,
+   "kinematik_current_a": 2.958,
+   "current_difference_pct": 46.9,
+   "kinematik_rise_at_chart_current_c": 0.83,
+   "tolerance_c": 2.0,
+   "passes": true
+  },
+  {
+   "rise_c": 2.0,
+   "area_mil2": 300.0,
+   "chart_current_a": 2.482,
+   "kinematik_current_a": 3.968,
+   "current_difference_pct": 59.9,
+   "kinematik_rise_at_chart_current_c": 0.69,
+   "tolerance_c": 2.0,
+   "passes": true
+  },
+  {
+   "rise_c": 2.0,
+   "area_mil2": 400.0,
+   "chart_current_a": 2.859,
+   "kinematik_current_a": 4.889,
+   "current_difference_pct": 71.0,
+   "kinematik_rise_at_chart_current_c": 0.59,
+   "tolerance_c": 2.0,
+   "passes": true
+  },
+  {
+   "rise_c": 2.0,
+   "area_mil2": 500.0,
+   "chart_current_a": 3.236,
+   "kinematik_current_a": 5.747,
+   "current_difference_pct": 77.6,
+   "kinematik_rise_at_chart_current_c": 0.54,
+   "tolerance_c": 2.0,
+   "passes": true
+  },
+  {
+   "rise_c": 2.0,
+   "area_mil2": 600.0,
+   "chart_current_a": 3.561,
+   "kinematik_current_a": 6.559,
+   "current_difference_pct": 84.2,
+   "kinematik_rise_at_chart_current_c": 0.5,
+   "tolerance_c": 2.0,
+   "passes": true
+  },
+  {
+   "rise_c": 2.0,
+   "area_mil2": 700.0,
+   "chart_current_a": 3.847,
+   "kinematik_current_a": 7.335,
+   "current_difference_pct": 90.7,
+   "kinematik_rise_at_chart_current_c": 0.46,
+   "tolerance_c": 2.0,
+   "passes": true
+  },
+  {
+   "rise_c": 5.0,
+   "area_mil2": 100.0,
+   "chart_current_a": 2.257,
+   "kinematik_current_a": 2.678,
+   "current_difference_pct": 18.6,
+   "kinematik_rise_at_chart_current_c": 3.39,
+   "tolerance_c": 2.0,
+   "passes": true
+  },
+  {
+   "rise_c": 5.0,
+   "area_mil2": 200.0,
+   "chart_current_a": 3.255,
+   "kinematik_current_a": 4.426,
+   "current_difference_pct": 36.0,
+   "kinematik_rise_at_chart_current_c": 2.49,
+   "tolerance_c": 2.0,
+   "passes": false
+  },
+  {
+   "rise_c": 5.0,
+   "area_mil2": 300.0,
+   "chart_current_a": 4.051,
+   "kinematik_current_a": 5.939,
+   "current_difference_pct": 46.6,
+   "kinematik_rise_at_chart_current_c": 2.1,
+   "tolerance_c": 2.0,
+   "passes": false
+  },
+  {
+   "rise_c": 5.0,
+   "area_mil2": 400.0,
+   "chart_current_a": 4.692,
+   "kinematik_current_a": 7.316,
+   "current_difference_pct": 55.9,
+   "kinematik_rise_at_chart_current_c": 1.82,
+   "tolerance_c": 2.0,
+   "passes": false
+  },
+  {
+   "rise_c": 5.0,
+   "area_mil2": 500.0,
+   "chart_current_a": 5.314,
+   "kinematik_current_a": 8.601,
+   "current_difference_pct": 61.9,
+   "kinematik_rise_at_chart_current_c": 1.67,
+   "tolerance_c": 2.0,
+   "passes": false
+  },
+  {
+   "rise_c": 5.0,
+   "area_mil2": 600.0,
+   "chart_current_a": 5.853,
+   "kinematik_current_a": 9.816,
+   "current_difference_pct": 67.7,
+   "kinematik_rise_at_chart_current_c": 1.54,
+   "tolerance_c": 2.0,
+   "passes": false
+  },
+  {
+   "rise_c": 5.0,
+   "area_mil2": 700.0,
+   "chart_current_a": 6.363,
+   "kinematik_current_a": 10.977,
+   "current_difference_pct": 72.5,
+   "kinematik_rise_at_chart_current_c": 1.45,
+   "tolerance_c": 2.0,
+   "passes": false
+  },
+  {
+   "rise_c": 10.0,
+   "area_mil2": 100.0,
+   "chart_current_a": 3.224,
+   "kinematik_current_a": 3.633,
+   "current_difference_pct": 12.7,
+   "kinematik_rise_at_chart_current_c": 7.62,
+   "tolerance_c": 2.0,
+   "passes": false
+  },
+  {
+   "rise_c": 10.0,
+   "area_mil2": 200.0,
+   "chart_current_a": 4.691,
+   "kinematik_current_a": 6.005,
+   "current_difference_pct": 28.0,
+   "kinematik_rise_at_chart_current_c": 5.71,
+   "tolerance_c": 2.0,
+   "passes": false
+  },
+  {
+   "rise_c": 10.0,
+   "area_mil2": 300.0,
+   "chart_current_a": 5.854,
+   "kinematik_current_a": 8.057,
+   "current_difference_pct": 37.6,
+   "kinematik_rise_at_chart_current_c": 4.84,
+   "tolerance_c": 2.0,
+   "passes": false
+  },
+  {
+   "rise_c": 10.0,
+   "area_mil2": 400.0,
+   "chart_current_a": 6.821,
+   "kinematik_current_a": 9.925,
+   "current_difference_pct": 45.5,
+   "kinematik_rise_at_chart_current_c": 4.26,
+   "tolerance_c": 2.0,
+   "passes": false
+  },
+  {
+   "rise_c": 10.0,
+   "area_mil2": 500.0,
+   "chart_current_a": 7.748,
+   "kinematik_current_a": 11.668,
+   "current_difference_pct": 50.6,
+   "kinematik_rise_at_chart_current_c": 3.94,
+   "tolerance_c": 2.0,
+   "passes": false
+  },
+  {
+   "rise_c": 10.0,
+   "area_mil2": 600.0,
+   "chart_current_a": 8.563,
+   "kinematik_current_a": 13.317,
+   "current_difference_pct": 55.5,
+   "kinematik_rise_at_chart_current_c": 3.67,
+   "tolerance_c": 2.0,
+   "passes": false
+  },
+  {
+   "rise_c": 10.0,
+   "area_mil2": 700.0,
+   "chart_current_a": 9.307,
+   "kinematik_current_a": 14.892,
+   "current_difference_pct": 60.0,
+   "kinematik_rise_at_chart_current_c": 3.44,
+   "tolerance_c": 2.0,
+   "passes": false
+  },
+  {
+   "rise_c": 20.0,
+   "area_mil2": 100.0,
+   "chart_current_a": 4.599,
+   "kinematik_current_a": 4.928,
+   "current_difference_pct": 7.2,
+   "kinematik_rise_at_chart_current_c": 17.09,
+   "tolerance_c": 3.0,
+   "passes": true
+  },
+  {
+   "rise_c": 20.0,
+   "area_mil2": 200.0,
+   "chart_current_a": 6.768,
+   "kinematik_current_a": 8.146,
+   "current_difference_pct": 20.4,
+   "kinematik_rise_at_chart_current_c": 13.13,
+   "tolerance_c": 3.0,
+   "passes": false
+  },
+  {
+   "rise_c": 20.0,
+   "area_mil2": 300.0,
+   "chart_current_a": 8.492,
+   "kinematik_current_a": 10.93,
+   "current_difference_pct": 28.7,
+   "kinematik_rise_at_chart_current_c": 11.27,
+   "tolerance_c": 3.0,
+   "passes": false
+  },
+  {
+   "rise_c": 20.0,
+   "area_mil2": 400.0,
+   "chart_current_a": 9.928,
+   "kinematik_current_a": 13.465,
+   "current_difference_pct": 35.6,
+   "kinematik_rise_at_chart_current_c": 10.01,
+   "tolerance_c": 3.0,
+   "passes": false
+  },
+  {
+   "rise_c": 20.0,
+   "area_mil2": 500.0,
+   "chart_current_a": 11.292,
+   "kinematik_current_a": 15.829,
+   "current_difference_pct": 40.2,
+   "kinematik_rise_at_chart_current_c": 9.28,
+   "tolerance_c": 3.0,
+   "passes": false
+  },
+  {
+   "rise_c": 20.0,
+   "area_mil2": 600.0,
+   "chart_current_a": 12.494,
+   "kinematik_current_a": 18.066,
+   "current_difference_pct": 44.6,
+   "kinematik_rise_at_chart_current_c": 8.65,
+   "tolerance_c": 3.0,
+   "passes": false
+  },
+  {
+   "rise_c": 20.0,
+   "area_mil2": 700.0,
+   "chart_current_a": 13.626,
+   "kinematik_current_a": 20.202,
+   "current_difference_pct": 48.3,
+   "kinematik_rise_at_chart_current_c": 8.17,
+   "tolerance_c": 3.0,
+   "passes": false
+  },
+  {
+   "rise_c": 30.0,
+   "area_mil2": 100.0,
+   "chart_current_a": 5.658,
+   "kinematik_current_a": 5.891,
+   "current_difference_pct": 4.1,
+   "kinematik_rise_at_chart_current_c": 27.37,
+   "tolerance_c": 4.5,
+   "passes": true
+  },
+  {
+   "rise_c": 30.0,
+   "area_mil2": 200.0,
+   "chart_current_a": 8.377,
+   "kinematik_current_a": 9.737,
+   "current_difference_pct": 16.2,
+   "kinematik_rise_at_chart_current_c": 21.31,
+   "tolerance_c": 4.5,
+   "passes": false
+  },
+  {
+   "rise_c": 30.0,
+   "area_mil2": 300.0,
+   "chart_current_a": 10.54,
+   "kinematik_current_a": 13.064,
+   "current_difference_pct": 24.0,
+   "kinematik_rise_at_chart_current_c": 18.42,
+   "tolerance_c": 4.5,
+   "passes": false
+  },
+  {
+   "rise_c": 30.0,
+   "area_mil2": 400.0,
+   "chart_current_a": 12.342,
+   "kinematik_current_a": 16.094,
+   "current_difference_pct": 30.4,
+   "kinematik_rise_at_chart_current_c": 16.41,
+   "tolerance_c": 4.5,
+   "passes": false
+  },
+  {
+   "rise_c": 30.0,
+   "area_mil2": 500.0,
+   "chart_current_a": 14.063,
+   "kinematik_current_a": 18.92,
+   "current_difference_pct": 34.5,
+   "kinematik_rise_at_chart_current_c": 15.29,
+   "tolerance_c": 4.5,
+   "passes": false
+  },
+  {
+   "rise_c": 30.0,
+   "area_mil2": 600.0,
+   "chart_current_a": 15.601,
+   "kinematik_current_a": 21.594,
+   "current_difference_pct": 38.4,
+   "kinematik_rise_at_chart_current_c": 14.33,
+   "tolerance_c": 4.5,
+   "passes": false
+  },
+  {
+   "rise_c": 30.0,
+   "area_mil2": 700.0,
+   "chart_current_a": 17.019,
+   "kinematik_current_a": 24.148,
+   "current_difference_pct": 41.9,
+   "kinematik_rise_at_chart_current_c": 13.55,
+   "tolerance_c": 4.5,
+   "passes": false
+  },
+  {
+   "rise_c": 45.0,
+   "area_mil2": 100.0,
+   "chart_current_a": 6.981,
+   "kinematik_current_a": 7.041,
+   "current_difference_pct": 0.9,
+   "kinematik_rise_at_chart_current_c": 44.13,
+   "tolerance_c": 6.75,
+   "passes": true
+  },
+  {
+   "rise_c": 45.0,
+   "area_mil2": 200.0,
+   "chart_current_a": 10.373,
+   "kinematik_current_a": 11.639,
+   "current_difference_pct": 12.2,
+   "kinematik_rise_at_chart_current_c": 34.64,
+   "tolerance_c": 6.75,
+   "passes": false
+  },
+  {
+   "rise_c": 45.0,
+   "area_mil2": 300.0,
+   "chart_current_a": 13.096,
+   "kinematik_current_a": 15.616,
+   "current_difference_pct": 19.2,
+   "kinematik_rise_at_chart_current_c": 30.16,
+   "tolerance_c": 6.75,
+   "passes": false
+  },
+  {
+   "rise_c": 45.0,
+   "area_mil2": 400.0,
+   "chart_current_a": 15.367,
+   "kinematik_current_a": 19.238,
+   "current_difference_pct": 25.2,
+   "kinematik_rise_at_chart_current_c": 27.01,
+   "tolerance_c": 6.75,
+   "passes": false
+  },
+  {
+   "rise_c": 45.0,
+   "area_mil2": 500.0,
+   "chart_current_a": 17.537,
+   "kinematik_current_a": 22.616,
+   "current_difference_pct": 29.0,
+   "kinematik_rise_at_chart_current_c": 25.24,
+   "tolerance_c": 6.75,
+   "passes": false
+  },
+  {
+   "rise_c": 45.0,
+   "area_mil2": 600.0,
+   "chart_current_a": 19.471,
+   "kinematik_current_a": 25.812,
+   "current_difference_pct": 32.6,
+   "kinematik_rise_at_chart_current_c": 23.71,
+   "tolerance_c": 6.75,
+   "passes": false
+  },
+  {
+   "rise_c": 45.0,
+   "area_mil2": 700.0,
+   "chart_current_a": 21.266,
+   "kinematik_current_a": 28.864,
+   "current_difference_pct": 35.7,
+   "kinematik_rise_at_chart_current_c": 22.47,
+   "tolerance_c": 6.75,
+   "passes": false
+  },
+  {
+   "rise_c": 60.0,
+   "area_mil2": 100.0,
+   "chart_current_a": 8.101,
+   "kinematik_current_a": 7.992,
+   "current_difference_pct": -1.4,
+   "kinematik_rise_at_chart_current_c": 61.88,
+   "tolerance_c": 9.0,
+   "passes": true
+  },
+  {
+   "rise_c": 60.0,
+   "area_mil2": 200.0,
+   "chart_current_a": 12.094,
+   "kinematik_current_a": 13.209,
+   "current_difference_pct": 9.2,
+   "kinematik_rise_at_chart_current_c": 49.1,
+   "tolerance_c": 9.0,
+   "passes": false
+  },
+  {
+   "rise_c": 60.0,
+   "area_mil2": 300.0,
+   "chart_current_a": 15.287,
+   "kinematik_current_a": 17.723,
+   "current_difference_pct": 15.9,
+   "kinematik_rise_at_chart_current_c": 42.87,
+   "tolerance_c": 9.0,
+   "passes": false
+  },
+  {
+   "rise_c": 60.0,
+   "area_mil2": 400.0,
+   "chart_current_a": 17.965,
+   "kinematik_current_a": 21.834,
+   "current_difference_pct": 21.5,
+   "kinematik_rise_at_chart_current_c": 38.52,
+   "tolerance_c": 9.0,
+   "passes": false
+  },
+  {
+   "rise_c": 60.0,
+   "area_mil2": 500.0,
+   "chart_current_a": 20.521,
+   "kinematik_current_a": 25.668,
+   "current_difference_pct": 25.1,
+   "kinematik_rise_at_chart_current_c": 36.08,
+   "tolerance_c": 9.0,
+   "passes": false
+  },
+  {
+   "rise_c": 60.0,
+   "area_mil2": 600.0,
+   "chart_current_a": 22.792,
+   "kinematik_current_a": 29.295,
+   "current_difference_pct": 28.5,
+   "kinematik_rise_at_chart_current_c": 33.92,
+   "tolerance_c": 9.0,
+   "passes": false
+  },
+  {
+   "rise_c": 60.0,
+   "area_mil2": 700.0,
+   "chart_current_a": 24.913,
+   "kinematik_current_a": 32.759,
+   "current_difference_pct": 31.5,
+   "kinematik_rise_at_chart_current_c": 32.2,
+   "tolerance_c": 9.0,
+   "passes": false
+  },
+  {
+   "rise_c": 75.0,
+   "area_mil2": 100.0,
+   "chart_current_a": 9.089,
+   "kinematik_current_a": 8.816,
+   "current_difference_pct": -3.0,
+   "kinematik_rise_at_chart_current_c": 80.38,
+   "tolerance_c": 11.25,
+   "passes": true
+  },
+  {
+   "rise_c": 75.0,
+   "area_mil2": 200.0,
+   "chart_current_a": 13.601,
+   "kinematik_current_a": 14.572,
+   "current_difference_pct": 7.1,
+   "kinematik_rise_at_chart_current_c": 64.12,
+   "tolerance_c": 11.25,
+   "passes": true
+  },
+  {
+   "rise_c": 75.0,
+   "area_mil2": 300.0,
+   "chart_current_a": 17.212,
+   "kinematik_current_a": 19.552,
+   "current_difference_pct": 13.6,
+   "kinematik_rise_at_chart_current_c": 56.14,
+   "tolerance_c": 11.25,
+   "passes": false
+  },
+  {
+   "rise_c": 75.0,
+   "area_mil2": 400.0,
+   "chart_current_a": 20.246,
+   "kinematik_current_a": 24.086,
+   "current_difference_pct": 19.0,
+   "kinematik_rise_at_chart_current_c": 50.54,
+   "tolerance_c": 11.25,
+   "passes": false
+  },
+  {
+   "rise_c": 75.0,
+   "area_mil2": 500.0,
+   "chart_current_a": 23.159,
+   "kinematik_current_a": 28.316,
+   "current_difference_pct": 22.3,
+   "kinematik_rise_at_chart_current_c": 47.49,
+   "tolerance_c": 11.25,
+   "passes": false
+  },
+  {
+   "rise_c": 75.0,
+   "area_mil2": 600.0,
+   "chart_current_a": 25.735,
+   "kinematik_current_a": 32.317,
+   "current_difference_pct": 25.6,
+   "kinematik_rise_at_chart_current_c": 44.7,
+   "tolerance_c": 11.25,
+   "passes": false
+  },
+  {
+   "rise_c": 75.0,
+   "area_mil2": 700.0,
+   "chart_current_a": 28.163,
+   "kinematik_current_a": 36.138,
+   "current_difference_pct": 28.3,
+   "kinematik_rise_at_chart_current_c": 42.55,
+   "tolerance_c": 11.25,
+   "passes": false
+  },
+  {
+   "rise_c": 100.0,
+   "area_mil2": 100.0,
+   "chart_current_a": 10.545,
+   "kinematik_current_a": 10.006,
+   "current_difference_pct": -5.1,
+   "kinematik_rise_at_chart_current_c": 112.67,
+   "tolerance_c": 15.0,
+   "passes": true
+  },
+  {
+   "rise_c": 100.0,
+   "area_mil2": 200.0,
+   "chart_current_a": 15.831,
+   "kinematik_current_a": 16.538,
+   "current_difference_pct": 4.5,
+   "kinematik_rise_at_chart_current_c": 90.54,
+   "tolerance_c": 15.0,
+   "passes": true
+  },
+  {
+   "rise_c": 100.0,
+   "area_mil2": 300.0,
+   "chart_current_a": 20.074,
+   "kinematik_current_a": 22.19,
+   "current_difference_pct": 10.5,
+   "kinematik_rise_at_chart_current_c": 79.63,
+   "tolerance_c": 15.0,
+   "passes": false
+  },
+  {
+   "rise_c": 100.0,
+   "area_mil2": 400.0,
+   "chart_current_a": 23.659,
+   "kinematik_current_a": 27.336,
+   "current_difference_pct": 15.5,
+   "kinematik_rise_at_chart_current_c": 72.01,
+   "tolerance_c": 15.0,
+   "passes": false
+  },
+  {
+   "rise_c": 100.0,
+   "area_mil2": 500.0,
+   "chart_current_a": 27.08,
+   "kinematik_current_a": 32.137,
+   "current_difference_pct": 18.7,
+   "kinematik_rise_at_chart_current_c": 67.77,
+   "tolerance_c": 15.0,
+   "passes": false
+  }
+ ],
+ "passed": 23,
+ "scored": 68,
+ "verdict": "miss"
+}
