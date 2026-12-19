@@ -1203,3 +1203,9 @@ name = "iso7401"
 files = ["suspension/iso7401.py"]
 tests = ["tests/test_iso7401.py"]
 deselect = []
+
+[[group]]
+name = "datum_check"
+files = ["suspension/datum_check.py"]
+tests = ["tests/test_datum_check.py"]
+deselect = []

@@ -3,6 +3,16 @@
 
 ## Unreleased
 
+**Datum check on hardpoint import.** A point table can mix height or lateral datums: chassis pickups measured from
+the frame floor, no contact patch so the lowest hardpoint becomes the ground, or y measured from the wheel instead of
+the centreline. Each point then looks plausible and the kinematics come out quietly wrong. `suspension/datum_check.py`
+checks the imported corner against three numbers a team knows without CAD: the wheel centre height against the loaded
+tire radius (or the 180-290 mm Formula Student range when the radius is not given), the lowest chassis pickup against
+the ground and the ride height, and the contact patch against half the track. Where a stated number pins it down, it
+gives the z or y shift that makes the set agree, and one tick applies it before the points reach the editor
+(`ui/datum_check.py`, in both importers). The range and the 10 mm tolerance are assumptions, and the panel says so.
+Mutation score 100 %.
+
 **Step steer and sine sweep panel.** Under Roll & Load Transfer, enter your own car (speed, mass, CG position, yaw
 inertia, axle cornering stiffness, relaxation length, compliance steer, step size and ramp) and get the ISO 7401-style
 step response and sine sweep, rigid vs. compliant, with response time, peak time, overshoot, gain, phase and resonance

@@ -3162,6 +3162,7 @@ def _render_rocker_mount_loads():
 
 def _is_import_note(t):
     return (t.startswith("Points arrived on the left side") or t.startswith("Missing for a complete ")
+            or t.startswith("Datum check:") or t.startswith("Datum shift applied:")
             or (t.startswith("Imported ") and " hardpoints (" in t))
 
 
@@ -3294,6 +3295,8 @@ def _render_hp_import_wishbone():
                                   "upright": "upright"}[_ok_set["pushrod_attach"]]
                                + " (applied with the points).")
                 if _res.ok:
+                    from ui import datum_check as _datum_ui
+                    _datum_ui.render(_res, _hpi)
                     st.dataframe(
                         [{"hardpoint": d.key,
                           "from": d.raw.name,
@@ -3403,6 +3406,8 @@ def _render_hp_import_generic(topo_choice):
                         p.name for p in _gres.unmapped[:10]) +
                         (" …" if len(_gres.unmapped) > 10 else ""))
                 if _gres.ok:
+                    from ui import datum_check as _gdatum_ui
+                    _gdatum_ui.render(_gres, _hpi, key="_hpi_generic")
                     st.dataframe(
                         [{"hardpoint": d.key, "from": d.raw.name,
                           "x (mm)": round(d.xyz_mm[0], 1),
