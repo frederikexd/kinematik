@@ -36,3 +36,8 @@ reported alongside: the sensor is calibrated at 0.99, so it reads a steel rotor 
 the engine (0.10 g assumed while the brakes are on), the bias dial standing for a pressure split, the car's mass
 after a rebuild, and convection from a line measured on a different FSAE car. No tuning against this data: any
 change is registered with its reason and scored on a new session.
+
+## Team
+
+Knights Racing Formula SAE, University of Central Florida. Named with the team's written approval on 2026-12-19,
+after registration; nothing above has changed.

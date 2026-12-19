@@ -41,6 +41,9 @@ comes back, and how your files are handled.
   a stronger radiator than modelled ([case study](docs/case-studies/uon-cooling-blind-miss.md)).
 - **Manchester Stinger Motorsports.** Link loads predicted and registered before the team's strain-gauge testing;
   the comparison follows the test ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)).
+- **Knights Racing Formula SAE (University of Central Florida).** Brake rotor temperatures predicted and registered
+  before the team's first session on its new rotors; the comparison follows the session
+  ([registration](fsae_suspension/benchmarks/team_brake_rotor/REGISTRATION.md)).
 - **Cordoba Racing Team.** Checked from its core size whether a radiator with no supplier rating could reject a 32 kW
   target: probably not at the design point (about 23 to 24 kW), with the air flow through the core the largest
   uncertainty. A design check before the build, not a validation
@@ -50,7 +53,8 @@ comes back, and how your files are handled.
 
 - **Blind, against measurements.** Predictions pushed to GitHub before the data were read, pass limits set in the same
   commit: 6 hits, 3 partials and 11 misses on a 1:5 scale suspension model, five wind-tunnel wings, a team's
-  logged track run and two cars' logged acceleration runs; one team's strain-gauge test is registered and waiting for its data
+  logged track run and two cars' logged acceleration runs; one team's strain-gauge test and another's rotor temperature
+  session are registered and waiting for their data
   ([table](#blind-tests-against-measured-data)).
 - **Against established solvers.** Suspension angles within 0.00003° of Adams View over ±25 mm of wheel travel, and link
   forces within 0.0009 N across three corners and four load cases, with pass limits written down before the runs.
@@ -160,6 +164,7 @@ same commit. The verdicts stand as registered, misses included.
 | Standing-start 75 m times | A car's timed runs with three gearings (Waikato W-FS-18, Piebenga 2021 thesis) | 3 misses: 7.5 to 10.1 % slower than the measured means; the order of the gearings right ([details](fsae_suspension/benchmarks/published_waikato_accel/RESULTS.md)) |
 | Standing start, speed against time | An EV's logged run (Squadra Corse PoliTo SC18, Marongiu thesis) | 4 misses: each speed from 40 to 100 km/h reached 34 to 37 % sooner than logged; the car slipped its tyres more than the default tyre allows ([details](fsae_suspension/benchmarks/published_polito_sc18_accel/RESULTS.md)) |
 | Suspension link forces | A team's strain-gauged links (Manchester Stinger Motorsports) | Registered 2026-12-09, waiting for the team's test ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)) |
+| Brake rotor temperatures over a session | A team's IR rotor sensors (Knights Racing Formula SAE, UCF) | Registered 2026-12-16, waiting for the team's session ([registration](fsae_suspension/benchmarks/team_brake_rotor/REGISTRATION.md)) |
 
 One more test passed but is listed apart, because the commit history cannot show its order: parked-rotor cooling
 against a 434 mm disc measured in still air (Galindo-López, Cranfield 2009), 4 of 4 points within the 30 % limit. The
@@ -366,6 +371,9 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
 - Sam Burnell (Mechanical Lead), Manchester Stinger Motorsports (University of Manchester), shared the team's suspension geometry, setup
   and damper data for link-load predictions that were registered before the team's strain-gauge testing
   ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)).
+- Anthony Patton (Brakes Lead), Knights Racing Formula SAE (University of Central Florida), shared the team's new
+  rotor, pad and IR sensor details for a rotor temperature prediction registered before the team's session
+  ([registration](fsae_suspension/benchmarks/team_brake_rotor/REGISTRATION.md)).
 - Ignacio Herrera Luna (Head of Powertrain), Cordoba Racing Team, shared the team's radiator and cooling design point, and his question   led to the radiator design check ([case study](docs/case-studies/cordoba-radiator-design-check.md)).
 - Jack Chester, MEng ACGI AMIMechE, Technical Manager at Procter & Chester (Measurements) Ltd (PCM), reviewed the
   measurement side of an earlier draft of the methodology paper, and his review shaped the gauged-link design module
