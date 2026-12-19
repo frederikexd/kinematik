@@ -3,6 +3,8 @@
 
 ## Unreleased
 
+## 1.8.1 (2026-12-19)
+
 **Datum check on hardpoint import.** A point table can mix height or lateral datums: chassis pickups measured from
 the frame floor, no contact patch so the lowest hardpoint becomes the ground, or y measured from the wheel instead of
 the centreline. Each point then looks plausible and the kinematics come out quietly wrong. `suspension/datum_check.py`
