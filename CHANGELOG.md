@@ -3,6 +3,18 @@
 
 ## Unreleased
 
+**Braking in a turn with toe compliance (ISO 7975 style).** The step steer panel lumps each axle into one tyre and
+folds compliance steer into an effective cornering stiffness, so it cannot show rear toe-out under braking, the
+difference between the loaded outer wheel and the unloaded inner one, or compliance near the grip limit.
+`suspension/brake_in_turn.py` is a four-wheel car with MF5.2 tyres at each
+wheel, quasi-static load transfer, tyre relaxation and a friction ellipse. Each wheel toes with its own braking force
+and outboard side force, front and rear, and that toe goes straight into the wheel's slip angle, with no effective
+cornering stiffness anywhere. The car settles in a turn and then brakes with the steer held; the panel under Roll &
+Load Transfer compares it rigid and compliant (yaw rate, path curvature and tail-out slip before and after braking).
+At small steer it reproduces the single-track yaw gain to 1e-4, rigid and with front compliance steer; on the reference
+car, 0.5 deg/kN of rear toe-out under braking tightens the turn. Not yet checked against a logged run. Mutation score
+100 %.
+
 ## 1.8.1 (2026-12-19)
 
 **Datum check on hardpoint import.** A point table can mix height or lateral datums: chassis pickups measured from

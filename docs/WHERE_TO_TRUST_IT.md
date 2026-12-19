@@ -43,7 +43,7 @@ its joints. A built frame is softer than its model.
 Brake bias and lock-up, harness voltage drop, and suspension compliance are checked against other tools or published
 worked examples only. The third element between the rockers is checked against hand-written rotation and its own
 stored energy, not yet against a team's layout or a measured car. The ISO 7401 step steer and sine sweep are checked against
-independent integration and closed-form results, not yet against a logged step or sweep. The integration ledger (bookkeeping across subsystems) has no outside check at all. Use them to
+independent integration and closed-form results, not yet against a logged step or sweep. The braking-in-a-turn model (four wheels, toe compliance under braking and side force) matches the linear single-track model at small steer, rigid and compliant, but has not been checked against a logged braking-in-a-turn run. The integration ledger (bookkeeping across subsystems) has no outside check at all. Use them to
 organise and compare, and check any number that matters.
 
 ## What would move a row up

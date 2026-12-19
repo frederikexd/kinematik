@@ -1209,3 +1209,9 @@ name = "datum_check"
 files = ["suspension/datum_check.py"]
 tests = ["tests/test_datum_check.py"]
 deselect = []
+
+[[group]]
+name = "brake_in_turn"
+files = ["suspension/brake_in_turn.py"]
+tests = ["tests/test_brake_in_turn.py"]
+deselect = []

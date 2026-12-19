@@ -17858,6 +17858,8 @@ with tab2:
   try:
       from ui import iso7401 as _iso7401_ui
       _iso7401_ui.render(kin.hp if _topo == "double_wishbone" and kin is not None else None)
+      from ui import brake_in_turn as _bit_ui
+      _bit_ui.render()
   except Exception as _iso_err:          # noqa: BLE001 — a broken panel must not kill the tab
       st.error(f"Step steer panel failed to render: {_iso_err}")
 
