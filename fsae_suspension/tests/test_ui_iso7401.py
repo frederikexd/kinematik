@@ -66,6 +66,25 @@ def test_user_inputs_reach_the_module():
     assert len(at.get("plotly_chart")) == 3
 
 
+def _figures(at):
+    import json
+    return [json.loads(c.proto.spec) for c in at.get("plotly_chart")]
+
+
+def test_the_compliant_line_is_dashed_and_the_step_shows_the_first_second():
+    at = _panel()
+    figs = _figures(at)
+    for f in figs:
+        dashes = {t["name"]: t["line"]["dash"] for t in f["data"]}
+        assert dashes == {"Rigid": "solid", "Compliant": "dash"}
+    assert figs[0]["layout"]["xaxis"]["range"] == [0.0, 1.0]
+    assert "range" not in figs[1]["layout"].get("xaxis", {})
+    at.number_input(key="iso_ramp").set_value(0.4).run()
+    assert _figures(at)[0]["layout"]["xaxis"]["range"] == [0.0, 2.0]
+    at.number_input(key="iso_ramp").set_value(0.9).run()
+    assert _figures(at)[0]["layout"]["xaxis"]["range"] == [0.0, 3.0]
+
+
 def test_the_front_corner_compliance_can_be_taken_in():
     from suspension import iso7401 as iso
     from suspension.compliance import CompliantCorner

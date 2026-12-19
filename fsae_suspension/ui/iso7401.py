@@ -11,6 +11,7 @@ from __future__ import annotations
 
 _P = "iso_"          # widget key prefix
 _COLORS = {"Rigid": "#257de0", "Compliant": "#f47230"}
+_DASH = {"Rigid": "solid", "Compliant": "dash"}      # dashed so both stay visible when the cars behave alike
 
 
 def _use_corner(hp):
@@ -101,7 +102,7 @@ def render(front_hp=None):
         st.dataframe(pd.DataFrame(iso.table(rows)), hide_index=True, width="stretch")
         figs = [go.Figure() for _ in range(3)]
         for name, (step, sweep) in runs.items():
-            line = dict(color=_COLORS[name], width=2)
+            line = dict(color=_COLORS[name], width=2, dash=_DASH[name])
             figs[0].add_trace(go.Scatter(x=step.t_s, y=np.degrees(step.yaw_rate_rad_s), name=name, line=line))
             figs[1].add_trace(go.Scatter(x=sweep["f_hz"], y=sweep["gain_ratio"], name=name, line=line))
             figs[2].add_trace(go.Scatter(x=sweep["f_hz"], y=sweep["phase_lag_deg"], name=name, line=line))
@@ -112,4 +113,6 @@ def render(front_hp=None):
         for col, fig, (title, xt, yt) in zip(cols, figs, labels):
             fig.update_layout(title=title, xaxis_title=xt, yaxis_title=yt, height=320, showlegend=fig is figs[0],
                               margin=dict(l=10, r=10, t=40, b=10))
+            if fig is figs[0]:          # the first second holds the rise and overshoot; a slow ramp gets more
+                fig.update_xaxes(range=[0.0, min(3.0, max(1.0, 5.0 * step_kw["ramp_s"]))])
             col.plotly_chart(fig, width="stretch")
