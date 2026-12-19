@@ -1197,3 +1197,9 @@ name = "third_element"
 files = ["suspension/third_element.py"]
 tests = ["tests/test_third_element.py"]
 deselect = []
+
+[[group]]
+name = "iso7401"
+files = ["suspension/iso7401.py"]
+tests = ["tests/test_iso7401.py"]
+deselect = []

@@ -3,6 +3,16 @@
 
 ## Unreleased
 
+**ISO 7401 step steer and sine sweep, with and without compliance steer.** `suspension/iso7401.py` runs the
+single-track car with tyre relaxation through an ISO 7401 ramp-step steer and a sine sweep and reports response time,
+peak time and overshoot together with the 1 Hz gain and phase lag and any resonance, plus the understeer gradient and
+yaw gain. `compliance_steer` turns a `CompliantCorner` into front compliance steer (rad per N of axle side force) and
+`compare` runs the same car rigid and compliant, so compliance toe now reaches balance and yaw response. The step is an
+exact matrix exponential and is checked against an independent ODE integration; the metrics against the closed-form
+second-order step; the steady state against the textbook understeer gradient; mutation score 99.8 %. For about 0.1°
+per kN of compliance steer the main effect is on balance and yaw gain; response time and overshoot barely move. Not
+covered yet: rear compliance steer, roll and load transfer, nonlinear tyres, a panel in the app.
+
 **Third element: a heave spring between the rockers.** A team adding its first aero package asked for it.
 `suspension/third_element.py` takes the right corner's pushrod and rocker and a point on the rocker, mirrors it to
 the left, and gives the element's length over heave and roll, its heave motion ratio (element mm per wheel mm) and the
