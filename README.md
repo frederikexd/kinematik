@@ -23,6 +23,11 @@ open source ([AGPL-3.0](#license))
 Rather send your files? **[Run a check with KinematiK](docs/RUN_A_CHECK.md)**: what to send for each check, what
 comes back, and how your files are handled.
 
+**Contents:** [What it found on real cars](#what-it-has-found-on-real-cars) · [How it is tested](#how-it-is-tested) ·
+[Blind tests](#blind-tests-against-measured-data) · [What missed](#what-missed) ·
+[What it can and cannot do](#what-it-can-and-cannot-do) · [Run it locally](#run-it-locally) ·
+[Known limitations](#known-limitations) · [Acknowledgments](#acknowledgments)
+
 ## What it has found on real cars
 
 - **Calvin Racing.** Checked the team's PE3 ECU tune against three harness wiring tables before power-up. Every wired
