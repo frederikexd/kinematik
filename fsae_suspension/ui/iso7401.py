@@ -1,0 +1,115 @@
+# ============================================================================
+#  KinematiK — Formula SAE suspension & vehicle dynamics toolkit
+#  Created by Frederik Thio. Copyright (c) 2026 Frederik Thio.
+#  Open source. Original author: Frederik Thio, creator of KinematiK.
+#
+#  ui/iso7401.py — the Step steer and sine sweep panel in Roll & Load Transfer
+# ============================================================================
+"""ISO 7401-style step steer and sine sweep on the single-track car, rigid and with front compliance steer, side by
+side. All physics lives in suspension/iso7401.py; this module reads inputs and draws."""
+from __future__ import annotations
+
+_P = "iso_"          # widget key prefix
+_COLORS = {"Rigid": "#257de0", "Compliant": "#f47230"}
+
+
+def _use_corner(hp):
+    """Button callback: set the compliance input from the front corner (uniform tubes, static load)."""
+    import streamlit as st
+
+    from suspension import iso7401 as iso
+    from suspension.compliance import CompliantCorner
+    car = _car_from_state(st.session_state)
+    try:
+        e_f = iso.compliance_steer(CompliantCorner.uniform_tube(hp), iso.static_front_corner_load(car))
+    except ValueError as err:
+        st.session_state[_P + "corner_err"] = str(err)
+        return
+    st.session_state.pop(_P + "corner_err", None)
+    st.session_state[_P + "ef"] = iso.deg_per_kn(e_f)
+
+
+def _defaults():
+    from suspension import iso7401 as iso
+    from suspension.steering_response import tire_derived_single_track
+    car = tire_derived_single_track()
+    return {"v": car.speed_ms, "m": car.mass_kg, "a": car.a_m, "b": car.b_m, "iz": car.iz, "cf": car.cf_n_per_rad,
+            "cr": car.cr_n_per_rad, "sigma": car.sigma_m, "ef": iso.deg_per_kn(2e-6), "delta": 1.0, "ramp": 0.1}
+
+
+def _car_from_state(state):
+    from suspension.steering_response import SingleTrack
+    d = _defaults()
+    g = {k: float(state.get(_P + k, d[k])) for k in d}
+    return SingleTrack(mass_kg=g["m"], a_m=g["a"], b_m=g["b"], iz_kgm2=g["iz"], speed_ms=g["v"], cf_n_per_rad=g["cf"],
+                       cr_n_per_rad=g["cr"], sigma_m=g["sigma"])
+
+
+def render(front_hp=None):
+    """Draw the panel. front_hp (Hardpoints of a double-wishbone front corner) enables taking the compliance steer
+    from that corner."""
+    from dataclasses import replace
+
+    import numpy as np
+    import plotly.graph_objects as go
+    import streamlit as st
+
+    from suspension import iso7401 as iso
+
+    for k, v in _defaults().items():
+        st.session_state.setdefault(_P + k, v)
+    with st.expander("Step steer and sine sweep (ISO 7401-style), rigid vs. compliant", expanded=False):
+        st.caption("Transient response on a single-track car with tyre relaxation: the same car with a rigid front "
+                   "and with front compliance steer. Response and peak times are measured from 50 % of the steer "
+                   "input. Defaults are the reference car; enter your own. Not modelled yet: roll and load transfer, "
+                   "rear compliance steer, nonlinear tyres.")
+        c = st.columns(4)
+        c[0].number_input("Speed (m/s)", min_value=0.1, step=1.0, key=_P + "v")
+        c[1].number_input("Mass (kg)", min_value=1.0, step=5.0, key=_P + "m")
+        c[2].number_input("CG to front axle (m)", min_value=0.01, step=0.01, format="%.4f", key=_P + "a")
+        c[3].number_input("CG to rear axle (m)", min_value=0.01, step=0.01, format="%.4f", key=_P + "b")
+        c = st.columns(4)
+        c[0].number_input("Yaw inertia (kg·m²)", min_value=0.1, step=5.0, format="%.1f", key=_P + "iz")
+        c[1].number_input("Front axle cornering stiffness (N/rad)", min_value=1.0, step=1000.0,
+                          format="%.0f", key=_P + "cf")
+        c[2].number_input("Rear axle cornering stiffness (N/rad)", min_value=1.0, step=1000.0,
+                          format="%.0f", key=_P + "cr")
+        c[3].number_input("Tyre relaxation length (m)", min_value=0.01, step=0.05, key=_P + "sigma")
+        c = st.columns(3)
+        c[0].number_input("Front compliance steer (deg per kN of axle side force, + understeer)",
+                          step=0.01, format="%.3f", key=_P + "ef")
+        c[1].number_input("Step steer (deg, road wheel)", min_value=0.01, step=0.5, key=_P + "delta")
+        c[2].number_input("Steer ramp time (s)", min_value=0.001, step=0.05, format="%.3f",
+                          key=_P + "ramp")
+        if front_hp is not None:
+            st.button("Use the front corner's compliance (uniform tubes, static load)", key=_P + "corner",
+                      on_click=_use_corner, args=(front_hp,))
+            if st.session_state.get(_P + "corner_err"):
+                st.warning(st.session_state[_P + "corner_err"])
+        car = _car_from_state(st.session_state)
+        e_f = iso.rad_per_n(float(st.session_state[_P + "ef"]))
+        step_kw = {"delta_deg": float(st.session_state[_P + "delta"]), "ramp_s": float(st.session_state[_P + "ramp"])}
+        try:
+            rows = iso.compare(car, e_f, **step_kw)
+            runs = {"Rigid": (iso.step_steer(car, **step_kw), iso.sweep_curves(car))}
+            soft = replace(car, e_f_rad_per_n=e_f)
+            runs["Compliant"] = (iso.step_steer(soft, **step_kw), iso.sweep_curves(soft))
+        except ValueError as err:
+            st.warning(str(err))
+            return
+        import pandas as pd
+        st.dataframe(pd.DataFrame(iso.table(rows)), hide_index=True, width="stretch")
+        figs = [go.Figure() for _ in range(3)]
+        for name, (step, sweep) in runs.items():
+            line = dict(color=_COLORS[name], width=2)
+            figs[0].add_trace(go.Scatter(x=step.t_s, y=np.degrees(step.yaw_rate_rad_s), name=name, line=line))
+            figs[1].add_trace(go.Scatter(x=sweep["f_hz"], y=sweep["gain_ratio"], name=name, line=line))
+            figs[2].add_trace(go.Scatter(x=sweep["f_hz"], y=sweep["phase_lag_deg"], name=name, line=line))
+        labels = (("Step steer", "time (s)", "yaw rate (deg/s)"),
+                  ("Sine sweep: gain", "steer frequency (Hz)", "yaw-rate gain / steady-state gain"),
+                  ("Sine sweep: phase", "steer frequency (Hz)", "phase lag (deg)"))
+        cols = st.columns(3)
+        for col, fig, (title, xt, yt) in zip(cols, figs, labels):
+            fig.update_layout(title=title, xaxis_title=xt, yaxis_title=yt, height=320, showlegend=fig is figs[0],
+                              margin=dict(l=10, r=10, t=40, b=10))
+            col.plotly_chart(fig, width="stretch")

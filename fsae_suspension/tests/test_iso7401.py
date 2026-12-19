@@ -285,3 +285,39 @@ def test_summary_text():
         "1 Hz gain 1.007 and phase lag 19.6 deg\n"
         "compliant: understeer 0.117 deg/g, yaw gain 8.946/s, response time 0.111 s, peak at 0.184 s, overshoot 5.2 %, "
         "1 Hz gain 1.007 and phase lag 19.6 deg")
+
+
+def test_sweep_curves_for_plotting():
+    car = SingleTrack(speed_ms=8.0)
+    c = iso.sweep_curves(car, f_max_hz=4.0, n=400)
+    f = np.linspace(0.01, 4.0, 400)
+    h = iso.frequency_response(car, f)["yaw_rate"]
+    assert np.allclose(c["f_hz"], f, rtol=0, atol=1e-15)
+    assert np.allclose(c["gain_ratio"], np.abs(h) / iso.steady_state(car)["yaw_gain_per_s"], rtol=1e-12)
+    assert np.allclose(c["phase_lag_deg"], -np.degrees(np.angle(h)), rtol=1e-12)
+    assert c["gain_ratio"].max() == pytest.approx(iso.sweep_metrics(car)["peak_gain_ratio"], rel=1e-12)
+    slow = iso.sweep_curves(SingleTrack(sigma_m=5.0), f_max_hz=30.0, n=600)       # approaches 180 deg, never wraps
+    assert 175.0 < slow["phase_lag_deg"][-1] < 180.0 and np.all(np.diff(slow["phase_lag_deg"]) > 0)
+    d = iso.sweep_curves(car)
+    assert len(d["f_hz"]) == 400 and d["f_hz"][-1] == 4.0
+    assert len(iso.sweep_curves(car, f_max_hz=0.5, n=2)["f_hz"]) == 2
+    for kw in (dict(f_max_hz=0.0), dict(n=1)):
+        with pytest.raises(ValueError, match=_exact("sweep to a positive frequency with at least 2 points")):
+            iso.sweep_curves(car, **kw)
+
+
+def test_unit_conversions_and_the_static_corner_load():
+    assert iso.deg_per_kn(2e-6) == pytest.approx(0.114591559, rel=1e-9)
+    assert iso.rad_per_n(iso.deg_per_kn(3.7e-6)) == pytest.approx(3.7e-6, rel=1e-12)
+    assert iso.rad_per_n(1.0) == pytest.approx(math.pi / 180 / 1000, rel=1e-12)
+    car = SingleTrack(mass_kg=300.0, a_m=0.9, b_m=0.6)
+    assert iso.static_front_corner_load(car) == pytest.approx(300 * 9.81 * 0.4 / 2, rel=1e-12)
+
+
+def test_the_display_table():
+    row = {"understeer_deg_per_g": 0.11671, "yaw_gain_per_s": 8.9463, "response_time_s": 0.11071, "peak_time_s": 0.18412,
+           "overshoot_pct": 5.2213, "gain_ratio_1hz": 1.00734, "phase_lag_1hz_deg": 19.583, "resonance_hz": 1.5109}
+    t = iso.table({"rigid": dict(row, peak_time_s=None, resonance_hz=None), "compliant": row})
+    assert t == {"Case": ["Rigid", "Compliant"], "Understeer (deg/g)": [0.117, 0.117], "Yaw gain (1/s)": [8.95, 8.95],
+                 "Response time (ms)": [111.0, 111.0], "Peak time (ms)": [None, 184.0], "Overshoot (%)": [5.2, 5.2],
+                 "1 Hz gain ratio": [1.007, 1.007], "1 Hz phase lag (deg)": [19.6, 19.6], "Resonance (Hz)": [None, 1.51]}

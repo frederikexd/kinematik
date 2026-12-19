@@ -170,6 +170,32 @@ def sweep_metrics(car: SingleTrack, f_max_hz: float = 4.0, n: int = 400) -> dict
             "resonance_hz": float(f[j]) if peak else None, "peak_gain_ratio": float(ratio[j]) if peak else None}
 
 
+def sweep_curves(car: SingleTrack, f_max_hz: float = 4.0, n: int = 400) -> dict:
+    """Yaw-rate gain relative to steady state (dimensionless) and phase lag (deg) at n frequencies up to f_max_hz
+    (Hz), for plotting the sweep. The lag stays below 180 deg: yaw rate is two orders behind the steer at most."""
+    if f_max_hz <= 0 or n < 2:
+        raise ValueError("sweep to a positive frequency with at least 2 points")
+    f = np.linspace(f_max_hz / n, f_max_hz, n)
+    h = frequency_response(car, f)["yaw_rate"]
+    return {"f_hz": f, "gain_ratio": np.abs(h) / steady_state(car)["yaw_gain_per_s"],
+            "phase_lag_deg": -np.degrees(np.angle(h))}
+
+
+def deg_per_kn(e_f_rad_per_n: float) -> float:
+    """Compliance steer from rad per N to degrees of road-wheel steer per kN of axle side force."""
+    return math.degrees(e_f_rad_per_n) * 1000.0
+
+
+def rad_per_n(e_f_deg_per_kn: float) -> float:
+    """Compliance steer from degrees of road-wheel steer per kN of axle side force to rad per N."""
+    return math.radians(e_f_deg_per_kn) / 1000.0
+
+
+def static_front_corner_load(car: SingleTrack) -> float:
+    """Static vertical load on one front wheel (N) from the car's mass (kg) and CG position (m)."""
+    return car.mass_kg * 9.81 * car.b_m / (car.a_m + car.b_m) / 2.0
+
+
 def compliance_steer(corner, fz_n: float, dfy_n: float = 250.0) -> float:
     """Front axle compliance steer e_f (rad per N of axle lateral force, understeer positive) from a CompliantCorner.
 
@@ -199,6 +225,22 @@ def compare(car: SingleTrack, e_f_rad_per_n: float, **step_kw) -> dict:
                       "yaw_gain_per_s": steady_state(c)["yaw_gain_per_s"], "response_time_s": s.response_time_s,
                       "peak_time_s": s.peak_time_s, "overshoot_pct": s.overshoot_pct, **sweep_metrics(c)}
     return rows
+
+
+_COLUMNS = (("Understeer (deg/g)", "understeer_deg_per_g", 1.0, 3), ("Yaw gain (1/s)", "yaw_gain_per_s", 1.0, 2),
+            ("Response time (ms)", "response_time_s", 1000.0, 0), ("Peak time (ms)", "peak_time_s", 1000.0, 0),
+            ("Overshoot (%)", "overshoot_pct", 1.0, 1), ("1 Hz gain ratio", "gain_ratio_1hz", 1.0, 3),
+            ("1 Hz phase lag (deg)", "phase_lag_1hz_deg", 1.0, 1), ("Resonance (Hz)", "resonance_hz", 1.0, 2))
+
+
+def table(rows: dict) -> dict:
+    """The rigid and compliant rows as display columns (times in ms, gradient deg/g, phase deg, frequency Hz),
+    rounded as shown; None where there is no peak or resonance."""
+    out = {"Case": ["Rigid", "Compliant"]}
+    for label, key, scale, digits in _COLUMNS:
+        out[label] = [None if rows[n][key] is None else round(rows[n][key] * scale, digits)
+                      for n in ("rigid", "compliant")]
+    return out
 
 
 def summary(rows: dict) -> str:

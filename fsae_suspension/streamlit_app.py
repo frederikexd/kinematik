@@ -17849,6 +17849,13 @@ with tab2:
                 'behaviour. Use it for balance and geometry tuning, not for transient '
                 'response.</p>', unsafe_allow_html=True)
 
+  # --- Transient response: ISO 7401-style step steer and sine sweep (ui/iso7401.py). --- #
+  try:
+      from ui import iso7401 as _iso7401_ui
+      _iso7401_ui.render(kin.hp if _topo == "double_wishbone" and kin is not None else None)
+  except Exception as _iso_err:          # noqa: BLE001 — a broken panel must not kill the tab
+      st.error(f"Step steer panel failed to render: {_iso_err}")
+
 # ------------------ GRIP BALANCE (now nested in Tire & Grip) --------------- #
 # Grip Balance used to be its own top-level tab (tab3). It has been merged into
 # the Tire & Grip tab as a collapsible window, since the balance numbers are only
