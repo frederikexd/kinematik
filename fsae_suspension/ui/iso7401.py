@@ -31,11 +31,10 @@ def _use_corner(hp):
 
 
 def _defaults():
-    from suspension import iso7401 as iso
     from suspension.steering_response import tire_derived_single_track
     car = tire_derived_single_track()
     return {"v": car.speed_ms, "m": car.mass_kg, "a": car.a_m, "b": car.b_m, "iz": car.iz, "cf": car.cf_n_per_rad,
-            "cr": car.cr_n_per_rad, "sigma": car.sigma_m, "ef": iso.deg_per_kn(2e-6), "delta": 1.0, "ramp": 0.1}
+            "cr": car.cr_n_per_rad, "sigma": car.sigma_m, "ef": 0.1, "delta": 1.0, "ramp": 0.1}
 
 
 def _car_from_state(state):
@@ -99,6 +98,10 @@ def render(front_hp=None):
             st.warning(str(err))
             return
         import pandas as pd
+
+        from suspension.report_capture import HEADING_KEY
+        # Named tables, so the feature report prints the inputs beside the results and can be reproduced.
+        st.session_state[HEADING_KEY] = "Step steer and sine sweep: results"
         st.dataframe(pd.DataFrame(iso.table(rows)), hide_index=True, width="stretch")
         figs = [go.Figure() for _ in range(3)]
         for name, (step, sweep) in runs.items():
@@ -107,7 +110,7 @@ def render(front_hp=None):
             figs[1].add_trace(go.Scatter(x=sweep["f_hz"], y=sweep["gain_ratio"], name=name, line=line))
             figs[2].add_trace(go.Scatter(x=sweep["f_hz"], y=sweep["phase_lag_deg"], name=name, line=line))
         labels = (("Step steer", "time (s)", "yaw rate (deg/s)"),
-                  ("Sine sweep: gain", "steer frequency (Hz)", "yaw-rate gain / steady-state gain"),
+                  ("Sine sweep: gain", "steer frequency (Hz)", "gain / steady state"),
                   ("Sine sweep: phase", "steer frequency (Hz)", "phase lag (deg)"))
         cols = st.columns(3)
         for col, fig, (title, xt, yt) in zip(cols, figs, labels):
@@ -116,3 +119,8 @@ def render(front_hp=None):
             if fig is figs[0]:          # the first second holds the rise and overshoot; a slow ramp gets more
                 fig.update_xaxes(range=[0.0, min(3.0, max(1.0, 5.0 * step_kw["ramp_s"]))])
             col.plotly_chart(fig, width="stretch")
+        # Always rendered, so the feature report prints the inputs and its numbers can be reproduced.
+        st.session_state[HEADING_KEY] = "Step steer and sine sweep: inputs"
+        st.caption("Inputs used")
+        st.dataframe(pd.DataFrame(iso.inputs_table(car, float(st.session_state[_P + "ef"]), step_kw["delta_deg"],
+                                                   step_kw["ramp_s"])), hide_index=True, width="stretch")

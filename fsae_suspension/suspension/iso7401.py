@@ -243,6 +243,18 @@ def table(rows: dict) -> dict:
     return out
 
 
+def inputs_table(car: SingleTrack, e_f_deg_per_kn: float, delta_deg: float, ramp_s: float) -> dict:
+    """The inputs a run was made with, as display rows (speed m/s, mass kg, lengths m, inertia kg m^2, stiffness
+    N/rad, compliance steer deg/kN, steer deg, ramp s), so a report can be reproduced from what it prints."""
+    rows = (("Speed (m/s)", car.speed_ms), ("Mass (kg)", car.mass_kg), ("CG to front axle (m)", car.a_m),
+            ("CG to rear axle (m)", car.b_m), ("Yaw inertia (kg·m²)", car.iz),
+            ("Front axle cornering stiffness (N/rad)", car.cf_n_per_rad),
+            ("Rear axle cornering stiffness (N/rad)", car.cr_n_per_rad), ("Tyre relaxation length (m)", car.sigma_m),
+            ("Front compliance steer (deg/kN, + understeer)", e_f_deg_per_kn), ("Step steer (deg, road wheel)", delta_deg),
+            ("Steer ramp time (s)", ramp_s))
+    return {"Input": [r[0] for r in rows], "Value": [float(r[1]) for r in rows]}
+
+
 def summary(rows: dict) -> str:
     """The rigid and compliant cases side by side, in one line each (times s, gradient deg/g, phase deg)."""
     lines = []

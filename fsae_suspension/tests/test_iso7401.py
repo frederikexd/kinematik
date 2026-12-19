@@ -321,3 +321,16 @@ def test_the_display_table():
     assert t == {"Case": ["Rigid", "Compliant"], "Understeer (deg/g)": [0.117, 0.117], "Yaw gain (1/s)": [8.95, 8.95],
                  "Response time (ms)": [111.0, 111.0], "Peak time (ms)": [None, 184.0], "Overshoot (%)": [5.2, 5.2],
                  "1 Hz gain ratio": [1.007, 1.007], "1 Hz phase lag (deg)": [19.6, 19.6], "Resonance (Hz)": [None, 1.51]}
+
+
+def test_the_inputs_table_carries_every_input():
+    car = SingleTrack(mass_kg=250.0, a_m=0.8, b_m=0.75, iz_kgm2=None, speed_ms=12.0, cf_n_per_rad=30000.0,
+                      cr_n_per_rad=50000.0, sigma_m=0.3)
+    t = iso.inputs_table(car, -0.1, 2.0, 0.15)
+    assert t == {"Input": ["Speed (m/s)", "Mass (kg)", "CG to front axle (m)", "CG to rear axle (m)",
+                           "Yaw inertia (kg·m²)", "Front axle cornering stiffness (N/rad)",
+                           "Rear axle cornering stiffness (N/rad)", "Tyre relaxation length (m)",
+                           "Front compliance steer (deg/kN, + understeer)", "Step steer (deg, road wheel)",
+                           "Steer ramp time (s)"],
+                 "Value": [12.0, 250.0, 0.8, 0.75, 250.0 * 0.8 * 0.75, 30000.0, 50000.0, 0.3, -0.1, 2.0, 0.15]}
+    assert all(type(v) is float for v in iso.inputs_table(SingleTrack(), 1, 1, 1)["Value"])

@@ -28,13 +28,15 @@ def test_the_defaults_reproduce_the_reference_car():
     at = _panel()
     assert not at.exception and not at.error and not at.warning
     assert not at.button                                         # no corner given, no corner button
-    want = iso.table(iso.compare(tire_derived_single_track(), 2e-6))
+    want = iso.table(iso.compare(tire_derived_single_track(), iso.rad_per_n(0.1)))
     got = _shown(at)
     assert got.pop("Case") == want.pop("Case")
     for k, v in want.items():
         assert got[k] == pytest.approx([float("nan") if x is None else x for x in v], nan_ok=True), k
-    assert got["Yaw gain (1/s)"] == [9.31, 8.95] and got["Response time (ms)"] == [110.0, 111.0]
-    assert at.number_input(key="iso_ef").value == pytest.approx(iso.deg_per_kn(2e-6))
+    assert got["Yaw gain (1/s)"] == [9.31, 8.99] and got["Response time (ms)"] == [110.0, 111.0]
+    assert at.number_input(key="iso_ef").value == 0.1                 # a round default anyone can type back in
+    shown = at.dataframe[1].value.to_dict(orient="list")
+    assert shown == iso.inputs_table(tire_derived_single_track(), 0.1, 1.0, 0.1)   # inputs printed beside results
 
 
 def test_user_inputs_reach_the_module():
@@ -76,6 +78,7 @@ def test_the_compliant_line_is_dashed_and_the_step_shows_the_first_second():
     figs = _figures(at)
     for f in figs:
         dashes = {t["name"]: t["line"]["dash"] for t in f["data"]}
+        assert len(f["layout"]["yaxis"]["title"]["text"]) <= 20          # short enough not to run into the title
         assert dashes == {"Rigid": "solid", "Compliant": "dash"}
     assert figs[0]["layout"]["xaxis"]["range"] == [0.0, 1.0]
     assert "range" not in figs[1]["layout"].get("xaxis", {})
