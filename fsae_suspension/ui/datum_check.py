@@ -9,8 +9,6 @@
 stated numbers, shows the findings and applies the shift when asked."""
 from __future__ import annotations
 
-import streamlit as st
-
 from suspension import datum_check as _dc
 
 
@@ -21,6 +19,7 @@ def render(res, hpi_mod, key: str = "_hpi"):
     shift changes res.mapped and res.details, so the preview table and the Apply button both use the shifted points.
     key prefixes the widget keys, one per importer.
     """
+    import streamlit as st
     st.session_state.setdefault(key + "_radius", 0.0)
     st.session_state.setdefault(key + "_ride", 0.0)
     st.session_state.setdefault(key + "_track", 0.0)
