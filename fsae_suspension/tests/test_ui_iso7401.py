@@ -19,7 +19,13 @@ def _panel(hp="None"):
 
 
 def _shown(at):
-    return at.dataframe[0].value.to_dict(orient="list")
+    """The results table back in the module's layout (it is shown one column per car, one row per metric)."""
+    df = at.dataframe[0].value
+    assert list(df.columns[:1]) == ["Metric"]
+    back = df.set_index("Metric").T
+    out = {"Case": list(back.index)}
+    out.update({k: [None if v == "–" else float(v) for v in back[k]] for k in back.columns})
+    return out
 
 
 def test_the_defaults_reproduce_the_reference_car():
@@ -82,6 +88,8 @@ def test_the_compliant_line_is_dashed_and_the_step_shows_the_first_second():
         dashes = {t["name"]: t["line"]["dash"] for t in f["data"]}
         assert dashes == {"Rigid": "solid", "Compliance understeer": "dash", "Compliance oversteer": "dot"}
         assert len(f["layout"]["yaxis"]["title"]["text"]) <= 20          # short enough not to run into the title
+    legend = figs[0]["layout"]["legend"]
+    assert (legend["x"], legend["xanchor"], legend["y"], legend["yanchor"]) == (0.98, "right", 0.04, "bottom")
     at.checkbox(key="iso_both").uncheck().run()
     for f in _figures(at):
         assert {t["name"]: t["line"]["dash"] for t in f["data"]} == {"Rigid": "solid", "Compliant": "dash"}

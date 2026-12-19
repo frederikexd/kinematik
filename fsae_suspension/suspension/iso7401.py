@@ -244,10 +244,10 @@ def compare_signs(car: SingleTrack, e_f_rad_per_n: float, **step_kw) -> dict:
 
 def table(rows: dict) -> dict:
     """Each row as display columns, in order (times in ms, gradient deg/g, phase deg, frequency Hz), rounded as
-    shown; None where there is no peak or resonance."""
+    shown (whole milliseconds as integers); None where there is no peak or resonance."""
     out = {"Case": [n[:1].upper() + n[1:] for n in rows]}
     for label, key, scale, digits in _COLUMNS:
-        out[label] = [None if r[key] is None else round(r[key] * scale, digits) for r in rows.values()]
+        out[label] = [None if r[key] is None else round(r[key] * scale, digits or None) for r in rows.values()]
     return out
 
 

@@ -318,6 +318,8 @@ def test_the_display_table():
     row = {"understeer_deg_per_g": 0.11671, "yaw_gain_per_s": 8.9463, "response_time_s": 0.11071, "peak_time_s": 0.18412,
            "overshoot_pct": 5.2213, "gain_ratio_1hz": 1.00734, "phase_lag_1hz_deg": 19.583, "resonance_hz": 1.5109}
     t = iso.table({"rigid": dict(row, peak_time_s=None, resonance_hz=None), "compliant": row})
+    assert all(type(v) is int for v in t["Response time (ms)"]) and type(t["Peak time (ms)"][1]) is int
+    assert type(t["Overshoot (%)"][0]) is float
     assert t == {"Case": ["Rigid", "Compliant"], "Understeer (deg/g)": [0.117, 0.117], "Yaw gain (1/s)": [8.95, 8.95],
                  "Response time (ms)": [111.0, 111.0], "Peak time (ms)": [None, 184.0], "Overshoot (%)": [5.2, 5.2],
                  "1 Hz gain ratio": [1.007, 1.007], "1 Hz phase lag (deg)": [19.6, 19.6], "Resonance (Hz)": [None, 1.51]}

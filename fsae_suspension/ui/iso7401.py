@@ -109,7 +109,11 @@ def render(front_hp=None):
         from suspension.report_capture import HEADING_KEY
         # Named tables, so the feature report prints the inputs beside the results and can be reproduced.
         st.session_state[HEADING_KEY] = "Step steer and sine sweep: results"
-        st.dataframe(pd.DataFrame(iso.table(rows)), hide_index=True, width="stretch")
+        # One column per car and one row per metric, so every metric fits on screen whatever its width.
+        t = iso.table(rows)
+        shown = pd.DataFrame([{"Metric": k, **{c: "–" if v is None else str(v) for c, v in zip(t["Case"], vals)}}
+                              for k, vals in t.items() if k != "Case"])
+        st.dataframe(shown, hide_index=True, width="stretch")
         figs = [go.Figure() for _ in range(3)]
         for name, (step, sweep) in runs.items():
             line = dict(color=_COLORS[name], width=2, dash=_DASH[name])
@@ -122,7 +126,10 @@ def render(front_hp=None):
                   ("Sine sweep: phase", "steer frequency (Hz)", "phase lag (deg)"))
         cols = st.columns(3)
         for col, fig, (title, xt, yt) in zip(cols, figs, labels):
+            # The legend sits inside the step chart's empty lower right, so it takes no width from the plot.
             fig.update_layout(title=title, xaxis_title=xt, yaxis_title=yt, height=320, showlegend=fig is figs[0],
+                              legend=dict(x=0.98, y=0.04, xanchor="right", yanchor="bottom",
+                                          bgcolor="rgba(0,0,0,0)"),
                               margin=dict(l=10, r=10, t=40, b=10))
             if fig is figs[0]:          # the first second holds the rise and overshoot; a slow ramp gets more
                 fig.update_xaxes(range=[0.0, min(3.0, max(1.0, 5.0 * step_kw["ramp_s"]))])
