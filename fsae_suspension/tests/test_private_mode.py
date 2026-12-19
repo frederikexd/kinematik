@@ -18,11 +18,18 @@ from suspension import private_mode as pm
 APP = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "streamlit_app.py")
 
 
+#  The socket functions as Python ships them, so every test that installs the guard can check it comes off cleanly.
+REAL = (socket.socket.connect, socket.socket.connect_ex, socket.getaddrinfo, socket.create_connection)
+
+
 @pytest.fixture
 def private(monkeypatch):
     monkeypatch.setenv(pm.ENV, "1")
+    monkeypatch.setenv("HTTPS_PROXY", "http://127.0.0.1:9")      # set here, so the checks hold on any machine
     yield
     pm.remove_network_guard()
+    assert (socket.socket.connect, socket.socket.connect_ex, socket.getaddrinfo, socket.create_connection) == REAL
+    assert os.environ.get("HTTPS_PROXY") == "http://127.0.0.1:9"
 
 
 @pytest.fixture
@@ -225,6 +232,8 @@ def test_the_app_sits_next_to_the_package():
 
 
 def test_the_launcher_prints_or_runs_with_private_mode_set(monkeypatch, capsys, tmp_path):
+    monkeypatch.setenv("HTTPS_PROXY", "http://127.0.0.1:9")
+    monkeypatch.setenv("KINEMATIK_TEST_KEEP", "kept")
     app = tmp_path / "streamlit_app.py"
     app.write_text("")
     monkeypatch.setattr(pm, "app_path", lambda: app)
@@ -238,6 +247,7 @@ def test_the_launcher_prints_or_runs_with_private_mode_set(monkeypatch, capsys, 
     assert env[pm.ENV] == "1" and cwd == str(tmp_path) and cmd[4] == str(app)
     assert dict(zip(cmd[5::2], cmd[6::2]))["--server.headless"] == "true"
     assert not [k for k in env if pm._is_proxy_var(k)]
+    assert env["KINEMATIK_TEST_KEEP"] == "kept"                   # everything but the proxy settings is passed on
     assert pm.NOTE in capsys.readouterr().out
 
 
