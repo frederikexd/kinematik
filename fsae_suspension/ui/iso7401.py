@@ -10,8 +10,10 @@ side. All physics lives in suspension/iso7401.py; this module reads inputs and d
 from __future__ import annotations
 
 _P = "iso_"          # widget key prefix
-_COLORS = {"Rigid": "#257de0", "Compliant": "#f47230"}
-_DASH = {"Rigid": "solid", "Compliant": "dash"}      # dashed so both stay visible when the cars behave alike
+_COLORS = {"rigid": "#257de0", "compliant": "#f47230", "compliance understeer": "#f47230",
+           "compliance oversteer": "#00b894"}
+_DASH = {"rigid": "solid", "compliant": "dash", "compliance understeer": "dash",
+         "compliance oversteer": "dot"}              # broken lines so all stay visible when the cars behave alike
 
 
 def _use_corner(hp):
@@ -34,7 +36,7 @@ def _defaults():
     from suspension.steering_response import tire_derived_single_track
     car = tire_derived_single_track()
     return {"v": car.speed_ms, "m": car.mass_kg, "a": car.a_m, "b": car.b_m, "iz": car.iz, "cf": car.cf_n_per_rad,
-            "cr": car.cr_n_per_rad, "sigma": car.sigma_m, "ef": 0.1, "delta": 1.0, "ramp": 0.1}
+            "cr": car.cr_n_per_rad, "sigma": car.sigma_m, "ef": 0.1, "delta": 1.0, "ramp": 0.1, "both": True}
 
 
 def _car_from_state(state):
@@ -81,6 +83,8 @@ def render(front_hp=None):
         c[1].number_input("Step steer (deg, road wheel)", min_value=0.01, step=0.5, key=_P + "delta")
         c[2].number_input("Steer ramp time (s)", min_value=0.001, step=0.05, format="%.3f",
                           key=_P + "ramp")
+        both = st.checkbox("Run both signs: compliance understeer (+) and oversteer (−), as in the published "
+                           "comparison", key=_P + "both")
         if front_hp is not None:
             st.button("Use the front corner's compliance (uniform tubes, static load)", key=_P + "corner",
                       on_click=_use_corner, args=(front_hp,))
@@ -89,11 +93,14 @@ def render(front_hp=None):
         car = _car_from_state(st.session_state)
         e_f = iso.rad_per_n(float(st.session_state[_P + "ef"]))
         step_kw = {"delta_deg": float(st.session_state[_P + "delta"]), "ramp_s": float(st.session_state[_P + "ramp"])}
+        cases = ({"rigid": 0.0, "compliance understeer": abs(e_f), "compliance oversteer": -abs(e_f)} if both
+                 else {"rigid": 0.0, "compliant": e_f})
         try:
-            rows = iso.compare(car, e_f, **step_kw)
-            runs = {"Rigid": (iso.step_steer(car, **step_kw), iso.sweep_curves(car))}
-            soft = replace(car, e_f_rad_per_n=e_f)
-            runs["Compliant"] = (iso.step_steer(soft, **step_kw), iso.sweep_curves(soft))
+            rows = iso.compare_signs(car, e_f, **step_kw) if both else iso.compare(car, e_f, **step_kw)
+            runs = {}
+            for name, ef in cases.items():
+                c = replace(car, e_f_rad_per_n=ef)
+                runs[name] = (iso.step_steer(c, **step_kw), iso.sweep_curves(c))
         except ValueError as err:
             st.warning(str(err))
             return
@@ -106,9 +113,10 @@ def render(front_hp=None):
         figs = [go.Figure() for _ in range(3)]
         for name, (step, sweep) in runs.items():
             line = dict(color=_COLORS[name], width=2, dash=_DASH[name])
-            figs[0].add_trace(go.Scatter(x=step.t_s, y=np.degrees(step.yaw_rate_rad_s), name=name, line=line))
-            figs[1].add_trace(go.Scatter(x=sweep["f_hz"], y=sweep["gain_ratio"], name=name, line=line))
-            figs[2].add_trace(go.Scatter(x=sweep["f_hz"], y=sweep["phase_lag_deg"], name=name, line=line))
+            label = name[:1].upper() + name[1:]
+            figs[0].add_trace(go.Scatter(x=step.t_s, y=np.degrees(step.yaw_rate_rad_s), name=label, line=line))
+            figs[1].add_trace(go.Scatter(x=sweep["f_hz"], y=sweep["gain_ratio"], name=label, line=line))
+            figs[2].add_trace(go.Scatter(x=sweep["f_hz"], y=sweep["phase_lag_deg"], name=label, line=line))
         labels = (("Step steer", "time (s)", "yaw rate (deg/s)"),
                   ("Sine sweep: gain", "steer frequency (Hz)", "gain / steady state"),
                   ("Sine sweep: phase", "steer frequency (Hz)", "phase lag (deg)"))

@@ -233,13 +233,21 @@ _COLUMNS = (("Understeer (deg/g)", "understeer_deg_per_g", 1.0, 3), ("Yaw gain (
             ("1 Hz phase lag (deg)", "phase_lag_1hz_deg", 1.0, 1), ("Resonance (Hz)", "resonance_hz", 1.0, 2))
 
 
+def compare_signs(car: SingleTrack, e_f_rad_per_n: float, **step_kw) -> dict:
+    """Rigid, compliance understeer (+|e_f|) and compliance oversteer (-|e_f|) rows for the same car, e_f in rad/N:
+    the published three-way comparison."""
+    e = abs(e_f_rad_per_n)
+    plus, minus = compare(car, e, **step_kw), compare(car, -e, **step_kw)
+    return {"rigid": plus["rigid"], "compliance understeer": plus["compliant"],
+            "compliance oversteer": minus["compliant"]}
+
+
 def table(rows: dict) -> dict:
-    """The rigid and compliant rows as display columns (times in ms, gradient deg/g, phase deg, frequency Hz),
-    rounded as shown; None where there is no peak or resonance."""
-    out = {"Case": ["Rigid", "Compliant"]}
+    """Each row as display columns, in order (times in ms, gradient deg/g, phase deg, frequency Hz), rounded as
+    shown; None where there is no peak or resonance."""
+    out = {"Case": [n[:1].upper() + n[1:] for n in rows]}
     for label, key, scale, digits in _COLUMNS:
-        out[label] = [None if rows[n][key] is None else round(rows[n][key] * scale, digits)
-                      for n in ("rigid", "compliant")]
+        out[label] = [None if r[key] is None else round(r[key] * scale, digits) for r in rows.values()]
     return out
 
 

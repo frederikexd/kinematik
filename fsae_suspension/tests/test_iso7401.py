@@ -334,3 +334,16 @@ def test_the_inputs_table_carries_every_input():
                            "Steer ramp time (s)"],
                  "Value": [12.0, 250.0, 0.8, 0.75, 250.0 * 0.8 * 0.75, 30000.0, 50000.0, 0.3, -0.1, 2.0, 0.15]}
     assert all(type(v) is float for v in iso.inputs_table(SingleTrack(), 1, 1, 1)["Value"])
+
+
+def test_compare_signs_gives_the_three_way_comparison():
+    car = SingleTrack(e_f_rad_per_n=5e-6)
+    for e in (2e-6, -2e-6):
+        rows = iso.compare_signs(car, e, ramp_s=0.2)
+        assert list(rows) == ["rigid", "compliance understeer", "compliance oversteer"]
+        assert rows["rigid"] == iso.compare(car, 2e-6, ramp_s=0.2)["rigid"]
+        assert rows["compliance understeer"] == iso.compare(car, 2e-6, ramp_s=0.2)["compliant"]
+        assert rows["compliance oversteer"] == iso.compare(car, -2e-6, ramp_s=0.2)["compliant"]
+    t = iso.table(iso.compare_signs(car, 2e-6))
+    assert t["Case"] == ["Rigid", "Compliance understeer", "Compliance oversteer"]
+    assert t["Understeer (deg/g)"][1] > t["Understeer (deg/g)"][0] > t["Understeer (deg/g)"][2]

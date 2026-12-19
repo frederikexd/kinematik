@@ -28,12 +28,13 @@ def test_the_defaults_reproduce_the_reference_car():
     at = _panel()
     assert not at.exception and not at.error and not at.warning
     assert not at.button                                         # no corner given, no corner button
-    want = iso.table(iso.compare(tire_derived_single_track(), iso.rad_per_n(0.1)))
+    want = iso.table(iso.compare_signs(tire_derived_single_track(), iso.rad_per_n(0.1)))
     got = _shown(at)
     assert got.pop("Case") == want.pop("Case")
     for k, v in want.items():
         assert got[k] == pytest.approx([float("nan") if x is None else x for x in v], nan_ok=True), k
-    assert got["Yaw gain (1/s)"] == [9.31, 8.99] and got["Response time (ms)"] == [110.0, 111.0]
+    assert got["Yaw gain (1/s)"] == [9.31, 8.99, 9.64] and got["Understeer (deg/g)"] == [-0.045, 0.096, -0.186]
+    assert got["Peak time (ms)"] == [182.0, 184.0, 180.0]          # the published three-way figure, digit for digit
     assert at.number_input(key="iso_ef").value == 0.1                 # a round default anyone can type back in
     shown = at.dataframe[1].value.to_dict(orient="list")
     assert shown == iso.inputs_table(tire_derived_single_track(), 0.1, 1.0, 0.1)   # inputs printed beside results
@@ -43,6 +44,7 @@ def test_user_inputs_reach_the_module():
     from suspension import iso7401 as iso
     from suspension.steering_response import tire_derived_single_track
     at = _panel()
+    at.checkbox(key="iso_both").uncheck()
     at.number_input(key="iso_v").set_value(8.0)
     at.number_input(key="iso_ef").set_value(-0.2)
     at.number_input(key="iso_delta").set_value(2.0)
@@ -78,8 +80,12 @@ def test_the_compliant_line_is_dashed_and_the_step_shows_the_first_second():
     figs = _figures(at)
     for f in figs:
         dashes = {t["name"]: t["line"]["dash"] for t in f["data"]}
+        assert dashes == {"Rigid": "solid", "Compliance understeer": "dash", "Compliance oversteer": "dot"}
         assert len(f["layout"]["yaxis"]["title"]["text"]) <= 20          # short enough not to run into the title
-        assert dashes == {"Rigid": "solid", "Compliant": "dash"}
+    at.checkbox(key="iso_both").uncheck().run()
+    for f in _figures(at):
+        assert {t["name"]: t["line"]["dash"] for t in f["data"]} == {"Rigid": "solid", "Compliant": "dash"}
+    at.checkbox(key="iso_both").check().run()
     assert figs[0]["layout"]["xaxis"]["range"] == [0.0, 1.0]
     assert "range" not in figs[1]["layout"].get("xaxis", {})
     at.number_input(key="iso_ramp").set_value(0.4).run()
@@ -101,6 +107,16 @@ def test_the_front_corner_compliance_can_be_taken_in():
                                                iso.static_front_corner_load(car)))
     assert at.number_input(key="iso_ef").value == pytest.approx(want)
     assert abs(want) < 0.05
+
+
+def test_both_signs_use_the_size_of_the_input_whatever_its_sign():
+    from suspension import iso7401 as iso
+    from suspension.steering_response import tire_derived_single_track
+    at = _panel()
+    at.number_input(key="iso_ef").set_value(-0.1).run()
+    want = iso.table(iso.compare_signs(tire_derived_single_track(), iso.rad_per_n(0.1)))
+    assert _shown(at)["Understeer (deg/g)"] == want["Understeer (deg/g)"]
+    assert _shown(at)["Case"] == ["Rigid", "Compliance understeer", "Compliance oversteer"]
 
 
 def test_an_impossible_car_is_refused_with_the_modules_reason():
