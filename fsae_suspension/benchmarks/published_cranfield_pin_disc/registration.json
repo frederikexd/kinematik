@@ -1,0 +1,37 @@
+{
+ "registered_utc": "2026-12-20T04:30:00Z",
+ "source": "Mingozzi, Verdin, Gucci, Tirovic, CFD and experimental study of heat dissipation from an anti-coning, pin vented, inboard mounted brake disc, Proc IMechE Part D (2023) 3133-3145, CC BY 4.0, Cranfield CERES (handle 1826/18641)",
+ "what_was_seen_before_registering": "The abstract only, through search snippets: an anti-coning, pin-vented disc mounted inboard on an off-road vehicle with portal axles, tested on a Thermal Spin Rig, with measured average convective heat transfer coefficients compared to CFD. No figure, table or number from the paper has been seen.",
+ "scored": "Every MEASURED average convective heat transfer coefficient of the disc that the paper reports as a number or in a chart readable to 15 %, at the conditions it gives (rotational speed, air cross flow if any, disc temperature). CFD values are not scored.",
+ "models": {
+  "vented_v2": "suspension.vented_disc.h_vented(disc, rpm, crossflow_ms=U, t_disc_c=T, t_amb_c=Ta), the version with both constants fitted on Cranfield Figures 7 and 9 (no change for this paper)",
+  "kinematik_today": "suspension.brake_thermal.h_rotating_disc(OD, v, wheel_radius_mm=R, crossflow_ms=U, t_disc_c=T, t_amb_c=Ta) with v/R set to the disc's rotational speed, over the wetted area"
+ },
+ "inputs_rule_fixed_now": {
+  "from_the_paper": "outer diameter, ring inner diameter, overall thickness, plate (rubbing ring) thickness, pin count and pin size, wetted and radiative/outer areas, rig conditions and ambient, wherever the paper states them",
+  "pins_as_vanes": "vane_count = total pins divided by the number of pin rows (pins per row: the number of radial channels); vane_width_mm = the pin diameter, or the mean pin width across the flow; gap_mm = overall thickness less both plates",
+  "areas": "the paper's wetted area and its radiative (outer) area if given, channels = wetted - outer; otherwise suspension.rotor_area.rotor_areas from the stated dimensions with the pins as vanes",
+  "defaults_if_missing": {
+   "gap_mm": "40 % of the overall thickness",
+   "pin_or_vane_width_mm": 6.0,
+   "plate_thickness_mm": "30 % of the overall thickness",
+   "t_amb_c": 20.0,
+   "wetted_area": "from rotor_area as above"
+  },
+  "rule": "every input not stated in the paper takes the default above, recorded; no input is chosen after the measured values are seen"
+ },
+ "model_files_sha256": {
+  "suspension/vented_disc.py": "434e64b1ef0a0dc23a8c35bcb0a7239aaa0f98e431600ed76b3325732054506f",
+  "suspension/rotor_area.py": "5487e0fd96a9e6d49537ccc4ff998db33edffe78c0c1fcc82ce9d895fd7033a5",
+  "suspension/brake_thermal.py": "e41876516b143a3d92b25106fa2eda7633a909c532a54037a8684d5b8df9134c"
+ },
+ "limit_pct": 30,
+ "pass_rule": "each model on its own passes when at least 80 % of the scored points are within 30 % of the measured values; every point and the share within 30 % are reported",
+ "not_scorable": "if the paper gives no measured convective coefficient readable to 15 %, or not the conditions needed to run the models (at least the rotational speed and the disc's outer diameter); recorded and nothing built on it",
+ "declared_limits": [
+  "the disc is pin-vented and the model was built and fitted for vanes: a miss may say the model does not carry over to pins, not that it is wrong for vanes",
+  "anti-coning discs draw air from the other side and are known to cool worse; the model has no term for that",
+  "an inboard installation on a vehicle differs from the rig; only rig measurements are scored"
+ ],
+ "no_tuning": "No change to either model against this paper. Any change is registered with its reason and scored on data not yet seen."
+}

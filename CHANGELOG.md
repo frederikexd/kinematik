@@ -37,6 +37,13 @@ when the disc spins with the air, because it does not credit the cross flow thro
 (`RESULTS_FIG9.md`, `docs/case-studies/vented-rotor-misses.md`). It is not a default: KinematiK's brake model is
 unchanged.
 
+**Vented-disc model, version 2: the cross flow drives the channels too.** After version 1 missed the Cranfield
+cross-flow chart, `suspension/vented_disc.py` puts the air speed through the vane channels as the vanes' tip speed and
+a fitted multiple of the cross flow, combined in quadrature. Both constants are fitted on the two Cranfield charts
+already seen (27 points, within 11 %), which cannot validate them. Its first test on another disc, a pin-vented disc
+from a second Cranfield paper, is registered before that paper is opened
+(`benchmarks/published_cranfield_pin_disc/REGISTRATION.md`). Still not a default. Mutation score 99.6 %.
+
 ## 1.8.1 (2026-12-19)
 
 **Datum check on hardpoint import.** A point table can mix height or lateral datums: chassis pickups measured from

@@ -16,20 +16,19 @@ THE MODEL. Two heat paths over two areas, combined as an equivalent coefficient 
   (Nu_r = 0.36 Re_r^0.5, Cobb and Saunders 1956) and turbulent (Nu_r = 0.015 Re_r^0.8) forms, radius-based; a cross
   flow over the face as a flat plate of length D (laminar 0.664 Re^0.5 Pr^1/3, or the mixed form above
   Re = 5e5), combined with the spin in quadrature on h; and never below KinematiK's still-air coefficient.
-- Vane channels, area `channels`: the turbulent-duct form on the vanes' tip speed,
-  Nu = CHANNEL_COEFF x Re^0.8 x Pr^0.4, with Re = omega x r_o x D_h / nu and D_h the mean channel's hydraulic
-  diameter. CHANNEL_COEFF is the model's ONE fitted number. The exponent is the turbulent duct's and close to the 0.8
-  the Cranfield paper finds for its Nusselt fits; the fitted constant comes out about twice Dittus-Boelter's 0.023,
-  which rotation and entrance effects in short spinning channels make plausible.
+- Vane channels, area `channels`: the turbulent-duct form Nu = CHANNEL_COEFF x Re^0.8 x Pr^0.4, with
+  Re = V x D_h / nu, D_h the mean channel's hydraulic diameter and V the air speed through the channels: the vanes'
+  tip speed and CROSSFLOW_GAIN times the cross flow, combined in quadrature. Air blowing across a vented disc drives
+  air through its channels as well as over its faces.
 
-Air properties at the film temperature (Incropera Table A.4). A cross flow is taken to cool the faces only; it is not
-credited with driving air through the channels.
+Air properties at the film temperature (Incropera Table A.4).
 
-PROVENANCE. CHANNEL_COEFF was fitted on Figure 7 of the Cranfield paper (seen data: development, not validation), with
-the channel geometry the paper does not give assumed (benchmarks/vented_disc). Tested on that paper's Figure 9, a cross
-flow the fit never saw, it MISSED: 9 of 18 points within 30 %, half the measurement at proportional rotation, because
-it does not credit the cross flow through the channels (benchmarks/published_cranfield_fingered_hub/RESULTS_FIG9.md).
-Use it for a disc spinning in still air only, and as a development model even there.
+PROVENANCE AND STATUS: A DEVELOPMENT MODEL, NOT VALIDATED. Both constants are fitted on data already seen: Figures 7
+(still air) and 9 (parallel cross flow) of the Cranfield paper, with the channel geometry the paper does not give
+assumed (benchmarks/vented_disc/fit.json). They reproduce those 27 points within 11 %, which they set and so cannot
+validate. The first version, with the cross flow on the outer surfaces only, missed Figure 9 when tested on it blind
+(benchmarks/published_cranfield_fingered_hub/RESULTS_FIG9.md). This version has to pass on data neither fit has seen
+before it is more than an option.
 """
 from __future__ import annotations
 
@@ -38,8 +37,9 @@ from dataclasses import dataclass
 
 from suspension.brake_thermal import h_still_air_disc
 
-# fitted on Cranfield Figure 7, solid hub Lotus Elise S2 disc, 275 °C (benchmarks/vented_disc/fit.json)
-CHANNEL_COEFF = 0.0450
+# fitted on Cranfield Figures 7 and 9, solid hub Lotus Elise S2 disc, 275 °C (benchmarks/vented_disc/fit.json)
+CHANNEL_COEFF = 0.0436
+CROSSFLOW_GAIN = 1.36
 
 # Dry air at 1 atm (Incropera, Table A.4): T (K), k (W/m·K), kinematic viscosity (m²/s), Prandtl.
 _T = (300.0, 350.0, 400.0, 450.0, 500.0, 550.0, 600.0)
@@ -120,26 +120,31 @@ def h_outer(d: VentedDisc, rpm: float, *, crossflow_ms: float = 0.0, t_disc_c: f
     return float(max(h, h_still_air_disc(d.outer_diameter_mm, t_disc_c, t_amb_c)))
 
 
-def h_channels(d: VentedDisc, rpm: float, *, t_disc_c: float = 100.0, t_amb_c: float = 25.0,
-               channel_coeff: float | None = None) -> float:
-    """Convection coefficient (W/m²K) of the vane-channel walls of a disc spinning at `rpm` (rev/min), the disc at
-    `t_disc_c` and the air at `t_amb_c` (°C): Nu = `channel_coeff` (dimensionless, default CHANNEL_COEFF) x
-    Re^0.8 x Pr^0.4 on the vanes' tip speed and the channel's hydraulic diameter."""
+def h_channels(d: VentedDisc, rpm: float, *, crossflow_ms: float = 0.0, t_disc_c: float = 100.0,
+               t_amb_c: float = 25.0, channel_coeff: float | None = None, crossflow_gain: float | None = None) -> float:
+    """Convection coefficient (W/m²K) of the vane-channel walls of a disc spinning at `rpm` (rev/min) in a cross flow
+    of `crossflow_ms` (m/s), the disc at `t_disc_c` and the air at `t_amb_c` (°C): Nu = `channel_coeff`
+    (dimensionless, default CHANNEL_COEFF) x Re^0.8 x Pr^0.4 on the channel's hydraulic diameter and the air speed
+    through it, the vanes' tip speed and `crossflow_gain` (dimensionless, default CROSSFLOW_GAIN) times the cross
+    flow, in quadrature."""
     c = CHANNEL_COEFF if channel_coeff is None else float(channel_coeff)
-    if c < 0:
-        raise ValueError("the channel coefficient cannot be negative")
+    g = CROSSFLOW_GAIN if crossflow_gain is None else float(crossflow_gain)
+    if c < 0 or g < 0:
+        raise ValueError("the channel coefficient and the cross-flow gain cannot be negative")
     k, nu, pr = air_properties(0.5 * (t_disc_c + t_amb_c) + 273.15)
     dh, _length, _r_m = channel_geometry(d)
     tip = abs(float(rpm)) * 2.0 * math.pi / 60.0 * d.outer_diameter_mm / 2000.0
-    return float(c * (tip * dh / nu) ** 0.8 * pr ** 0.4 * k / dh)
+    speed = math.hypot(tip, g * abs(float(crossflow_ms)))
+    return float(c * (speed * dh / nu) ** 0.8 * pr ** 0.4 * k / dh)
 
 
 def h_vented(d: VentedDisc, rpm: float, *, crossflow_ms: float = 0.0, t_disc_c: float = 100.0,
-             t_amb_c: float = 25.0, channel_coeff: float | None = None) -> float:
+             t_amb_c: float = 25.0, channel_coeff: float | None = None, crossflow_gain: float | None = None) -> float:
     """Equivalent convection coefficient (W/m²K) over the whole wetted area of a vented disc spinning at `rpm`
     (rev/min) in a cross flow of `crossflow_ms` (m/s), the disc at `t_disc_c` and the air at `t_amb_c` (°C): the
     outer surfaces and the channels weighted by their areas. Multiply by `wetted_area_m2` for the conductance
     (W/K)."""
     ho = h_outer(d, rpm, crossflow_ms=crossflow_ms, t_disc_c=t_disc_c, t_amb_c=t_amb_c)
-    hc = h_channels(d, rpm, t_disc_c=t_disc_c, t_amb_c=t_amb_c, channel_coeff=channel_coeff)
+    hc = h_channels(d, rpm, crossflow_ms=crossflow_ms, t_disc_c=t_disc_c, t_amb_c=t_amb_c,
+                    channel_coeff=channel_coeff, crossflow_gain=crossflow_gain)
     return float((ho * d.outer_area_m2 + hc * d.channel_area_m2) / d.wetted_area_m2)

@@ -1,5 +1,5 @@
 {
- "what": "development fit of CHANNEL_COEFF on SEEN data: Cranfield Figure 7 (solid hub Lotus Elise S2 disc, still air, 275 C), the readings scored in benchmarks/published_cranfield_fingered_hub/results.json",
+ "what": "development fit on SEEN data: Cranfield Figure 7 (still air) and Figure 9 (parallel cross flow), solid hub Lotus Elise S2 disc, 275 C. Figure 7 readings as scored in results.json, Figure 9 as scored in results_fig9.json.",
  "disc": {
   "outer_diameter_mm": 288,
   "ring_inner_diameter_mm": 182,
@@ -10,48 +10,247 @@
  },
  "assumed_not_in_paper": {
   "gap_mm": 10.0,
-  "vane_width_mm": 6.0,
-  "note": "gaps of 8 to 12 mm change the fitted constant by 3 % and the fit by nothing: the constant absorbs the hydraulic diameter"
+  "vane_width_mm": 6.0
  },
- "channel_coeff": 0.045,
- "times_dittus_boelter": 1.96,
+ "channel_coeff": 0.0436,
+ "crossflow_gain": 1.36,
+ "least_squares_on_a_grid": {
+  "channel_coeff": 0.0436,
+  "crossflow_gain": 1.36
+ },
+ "history": "version 1 (channel_coeff 0.0450, no cross flow through the channels) was fitted on Figure 7 alone and missed Figure 9 blind: 9 of 18 within 30 %",
  "fit": [
   {
+   "figure": 7,
    "rpm": 106,
+   "crossflow_ms": 0.0,
    "measured": 15.1,
-   "model": 13.9
+   "model": 13.62
   },
   {
+   "figure": 7,
    "rpm": 213,
+   "crossflow_ms": 0.0,
    "measured": 23.3,
-   "model": 23.0
+   "model": 22.42
   },
   {
+   "figure": 7,
    "rpm": 444,
+   "crossflow_ms": 0.0,
    "measured": 39.9,
-   "model": 39.2
+   "model": 38.25
   },
   {
+   "figure": 7,
    "rpm": 881,
+   "crossflow_ms": 0.0,
    "measured": 64.8,
-   "model": 67.1
+   "model": 65.42
   },
   {
+   "figure": 7,
    "rpm": 1331,
+   "crossflow_ms": 0.0,
    "measured": 91.1,
-   "model": 93.3
+   "model": 91.0
   },
   {
+   "figure": 7,
    "rpm": 1775,
+   "crossflow_ms": 0.0,
    "measured": 113.7,
-   "model": 117.5
+   "model": 114.57
   },
   {
+   "figure": 7,
    "rpm": 2225,
+   "crossflow_ms": 0.0,
    "measured": 138.6,
-   "model": 140.7
+   "model": 137.27
+  },
+  {
+   "figure": 9,
+   "rpm": 218.5,
+   "crossflow_ms": 6.9444,
+   "ratio": 1.0,
+   "air_kmh": 25,
+   "measured": 55.1,
+   "model": 52.64
+  },
+  {
+   "figure": 9,
+   "rpm": 273.1,
+   "crossflow_ms": 8.6806,
+   "ratio": 1.0,
+   "air_kmh": 31.25,
+   "measured": 64.0,
+   "model": 62.02
+  },
+  {
+   "figure": 9,
+   "rpm": 327.7,
+   "crossflow_ms": 10.4167,
+   "ratio": 1.0,
+   "air_kmh": 37.5,
+   "measured": 75.8,
+   "model": 70.96
+  },
+  {
+   "figure": 9,
+   "rpm": 382.4,
+   "crossflow_ms": 12.1528,
+   "ratio": 1.0,
+   "air_kmh": 43.75,
+   "measured": 82.3,
+   "model": 79.55
+  },
+  {
+   "figure": 9,
+   "rpm": 437.0,
+   "crossflow_ms": 13.8889,
+   "ratio": 1.0,
+   "air_kmh": 50,
+   "measured": 90.7,
+   "model": 87.84
+  },
+  {
+   "figure": 9,
+   "rpm": 327.7,
+   "crossflow_ms": 6.9444,
+   "ratio": 1.5,
+   "air_kmh": 25,
+   "measured": 53.9,
+   "model": 55.52
+  },
+  {
+   "figure": 9,
+   "rpm": 409.7,
+   "crossflow_ms": 8.6806,
+   "ratio": 1.5,
+   "air_kmh": 31.25,
+   "measured": 66.4,
+   "model": 65.41
+  },
+  {
+   "figure": 9,
+   "rpm": 491.6,
+   "crossflow_ms": 10.4167,
+   "ratio": 1.5,
+   "air_kmh": 37.5,
+   "measured": 77.0,
+   "model": 74.83
+  },
+  {
+   "figure": 9,
+   "rpm": 573.6,
+   "crossflow_ms": 12.1528,
+   "ratio": 1.5,
+   "air_kmh": 43.75,
+   "measured": 84.7,
+   "model": 84.01
+  },
+  {
+   "figure": 9,
+   "rpm": 655.5,
+   "crossflow_ms": 13.8889,
+   "ratio": 1.5,
+   "air_kmh": 50,
+   "measured": 93.1,
+   "model": 93.03
+  },
+  {
+   "figure": 9,
+   "rpm": 437.0,
+   "crossflow_ms": 6.9444,
+   "ratio": 2.0,
+   "air_kmh": 25,
+   "measured": 58.5,
+   "model": 58.97
+  },
+  {
+   "figure": 9,
+   "rpm": 546.2,
+   "crossflow_ms": 8.6806,
+   "ratio": 2.0,
+   "air_kmh": 31.25,
+   "measured": 67.6,
+   "model": 69.54
+  },
+  {
+   "figure": 9,
+   "rpm": 655.5,
+   "crossflow_ms": 10.4167,
+   "ratio": 2.0,
+   "air_kmh": 37.5,
+   "measured": 80.4,
+   "model": 79.94
+  },
+  {
+   "figure": 9,
+   "rpm": 764.7,
+   "crossflow_ms": 12.1528,
+   "ratio": 2.0,
+   "air_kmh": 43.75,
+   "measured": 90.2,
+   "model": 89.97
+  },
+  {
+   "figure": 9,
+   "rpm": 874.0,
+   "crossflow_ms": 13.8889,
+   "ratio": 2.0,
+   "air_kmh": 50,
+   "measured": 95.8,
+   "model": 99.7
+  },
+  {
+   "figure": 9,
+   "rpm": 655.5,
+   "crossflow_ms": 6.9444,
+   "ratio": 3.0,
+   "air_kmh": 25,
+   "measured": 60.9,
+   "model": 67.52
+  },
+  {
+   "figure": 9,
+   "rpm": 819.4,
+   "crossflow_ms": 8.6806,
+   "ratio": 3.0,
+   "air_kmh": 31.25,
+   "measured": 74.6,
+   "model": 80.21
+  },
+  {
+   "figure": 9,
+   "rpm": 983.2,
+   "crossflow_ms": 10.4167,
+   "ratio": 3.0,
+   "air_kmh": 37.5,
+   "measured": 88.5,
+   "model": 92.36
+  },
+  {
+   "figure": 9,
+   "rpm": 1147.1,
+   "crossflow_ms": 12.1528,
+   "ratio": 3.0,
+   "air_kmh": 43.75,
+   "measured": 98.9,
+   "model": 104.1
+  },
+  {
+   "figure": 9,
+   "rpm": 1311.0,
+   "crossflow_ms": 13.8889,
+   "ratio": 3.0,
+   "air_kmh": 50,
+   "measured": 109.5,
+   "model": 115.49
   }
  ],
- "rms_log_error": 0.038,
- "status": "development only: these points set the constant and cannot validate it"
+ "rms_log_error": 0.0436,
+ "worst_rel": 0.109,
+ "status": "development only: these points set the constants and cannot validate them"
 }

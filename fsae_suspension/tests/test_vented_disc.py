@@ -76,7 +76,7 @@ def test_channel_coefficient_by_hand():
     k, nu, pr = vd.air_properties(0.5 * (275 + 20) + 273.15)
     dh = vd.channel_geometry(LOTUS)[0]
     tip = 1331 * 2 * math.pi / 60 * 0.144
-    h = vd.CHANNEL_COEFF * (tip * dh / nu) ** 0.8 * pr ** 0.4 * k / dh
+    h = vd.CHANNEL_COEFF * (tip * dh / nu) ** 0.8 * pr ** 0.4 * k / dh   # no cross flow: the tip speed alone
     assert vd.h_channels(LOTUS, 1331, t_disc_c=275, t_amb_c=20) == pytest.approx(h)
     assert vd.h_channels(LOTUS, 1331, t_disc_c=275, t_amb_c=20, channel_coeff=0.023) == pytest.approx(
         h * 0.023 / vd.CHANNEL_COEFF)
@@ -85,7 +85,7 @@ def test_channel_coefficient_by_hand():
 
 def test_equivalent_coefficient_weights_by_area():
     ho = vd.h_outer(LOTUS, 881, crossflow_ms=5.0, t_disc_c=275, t_amb_c=20)
-    hc = vd.h_channels(LOTUS, 881, t_disc_c=275, t_amb_c=20)
+    hc = vd.h_channels(LOTUS, 881, crossflow_ms=5.0, t_disc_c=275, t_amb_c=20)
     assert vd.h_vented(LOTUS, 881, crossflow_ms=5.0, t_disc_c=275, t_amb_c=20) == pytest.approx(
         (ho * 0.1321 + hc * 0.1174) / 0.2495)
     assert vd.h_vented(LOTUS, 881, t_disc_c=275, t_amb_c=20, channel_coeff=0.0) == pytest.approx(
@@ -94,10 +94,31 @@ def test_equivalent_coefficient_weights_by_area():
 
 def test_development_fit_is_as_recorded():
     assert vd.CHANNEL_COEFF == pytest.approx(FIT["channel_coeff"])
+    assert vd.CROSSFLOW_GAIN == pytest.approx(FIT["crossflow_gain"])
+    assert {p["figure"] for p in FIT["fit"]} == {7, 9}
     for p in FIT["fit"]:
-        assert vd.h_vented(LOTUS, p["rpm"], t_disc_c=275, t_amb_c=20) == pytest.approx(p["model"], abs=0.05)
-        assert abs(p["model"] / p["measured"] - 1) < 0.10
+        got = vd.h_vented(LOTUS, p["rpm"], crossflow_ms=p["crossflow_ms"], t_disc_c=275, t_amb_c=20)
+        assert got == pytest.approx(p["model"], abs=0.05)
+        assert abs(p["model"] / p["measured"] - 1) < 0.12
     assert FIT["status"].startswith("development only")
+
+
+def test_cross_flow_drives_the_channels():
+    k, nu, pr = vd.air_properties(0.5 * (275 + 20) + 273.15)
+    dh, _, _ = vd.channel_geometry(LOTUS)
+    tip = 881 * 2 * math.pi / 60 * 0.144
+    speed = math.hypot(tip, vd.CROSSFLOW_GAIN * 10.0)
+    want = vd.CHANNEL_COEFF * (speed * dh / nu) ** 0.8 * pr ** 0.4 * k / dh
+    assert vd.h_channels(LOTUS, 881, crossflow_ms=10.0, t_disc_c=275, t_amb_c=20) == pytest.approx(want)
+    assert vd.h_channels(LOTUS, 881, crossflow_ms=-10.0, t_disc_c=275, t_amb_c=20) == pytest.approx(want)
+    assert vd.h_channels(LOTUS, 881, crossflow_ms=10.0, t_disc_c=275, t_amb_c=20, crossflow_gain=0.0) == \
+        pytest.approx(vd.h_channels(LOTUS, 881, t_disc_c=275, t_amb_c=20))
+    two = vd.h_channels(LOTUS, 881, crossflow_ms=10.0, t_disc_c=275, t_amb_c=20, crossflow_gain=2.0)
+    assert two == pytest.approx(vd.CHANNEL_COEFF * (math.hypot(tip, 20.0) * dh / nu) ** 0.8 * pr ** 0.4 * k / dh)
+    assert vd.h_vented(LOTUS, 881, crossflow_ms=10.0, t_disc_c=275, t_amb_c=20, crossflow_gain=2.0) == pytest.approx(
+        (vd.h_outer(LOTUS, 881, crossflow_ms=10.0, t_disc_c=275, t_amb_c=20) * 0.1321 + two * 0.1174) / 0.2495)
+    with pytest.raises(ValueError, match="^the channel coefficient and the cross-flow gain cannot be negative$"):
+        vd.h_channels(LOTUS, 881, crossflow_gain=-0.1)
 
 
 @pytest.mark.parametrize("bad", [
@@ -141,7 +162,7 @@ def test_every_refusal_says_why():
     _bad("need a positive gap, at least one vane and a non-negative vane width (mm)", gap_mm=0)
     _bad("need a positive outer area and a non-negative channel area (m²)", outer_area_m2=0)
     _bad("the vanes as given leave no channel between them", vane_width_mm=20)
-    with _pt.raises(ValueError, match="^the channel coefficient cannot be negative$"):
+    with _pt.raises(ValueError, match="^the channel coefficient and the cross-flow gain cannot be negative$"):
         _vd.h_channels(_D, 500, channel_coeff=-0.01)
 
 
