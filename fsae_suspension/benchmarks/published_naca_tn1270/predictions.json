@@ -1,0 +1,56 @@
+{
+ "source": "NACA TN 1270, Neely, Bollech, Westrick and Graham, 1947; inputs from the WINGS text and Table I",
+ "model_before": "../published_naca_tn1671/predict.py slope_per_deg, unchanged",
+ "model_after": "same mesh and solve, section_lift_slope_per_deg = 0.100 (suspension/aero/section_slope.py)",
+ "lift_slope_per_deg": {
+  "2.5-8-44,16": {
+   "aspect_ratio": 8.04,
+   "taper_tip_over_root": 0.4,
+   "before_per_deg": 0.08387,
+   "after_per_deg": 0.07812,
+   "ratio": 0.9315
+  },
+  "2.5-10-44,20": {
+   "aspect_ratio": 10.05,
+   "taper_tip_over_root": 0.4,
+   "before_per_deg": 0.08835,
+   "after_per_deg": 0.08196,
+   "ratio": 0.9277
+  },
+  "2.5-12-44,24": {
+   "aspect_ratio": 12.06,
+   "taper_tip_over_root": 0.4,
+   "before_per_deg": 0.09153,
+   "after_per_deg": 0.08468,
+   "ratio": 0.9251
+  },
+  "2.5-8-44,24": {
+   "aspect_ratio": 8.04,
+   "taper_tip_over_root": 0.4,
+   "before_per_deg": 0.08387,
+   "after_per_deg": 0.07812,
+   "ratio": 0.9315
+  },
+  "3.5-8-44,14.7": {
+   "aspect_ratio": 8.03,
+   "taper_tip_over_root": 0.2857,
+   "before_per_deg": 0.08378,
+   "after_per_deg": 0.07805,
+   "ratio": 0.9315
+  },
+  "3.5-10-44,18.4": {
+   "aspect_ratio": 10.04,
+   "taper_tip_over_root": 0.2857,
+   "before_per_deg": 0.08831,
+   "after_per_deg": 0.08193,
+   "ratio": 0.9277
+  },
+  "3.5-12-44,22.1": {
+   "aspect_ratio": 12.06,
+   "taper_tip_over_root": 0.2857,
+   "before_per_deg": 0.09153,
+   "after_per_deg": 0.08468,
+   "ratio": 0.9251
+  }
+ }
+}
