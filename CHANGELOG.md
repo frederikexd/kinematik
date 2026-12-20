@@ -3,6 +3,15 @@
 
 ## Unreleased
 
+**A CAN definition check: a team's .dbc files against the CAN IDs its firmware defines.** `python -m
+suspension.can_check FOLDER` reads every `.dbc` and the team-written C headers and sources in a folder (vendor
+Drivers, CMSIS and Middlewares folders skipped) and reports eight kinds of disagreement: a firmware ID with no DBC
+message, a DBC message whose `M<digits>_` name does not match its ID, one ID with different names in two DBC files, a
+signal past the end of its frame or on another signal's bits (Intel and Motorola byte order, multiplexing handled), an
+extended/standard mix-up, a firmware ID range the DBC does not cover, firmware projects that disagree, and a declared
+[min|max] the signal's bits cannot reach. It compares definitions only: what the C code actually packs and sends, and
+the bus itself, are not checked.
+
 **Two places where the code disagreed with the physics it states, found by working the derivations out by
 hand.** The throttle's open area (`throttle_dynamics.throttle_flow_area`) is now the bore less the plate's
 projection, A (1 - cos theta), as its docstring says; the code computed sin^2(theta), which opened 1.9x the area at
