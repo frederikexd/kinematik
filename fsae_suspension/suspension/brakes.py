@@ -359,6 +359,7 @@ class OnCarRotorConvection:
         self.barrel_area_m2 = barrel_area_m2
 
     def provenance(self) -> RotorCFDProvenance:
+        """Where the coefficient comes from; no quantities (unitless record)."""
         return RotorCFDProvenance(
             backend=self.name, fidelity=RotorCFDFidelity.CORRELATION, is_correlated=True,
             turbulence_model="none (measured on-car coefficient)", rotating_wall=True,
@@ -366,6 +367,7 @@ class OnCarRotorConvection:
             notes="brake_thermal.h_rotating_disc with no cross flow; one car and rotor size, calibrate to quote it")
 
     def run_case(self, pt: WheelTunnelPoint, workdir: str = "") -> ConvectiveResult:
+        """Face and vent coefficients in W/m²K and the vent air flow in kg/s at the point's speed (m/s)."""
         from .brake_thermal import h_rotating_disc
         t0 = time.time()
         # no cross flow: the on-car line, which depends on speed only (the wheel radius sets nothing here)
@@ -378,9 +380,11 @@ class OnCarRotorConvection:
             notes="measured on-car coefficient (brake_thermal.h_rotating_disc)")
 
     def write_case(self, pt: WheelTunnelPoint, workdir: str) -> str:
+        """No case files: the coefficient is a closed form (no units; returns an empty path)."""
         return ""
 
     def read_result(self, pt: WheelTunnelPoint, workdir: str) -> ConvectiveResult:
+        """The same result as run_case: coefficients in W/m²K, vent flow in kg/s."""
         return self.run_case(pt)
 
 
