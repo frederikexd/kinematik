@@ -140,11 +140,14 @@ def test_read_defines_selects_id_names_only():
 #define BMS_CAN_STATS_PERIOD_MS 1000
 #define CAN_RX_FILTER_ID 0x000
 #define CAN_ID_WRAPPED (12u)
+#define BMS_CAN_IDS_PERIOD_MS 2000
+#define BMS_CAN_IDS_OFFSET_MS 300
+#define MY_CAN_ID 7
 """
     ids = cc.read_defines(src, "comms_config.h")
     assert [(i.name, i.value) for i in ids] == [
         ("CAN_ID_ERRORS", 10), ("CAN_ID_ELCON_CURRENT", 0x18FF50E7), ("CAN_CHARGING_TO_PACK", 20),
-        ("CAN_ID_CHARGING_TO_ELCON", 0x1806E7F4), ("CAN_ID_WRAPPED", 12)]
+        ("CAN_ID_CHARGING_TO_ELCON", 0x1806E7F4), ("CAN_ID_WRAPPED", 12), ("MY_CAN_ID", 7)]
     assert ids[0].line == 2 and ids[1].text == "0x18FF50E7"
 
 
@@ -208,6 +211,13 @@ def test_scan_skips_vendor_folders_and_main_exit_codes(tmp_path: Path, capsys):
     clean.mkdir()
     (clean / "a.dbc").write_text("BO_ 5 M005_Ok: 1 X\n SG_ S : 0|8@1+ (1,0) [0|255] \"\" X\n")
     assert cc.main([str(clean)]) == 0
+
+
+def test_r9_one_bit_signed_flag():
+    dbc = ("BO_ 1 M001_F: 1 X\n SG_ Life : 0|1@1- (1,0) [0|1] \"\" X\n"
+           " SG_ Ok : 1|1@1+ (1,0) [0|1] \"\" X\n SG_ Wide : 2|2@1- (1,0) [-2|1] \"\" X\n")
+    f = _rules(cc.check(cc.parse_dbc(dbc, "a.dbc"), []), "R9")
+    assert len(f) == 1 and "Life" in f[0].message and "0 or -1" in f[0].message
 
 
 def test_zero_length_signal_is_reported_not_a_crash():

@@ -12,6 +12,11 @@ extended/standard mix-up, a firmware ID range the DBC does not cover, firmware p
 [min|max] the signal's bits cannot reach. It compares definitions only: what the C code actually packs and sends, and
 the bus itself, are not checked.
 
+**Two changes to the CAN check after its first real run, not re-scored on it.** The run on a team's public
+repository read two message periods (`BMS_CAN_IDS_PERIOD_MS`) as IDs, so `CAN_ID` is now matched as a whole word.
+A hand review of the same run found a 1-bit flag marked signed, which decodes as 0 or -1; no rule caught it, so R9
+now reports 1-bit signed signals.
+
 **Two places where the code disagreed with the physics it states, found by working the derivations out by
 hand.** The throttle's open area (`throttle_dynamics.throttle_flow_area`) is now the bore less the plate's
 projection, A (1 - cos theta), as its docstring says; the code computed sin^2(theta), which opened 1.9x the area at

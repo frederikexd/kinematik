@@ -33,6 +33,11 @@ Rules (R1-R8), each a Finding with level "mismatch", "check" or "info":
   R6  a firmware ..._START/..._END range with IDs the DBC does not define
   R7  firmware projects that disagree on an ID's value or name (information)
   R8  a signal whose declared [min|max] its bits, factor and offset cannot reach
+  R9  a 1-bit signal marked signed (it decodes as 0 or -1, not 0 or 1)
+
+The first real run (a team's public repository, 2026-12) led to two changes made after it and not re-scored on it:
+the CAN_ID name match became a whole-word match, after two message periods (`..._CAN_IDS_PERIOD_MS`) were read as
+IDs, and R9 was added for a 1-bit signed flag that a hand review found and no rule did.
 """
 from __future__ import annotations
 
@@ -98,6 +103,8 @@ _SG = re.compile(
 _VALTYPE = re.compile(r"^SIG_VALTYPE_\s+(\d+)\s+(\w+)\s*:\s*([12])\s*;")
 _DEFINE = re.compile(r"^\s*#\s*define\s+(\w+)\s+\(?\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*\)?\s*(?://.*|/\*.*)?$")
 _NAMED_ID = re.compile(r"^M(\d+)_")
+# CAN_ID as a whole word: CAN_ID_ERRORS yes, BMS_CAN_IDS_PERIOD_MS (a period) no.
+_ID_WORD = re.compile(r"(?:^|_)CAN_ID(?:_|$)")
 
 
 def parse_dbc(text: str, file: str = "") -> list[DbcMessage]:
@@ -133,8 +140,8 @@ def parse_dbc(text: str, file: str = "") -> list[DbcMessage]:
 
 
 def is_id_name(name: str) -> bool:
-    """True for a #define name the check treats as a CAN ID: contains CAN_ID, or CAN_..._TO_... (unitless)."""
-    return "CAN_ID" in name or (name.startswith("CAN_") and "_TO_" in name)
+    """True for a #define name the check treats as a CAN ID: the word CAN_ID, or CAN_..._TO_... (unitless)."""
+    return bool(_ID_WORD.search(name)) or (name.startswith("CAN_") and "_TO_" in name)
 
 
 def read_defines(text: str, file: str = "") -> list[FirmwareId]:
@@ -184,6 +191,10 @@ def _layout(msg: DbcMessage) -> list[Finding]:
         if not bits:
             out.append(Finding("R4", "mismatch", f"{sig.name} in {msg.name} has zero length", [_ref(msg)]))
             continue
+        if sig.length == 1 and sig.signed:
+            out.append(Finding("R9", "mismatch",
+                               f"{sig.name} in {msg.name} is a 1-bit signed signal, so it decodes as 0 or -1",
+                               [_ref(msg)]))
         if min(bits) < 0 or max(bits) >= frame:
             out.append(Finding("R4", "mismatch",
                                f"{sig.name} uses bits outside the {msg.dlc}-byte frame of {msg.name}",
