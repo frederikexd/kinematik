@@ -1,0 +1,8 @@
+{
+ "opened_utc": "2026-12-20T05:08:00Z",
+ "registration_pushed": "0ef389e, 2026-12-19 21:06:38 -0800, before the registrant opened the thesis",
+ "outcome": "NOT SCORABLE, as registered",
+ "reason": "The thesis gives the core geometry in full (Table 3.2: 933 x 918 x 52 mm, 91 tubes, 1.54 mm fin pitch, louvred fins) but no MEASURED heat rejection. Its heat transfer results are calculated (a thermal-resistance model and LMTD) or simulated (CFD, Tables 5.3 to 5.5); it states that physical testing would be the preferable check and uses CFD instead. Calculated and simulated values are not scored.",
+ "screening_note": "The setup chapter was checked before registering and does give the geometry; the absence of measurements only shows in the results chapters.",
+ "built_on_it": "nothing: no model change"
+}
