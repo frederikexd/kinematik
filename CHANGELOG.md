@@ -3,6 +3,14 @@
 
 ## Unreleased
 
+**GitHub's push log checked, and one test moved apart.** `verify_blind_tests.py --github` now reads GitHub's own
+record of when each commit reached the repository (a clock no author can set) and flags any test whose registration
+and results arrived in the same push. Of the 12 registrations still in the log, 11 arrived first or are still waiting
+for data. The exception is the Chalmers 1:5 double-wishbone camber test (2 hits, 1 partial): its registration was
+committed five minutes before the result, but both first reached GitHub in one push. It is now listed apart, and the
+headline tally drops to 22 hits, 17 partials and 25 misses. A bug that stopped `--github` from matching any push was
+fixed earlier tonight.
+
 **Every blind test, checkable in one command.** `fsae_suspension/benchmarks/blind_tests.json` lists all 22
 registered tests: scored, waiting for data, not scorable, withheld and listed apart. `scripts/verify_blind_tests.py`
 checks each against the git history and writes [BLIND_TESTS.md](BLIND_TESTS.md). It checks three things: the

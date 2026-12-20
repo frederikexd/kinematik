@@ -1,5 +1,11 @@
 # Result: 1:5 double wishbone, Chalmers 2017
 
+> **Note added 2026-12-20.** GitHub's push log shows this registration and this result first reaching GitHub in
+> the same push (2026-12-12 06:46 UTC), although the registration was committed five minutes earlier. The order
+> cannot be shown from outside, so this test is now listed apart in the README and [BLIND_TESTS.md](../../../BLIND_TESTS.md).
+> The text below, unchanged, says the predictions were pushed before Appendix B was read; GitHub's log does not
+> show that.
+
 Compared after the registration in `REGISTRATION.md` (predictions sha256 `c92b5385…982ae8`, pushed before Appendix B
 was read). Each measured camber from Appendix B is compared with the prediction at the measured wheel travel.
 

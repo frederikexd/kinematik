@@ -185,6 +185,14 @@ def first_push(root, commit, pushes):
     return None
 
 
+def same_push(root, r, pushes):
+    """The push time, if GitHub's log shows the registration and the results arriving in one push."""
+    if not (r["reg"] and r["res"]):
+        return None
+    rp, sp = first_push(root, r["reg"], pushes), first_push(root, r["res"], pushes)
+    return rp if rp and rp == sp else None
+
+
 EXPECTED = {"listed_apart"}
 STATUS = {"scored": "scored", "not_scored": "not scored", "waiting": "waiting for data", "withheld": "withheld",
           "listed_apart": "listed apart"}
@@ -245,6 +253,10 @@ def main(argv=None) -> int:
     if pushes is not None:
         matched = sum(bool(r["reg"] and first_push(root, r["reg"], pushes)) for r in results)
         print(f"GitHub: {len(pushes)} pushes to main in its events log; {matched} registrations matched to a push")
+        for r in results:
+            same = same_push(root, r, pushes)
+            if same:
+                r["flags"].append(f"registration and results first reached GitHub in the same push, {same}")
     bad = 0
     for t, r in zip(tests, results):
         expected = t["status"] in EXPECTED

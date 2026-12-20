@@ -52,7 +52,7 @@ comes back, and how your files are handled.
 ## How it is tested
 
 - **Blind, against measurements.** Predictions pushed to GitHub before the data were read, pass limits set in the same
-  commit: 24 hits, 18 partials and 25 misses on a 1:5 scale suspension model, fifty-two wind-tunnel wings, a team's
+  commit: 22 hits, 17 partials and 25 misses on a 1:5 scale suspension model, fifty-two wind-tunnel wings, a team's
   logged track run and two cars' logged acceleration runs. On a published spin-rig test of a pin-vented disc,
   registered before the paper was opened, KinematiK's convection passed 16 of 16 points and a vented-disc model fitted
   on another disc missed all 16. One team's strain-gauge test, another's rotor temperature session and a parked-rotor
@@ -165,7 +165,6 @@ listed amendments.
 
 | Test | Measured data | Result |
 |---|---|---|
-| Double-wishbone camber | 1:5 scale model, hand-measured (Öhammar et al., Chalmers 2017) | 2 hits, 1 partial: rebound off by 0.59° ([details](fsae_suspension/benchmarks/published_chalmers_scale/RESULTS.md)) |
 | MacPherson camber | The same thesis's MacPherson model | 2 hits, 1 miss: rebound off by 1.11°. Preparing the test found a strut that couldn't tilt, fixed before the results were read ([details](fsae_suspension/benchmarks/published_chalmers_macpherson/RESULTS.md)) |
 | Wing lift-curve slope | Wind tunnel, five rectangular wings (Brebner and Wyatt, ARC CP-916, 1967) | 2 hits, 2 partials, 1 miss: within 4 % at aspect ratios 4 and 2.5, 14 % high at 0.5 ([details](fsae_suspension/benchmarks/published_arc_cp916/RESULTS.md)) |
 | Wing lift-curve slope, swept and unswept | Wind tunnel, nine untapered wings, aspect ratio 1.34 to 5.16, sweep 0 to 60° (Goodman and Brewer, NACA TN 1669, 1948) | 7 hits, 1 partial, 1 miss: within 4.2 % at every swept wing and at aspect ratio 5.16; 6.4 % high at 2.61 and 18.7 % at 1.34 unswept ([details](fsae_suspension/benchmarks/published_naca_tn1669/RESULTS.md)) |
@@ -179,6 +178,12 @@ listed amendments.
 | Brake rotor temperatures over a session | A team's IR rotor sensors (Knights Racing Formula SAE, UCF) | Registered 2026-12-16, waiting for the team's session ([registration](fsae_suspension/benchmarks/team_brake_rotor/REGISTRATION.md)) |
 | Brake disc convection, spinning in still air | A pin-vented disc on a spin rig, 16 points (Mingozzi et al., Cranfield 2023) | KinematiK: pass, 16 of 16 within 30 % (9 to 17 % low). A vented-disc model fitted on another disc: miss, 0 of 16 (58 to 76 % high) ([result](fsae_suspension/benchmarks/published_cranfield_pin_disc/RESULTS.md)) |
 | Vented rotor cooling in still air | A used 285 mm vented rotor, warmed and logged with a probe (the author's own test) | Registered 2026-12-20, two predictions, waiting for the run ([registration](fsae_suspension/benchmarks/home_rotor_cooling/REGISTRATION.md)) |
+
+One more is listed apart because GitHub's push log cannot show its order: rebound and jounce camber of the 1:5 scale
+double-wishbone model (Öhammar et al., Chalmers 2017), 2 hits and 1 partial (rebound off by 0.59°). The registration
+was committed five minutes before the result, but both first reached GitHub in the same push. The next tests were
+pushed registration first ([details](fsae_suspension/benchmarks/published_chalmers_scale/RESULTS.md),
+[BLIND_TESTS.md](BLIND_TESTS.md)).
 
 One more test passed but is listed apart, because the commit history cannot show its order: parked-rotor cooling
 against a 434 mm disc measured in still air (Galindo-López, Cranfield 2009), 4 of 4 points within the 30 % limit. The

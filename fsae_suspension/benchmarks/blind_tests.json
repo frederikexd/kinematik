@@ -12,9 +12,10 @@
    "results": [
     "RESULTS.md"
    ],
-   "status": "scored",
+   "status": "listed_apart",
    "verdict": "2 hits, 1 partial",
-   "source": "Öhammar et al., Chalmers 2017"
+   "source": "Öhammar et al., Chalmers 2017",
+   "listed_apart": "the registration was committed five minutes before the result, but GitHub's push log shows both first reaching GitHub in one push (2026-12-12 06:46 UTC), so it cannot show the registration was public first"
   },
   {
    "id": "chalmers_macpherson",

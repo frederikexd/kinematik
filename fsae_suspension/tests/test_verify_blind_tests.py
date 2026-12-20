@@ -127,3 +127,13 @@ def test_first_push_finds_the_earliest_push_that_contains_a_commit(repo):
     t = _test(title="T", domain="D", verdict="v", source="s", results=[], registration=["a.txt"], folder=".")
     r = dict(id="t1", flags=[], notes=[], reg=a, res=None)
     assert "(pushed 2026-01-02T00:00:00Z)" in vbt.scoreboard(repo, [t], [r], pushes)
+
+
+def test_same_push_is_found_only_when_both_arrive_together(repo):
+    a = _commit(repo, {"a.txt": "1"})
+    b = _commit(repo, {"b.txt": "2"})
+    r = dict(id="t1", flags=[], notes=[], reg=a, res=b)
+    assert vbt.same_push(repo, r, [("2026-01-03T00:00:00Z", b)]) == "2026-01-03T00:00:00Z"
+    assert vbt.same_push(repo, r, [("2026-01-02T00:00:00Z", a), ("2026-01-03T00:00:00Z", b)]) is None
+    assert vbt.same_push(repo, dict(r, res=None), [("2026-01-03T00:00:00Z", b)]) is None
+    assert vbt.same_push(repo, r, []) is None
