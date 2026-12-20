@@ -1,0 +1,178 @@
+{
+ "source": "NACA TN 2445, Purser and Spearman, 1951; plan forms from its Figure 2",
+ "model": "benchmarks/published_naca_tn1671/predict.py slope_per_deg, unchanged",
+ "excluded_before_predicting": {
+  "5": "tips cut normal to the leading edge",
+  "6": "cranked plan form"
+ },
+ "lift_slope_per_deg": {
+  "1": {
+   "sweep_qc_deg": 60.0,
+   "aspect_ratio": 2.62,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.03759
+  },
+  "2": {
+   "sweep_qc_deg": 60.0,
+   "aspect_ratio": 1.49,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.03052
+  },
+  "3": {
+   "sweep_qc_deg": 60.0,
+   "aspect_ratio": 3.0,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.03902
+  },
+  "4": {
+   "sweep_qc_deg": 60.0,
+   "aspect_ratio": 1.5,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.03061
+  },
+  "7": {
+   "sweep_qc_deg": 55.8,
+   "aspect_ratio": 2.08,
+   "taper": 0.4082,
+   "lift_slope_per_deg": 0.04005
+  },
+  "8": {
+   "sweep_qc_deg": 37.5,
+   "aspect_ratio": 3.0,
+   "taper": 0.4902,
+   "lift_slope_per_deg": 0.05371
+  },
+  "9": {
+   "sweep_qc_deg": 37.5,
+   "aspect_ratio": 3.0,
+   "taper": 1.6207,
+   "lift_slope_per_deg": 0.04852
+  },
+  "10": {
+   "sweep_qc_deg": 30.0,
+   "aspect_ratio": 5.2,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.06557
+  },
+  "11": {
+   "sweep_qc_deg": 30.0,
+   "aspect_ratio": 4.5,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.06256
+  },
+  "12": {
+   "sweep_qc_deg": 14.04,
+   "aspect_ratio": 6.0,
+   "taper": 0.3333,
+   "lift_slope_per_deg": 0.07652
+  },
+  "13": {
+   "sweep_qc_deg": 6.34,
+   "aspect_ratio": 6.0,
+   "taper": 0.2,
+   "lift_slope_per_deg": 0.07669
+  },
+  "14": {
+   "sweep_qc_deg": 0.0,
+   "aspect_ratio": 6.0,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.07476
+  },
+  "15": {
+   "sweep_qc_deg": 0.0,
+   "aspect_ratio": 6.0,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.07476
+  },
+  "16": {
+   "sweep_qc_deg": 0.0,
+   "aspect_ratio": 3.0,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.05594
+  },
+  "17": {
+   "sweep_qc_deg": 0.0,
+   "aspect_ratio": 3.0,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.05594
+  },
+  "18": {
+   "sweep_qc_deg": 0.0,
+   "aspect_ratio": 3.0,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.05594
+  },
+  "19": {
+   "sweep_qc_deg": 0.0,
+   "aspect_ratio": 3.0,
+   "taper": 0.01,
+   "lift_slope_per_deg": 0.05318
+  },
+  "20": {
+   "sweep_qc_deg": 0.0,
+   "aspect_ratio": 1.27,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.03174
+  },
+  "21": {
+   "sweep_qc_deg": -30.0,
+   "aspect_ratio": 5.2,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.06538
+  },
+  "22": {
+   "sweep_qc_deg": -30.0,
+   "aspect_ratio": 4.5,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.06238
+  },
+  "23": {
+   "sweep_qc_deg": -30.0,
+   "aspect_ratio": 3.59,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.05734
+  },
+  "24": {
+   "sweep_qc_deg": -30.0,
+   "aspect_ratio": 3.61,
+   "taper": 0.3509,
+   "lift_slope_per_deg": 0.05759
+  },
+  "25": {
+   "sweep_qc_deg": -30.0,
+   "aspect_ratio": 3.55,
+   "taper": 0.2358,
+   "lift_slope_per_deg": 0.05656
+  },
+  "26": {
+   "sweep_qc_deg": -45.0,
+   "aspect_ratio": 2.1,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.04132
+  },
+  "27": {
+   "sweep_qc_deg": -46.6,
+   "aspect_ratio": 2.09,
+   "taper": 0.4049,
+   "lift_slope_per_deg": 0.04022
+  },
+  "28": {
+   "sweep_qc_deg": -45.0,
+   "aspect_ratio": 2.1,
+   "taper": 0.2577,
+   "lift_slope_per_deg": 0.04015
+  },
+  "29": {
+   "sweep_qc_deg": -60.0,
+   "aspect_ratio": 3.0,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.03877
+  },
+  "30": {
+   "sweep_qc_deg": -60.0,
+   "aspect_ratio": 1.5,
+   "taper": 1.0,
+   "lift_slope_per_deg": 0.03053
+  }
+ }
+}
