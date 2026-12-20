@@ -1,0 +1,168 @@
+{
+ "registered_utc": "2026-12-20T04:20:00Z",
+ "source": "Tirovic, Topouris, Sherwood, Proc IMechE Part D 234(1) 2020 85-97, Figure 9 (author accepted manuscript, CC BY-NC 4.0)",
+ "what_was_seen_before_registering": "The paper's full text and Figure 7 (used to fit the vented-disc model). Figure 9 has NOT been viewed. Its text gives two values: lowest about 55 W/m2K at 25 km/h with proportional rotation, highest about 110 W/m2K at 50 km/h with triple rotation. Those two points are seen and are not scored.",
+ "scored": "Figure 9: average convective coefficient of the SOLID HUB disc at 275 C in parallel cross flow, at every plotted air speed and each of the four rotational speeds (proportional, 1.5x, 2x, 3x), except the two points the text gives. Read by pixel position from the chart; each reading recorded.",
+ "rotation": "'proportional' rotation is taken as the disc speed of a 303.5 mm wheel at the air speed (the mapping the paper gives for Figure 7: 437 rpm at 50 km/h); multiples scale it",
+ "models": {
+  "vented_model": "suspension.vented_disc.h_vented(VentedDisc(288, 182, 10, 37, 6, 0.1321, 0.1174), rpm, crossflow_ms=U, t_disc_c=275, t_amb_c=20), CHANNEL_COEFF fitted on Figure 7",
+  "kinematik_today": "brake_thermal.h_rotating_disc(288, ratio x U, wheel_radius_mm=303.5, crossflow_ms=U, t_disc_c=275, t_amb_c=20) over the wetted area"
+ },
+ "model_files_sha256": {
+  "suspension/vented_disc.py": "e6dd5013b11fe8fde185c8dce5f94b754a9850504008fcc4f794a33d41ab66e3",
+  "suspension/brake_thermal.py": "e41876516b143a3d92b25106fa2eda7633a909c532a54037a8684d5b8df9134c"
+ },
+ "limit_pct": 30,
+ "pass_rule": "each model on its own passes when at least 80 % of the scored points are within 30 % of the readings; every point and the share within 30 % are reported either way",
+ "not_scorable": "if Figure 9 cannot be read to 15 %, or does not show the solid hub disc separately",
+ "declared_limits": [
+  "the cross flow is credited to the outer surfaces only, not to driving air through the channels",
+  "the channel gap and vane width are assumed (they hardly matter to the fitted model)",
+  "one disc, one temperature: a pass would not validate other vented discs"
+ ],
+ "predictions_at_25_to_50_kmh": {
+  "1.0": {
+   "25": {
+    "rpm": 218,
+    "vented_model": 29.0,
+    "kinematik_today": 37.1
+   },
+   "30": {
+    "rpm": 262,
+    "vented_model": 32.9,
+    "kinematik_today": 42.9
+   },
+   "35": {
+    "rpm": 306,
+    "vented_model": 36.6,
+    "kinematik_today": 48.5
+   },
+   "40": {
+    "rpm": 350,
+    "vented_model": 40.1,
+    "kinematik_today": 54.0
+   },
+   "45": {
+    "rpm": 393,
+    "vented_model": 43.5,
+    "kinematik_today": 59.3
+   },
+   "50": {
+    "rpm": 437,
+    "vented_model": 46.8,
+    "kinematik_today": 64.5
+   }
+  },
+  "1.5": {
+   "25": {
+    "rpm": 328,
+    "vented_model": 36.5,
+    "kinematik_today": 38.3
+   },
+   "30": {
+    "rpm": 393,
+    "vented_model": 41.4,
+    "kinematik_today": 44.4
+   },
+   "35": {
+    "rpm": 459,
+    "vented_model": 46.2,
+    "kinematik_today": 50.2
+   },
+   "40": {
+    "rpm": 524,
+    "vented_model": 50.7,
+    "kinematik_today": 55.8
+   },
+   "45": {
+    "rpm": 590,
+    "vented_model": 55.3,
+    "kinematik_today": 61.4
+   },
+   "50": {
+    "rpm": 655,
+    "vented_model": 59.8,
+    "kinematik_today": 66.7
+   }
+  },
+  "2.0": {
+   "25": {
+    "rpm": 437,
+    "vented_model": 43.4,
+    "kinematik_today": 39.8
+   },
+   "30": {
+    "rpm": 524,
+    "vented_model": 49.4,
+    "kinematik_today": 46.1
+   },
+   "35": {
+    "rpm": 612,
+    "vented_model": 55.4,
+    "kinematik_today": 52.1
+   },
+   "40": {
+    "rpm": 699,
+    "vented_model": 61.3,
+    "kinematik_today": 58.0
+   },
+   "45": {
+    "rpm": 787,
+    "vented_model": 67.0,
+    "kinematik_today": 63.8
+   },
+   "50": {
+    "rpm": 874,
+    "vented_model": 72.6,
+    "kinematik_today": 69.4
+   }
+  },
+  "3.0": {
+   "25": {
+    "rpm": 655,
+    "vented_model": 56.8,
+    "kinematik_today": 43.3
+   },
+   "30": {
+    "rpm": 787,
+    "vented_model": 65.3,
+    "kinematik_today": 50.1
+   },
+   "35": {
+    "rpm": 918,
+    "vented_model": 73.5,
+    "kinematik_today": 56.7
+   },
+   "40": {
+    "rpm": 1049,
+    "vented_model": 81.5,
+    "kinematik_today": 63.1
+   },
+   "45": {
+    "rpm": 1180,
+    "vented_model": 89.2,
+    "kinematik_today": 69.3
+   },
+   "50": {
+    "rpm": 1311,
+    "vented_model": 96.8,
+    "kinematik_today": 75.4
+   }
+  }
+ },
+ "seen_points_model_values": {
+  "25 km/h proportional (text about 55)": {
+   "rpm": 218,
+   "vented_model": 29.0,
+   "kinematik_today": 37.1
+  },
+  "50 km/h triple (text about 110)": {
+   "rpm": 1311,
+   "vented_model": 96.8,
+   "kinematik_today": 75.4
+  }
+ },
+ "no_tuning": "No change to either model against Figure 9.",
+ "interrupted_first_attempt": "This work was first written in an attempt that a session restart cut off (files dated 19:58 to 20:01 PST). Its files were found, read and checked before this registration was committed: the channel constant was refitted from Figure 7 alone (0.04498, against 0.0450) and every prediction below was regenerated from the code. Figure 9 has not been viewed in the session that commits this file. Whether the interrupted attempt viewed it cannot be shown; nothing in its files depends on it.",
+ "seen_points_against_the_models": "At the two points the text gives (not scored): about 55 W/m2K at 25 km/h proportional, the vented model gives 29.0 and KinematiK today 37.1; about 110 at 50 km/h triple, 96.8 and 75.4. This was seen before registering; nothing was changed for it."
+}

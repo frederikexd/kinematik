@@ -21,6 +21,20 @@ standing upright, with two predictions of its half time registered before it was
 from the outer surfaces. At these temperatures radiation carries about two thirds of the heat, so the run checks the
 whole standstill heat loss. Pass: half time within 30 %.
 
+**Rotor wetted area from a ruler.** KinematiK's default cooling area (the friction annulus times 2.4) suits a solid
+FSAE rotor; on a vented 288 mm car disc it credited about a third of the measured wetted area. `suspension/rotor_area.py`
+works out a solid or vented rotor's wetted area from its dimensions, split into the outer surfaces (which radiate to
+the room) and the vane channels, and gives the cooling-area factor that reproduces it. In the Brakes panel, under the
+sliders, it warns when the factor in use credits too little surface; the factor slider now reaches 10. Mutation
+score in its group.
+
+**A vented-disc convection model, registered before its test.** `suspension/vented_disc.py` takes a vented disc's
+outer surfaces and vane channels apart: a spinning disc in a cross flow for the first, duct convection on the vanes'
+tip speed for the second, with one constant fitted on a published still-air chart (Tirovic et al., Cranfield 2020,
+Figure 7), where KinematiK read half the measured convection. Its prediction of the same disc in a cross flow
+(Figure 9, not yet viewed) is registered in `benchmarks/published_cranfield_fingered_hub/REGISTRATION_FIG9.md`. It is
+not a default: KinematiK's brake model is unchanged until the model earns it.
+
 ## 1.8.1 (2026-12-19)
 
 **Datum check on hardpoint import.** A point table can mix height or lateral datums: chassis pickups measured from

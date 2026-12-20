@@ -1215,3 +1215,15 @@ name = "brake_in_turn"
 files = ["suspension/brake_in_turn.py"]
 tests = ["tests/test_brake_in_turn.py"]
 deselect = []
+
+[[group]]
+name = "rotor_area"
+files = ["suspension/rotor_area.py"]
+tests = ["tests/test_rotor_area.py"]
+deselect = []
+
+[[group]]
+name = "vented_disc"
+files = ["suspension/vented_disc.py"]
+tests = ["tests/test_vented_disc.py"]
+deselect = []

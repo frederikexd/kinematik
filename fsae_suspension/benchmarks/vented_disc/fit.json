@@ -1,0 +1,57 @@
+{
+ "what": "development fit of CHANNEL_COEFF on SEEN data: Cranfield Figure 7 (solid hub Lotus Elise S2 disc, still air, 275 C), the readings scored in benchmarks/published_cranfield_fingered_hub/results.json",
+ "disc": {
+  "outer_diameter_mm": 288,
+  "ring_inner_diameter_mm": 182,
+  "vane_count": 37,
+  "outer_area_m2": 0.1321,
+  "channel_area_m2": 0.1174,
+  "from": "paper Table 1"
+ },
+ "assumed_not_in_paper": {
+  "gap_mm": 10.0,
+  "vane_width_mm": 6.0,
+  "note": "gaps of 8 to 12 mm change the fitted constant by 3 % and the fit by nothing: the constant absorbs the hydraulic diameter"
+ },
+ "channel_coeff": 0.045,
+ "times_dittus_boelter": 1.96,
+ "fit": [
+  {
+   "rpm": 106,
+   "measured": 15.1,
+   "model": 13.9
+  },
+  {
+   "rpm": 213,
+   "measured": 23.3,
+   "model": 23.0
+  },
+  {
+   "rpm": 444,
+   "measured": 39.9,
+   "model": 39.2
+  },
+  {
+   "rpm": 881,
+   "measured": 64.8,
+   "model": 67.1
+  },
+  {
+   "rpm": 1331,
+   "measured": 91.1,
+   "model": 93.3
+  },
+  {
+   "rpm": 1775,
+   "measured": 113.7,
+   "model": 117.5
+  },
+  {
+   "rpm": 2225,
+   "measured": 138.6,
+   "model": 140.7
+  }
+ ],
+ "rms_log_error": 0.038,
+ "status": "development only: these points set the constant and cannot validate it"
+}

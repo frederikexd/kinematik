@@ -16357,9 +16357,12 @@ def _render_rotor_thermal(_bt, _mass, kin):
     _tk_vent = _tc2[0].slider("Vented fraction", 0.0, 0.6, 0.0, 0.05,
                               help="0 = solid disc. Raise to approximate the "
                               "material removed by cooling vanes/slots.")
-    _tk_area = _tc2[1].slider("Cooling-area factor", 1.5, 4.0, 2.4, 0.1,
-                              help="≈2 = both faces of a solid disc; higher for a "
-                              "vented/vaned rotor with more wetted area.")
+    _tk_area = _tc2[1].slider("Cooling-area factor", 1.5, 10.0, 2.4, 0.1,
+                              help="≈2 = both faces of a solid disc; the vented car discs "
+                              "checked so far came out 6 to 9. Work it out in 'Rotor wetted area from "
+                              "measurements' below.")
+    from ui import rotor_area as _ra_ui
+    _ra_ui.render(_tk_dia, float(_tk_area))
     # If the lap-sim button ran on the previous rerun, it parked results in
     # staging keys. Apply them to the widget keys HERE — before the widgets are
     # instantiated — which is the only point Streamlit allows writing a widget's
