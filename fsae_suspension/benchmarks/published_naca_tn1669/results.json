@@ -1,0 +1,105 @@
+{
+ "scored_utc": "2026-12-20T05:22:00Z",
+ "registration_pushed": "08dc5ac, 2026-12-19 21:14:16 -0800, before the report's results were read",
+ "wings": "the nine wings of the report, as predicted: aspect ratios 1.34, 2.61 and 5.16, each at 0, 45 and 60 degrees of sweep; NACA 0012 normal to the leading edge; Mach 0.13",
+ "reading": "Figure 5 (experimental lift-curve slope against sweep), rendered at 300 dpi; axes calibrated on the gridlines (0.01 per degree per 119.6 px, 5 degrees of sweep per 121.6 px); each marker read at its centre dot by a darkness centroid. For the two diamonds at 45 and 60 degrees the centroid search stopped at its window edge on the outline, so the dot was read by eye; the centroid readings are given as alternatives and do not change a verdict.",
+ "points": [
+  {
+   "wing": "1",
+   "aspect_ratio": 1.34,
+   "sweep_deg": 0,
+   "measured_per_deg": 0.02788,
+   "predicted_per_deg": 0.0331,
+   "rel_pct": 18.7,
+   "verdict": "miss"
+  },
+  {
+   "wing": "2",
+   "aspect_ratio": 1.34,
+   "sweep_deg": 45,
+   "measured_per_deg": 0.03152,
+   "predicted_per_deg": 0.03174,
+   "rel_pct": 0.7,
+   "verdict": "hit"
+  },
+  {
+   "wing": "3",
+   "aspect_ratio": 1.34,
+   "sweep_deg": 60,
+   "measured_per_deg": 0.02851,
+   "predicted_per_deg": 0.02896,
+   "rel_pct": 1.6,
+   "verdict": "hit"
+  },
+  {
+   "wing": "4",
+   "aspect_ratio": 2.61,
+   "sweep_deg": 0,
+   "measured_per_deg": 0.04874,
+   "predicted_per_deg": 0.05186,
+   "rel_pct": 6.4,
+   "verdict": "partial"
+  },
+  {
+   "wing": "5",
+   "aspect_ratio": 2.61,
+   "sweep_deg": 45,
+   "measured_per_deg": 0.04627,
+   "predicted_per_deg": 0.04577,
+   "rel_pct": -1.1,
+   "verdict": "hit"
+  },
+  {
+   "wing": "6",
+   "aspect_ratio": 2.61,
+   "sweep_deg": 60,
+   "measured_per_deg": 0.03603,
+   "predicted_per_deg": 0.03754,
+   "rel_pct": 4.2,
+   "verdict": "hit"
+  },
+  {
+   "wing": "7",
+   "aspect_ratio": 5.16,
+   "sweep_deg": 0,
+   "measured_per_deg": 0.06884,
+   "predicted_per_deg": 0.071,
+   "rel_pct": 3.1,
+   "verdict": "hit"
+  },
+  {
+   "wing": "8",
+   "aspect_ratio": 5.16,
+   "sweep_deg": 45,
+   "measured_per_deg": 0.05572,
+   "predicted_per_deg": 0.0572,
+   "rel_pct": 2.7,
+   "verdict": "hit",
+   "alternative_reading": {
+    "measured_per_deg": 0.05513,
+    "rel_pct": 3.8,
+    "verdict": "hit"
+   }
+  },
+  {
+   "wing": "9",
+   "aspect_ratio": 5.16,
+   "sweep_deg": 60,
+   "measured_per_deg": 0.04309,
+   "predicted_per_deg": 0.04403,
+   "rel_pct": 2.2,
+   "verdict": "hit",
+   "alternative_reading": {
+    "measured_per_deg": 0.04255,
+    "rel_pct": 3.5,
+    "verdict": "hit"
+   }
+  }
+ ],
+ "tally": {
+  "hit": 7,
+  "partial": 1,
+  "miss": 1
+ },
+ "pattern": "over-prediction at 8 of 9 wings (the stated bias of an inviscid thin plate), within 4.2 % at every swept wing and at aspect ratio 5.16 unswept; the unswept wings at the two lower aspect ratios read 6.4 and 18.7 % high"
+}

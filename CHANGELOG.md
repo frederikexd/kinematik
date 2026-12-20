@@ -37,6 +37,11 @@ when the disc spins with the air, because it does not credit the cross flow thro
 (`RESULTS_FIG9.md`, `docs/case-studies/vented-rotor-misses.md`). It is not a default: KinematiK's brake model is
 unchanged.
 
+**Blind test: lift-curve slope of nine swept and unswept wings (NACA TN 1669).** Registered before the report's
+results were read: 7 hits, 1 partial, 1 miss. KinematiK's vortex lattice is within 4.2 % at every swept wing and at
+aspect ratio 5.16, and reads high on unswept wings of low aspect ratio (6.4 % at 2.61, 18.7 % at 1.34), as in the
+ARC CP-916 test (`benchmarks/published_naca_tn1669/RESULTS.md`).
+
 **Blind test on a second disc: KinematiK passes, the vented-disc model misses.** A pin-vented anti-coning disc on a
 spin rig (Mingozzi et al., Cranfield 2023), registered before the paper was opened: KinematiK's existing convection
 is within 30 % at all 16 measured points (9 to 17 % low); the vented-disc model, fitted on a curved-vane disc, is 58
