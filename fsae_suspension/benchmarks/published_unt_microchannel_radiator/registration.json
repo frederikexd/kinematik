@@ -1,0 +1,49 @@
+{
+ "registered_utc": "2026-12-20T05:07:00Z",
+ "source": "Checketts, G.T., Microchannel Radiator: An Investigation of Microchannel Technology with Applications in Automotive Radiator Heat Exchangers, MS thesis, University of North Texas, August 2014 (https://digital.library.unt.edu/ark:/67531/metadc700005/)",
+ "what_was_seen_before_registering": "By the registrant: the search-result abstract only (126 pages, 18 tables, 53 figures; microchannel technology for automotive radiators). By the repository owner, before registering: the thesis's setup and geometry chapter only, to check that the core dimensions, tube count, fin pitch and measured heat rejection at stated conditions are given (they are). No result, figure of results or number from the results has been seen by the registrant.",
+ "scored": "Every MEASURED radiator heat rejection the thesis gives as a number, or in a chart readable to 15 %, with its conditions (air flow or air speed, coolant flow, coolant and air inlet temperatures). Simulated, calculated or extrapolated values are not scored. Each radiator tested (microchannel or conventional) is scored on its own.",
+ "paths": {
+  "A_geometry": {
+   "when": "the paper states the core: height, width and depth, the number of tubes, and the fin density (fins per length) or fin count; tube inside dimensions if given",
+   "model": "suspension.radiator_geometry.ua_from_geometry(FlatTubeCore(...), air_kg_s, coolant_kg_s, air_in_c, coolant_in_c) then suspension.cooling.radiator_heat_w(ua_w_per_k=..., ..., arrangement='both_unmixed')",
+   "pass": "at least 80 % of the scored points within 30 %; the share within 15 % is reported"
+  },
+  "B_scaling": {
+   "when": "the paper reports heat dissipation at 3 or more air flows for one radiator at one coolant flow, whether or not it gives the geometry",
+   "model": "UA solved from the measured heat at the middle air flow (radiator_heat_w inverted); the other air flows predicted with suspension.cooling.ua_at_flow and radiator_heat_w; if coolant flow is also varied, from the middle coolant flow at the same air flow",
+   "pass": "every predicted point within 10 % (the limit of the earlier radiator scaling test)"
+  }
+ },
+ "inputs_rule_fixed_now": {
+  "air_mass_flow": "as stated; else stated air speed x core face area x air density at the stated air inlet temperature (ideal gas, 101325 Pa)",
+  "coolant_mass_flow": "as stated; else volumetric flow x coolant density at the stated coolant inlet temperature",
+  "coolant": "water properties in path A (ua_from_geometry is water only); a stated glycol mix is recorded as a limit, not corrected; path B uses the stated coolant's cp, water's if none is stated",
+  "defaults_if_missing": {
+   "channel_wall_m": 0.0003,
+   "fin_thickness_m": 0.0001,
+   "fin_rows_per_gap": 1,
+   "rows_stacked": true,
+   "channel_inner_height_m": 0.0015,
+   "channel_inner_depth_m": "core depth less two walls",
+   "materials": "aluminium (module default conductivities)"
+  },
+  "not_defaultable": "core height, width, depth, tube count and fin density: if any is missing, path A is not scorable",
+  "rule": "every input not stated takes the default above, recorded; no input is chosen after the measured values are seen; where the paper's text and a table disagree, the table is used",
+  "multiport_tubes": "A microchannel tube with several internal ports is one FlatTubeCore channel: n_channels = number of tubes; channel_inner_height_m = the port height (the tube's inside height); channel_inner_depth_m = the tube depth less two walls. The webs between ports are ignored, which understates the water-side area; recorded as a limit, not corrected.",
+  "fin_count": "fins_per_row = core width / fin pitch, rounded to the nearest whole fin, if the thesis gives the pitch and not the count; fin height is the gap between tubes"
+ },
+ "model_files_sha256": {
+  "suspension/radiator_geometry.py": "0bd2ab1e25ac8b63a8cd8cd37d7a69a0f171d885307cdac793a088a03f6647e8",
+  "suspension/cooling.py": "0a36d38e5423db934f3e34edaa409344565d42f456524e1102ee8db4ce0b37b3"
+ },
+ "not_scorable": "if the paper gives neither path's inputs, or no measured heat dissipation readable to 15 %; recorded and nothing built on it",
+ "declared_limits": [
+  "a rig with ducted, uniform air through the core: a pass would not cover a radiator on a car, where Nottingham's blind test found the radiator shed about 1.4 times its core rating",
+  "fin louvres, if any, are not modelled: KinematiK treats the fins as plain plates, which reads low for louvred fins",
+  "multiport tubes treated as single channels (webs ignored)",
+  "the thesis's coolant may be a glycol mix: path A uses water properties and records it"
+ ],
+ "no_tuning": "No change to either model against this paper. Any change is registered with its reason and scored on data not yet seen.",
+ "applies_to": "this thesis only"
+}
