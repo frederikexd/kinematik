@@ -1,0 +1,10 @@
+{
+ "opened_utc": "2026-12-20T04:39:00Z",
+ "registration_pushed": "13f496b, 2026-12-19 20:38:25 -0800, before the paper was opened",
+ "source": "Padmaraman, Mathivanan, Ponangi, Heat Dissipation Characteristics of a FSAE Racecar Radiator, IJHT 39(5) 2021 1667-1672, doi:10.18280/ijht.390531",
+ "outcome": "NOT SCORABLE, as registered",
+ "path_A_geometry": "not scorable: the paper gives the core's width, height and depth (OEM 291 x 192 x 38 mm; custom 220 x 380 x 38 mm) and its external surface area, but not the tube count or the fin density, which the registration made non-defaultable",
+ "path_B_scaling": "not scorable: the rig varied the coolant inlet temperature (70 to 100 C) at one air speed (1.2 m/s downstream of the core) and one coolant flow (9 L/min), with air at 35 C; scaling needs 3 or more air flows",
+ "measured_values": "given only as curves in a chart (heat dissipated against inlet temperature); not read, since neither path could run",
+ "built_on_it": "nothing: no model change, no inferred inputs"
+}
