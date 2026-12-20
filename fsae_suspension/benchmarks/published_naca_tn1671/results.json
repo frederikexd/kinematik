@@ -1,0 +1,43 @@
+{
+ "scored_utc": "2026-12-20T05:25:00Z",
+ "registration_pushed": "e8e7fd6, 2026-12-19 21:22:37 -0800, before the report was opened",
+ "reading": "Figure 6 (experimental C_L alpha against taper ratio, C_L below 0.6), rendered at 300 dpi; the axis calibrated on its gridlines (0.05 per degree over 689.5 px); each circle located by the centroid of its outline with gridline pixels removed (about +/-0.0002 per degree). The taper-1.00 circle overlaps the theory curve; read by eye it gives 0.0451 (+1.6 %), the same verdict.",
+ "points": [
+  {
+   "taper": 1.0,
+   "measured_per_deg": 0.04532,
+   "predicted_per_deg": 0.04577,
+   "rel_pct": 1.0,
+   "verdict": "hit",
+   "independent": false,
+   "note": "probably the same model as NACA TN 1669 wing 5, whose slope had been seen"
+  },
+  {
+   "taper": 0.5,
+   "measured_per_deg": 0.04452,
+   "predicted_per_deg": 0.04823,
+   "rel_pct": 8.3,
+   "verdict": "partial",
+   "independent": true
+  },
+  {
+   "taper": 0.25,
+   "measured_per_deg": 0.04504,
+   "predicted_per_deg": 0.04915,
+   "rel_pct": 9.1,
+   "verdict": "partial",
+   "independent": true
+  }
+ ],
+ "tally": {
+  "hit": 1,
+  "partial": 2,
+  "miss": 0
+ },
+ "blind_tally": {
+  "hit": 0,
+  "partial": 2,
+  "miss": 0
+ },
+ "pattern": "KinematiK predicts the slope rising by 7 % as taper falls from 1.00 to 0.25; the measured slope is almost unchanged (the report's own conclusion), and the Weissinger theory the report compares with also predicts a trend that does not match. Both tapered wings read 8 to 9 % high."
+}

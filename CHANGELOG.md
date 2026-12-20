@@ -37,6 +37,10 @@ when the disc spins with the air, because it does not credit the cross flow thro
 (`RESULTS_FIG9.md`, `docs/case-studies/vented-rotor-misses.md`). It is not a default: KinematiK's brake model is
 unchanged.
 
+**Blind test: three tapered swept wings (NACA TN 1671).** Registered before the report was opened: 1 hit, 2
+partials. The two tapered wings read 8 to 9 % high: the tunnel found the lift slope almost unchanged by taper, where
+KinematiK's vortex lattice has it rising (`benchmarks/published_naca_tn1671/RESULTS.md`).
+
 **Blind test: lift-curve slope of nine swept and unswept wings (NACA TN 1669).** Registered before the report's
 results were read: 7 hits, 1 partial, 1 miss. KinematiK's vortex lattice is within 4.2 % at every swept wing and at
 aspect ratio 5.16, and reads high on unswept wings of low aspect ratio (6.4 % at 2.61, 18.7 % at 1.34), as in the
