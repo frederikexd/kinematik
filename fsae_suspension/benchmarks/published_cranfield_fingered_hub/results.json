@@ -1,0 +1,81 @@
+{
+ "scored_utc": "2026-12-20T03:56:00Z",
+ "registration_pushed": "f9e8e26, 2026-12-19 19:53:31 -0800, before Figure 7 was viewed",
+ "reading": "Figure 7 solid hub squares read by pixel position (axes 0-2500 rpm, 0-180 W/m2K; about 0.75 W/m2K per pixel)",
+ "points": [
+  {
+   "rpm": 106,
+   "measured_w_m2K": 15.1,
+   "V1": 5.8,
+   "V1_rel": -0.616,
+   "V2_equiv": 1.7,
+   "V2_rel": -0.887,
+   "scored": false
+  },
+  {
+   "rpm": 213,
+   "measured_w_m2K": 23.3,
+   "V1": 10.0,
+   "V1_rel": -0.571,
+   "V2_equiv": 3.0,
+   "V2_rel": -0.871,
+   "scored": false
+  },
+  {
+   "rpm": 444,
+   "measured_w_m2K": 39.9,
+   "V1": 18.1,
+   "V1_rel": -0.546,
+   "V2_equiv": 5.4,
+   "V2_rel": -0.865,
+   "scored": true
+  },
+  {
+   "rpm": 881,
+   "measured_w_m2K": 64.8,
+   "V1": 31.3,
+   "V1_rel": -0.517,
+   "V2_equiv": 9.4,
+   "V2_rel": -0.855,
+   "scored": true
+  },
+  {
+   "rpm": 1331,
+   "measured_w_m2K": 91.1,
+   "V1": 43.5,
+   "V1_rel": -0.523,
+   "V2_equiv": 13.0,
+   "V2_rel": -0.857,
+   "scored": true
+  },
+  {
+   "rpm": 1775,
+   "measured_w_m2K": 113.7,
+   "V1": 54.7,
+   "V1_rel": -0.519,
+   "V2_equiv": 16.4,
+   "V2_rel": -0.856,
+   "scored": true
+  },
+  {
+   "rpm": 2225,
+   "measured_w_m2K": 138.6,
+   "V1": 65.6,
+   "V1_rel": -0.527,
+   "V2_equiv": 19.7,
+   "V2_rel": -0.858,
+   "scored": true
+  }
+ ],
+ "V1": {
+  "within_30pct": "0 of 5",
+  "passed": false,
+  "summary": "52 to 55 % low at every scored speed: the speed trend is right, the level about half"
+ },
+ "V2": {
+  "within_30pct": "0 of 5",
+  "passed": false,
+  "summary": "86 % low: the default area is about a third of this vented disc's wetted area"
+ },
+ "note": "Two plotted points below the registered 437-2219 rpm range (106 and 213 rpm) are reported, not scored: 57 and 62 % low (V1)."
+}

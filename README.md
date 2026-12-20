@@ -172,6 +172,11 @@ against a 434 mm disc measured in still air (Galindo-López, Cranfield 2009), 4 
 rules and the model's checksum were written down before the thesis was opened, but they were committed together with
 the result, not pushed first ([BENCHMARK.md](BENCHMARK.md), `benchmarks/rotor_standstill/registration_galindo.json`).
 
+One more is listed apart because the paper's text had been read first: the still-air cooling chart of a vented Lotus
+Elise disc (Tirovic et al., Cranfield 2020), predicted and pushed before the chart was viewed. It missed: about half
+the measured convection at every speed with the disc's wetted area, seven times low with the default area
+([result](fsae_suspension/benchmarks/published_cranfield_fingered_hub/RESULTS.md)).
+
 Against another team's calculation rather than a measurement: link forces from a team's own load calculator, scored
 per link, mostly misses; the result is published once the team approves the text
 ([registration](fsae_suspension/benchmarks/team_link_crosscheck/REGISTRATION.md)).
