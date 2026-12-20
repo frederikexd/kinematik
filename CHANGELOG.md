@@ -3,6 +3,8 @@
 
 ## Unreleased
 
+**A shorter README.** It opens with a 30-second summary; the benchmark tables, blind-test table, misses, hand check, full trust table, maturity table, team-board example and re-run commands moved unchanged to `docs/EVIDENCE.md`.
+
 **The rotor optimiser no longer reads rotors too cool; the tilt-test planner uses the height above the axles.**
 The physics review (`docs/PHYSICS_REVIEW.md`) found the rotor design optimiser (`brakes.py`) taking its convection from
 an analytic surrogate that gave 1.5 to 2.7 times KinematiK's measured on-car coefficient at 10 to 30 m/s, so it

@@ -177,10 +177,32 @@ def github_pushes(owner_repo=OWNER_REPO, pages=3):
     return sorted(out)
 
 
+_REACH: dict = {}
+
+
+def _reachable(root, head):
+    """Every commit a pushed head contains (empty if this clone lacks it), one git call per head, cached."""
+    key = (str(root), head)
+    if key not in _REACH:
+        r = git(root, "rev-list", f"{head}^{{commit}}", check=False)
+        _REACH[key] = frozenset(r.stdout.decode().split()) if r.returncode == 0 else frozenset()
+    return _REACH[key]
+
+
+def _full_sha(root, commit):
+    key = (str(root), "sha", commit)
+    if key not in _REACH:
+        r = git(root, "rev-parse", "--verify", "-q", f"{commit}^{{commit}}", check=False)
+        _REACH[key] = r.stdout.decode().strip() if r.returncode == 0 else None
+    return _REACH[key]
+
+
 def first_push(root, commit, pushes):
+    sha = _full_sha(root, commit)
+    if sha is None:
+        return None
     for when, head in pushes:
-        if git(root, "cat-file", "-e", f"{head}^{{commit}}", check=False).returncode == 0 and (
-                head == commit or git(root, "merge-base", "--is-ancestor", commit, head, check=False).returncode == 0):
+        if sha in _reachable(root, head):
             return when
     return None
 
