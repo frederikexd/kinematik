@@ -2,9 +2,7 @@
 
 A section-by-section re-derivation of [PHYSICS.md](../PHYSICS.md): each equation checked against its published
 source, its units, the code that implements it, and an independent number. It finds where the document and the code
-disagree, where an equation is used outside its range, and where a model is not the one its evidence covers. It is
-done by the author, so it is a self-review; the strongest version of it is a section read by an outside engineer
-([OUTSIDE_SCORER.md](OUTSIDE_SCORER.md)).
+disagree, where an equation is used outside its range, and where a model is not the one its evidence covers. 
 
 Two depths. **Reviewed**: every equation re-derived, the code read line by line, numbers recomputed. **Focused pass**:
 every constant and name the section quotes checked against the code by script, every equation read against its
