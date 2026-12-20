@@ -24,9 +24,14 @@ Rather send your files? **[Run a check with KinematiK](docs/RUN_A_CHECK.md)**: w
 comes back, and how your files are handled.
 
 **Contents:** [What it found on real cars](#what-it-has-found-on-real-cars) · [How it is tested](#how-it-is-tested) ·
-[Blind tests](#blind-tests-against-measured-data) · [What missed](#what-missed) ·
-[What it can and cannot do](#what-it-can-and-cannot-do) · [Run it locally](#run-it-locally) ·
-[Known limitations](#known-limitations) · [Acknowledgments](#acknowledgments)
+[What it can and cannot do](#what-it-can-and-cannot-do) · [How far to trust each part](#how-far-to-trust-each-part) ·
+[Example: a team board](#example-a-team-board-checked-after-the-fact) · [What it does](#what-it-does) ·
+[Screenshots](#screenshots) · [How the numbers are checked](#how-the-numbers-here-are-checked) ·
+[Benchmark highlights](#benchmark-highlights) · [Blind tests](#blind-tests-against-measured-data) ·
+[What missed](#what-missed) · [Check one by hand](#check-one-by-hand) · [Run it locally](#run-it-locally) ·
+[Re-run the benchmarks](#re-run-the-benchmarks) · [Check a board offline](#check-a-board-offline) ·
+[Known limitations](#known-limitations) · [Acknowledgments](#acknowledgments) · [Contributing](#contributing) ·
+[License](#license)
 
 ## What it has found on real cars
 
@@ -184,8 +189,8 @@ same commit. The verdicts stand as registered, misses included.
 **Check it yourself.** [BLIND_TESTS.md](BLIND_TESTS.md) lists the 22 tests registered in their own folders,
 including those waiting for data and those that could not be scored. Older tests whose limits were set before the
 run are in [BENCHMARK.md](BENCHMARK.md) and not yet in that list. How the next ones are chosen, so the choice can't be
-steered either: [docs/TEST_SELECTION.md](docs/TEST_SELECTION.md). Every test so far was scored by the author; how someone independent can score one instead:
-[docs/OUTSIDE_SCORER.md](docs/OUTSIDE_SCORER.md). On a full clone, `python fsae_suspension/scripts/verify_blind_tests.py`
+steered either: [docs/TEST_SELECTION.md](docs/TEST_SELECTION.md). Every test so far was scored by the author. On a full
+clone, `python fsae_suspension/scripts/verify_blind_tests.py`
 checks each one against the git history. It confirms that the registration commit came before the results, that
 every claimed checksum matches the file as registered, and that nothing registered changed afterwards, apart from
 listed amendments.

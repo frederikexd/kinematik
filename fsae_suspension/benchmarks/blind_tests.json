@@ -1,5 +1,5 @@
 {
- "about": "Every registered blind test, scored or not. scripts/verify_blind_tests.py checks each against the git history and writes BLIND_TESTS.md. Paths are relative to the test folder unless they start with fsae_suspension/ or docs/. 'amendments' lists every commit allowed to touch a registered file after registration, with the reason. 'scored_by' says who scored the test (docs/OUTSIDE_SCORER.md); a team that checked the author's comparison is named as checking it, not as scoring it.",
+ "about": "Every registered blind test, scored or not. scripts/verify_blind_tests.py checks each against the git history and writes BLIND_TESTS.md. Paths are relative to the test folder unless they start with fsae_suspension/ or docs/. 'amendments' lists every commit allowed to touch a registered file after registration, with the reason. 'scored_by' says who scored the test; a team that checked the author's comparison is named as checking it, not as scoring it.",
  "tests": [
   {
    "id": "chalmers_scale",
