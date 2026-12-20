@@ -23,32 +23,12 @@ open source ([AGPL-3.0](#license))
 Rather send your files? **[Run a check with KinematiK](docs/RUN_A_CHECK.md)**: what to send for each check, what
 comes back, and how your files are handled.
 
-**Contents:** [In 30 seconds](#in-30-seconds) · [What it found on real cars](#what-it-has-found-on-real-cars) ·
+**Contents:** [What it found on real cars](#what-it-has-found-on-real-cars) · [In 30 seconds](#in-30-seconds) ·
 [Screenshots](#screenshots) · [How it is tested](#how-it-is-tested) ·
 [What it does, and how far it is proven](#what-it-does-and-how-far-it-is-proven) ·
 [How far to trust each part](#how-far-to-trust-each-part) · [Blind tests](#blind-tests) · [Run it locally](#run-it-locally) ·
 [Check a board offline](#check-a-board-offline) · [Known limitations](#known-limitations) ·
 [Acknowledgments](#acknowledgments) · [Contributing](#contributing) · [License](#license)
-
-## In 30 seconds
-
-- **What it is.** A free, open-source design checker for Formula Student cars: suspension, aero, brakes, cooling,
-  accumulator, chassis, wiring and circuit boards, run before parts are made.
-- **How it is tested.** Blind predictions pushed to GitHub before the measurements were read: 22 hits, 17 partials and
-  25 misses so far on a 1:5 scale suspension model, 52 wind-tunnel wings and three cars' logged runs, all published;
-  a brake-disc test passed and a circuit-board chart test missed. One script checks every test against the git history
-  ([BLIND_TESTS.md](BLIND_TESTS.md)). Six Formula Student teams have shared data for checks or blind tests
-  ([below](#what-it-has-found-on-real-cars)).
-- **What a miss led to.** Thirteen of 28 wings in one wind-tunnel report missed, all reading high, while its flat
-  plates did not: the model gives every airfoil section a thin plate's lift slope. A correction raised the hits on the 45 wings already scored from 16
-  to 26, but those results had been seen, so the next blind test was registered with both models. The corrected one
-  was not better by the rule set beforehand, and that verdict stands
-  ([details](fsae_suspension/benchmarks/published_naca_tn1270/RESULTS.md)).
-- **Where it stops.** Every test so far was scored by the author, and the suspension has not been checked against an
-  instrumented car or a K&C rig ([Known limitations](#known-limitations)).
-
-**Checking the claims?** Start with [BLIND_TESTS.md](BLIND_TESTS.md), then the full record in
-[docs/EVIDENCE.md](docs/EVIDENCE.md): every benchmark, every miss and what it led to, and a check you can do by hand.
 
 ## What it has found on real cars
 
@@ -70,6 +50,21 @@ comes back, and how your files are handled.
   target: probably not at the design point (about 23 to 24 kW), with the air flow through the core the largest
   uncertainty. A design check before the build, not a validation
   ([case study](docs/case-studies/cordoba-radiator-design-check.md)).
+
+## In 30 seconds
+
+- **What it is.** A free, open-source design checker for Formula Student cars: suspension, aero, brakes, cooling,
+  accumulator, chassis, wiring and circuit boards, run before parts are made.
+- **How it is tested.** Blind predictions pushed to GitHub before the measurements were read: 22 hits, 17 partials and
+  25 misses so far on a 1:5 scale suspension model, 52 wind-tunnel wings and three cars' logged runs, all published;
+  a brake-disc test passed and a circuit-board chart test missed. One script checks every test against the git history
+  ([BLIND_TESTS.md](BLIND_TESTS.md)). Six Formula Student teams have shared data for checks or blind tests
+  ([above](#what-it-has-found-on-real-cars)).
+- **Where it stops.** Every test so far was scored by the author, and the suspension has not been checked against an
+  instrumented car or a K&C rig ([Known limitations](#known-limitations)).
+
+**Checking the claims?** Start with [BLIND_TESTS.md](BLIND_TESTS.md), then the full record in
+[docs/EVIDENCE.md](docs/EVIDENCE.md): every benchmark, every miss and what it led to, and a check you can do by hand.
 
 ## Screenshots
 
@@ -99,6 +94,11 @@ Integration tools, where every subsystem's numbers meet:
   These are solver-agreement results, not measured-car accuracy.
 - **Misses are published,** including two Lotus SHARK studies, MathWorks' K&C rig and 11 of 39 metrics in a blind
   powertrain test ([what missed](docs/EVIDENCE.md#what-missed)).
+- **What a miss led to.** Thirteen of 28 wings in one wind-tunnel report missed, all reading high, while its flat
+  plates did not: the model gives every airfoil section a thin plate's lift slope. A correction raised the hits on the 45 wings already scored from 16
+  to 26, but those results had been seen, so the next blind test was registered with both models. The corrected one
+  was not better by the rule set beforehand, and that verdict stands
+  ([details](fsae_suspension/benchmarks/published_naca_tn1270/RESULTS.md)).
 
 ## What it does, and how far it is proven
 
