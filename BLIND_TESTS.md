@@ -10,7 +10,7 @@ a full clone to check every line below against the git history.
 fix. *Checksums*: every sha256 the registration claims matches the file as registered. *Frozen*: nothing the
 registration committed has changed since, except listed amendments. Commit dates are shown but are set by the
 author; GitHub's own push times, where shown, are an independent clock. 'Scored by' says who scored each test:
-so far the author, every time. How an outside scorer takes part: docs/OUTSIDE_SCORER.md.
+so far the author, every time.
 
 | Test | Domain | Status | Verdict | Registered | Results | Check | Scored by |
 |---|---|---|---|---|---|---|---|
