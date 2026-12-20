@@ -388,6 +388,7 @@ class VortexLatticeModel:
         grid, span, chord, area = camber_surface_from_stl(
             spec.geometry_path, self.n_span, self.n_chord,
 )
+        grid0 = grid
 
         #  Potential flow is linear: every coefficient below is independent of
         #  rho and V (both cancel against q), so solve at unit onset speed and
@@ -627,6 +628,10 @@ class VortexLatticeModel:
         #  points instead of -14 % and -18 % (benchmarks/aero_ground_effect).
         thickness_factor = None
         _sp = (spec.extra or {}).get("section_profile") if hasattr(spec, "extra") else None  # pragma: no mutate (a guard for duck-typed specs; CaseSpec always has extra)
+        if _sp and (spec.extra or {}).get("section_lift_slope_per_deg") is not None:
+            raise VortexLatticeUnavailable(
+                "give section_profile or section_lift_slope_per_deg, not both: a measured section slope "
+                "already contains the thickness")
         if _sp:
             from .panel2d import thickness_factor as _tf
             _sx = np.asarray([q[0] for q in _sp], float)  # pragma: no mutate (pairs of floats are float without the dtype; panel2d converts again)
@@ -638,6 +643,25 @@ class VortexLatticeModel:
             c_lift *= thickness_factor
             c_drag_i *= thickness_factor ** 2
 
+        #  SECTION LIFT-CURVE SLOPE (spec.extra["section_lift_slope_per_deg"]).
+        #  The lattice lifts at the thin-airfoil 2 pi per radian in every strip;
+        #  a real section at test or FSAE Reynolds numbers lifts less. Given the
+        #  section slope, Helmbold's relation says how much of the loss reaches
+        #  the wing (section_slope.py), and lift is scaled by that ratio. Blind
+        #  test of the need: benchmarks/published_naca_tn2445.
+        section_ratio = None
+        _a0 = (spec.extra or {}).get("section_lift_slope_per_deg") if hasattr(spec, "extra") else None  # pragma: no mutate (a guard for duck-typed specs; CaseSpec always has extra)
+        if _a0 is not None:
+            from . import section_slope as _ss
+            try:
+                _k = _ss.kappa(_a0)
+                _ar, _tc2 = _ss.planform(grid0)
+            except ValueError as e:
+                raise VortexLatticeUnavailable(f"section_lift_slope_per_deg: {e}")
+            section_ratio = _ss.helmbold_ratio(_ar, _tc2, _k)
+            c_lift *= section_ratio
+            c_drag_i *= section_ratio ** 2
+
         notes = (f"vortex lattice: {ns}x{nc} panels, span {span:.3f} m, mean "
                  f"chord {chord:.3f} m, cond={cond:.1e}. "
                  f"INDUCED drag only — no profile drag, so total drag is a "
@@ -645,6 +669,13 @@ class VortexLatticeModel:
         if thickness_factor is not None:
             notes += (f" Section thickness included as a 2D strip factor of {thickness_factor:.3f} "
                       f"(thick section over camber line at this height, inviscid).")
+        if section_ratio is not None:
+            notes += (f" Section lift-curve slope {float(_a0):.4f}/deg (kappa {_k:.3f}) carried to the wing by "
+                      f"Helmbold's relation at aspect ratio {_ar:.2f} and half-chord sweep "
+                      f"{math.degrees(math.atan(abs(_tc2))):.1f} deg: lift x{section_ratio:.3f}.")
+            if h is not None or _ep:
+                notes += (" With endplates or in ground effect this uses the geometric aspect ratio and "
+                          "understates the correction.")
         converged = True
         ill = cond > 1e10  # pragma: no mutate
         if ill:

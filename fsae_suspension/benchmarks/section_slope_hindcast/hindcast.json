@@ -1,0 +1,483 @@
+{
+ "summary": {
+  "ARC CP-916": {
+   "wings": 5,
+   "before": {
+    "hit": 2,
+    "partial": 2,
+    "miss": 1
+   },
+   "after": {
+    "hit": 3,
+    "partial": 1,
+    "miss": 1
+   },
+   "median_before_pct": 5.2,
+   "median_after_pct": 3.4
+  },
+  "NACA TN 1669": {
+   "wings": 9,
+   "before": {
+    "miss": 1,
+    "hit": 7,
+    "partial": 1
+   },
+   "after": {
+    "miss": 1,
+    "hit": 6,
+    "partial": 2
+   },
+   "median_before_pct": 2.7,
+   "median_after_pct": -2.3
+  },
+  "NACA TN 1671": {
+   "wings": 3,
+   "before": {
+    "hit": 1,
+    "partial": 2
+   },
+   "after": {
+    "hit": 3
+   },
+   "median_before_pct": 8.3,
+   "median_after_pct": 3.3
+  },
+  "NACA TN 2445": {
+   "wings": 28,
+   "before": {
+    "miss": 13,
+    "hit": 6,
+    "partial": 9
+   },
+   "after": {
+    "hit": 14,
+    "partial": 12,
+    "miss": 2
+   },
+   "median_before_pct": 9.6,
+   "median_after_pct": 4.0
+  },
+  "all": {
+   "wings": 45,
+   "before": {
+    "hit": 16,
+    "partial": 14,
+    "miss": 15
+   },
+   "after": {
+    "hit": 26,
+    "partial": 15,
+    "miss": 4
+   },
+   "median_before_pct": 7.6,
+   "median_after_pct": 2.5
+  }
+ },
+ "wings": [
+  {
+   "dataset": "ARC CP-916",
+   "wing": "A 4.0",
+   "measured": 0.06177,
+   "before": 0.06417,
+   "after": 0.06089,
+   "before_pct": 3.9,
+   "after_pct": -1.4
+  },
+  {
+   "dataset": "ARC CP-916",
+   "wing": "A 2.5",
+   "measured": 0.04909,
+   "before": 0.05059,
+   "after": 0.04879,
+   "before_pct": 3.1,
+   "after_pct": -0.6
+  },
+  {
+   "dataset": "ARC CP-916",
+   "wing": "A 1.4",
+   "measured": 0.03254,
+   "before": 0.03424,
+   "after": 0.03363,
+   "before_pct": 5.2,
+   "after_pct": 3.4
+  },
+  {
+   "dataset": "ARC CP-916",
+   "wing": "A 1.0",
+   "measured": 0.02408,
+   "before": 0.02608,
+   "after": 0.02581,
+   "before_pct": 8.3,
+   "after_pct": 7.2
+  },
+  {
+   "dataset": "ARC CP-916",
+   "wing": "A 0.5",
+   "measured": 0.01217,
+   "before": 0.01384,
+   "after": 0.0138,
+   "before_pct": 13.7,
+   "after_pct": 13.4
+  },
+  {
+   "dataset": "NACA TN 1669",
+   "wing": "wing 1",
+   "measured": 0.02788,
+   "before": 0.0331,
+   "after": 0.03255,
+   "before_pct": 18.7,
+   "after_pct": 16.8
+  },
+  {
+   "dataset": "NACA TN 1669",
+   "wing": "wing 2",
+   "measured": 0.03152,
+   "before": 0.03174,
+   "after": 0.0309,
+   "before_pct": 0.7,
+   "after_pct": -2.0
+  },
+  {
+   "dataset": "NACA TN 1669",
+   "wing": "wing 3",
+   "measured": 0.02851,
+   "before": 0.02896,
+   "after": 0.02786,
+   "before_pct": 1.6,
+   "after_pct": -2.3
+  },
+  {
+   "dataset": "NACA TN 1669",
+   "wing": "wing 4",
+   "measured": 0.04874,
+   "before": 0.05186,
+   "after": 0.04994,
+   "before_pct": 6.4,
+   "after_pct": 2.5
+  },
+  {
+   "dataset": "NACA TN 1669",
+   "wing": "wing 5",
+   "measured": 0.04627,
+   "before": 0.04577,
+   "after": 0.04354,
+   "before_pct": -1.1,
+   "after_pct": -5.9
+  },
+  {
+   "dataset": "NACA TN 1669",
+   "wing": "wing 6",
+   "measured": 0.03603,
+   "before": 0.03754,
+   "after": 0.03533,
+   "before_pct": 4.2,
+   "after_pct": -1.9
+  },
+  {
+   "dataset": "NACA TN 1669",
+   "wing": "wing 7",
+   "measured": 0.06884,
+   "before": 0.071,
+   "after": 0.06685,
+   "before_pct": 3.1,
+   "after_pct": -2.9
+  },
+  {
+   "dataset": "NACA TN 1669",
+   "wing": "wing 8",
+   "measured": 0.05572,
+   "before": 0.0572,
+   "after": 0.05339,
+   "before_pct": 2.7,
+   "after_pct": -4.2
+  },
+  {
+   "dataset": "NACA TN 1669",
+   "wing": "wing 9",
+   "measured": 0.04309,
+   "before": 0.04403,
+   "after": 0.04083,
+   "before_pct": 2.2,
+   "after_pct": -5.2
+  },
+  {
+   "dataset": "NACA TN 1671",
+   "wing": "taper 1.0",
+   "measured": 0.04532,
+   "before": 0.04577,
+   "after": 0.04354,
+   "before_pct": 1.0,
+   "after_pct": -3.9
+  },
+  {
+   "dataset": "NACA TN 1671",
+   "wing": "taper 0.5",
+   "measured": 0.04452,
+   "before": 0.04823,
+   "after": 0.04598,
+   "before_pct": 8.3,
+   "after_pct": 3.3
+  },
+  {
+   "dataset": "NACA TN 1671",
+   "wing": "taper 0.25",
+   "measured": 0.04504,
+   "before": 0.04915,
+   "after": 0.04694,
+   "before_pct": 9.1,
+   "after_pct": 4.2
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 1",
+   "measured": 0.0339,
+   "before": 0.03759,
+   "after": 0.03538,
+   "before_pct": 10.9,
+   "after_pct": 4.4
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 2",
+   "measured": 0.03161,
+   "before": 0.03052,
+   "after": 0.02925,
+   "before_pct": -3.4,
+   "after_pct": -7.5
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 3",
+   "measured": 0.03569,
+   "before": 0.03902,
+   "after": 0.03659,
+   "before_pct": 9.3,
+   "after_pct": 2.5
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 4",
+   "measured": 0.03102,
+   "before": 0.03061,
+   "after": 0.02933,
+   "before_pct": -1.3,
+   "after_pct": -5.4
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 7",
+   "measured": 0.03656,
+   "before": 0.04005,
+   "after": 0.03822,
+   "before_pct": 9.5,
+   "after_pct": 4.6
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 8",
+   "measured": 0.04865,
+   "before": 0.05371,
+   "after": 0.05115,
+   "before_pct": 10.4,
+   "after_pct": 5.1
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 9",
+   "measured": 0.04596,
+   "before": 0.04852,
+   "after": 0.04607,
+   "before_pct": 5.6,
+   "after_pct": 0.2
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 10",
+   "measured": 0.05802,
+   "before": 0.06557,
+   "after": 0.06149,
+   "before_pct": 13.0,
+   "after_pct": 6.0
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 11",
+   "measured": 0.05706,
+   "before": 0.06256,
+   "after": 0.05889,
+   "before_pct": 9.6,
+   "after_pct": 3.2
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 12",
+   "measured": 0.07175,
+   "before": 0.07652,
+   "after": 0.07173,
+   "before_pct": 6.6,
+   "after_pct": -0.0
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 13",
+   "measured": 0.06948,
+   "before": 0.07669,
+   "after": 0.07192,
+   "before_pct": 10.4,
+   "after_pct": 3.5
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 14",
+   "measured": 0.06948,
+   "before": 0.07476,
+   "after": 0.07011,
+   "before_pct": 7.6,
+   "after_pct": 0.9
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 15",
+   "measured": 0.0644,
+   "before": 0.07476,
+   "after": 0.07011,
+   "before_pct": 16.1,
+   "after_pct": 8.9
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 16",
+   "measured": 0.04794,
+   "before": 0.05594,
+   "after": 0.0536,
+   "before_pct": 16.7,
+   "after_pct": 11.8
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 17",
+   "measured": 0.0512,
+   "before": 0.05594,
+   "after": 0.0536,
+   "before_pct": 9.3,
+   "after_pct": 4.7
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 18",
+   "measured": 0.0607,
+   "before": 0.05594,
+   "after": 0.05594,
+   "before_pct": -7.8,
+   "after_pct": -7.8
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 19",
+   "measured": 0.05198,
+   "before": 0.05318,
+   "after": 0.05318,
+   "before_pct": 2.3,
+   "after_pct": 2.3
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 20",
+   "measured": 0.03203,
+   "before": 0.03174,
+   "after": 0.03174,
+   "before_pct": -0.9,
+   "after_pct": -0.9
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 21",
+   "measured": 0.05669,
+   "before": 0.06538,
+   "after": 0.06131,
+   "before_pct": 15.3,
+   "after_pct": 8.1
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 22",
+   "measured": 0.05176,
+   "before": 0.06238,
+   "after": 0.05872,
+   "before_pct": 20.5,
+   "after_pct": 13.5
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 23",
+   "measured": 0.05123,
+   "before": 0.05734,
+   "after": 0.05435,
+   "before_pct": 11.9,
+   "after_pct": 6.1
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 24",
+   "measured": 0.05507,
+   "before": 0.05759,
+   "after": 0.05447,
+   "before_pct": 4.6,
+   "after_pct": -1.1
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 25",
+   "measured": 0.05029,
+   "before": 0.05656,
+   "after": 0.05349,
+   "before_pct": 12.5,
+   "after_pct": 6.4
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 26",
+   "measured": 0.03943,
+   "before": 0.04132,
+   "after": 0.03961,
+   "before_pct": 4.8,
+   "after_pct": 0.4
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 27",
+   "measured": 0.0357,
+   "before": 0.04022,
+   "after": 0.03839,
+   "before_pct": 12.7,
+   "after_pct": 7.5
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 28",
+   "measured": 0.03791,
+   "before": 0.04015,
+   "after": 0.0383,
+   "before_pct": 5.9,
+   "after_pct": 1.0
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 29",
+   "measured": 0.03434,
+   "before": 0.03877,
+   "after": 0.03636,
+   "before_pct": 12.9,
+   "after_pct": 5.9
+  },
+  {
+   "dataset": "NACA TN 2445",
+   "wing": "model 30",
+   "measured": 0.02761,
+   "before": 0.03053,
+   "after": 0.02925,
+   "before_pct": 10.6,
+   "after_pct": 6.0
+  }
+ ]
+}

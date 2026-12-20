@@ -3,6 +3,15 @@
 
 ## Unreleased
 
+**Section lift-curve slope for the vortex lattice.** The lattice lifts at the thin-airfoil 2 pi per radian; real
+sections at tunnel and FSAE Reynolds numbers lift less, which is why airfoil-section wings read high in the NACA TN 2445
+blind test while its flat plates matched. `spec.extra["section_lift_slope_per_deg"]` now takes the section slope and
+carries it to the wing with Helmbold's relation from the lattice's own aspect ratio and half-chord sweep
+(`suspension/aero/section_slope.py`). Off unless given; 0.100 per degree is offered as the default for airfoil sections
+when no section data exist. Hindcast on the 45 wings already scored (not blind): 16 hits and 15 misses become 26 hits
+and 4 misses; two TN 1669 wings go from hits to 5 to 6 % low (`benchmarks/section_slope_hindcast`). Mutation score
+99.1 %.
+
 **Blind test: 28 wings (NACA TN 2445).** Lift-curve slopes of 28 plan forms (swept back and forward to 60°, aspect
 ratio 1.27 to 6, tapered, flat plates and a triangle) registered before any result was read: 6 hits, 9 partials, 13
 misses, median 9.6 % high. The three flat plates, which match the model's thin-plate assumption, came out -7.8 %,

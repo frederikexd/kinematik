@@ -452,6 +452,7 @@ name = "vortex_lattice"
 files = ["suspension/aero/vortex_lattice.py"]
 tests = [
     "tests/test_mutation_vortex_lattice.py",
+    "tests/test_section_slope.py",
     "tests/test_vortex_lattice_benchmark.py",
     "tests/test_aero_ground_effect_benchmark.py",
     "tests/test_aero_section_benchmark.py",
@@ -1226,4 +1227,12 @@ deselect = []
 name = "vented_disc"
 files = ["suspension/vented_disc.py"]
 tests = ["tests/test_vented_disc.py"]
+deselect = []
+
+[[group]]
+name = "section_slope"
+files = ["suspension/aero/section_slope.py"]
+tests = [
+    "tests/test_section_slope.py",
+]
 deselect = []
