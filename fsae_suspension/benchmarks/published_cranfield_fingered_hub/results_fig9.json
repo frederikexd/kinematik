@@ -1,0 +1,217 @@
+{
+ "scored_utc": "2026-12-20T04:24:00Z",
+ "registration_pushed": "9f2d639, 2026-12-19 20:20:17 -0800, before Figure 9 was viewed",
+ "reading": "Figure 9 solid hub markers read by pixel position (about 0.25 W/m2K per pixel; the rendering is coarse, so about +/-0.7 W/m2K). Air speeds taken as the plotted columns, 25, 31.25, 37.5, 43.75 and 50 km/h (equal steps; the chart's columns sit there). The two points the text gives read 55.1 and 109.5, matching its 'about 55' and 'about 110'.",
+ "points": [
+  {
+   "ratio": 1.0,
+   "air_kmh": 25,
+   "measured": 55.1,
+   "vented_model": 29.0,
+   "vented_rel_pct": -47,
+   "kinematik_today": 37.1,
+   "today_rel_pct": -33,
+   "scored": false
+  },
+  {
+   "ratio": 1.0,
+   "air_kmh": 31.25,
+   "measured": 64.0,
+   "vented_model": 33.8,
+   "vented_rel_pct": -47,
+   "kinematik_today": 44.3,
+   "today_rel_pct": -31,
+   "scored": true
+  },
+  {
+   "ratio": 1.0,
+   "air_kmh": 37.5,
+   "measured": 75.8,
+   "vented_model": 38.3,
+   "vented_rel_pct": -49,
+   "kinematik_today": 51.3,
+   "today_rel_pct": -32,
+   "scored": true
+  },
+  {
+   "ratio": 1.0,
+   "air_kmh": 43.75,
+   "measured": 82.3,
+   "vented_model": 42.6,
+   "vented_rel_pct": -48,
+   "kinematik_today": 58.0,
+   "today_rel_pct": -30,
+   "scored": true
+  },
+  {
+   "ratio": 1.0,
+   "air_kmh": 50,
+   "measured": 90.7,
+   "vented_model": 46.8,
+   "vented_rel_pct": -48,
+   "kinematik_today": 64.5,
+   "today_rel_pct": -29,
+   "scored": true
+  },
+  {
+   "ratio": 1.5,
+   "air_kmh": 25,
+   "measured": 53.9,
+   "vented_model": 36.5,
+   "vented_rel_pct": -32,
+   "kinematik_today": 38.3,
+   "today_rel_pct": -29,
+   "scored": true
+  },
+  {
+   "ratio": 1.5,
+   "air_kmh": 31.25,
+   "measured": 66.4,
+   "vented_model": 42.6,
+   "vented_rel_pct": -36,
+   "kinematik_today": 45.8,
+   "today_rel_pct": -31,
+   "scored": true
+  },
+  {
+   "ratio": 1.5,
+   "air_kmh": 37.5,
+   "measured": 77.0,
+   "vented_model": 48.5,
+   "vented_rel_pct": -37,
+   "kinematik_today": 53.0,
+   "today_rel_pct": -31,
+   "scored": true
+  },
+  {
+   "ratio": 1.5,
+   "air_kmh": 43.75,
+   "measured": 84.7,
+   "vented_model": 54.2,
+   "vented_rel_pct": -36,
+   "kinematik_today": 60.0,
+   "today_rel_pct": -29,
+   "scored": true
+  },
+  {
+   "ratio": 1.5,
+   "air_kmh": 50,
+   "measured": 93.1,
+   "vented_model": 59.8,
+   "vented_rel_pct": -36,
+   "kinematik_today": 66.7,
+   "today_rel_pct": -28,
+   "scored": true
+  },
+  {
+   "ratio": 2.0,
+   "air_kmh": 25,
+   "measured": 58.5,
+   "vented_model": 43.4,
+   "vented_rel_pct": -26,
+   "kinematik_today": 39.8,
+   "today_rel_pct": -32,
+   "scored": true
+  },
+  {
+   "ratio": 2.0,
+   "air_kmh": 31.25,
+   "measured": 67.6,
+   "vented_model": 50.9,
+   "vented_rel_pct": -25,
+   "kinematik_today": 47.6,
+   "today_rel_pct": -30,
+   "scored": true
+  },
+  {
+   "ratio": 2.0,
+   "air_kmh": 37.5,
+   "measured": 80.4,
+   "vented_model": 58.4,
+   "vented_rel_pct": -27,
+   "kinematik_today": 55.1,
+   "today_rel_pct": -31,
+   "scored": true
+  },
+  {
+   "ratio": 2.0,
+   "air_kmh": 43.75,
+   "measured": 90.2,
+   "vented_model": 65.6,
+   "vented_rel_pct": -27,
+   "kinematik_today": 62.3,
+   "today_rel_pct": -31,
+   "scored": true
+  },
+  {
+   "ratio": 2.0,
+   "air_kmh": 50,
+   "measured": 95.8,
+   "vented_model": 72.6,
+   "vented_rel_pct": -24,
+   "kinematik_today": 69.4,
+   "today_rel_pct": -28,
+   "scored": true
+  },
+  {
+   "ratio": 3.0,
+   "air_kmh": 25,
+   "measured": 60.9,
+   "vented_model": 56.8,
+   "vented_rel_pct": -7,
+   "kinematik_today": 43.3,
+   "today_rel_pct": -29,
+   "scored": true
+  },
+  {
+   "ratio": 3.0,
+   "air_kmh": 31.25,
+   "measured": 74.6,
+   "vented_model": 67.4,
+   "vented_rel_pct": -10,
+   "kinematik_today": 51.8,
+   "today_rel_pct": -31,
+   "scored": true
+  },
+  {
+   "ratio": 3.0,
+   "air_kmh": 37.5,
+   "measured": 88.5,
+   "vented_model": 77.5,
+   "vented_rel_pct": -12,
+   "kinematik_today": 59.9,
+   "today_rel_pct": -32,
+   "scored": true
+  },
+  {
+   "ratio": 3.0,
+   "air_kmh": 43.75,
+   "measured": 98.9,
+   "vented_model": 87.3,
+   "vented_rel_pct": -12,
+   "kinematik_today": 67.8,
+   "today_rel_pct": -31,
+   "scored": true
+  },
+  {
+   "ratio": 3.0,
+   "air_kmh": 50,
+   "measured": 109.5,
+   "vented_model": 96.8,
+   "vented_rel_pct": -12,
+   "kinematik_today": 75.4,
+   "today_rel_pct": -31,
+   "scored": false
+  }
+ ],
+ "vented_model": {
+  "within_30pct": "9 of 18",
+  "passed": false,
+  "pattern": "48 % low at proportional rotation, 36 % at 1.5x, 26 % at 2x, 7 to 12 % at 3x: it credits the spin and not the air blowing across"
+ },
+ "kinematik_today": {
+  "within_30pct": "8 of 18",
+  "passed": false,
+  "pattern": "28 to 33 % low at every point, half of them just inside the limit: the reading uncertainty decides which"
+ }
+}

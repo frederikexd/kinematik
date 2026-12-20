@@ -26,8 +26,10 @@ Air properties at the film temperature (Incropera Table A.4). A cross flow is ta
 credited with driving air through the channels.
 
 PROVENANCE. CHANNEL_COEFF was fitted on Figure 7 of the Cranfield paper (seen data: development, not validation), with
-the channel geometry the paper does not give assumed (benchmarks/vented_disc). It is tested blind on that paper's
-Figure 9, a cross flow the fit never saw. Until that result is in, treat these numbers as a development model.
+the channel geometry the paper does not give assumed (benchmarks/vented_disc). Tested on that paper's Figure 9, a cross
+flow the fit never saw, it MISSED: 9 of 18 points within 30 %, half the measurement at proportional rotation, because
+it does not credit the cross flow through the channels (benchmarks/published_cranfield_fingered_hub/RESULTS_FIG9.md).
+Use it for a disc spinning in still air only, and as a development model even there.
 """
 from __future__ import annotations
 

@@ -175,7 +175,10 @@ the result, not pushed first ([BENCHMARK.md](BENCHMARK.md), `benchmarks/rotor_st
 One more is listed apart because the paper's text had been read first: the still-air cooling chart of a vented Lotus
 Elise disc (Tirovic et al., Cranfield 2020), predicted and pushed before the chart was viewed. It missed: about half
 the measured convection at every speed with the disc's wetted area, seven times low with the default area
-([result](fsae_suspension/benchmarks/published_cranfield_fingered_hub/RESULTS.md)).
+([result](fsae_suspension/benchmarks/published_cranfield_fingered_hub/RESULTS.md)). A vented-disc model fitted on that
+chart then missed the same paper's cross-flow chart, also pushed before it was viewed: 9 of 18 points within 30 %
+([result](fsae_suspension/benchmarks/published_cranfield_fingered_hub/RESULTS_FIG9.md),
+[case study](docs/case-studies/vented-rotor-misses.md)).
 
 Against another team's calculation rather than a measurement: link forces from a team's own load calculator, scored
 per link, mostly misses; the result is published once the team approves the text

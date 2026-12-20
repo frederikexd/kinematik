@@ -32,8 +32,10 @@ score in its group.
 outer surfaces and vane channels apart: a spinning disc in a cross flow for the first, duct convection on the vanes'
 tip speed for the second, with one constant fitted on a published still-air chart (Tirovic et al., Cranfield 2020,
 Figure 7), where KinematiK read half the measured convection. Its prediction of the same disc in a cross flow
-(Figure 9, not yet viewed) is registered in `benchmarks/published_cranfield_fingered_hub/REGISTRATION_FIG9.md`. It is
-not a default: KinematiK's brake model is unchanged until the model earns it.
+(Figure 9) was registered before the chart was viewed, and missed: 9 of 18 points within 30 %, half the measurement
+when the disc spins with the air, because it does not credit the cross flow through the channels
+(`RESULTS_FIG9.md`, `docs/case-studies/vented-rotor-misses.md`). It is not a default: KinematiK's brake model is
+unchanged.
 
 ## 1.8.1 (2026-12-19)
 
