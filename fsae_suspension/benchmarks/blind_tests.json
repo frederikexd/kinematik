@@ -1,0 +1,360 @@
+{
+ "about": "Every registered blind test, scored or not. scripts/verify_blind_tests.py checks each against the git history and writes BLIND_TESTS.md. Paths are relative to the test folder unless they start with fsae_suspension/ or docs/. 'amendments' lists every commit allowed to touch a registered file after registration, with the reason.",
+ "tests": [
+  {
+   "id": "chalmers_scale",
+   "title": "Double-wishbone camber, 1:5 scale model",
+   "domain": "Suspension kinematics",
+   "folder": "fsae_suspension/benchmarks/published_chalmers_scale",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [
+    "RESULTS.md"
+   ],
+   "status": "scored",
+   "verdict": "2 hits, 1 partial",
+   "source": "Öhammar et al., Chalmers 2017"
+  },
+  {
+   "id": "chalmers_macpherson",
+   "title": "MacPherson camber, 1:5 scale model",
+   "domain": "Suspension kinematics",
+   "folder": "fsae_suspension/benchmarks/published_chalmers_macpherson",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [
+    "RESULTS.md"
+   ],
+   "status": "scored",
+   "verdict": "2 hits, 1 miss",
+   "source": "Öhammar et al., Chalmers 2017"
+  },
+  {
+   "id": "arc_cp916",
+   "title": "Wing lift-curve slope, five rectangular wings",
+   "domain": "Aerodynamics",
+   "folder": "fsae_suspension/benchmarks/published_arc_cp916",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [
+    "RESULTS.md"
+   ],
+   "status": "scored",
+   "verdict": "2 hits, 2 partials, 1 miss",
+   "source": "Brebner and Wyatt, ARC CP-916, 1967"
+  },
+  {
+   "id": "naca_tn1669",
+   "title": "Wing lift-curve slope, nine swept and unswept wings",
+   "domain": "Aerodynamics",
+   "folder": "fsae_suspension/benchmarks/published_naca_tn1669",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [
+    "RESULTS.md",
+    "results.json"
+   ],
+   "status": "scored",
+   "verdict": "7 hits, 1 partial, 1 miss",
+   "source": "Goodman and Brewer, NACA TN 1669, 1948"
+  },
+  {
+   "id": "naca_tn1671",
+   "title": "Wing lift-curve slope, three tapered swept wings",
+   "domain": "Aerodynamics",
+   "folder": "fsae_suspension/benchmarks/published_naca_tn1671",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [
+    "RESULTS.md",
+    "results.json"
+   ],
+   "status": "scored",
+   "verdict": "1 hit, 2 partials (one wing not independent)",
+   "source": "Letko and Cowan, NACA TN 1671, 1948"
+  },
+  {
+   "id": "naca_tn2445",
+   "title": "Wing lift-curve slope, 28 plan forms",
+   "domain": "Aerodynamics",
+   "folder": "fsae_suspension/benchmarks/published_naca_tn2445",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [
+    "RESULTS.md",
+    "results.json"
+   ],
+   "status": "scored",
+   "verdict": "6 hits, 9 partials, 13 misses",
+   "source": "Purser and Spearman, NACA TN 2445, 1951"
+  },
+  {
+   "id": "naca_tn1270",
+   "title": "Wing lift-curve slope, seven high-aspect-ratio wings, A/B",
+   "domain": "Aerodynamics",
+   "folder": "fsae_suspension/benchmarks/published_naca_tn1270",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [
+    "RESULTS.md",
+    "results.json"
+   ],
+   "status": "scored",
+   "verdict": "default 4 hits, 3 partials; with the section-slope correction 7 hits, not judged better",
+   "source": "Neely et al., NACA TN 1270, 1947"
+  },
+  {
+   "id": "uon_cooling",
+   "title": "Coolant temperature on track",
+   "domain": "Cooling",
+   "folder": "fsae_suspension/benchmarks/team_cooling_trace",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [
+    "docs/case-studies/uon-cooling-blind-miss.md"
+   ],
+   "status": "scored",
+   "verdict": "2 misses",
+   "source": "a team's logged run (University of Nottingham Racing)",
+   "private_files": "team data and the full registration, held privately until the team agrees in writing"
+  },
+  {
+   "id": "waikato_accel",
+   "title": "Standing-start 75 m times, three gearings",
+   "domain": "Vehicle dynamics",
+   "folder": "fsae_suspension/benchmarks/published_waikato_accel",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [
+    "RESULTS.md",
+    "results.json"
+   ],
+   "status": "scored",
+   "verdict": "3 misses, order of the gearings right",
+   "source": "Piebenga, Waikato W-FS-18, 2021"
+  },
+  {
+   "id": "polito_sc18_accel",
+   "title": "Standing start, speed against time (EV)",
+   "domain": "Vehicle dynamics",
+   "folder": "fsae_suspension/benchmarks/published_polito_sc18_accel",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [
+    "RESULTS.md",
+    "results.json"
+   ],
+   "status": "scored",
+   "verdict": "4 misses",
+   "source": "Marongiu, Squadra Corse PoliTo SC18"
+  },
+  {
+   "id": "ipc2152_jouppi",
+   "title": "PCB trace current, IPC-2152 1-oz internal chart",
+   "domain": "Electrical",
+   "folder": "fsae_suspension/benchmarks/published_ipc2152_jouppi",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [
+    "RESULTS.md",
+    "results.json"
+   ],
+   "status": "scored",
+   "verdict": "miss (23 of 68 points)",
+   "source": "Jouppi 2010, IPC-2152",
+   "amendments": {
+    "7d97756": "lint only (an f-string), two minutes after registration and before the results; predictions.json unchanged"
+   }
+  },
+  {
+   "id": "cranfield_pin_disc",
+   "title": "Brake disc convection, pin-vented disc spinning in still air",
+   "domain": "Brakes",
+   "folder": "fsae_suspension/benchmarks/published_cranfield_pin_disc",
+   "registration": [
+    "REGISTRATION.md",
+    "registration.json"
+   ],
+   "results": [
+    "RESULTS.md",
+    "results.json"
+   ],
+   "status": "scored",
+   "verdict": "KinematiK pass, 16 of 16; a fitted vented-disc model 0 of 16",
+   "source": "Mingozzi et al., Cranfield 2023"
+  },
+  {
+   "id": "polito_bench",
+   "title": "Suspension bench travel",
+   "domain": "Suspension kinematics",
+   "folder": "fsae_suspension/benchmarks/published_polito_bench",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [
+    "RESULTS.md"
+   ],
+   "status": "not_scored",
+   "verdict": "not scorable as registered: no registered point could be read",
+   "source": "PoliTO thesis bench"
+  },
+  {
+   "id": "ijht_radiator",
+   "title": "FSAE radiator heat rejection",
+   "domain": "Cooling",
+   "folder": "fsae_suspension/benchmarks/published_ijht_fsae_radiator",
+   "registration": [
+    "REGISTRATION.md",
+    "registration.json"
+   ],
+   "results": [
+    "RESULTS.md",
+    "results.json"
+   ],
+   "status": "not_scored",
+   "verdict": "not scorable: the paper lacks the core geometry",
+   "source": "IJHT FSAE radiator paper"
+  },
+  {
+   "id": "unt_radiator",
+   "title": "Microchannel radiator heat rejection",
+   "domain": "Cooling",
+   "folder": "fsae_suspension/benchmarks/published_unt_microchannel_radiator",
+   "registration": [
+    "REGISTRATION.md",
+    "registration.json"
+   ],
+   "results": [
+    "RESULTS.md",
+    "results.json"
+   ],
+   "status": "not_scored",
+   "verdict": "not scorable: no measured heat rejection",
+   "source": "UNT thesis"
+  },
+  {
+   "id": "cranfield_fig7",
+   "title": "Vented disc still-air cooling chart (Lotus Elise disc)",
+   "domain": "Brakes",
+   "folder": "fsae_suspension/benchmarks/published_cranfield_fingered_hub",
+   "registration": [
+    "REGISTRATION.md",
+    "registration.json"
+   ],
+   "results": [
+    "RESULTS.md",
+    "results.json"
+   ],
+   "status": "listed_apart",
+   "verdict": "miss, about half the measured convection",
+   "listed_apart": "the paper's text had been read before the prediction; the chart itself was not",
+   "source": "Tirovic et al., Cranfield 2020"
+  },
+  {
+   "id": "cranfield_fig9",
+   "title": "Vented disc cross-flow chart, fitted model",
+   "domain": "Brakes",
+   "folder": "fsae_suspension/benchmarks/published_cranfield_fingered_hub",
+   "registration": [
+    "REGISTRATION_FIG9.md",
+    "registration_fig9.json"
+   ],
+   "results": [
+    "RESULTS_FIG9.md",
+    "results_fig9.json"
+   ],
+   "status": "listed_apart",
+   "verdict": "9 of 18 points within 30 %",
+   "listed_apart": "same paper as above, whose text had been read",
+   "source": "Tirovic et al., Cranfield 2020"
+  },
+  {
+   "id": "galindo_rotor",
+   "title": "Parked-rotor cooling, 434 mm disc in still air",
+   "domain": "Brakes",
+   "folder": "fsae_suspension/benchmarks/rotor_standstill",
+   "registration": [
+    "registration_galindo.json"
+   ],
+   "results": [
+    "results.json"
+   ],
+   "status": "listed_apart",
+   "verdict": "pass, 4 of 4 within 30 %",
+   "listed_apart": "rules and checksum were written before the thesis was opened, but committed together with the result, so the history cannot show the order",
+   "source": "Galindo-López, Cranfield 2009",
+   "results_commit": "282e2ff"
+  },
+  {
+   "id": "team_gauged_links",
+   "title": "Suspension link forces, strain-gauged links",
+   "domain": "Suspension loads",
+   "folder": "fsae_suspension/benchmarks/team_gauged_links",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [],
+   "status": "waiting",
+   "verdict": "waiting for the team's test",
+   "source": "a team's gauged links (Manchester Stinger Motorsports)",
+   "private_files": "team data and the full registration, held privately until the team agrees in writing"
+  },
+  {
+   "id": "team_brake_rotor",
+   "title": "Brake rotor temperatures over a session",
+   "domain": "Brakes",
+   "folder": "fsae_suspension/benchmarks/team_brake_rotor",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [],
+   "status": "waiting",
+   "verdict": "waiting for the team's session",
+   "source": "a team's IR rotor sensors (Knights Racing, UCF)",
+   "amendments": {
+    "fd598bf": "named the team, with the team's written approval; no prediction or rule changed"
+   },
+   "private_files": "team data and the full registration, held privately until the team agrees in writing"
+  },
+  {
+   "id": "team_link_crosscheck",
+   "title": "Link forces against a team's own calculator",
+   "domain": "Suspension loads",
+   "folder": "fsae_suspension/benchmarks/team_link_crosscheck",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [],
+   "status": "withheld",
+   "verdict": "scored against a calculation, not a measurement; published once the team approves the text",
+   "source": "a team's load calculator",
+   "private_files": "team data and the full registration, held privately until the team agrees in writing"
+  },
+  {
+   "id": "home_rotor",
+   "title": "Vented rotor cooling in still air, home test",
+   "domain": "Brakes",
+   "folder": "fsae_suspension/benchmarks/home_rotor_cooling",
+   "registration": [
+    "REGISTRATION.md",
+    "registration.json",
+    "registration_run2.json"
+   ],
+   "results": [],
+   "status": "waiting",
+   "verdict": "waiting for run 2 (run 1 was wet and is logged unscored)",
+   "source": "the author's own rotor"
+  }
+ ]
+}

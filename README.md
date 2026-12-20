@@ -157,6 +157,12 @@ injected code faults that the tests catch).
 Each prediction was committed and pushed to GitHub before the measurements were read, with its pass bands set in the
 same commit. The verdicts stand as registered, misses included.
 
+**Check it yourself.** [BLIND_TESTS.md](BLIND_TESTS.md) lists all 22 registered tests, including those waiting for
+data and those that could not be scored. On a full clone, `python fsae_suspension/scripts/verify_blind_tests.py`
+checks each one against the git history. It confirms that the registration commit came before the results, that
+every claimed checksum matches the file as registered, and that nothing registered changed afterwards, apart from
+listed amendments.
+
 | Test | Measured data | Result |
 |---|---|---|
 | Double-wishbone camber | 1:5 scale model, hand-measured (Öhammar et al., Chalmers 2017) | 2 hits, 1 partial: rebound off by 0.59° ([details](fsae_suspension/benchmarks/published_chalmers_scale/RESULTS.md)) |

@@ -3,6 +3,15 @@
 
 ## Unreleased
 
+**Every blind test, checkable in one command.** `fsae_suspension/benchmarks/blind_tests.json` lists all 22
+registered tests: scored, waiting for data, not scorable, withheld and listed apart. `scripts/verify_blind_tests.py`
+checks each against the git history and writes [BLIND_TESTS.md](BLIND_TESTS.md). It checks three things: the
+registration commit is an ancestor of the results commit; every sha256 the registration claims matches the file as
+registered; and nothing registered changed later except listed amendments. All 22 pass. The two disclosed exceptions
+are the Galindo test, whose registration and result share one commit (already listed apart), and a lint-only edit to
+the IPC-2152 script two minutes after registration (predictions unchanged). Checksums of team files held privately are
+counted but can only be checked with those files. `--github` adds GitHub's own push times as an independent clock.
+
 **Blind A/B test of the section-slope correction (NACA TN 1270).** Seven tapered NACA 44-series wings of aspect
 ratio 8 to 12, both models registered before the report was opened. Default model: 4 hits, 3 partials, 2 to 6 % high.
 With section slope 0.100 per degree: 7 hits, 2 to 5 % low. The rule fixed beforehand needed more hits and a smaller
