@@ -27,14 +27,3 @@ team that checked the author's comparison is named as checking it, which is not 
 | Test | Outside scorer | Status |
 |---|---|---|
 | none yet | | |
-
-## Asking someone
-
-The best scorers are people who already hold measured data: a lab or professor with rig tests, a team's data or
-vehicle dynamics lead, an engineer at a supplier. A short ask works best:
-
-> I build KinematiK, an open-source FSAE engineering tool, and I test it with predictions pushed to GitHub before the
-> data are seen. So far I have scored my own tests, and I'd like someone independent to do it. If you have a
-> measurement KinematiK could predict (a rig test, a logged run, a dataset), you would send me only the inputs, I would
-> push a prediction and the scoring rules, and you would score it yourself and write the result. A miss gets published
-> the same as a hit. It would take you about an hour. Would you be open to that?
