@@ -90,7 +90,7 @@ Integration tools, where every subsystem's numbers meet:
 - **Blind, against measurements.** Predictions pushed to GitHub before the data were read, pass limits set in the same
   commit: 22 hits, 17 partials and 25 misses on a 1:5 scale suspension model, fifty-two wind-tunnel wings, a team's
   logged track run and two cars' logged acceleration runs. On a published spin-rig test of a pin-vented disc,
-  registered before the paper was opened, KinematiK's convection passed 16 of 16 points and a vented-disc model fitted
+  registered with only its abstract seen, KinematiK's convection passed 16 of 16 points and a vented-disc model fitted
   on another disc missed all 16. One team's strain-gauge test, another's rotor temperature session and a parked-rotor
   cooling run are registered and waiting for their data
   ([table](docs/EVIDENCE.md#blind-tests-against-measured-data)).
@@ -242,22 +242,27 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
 - **Pre-validation, not correlation.** KinematiK checks designs before there is a car. Its comparisons test
   implementation and agreement on specified cases (above); they do not establish accuracy on a real vehicle. It is not a substitute for test data
   once a car exists: treat every number as a starting point for your own test day.
-- **Not correlated with a measured car.** Nothing has been compared with an instrumented vehicle or a K&C rig. The
-  measured comparisons are a hand-measured 1:5 scale model and wind-tunnel wings, not a whole car. Agreement with Adams View, Simscape and Chrono supports implementation correctness for the tested cases; it does
+- **Not correlated with a measured car.** The suspension has not been compared with an instrumented car or a K&C rig.
+  The blind tests on whole cars (a team's logged coolant run, two cars' logged acceleration runs) all missed; the other
+  measured comparisons are parts: a hand-measured 1:5 scale model, wind-tunnel wings, radiators, brake discs, a pack.
+  Agreement with Adams View, Simscape and Chrono supports implementation correctness for the tested cases; it does
   not establish agreement with a real car.
 - **Powertrain heat and lap time.** Pack and motor heat are over-predicted by 3.5–14 % against Simscape; lap
-  time has not been compared with a real car; a Formula Student engine's fuel map and coolant
-  heat have no open reference. Wrong inputs that still look like a believable car (a driver left out of the mass, an
+  time has not been compared with a real car; a Formula Student engine's fuel map has no open reference, and its
+  coolant heat one, which the default missed by 34 % and passes only since it was changed (not blind). Wrong inputs that still look like a believable car (a driver left out of the mass, an
   efficiency off by a dropped digit) are not caught by the entry checks.
 - **Synthetic default tire.** Load your own Magic Formula coefficients for absolute grip numbers.
 - **Quasi-static and lumped models.** Lap time, load transfer and the thermal models give trends, not transients.
 - **Inviscid aero.** The panel method matches a sphere in potential flow (Cp minimum −1.248 against −1.250), and the
-  vortex lattice lands 11 % under lifting-line theory on a rectangular AR 8 wing. Neither sees separation or stall.
+  vortex lattice lands 7 % under lifting-line theory and within 0.1 % of an independent lattice on a rectangular AR 8
+  wing. Neither sees separation or stall.
   Compare designs at matched settings rather than quoting one absolute figure.
-- **Brackets are screened, not simulated.** Bolt bearing, tear-out and weld throat are hand calculations without an
-  outside benchmark, and a fully fixed root sees more stress than the hand value.
+- **Brackets are screened, not simulated.** Bolt bearing, tear-out and weld throat are hand calculations, checked
+  against Shigley's and AISC's published solutions but not against FEA or a test, and a fully fixed root sees more
+  stress than the hand value.
 - **Not peer reviewed yet.** The manuscript has had technical reviews from industry engineers, credited in its acknowledgments, and is being prepared for journal submission.
-- **One author.** That is why every published number has a script that re-runs it, and why the checks run weekly in CI.
+- **One author.** That is why the published numbers have scripts that re-run them (472 of the 499 claims in the docs
+  are recomputed in CI; 27 need CAD files not in the repo), and why the checks run weekly in CI.
 
 ## Acknowledgments
 

@@ -5,10 +5,9 @@
 # ============================================================================
 """The aero solvers against closed form (scripts/aero_closed_form.py, PHYSICS.md §10, §11).
 
-The bounds hold today's measured values with a small margin. The lattice's lift
-sits about 4% under an independent flat-plate lattice and about 9% under
-Helmbold's lifting-surface estimate; that gap is an open item in VALIDATION.md,
-so the bounds pin it rather than hide it, and tightening them is the fix."""
+The bounds hold today's measured values with a margin. On the AR 8 wing the lattice's
+lift is within 0.1% of an independent flat-plate lattice (4% under before 1.7.13),
+about 5% under Helmbold's lifting-surface estimate and 7% under lifting-line theory."""
 import sys
 from pathlib import Path
 
