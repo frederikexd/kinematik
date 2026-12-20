@@ -178,6 +178,9 @@ ignore = [
 # cannot see — every alias reads as an undefined name. Real F821s elsewhere
 # still fail CI.
 "streamlit_app.py" = ["F821"]
+# A blind registration's script is frozen by its checksum (REGISTRATION.md); an unused import in it is left
+# in place rather than change the registered file.
+"benchmarks/published_naca_tn1671/predict.py" = ["F401"]
 # __init__.py imports are the public API surface (re-exports), not dead code.
 "**/__init__.py" = ["F401"]
 
