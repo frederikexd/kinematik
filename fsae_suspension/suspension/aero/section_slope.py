@@ -81,6 +81,8 @@ def helmbold_ratio(aspect_ratio: float, tan_half_chord_sweep: float, k: float) -
 def planform(grid) -> tuple[float, float]:
     """Aspect ratio and tan(half-chord sweep) of a lattice grid (grid[i][j], i spanwise, j chordwise).
 
+    Both returned values are dimensionless. The grid may be in any consistent length unit (the lattice uses m).
+
     Projected on the x-y plane: chord is the streamwise extent at each station, the area its trapezoid
     integral over span, and the half-chord sweep a least-squares line of half-chord x against distance
     from the centre of the span. Sign is irrelevant to Helmbold, so it is returned as found.
