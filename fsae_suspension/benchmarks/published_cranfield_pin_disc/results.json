@@ -1,0 +1,176 @@
+{
+ "scored_utc": "2026-12-20T04:33:00Z",
+ "registration_pushed": "96d4310, 2026-12-19 20:27:22 -0800, before the paper was opened",
+ "source_values": "Tables 2 and 3 of the paper: measured hconv (the 'Experiment' column), still air, 200 to 2000 rpm, disc at 200 and 300 C. CFD values not scored.",
+ "inputs_from_paper": {
+  "outer_diameter_mm": 304,
+  "ring_inner_diameter_mm": 164,
+  "wetted_area_m2": 0.311,
+  "radiative_area_m2": 0.194,
+  "channel_area_m2": 0.117
+ },
+ "inputs_not_in_paper": {
+  "overall_thickness": "not stated; the registered gap default (40 % of it) cannot be computed",
+  "pins_per_row": "not stated; 30 taken from the paper's 12 degree periodic CFD section",
+  "pin_width_mm": "not stated; the registered default 6",
+  "gap_mm": "10 taken for the central run",
+  "t_amb_c": "not stated for the tests; the registered default 20"
+ },
+ "protocol_gap": "The registration gave no default for the overall thickness or the pin count. The verdicts do not depend on them: over 80 combinations (20 to 60 pins per row, 6 to 16 mm gap, 4 to 10 mm pins) the vented model is never within 30 % (47 to 113 % high), and KinematiK today does not use them.",
+ "points": [
+  {
+   "t_disc_c": 200,
+   "rpm": 200,
+   "measured": 11.5,
+   "vented_v2": 20.3,
+   "vented_v2_rel_pct": 76,
+   "kinematik_today": 9.9,
+   "today_rel_pct": -14
+  },
+  {
+   "t_disc_c": 200,
+   "rpm": 400,
+   "measured": 19.1,
+   "vented_v2": 33.1,
+   "vented_v2_rel_pct": 73,
+   "kinematik_today": 17.2,
+   "today_rel_pct": -10
+  },
+  {
+   "t_disc_c": 200,
+   "rpm": 600,
+   "measured": 26.9,
+   "vented_v2": 45.7,
+   "vented_v2_rel_pct": 70,
+   "kinematik_today": 23.7,
+   "today_rel_pct": -12
+  },
+  {
+   "t_disc_c": 200,
+   "rpm": 800,
+   "measured": 34.1,
+   "vented_v2": 57.5,
+   "vented_v2_rel_pct": 69,
+   "kinematik_today": 29.9,
+   "today_rel_pct": -12
+  },
+  {
+   "t_disc_c": 200,
+   "rpm": 1100,
+   "measured": 44.9,
+   "vented_v2": 74.2,
+   "vented_v2_rel_pct": 65,
+   "kinematik_today": 38.5,
+   "today_rel_pct": -14
+  },
+  {
+   "t_disc_c": 200,
+   "rpm": 1400,
+   "measured": 54.8,
+   "vented_v2": 90.0,
+   "vented_v2_rel_pct": 64,
+   "kinematik_today": 46.8,
+   "today_rel_pct": -15
+  },
+  {
+   "t_disc_c": 200,
+   "rpm": 1700,
+   "measured": 64.7,
+   "vented_v2": 105.1,
+   "vented_v2_rel_pct": 62,
+   "kinematik_today": 54.6,
+   "today_rel_pct": -16
+  },
+  {
+   "t_disc_c": 200,
+   "rpm": 2000,
+   "measured": 74.8,
+   "vented_v2": 119.7,
+   "vented_v2_rel_pct": 60,
+   "kinematik_today": 62.2,
+   "today_rel_pct": -17
+  },
+  {
+   "t_disc_c": 300,
+   "rpm": 200,
+   "measured": 11.2,
+   "vented_v2": 19.4,
+   "vented_v2_rel_pct": 73,
+   "kinematik_today": 9.9,
+   "today_rel_pct": -12
+  },
+  {
+   "t_disc_c": 300,
+   "rpm": 400,
+   "measured": 19.0,
+   "vented_v2": 31.5,
+   "vented_v2_rel_pct": 66,
+   "kinematik_today": 17.2,
+   "today_rel_pct": -10
+  },
+  {
+   "t_disc_c": 300,
+   "rpm": 600,
+   "measured": 26.1,
+   "vented_v2": 42.7,
+   "vented_v2_rel_pct": 64,
+   "kinematik_today": 23.7,
+   "today_rel_pct": -9
+  },
+  {
+   "t_disc_c": 300,
+   "rpm": 800,
+   "measured": 32.8,
+   "vented_v2": 53.8,
+   "vented_v2_rel_pct": 64,
+   "kinematik_today": 29.9,
+   "today_rel_pct": -9
+  },
+  {
+   "t_disc_c": 300,
+   "rpm": 1100,
+   "measured": 43.6,
+   "vented_v2": 69.4,
+   "vented_v2_rel_pct": 59,
+   "kinematik_today": 38.5,
+   "today_rel_pct": -12
+  },
+  {
+   "t_disc_c": 300,
+   "rpm": 1400,
+   "measured": 53.0,
+   "vented_v2": 84.1,
+   "vented_v2_rel_pct": 59,
+   "kinematik_today": 46.8,
+   "today_rel_pct": -12
+  },
+  {
+   "t_disc_c": 300,
+   "rpm": 1700,
+   "measured": 62.0,
+   "vented_v2": 98.3,
+   "vented_v2_rel_pct": 59,
+   "kinematik_today": 54.6,
+   "today_rel_pct": -12
+  },
+  {
+   "t_disc_c": 300,
+   "rpm": 2000,
+   "measured": 70.8,
+   "vented_v2": 111.9,
+   "vented_v2_rel_pct": 58,
+   "kinematik_today": 62.2,
+   "today_rel_pct": -12
+  }
+ ],
+ "kinematik_today": {
+  "within_30pct": "16 of 16",
+  "passed": true,
+  "pattern": "9 to 17 % low at every point"
+ },
+ "vented_v2": {
+  "within_30pct": "0 of 16",
+  "passed": false,
+  "pattern": "58 to 76 % high at every point (central inputs)"
+ }
+}

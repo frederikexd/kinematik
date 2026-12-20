@@ -62,6 +62,7 @@ def render(diameter_mm: float, area_factor: float, key: str = "_ra"):
             st.warning("The cooling-area factor above credits this rotor with about 1/" + str(round(shortfall, 1))
                        + " of its wetted area. Set it to " + str(round(factor, 1)) + ".")
         st.caption("Simplified shapes: straight vanes, a cylindrical hat. A CAD wetted area is better when you have "
-                   "one. For a vented disc, KinematiK's convection still reads low even with the right area "
-                   "(benchmarks/published_cranfield_fingered_hub): treat its rotor temperatures as an upper bound.")
+                   "one. With the right area, KinematiK's convection was within 17 % on a pin-vented disc but about "
+                   "half the measurement on a curved-vane disc that pumps more air (benchmarks/published_cranfield_*): "
+                   "on a vented rotor, treat its rotor temperatures as an upper bound.")
         return areas

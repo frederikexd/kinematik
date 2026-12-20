@@ -27,8 +27,11 @@ PROVENANCE AND STATUS: A DEVELOPMENT MODEL, NOT VALIDATED. Both constants are fi
 (still air) and 9 (parallel cross flow) of the Cranfield paper, with the channel geometry the paper does not give
 assumed (benchmarks/vented_disc/fit.json). They reproduce those 27 points within 11 %, which they set and so cannot
 validate. The first version, with the cross flow on the outer surfaces only, missed Figure 9 when tested on it blind
-(benchmarks/published_cranfield_fingered_hub/RESULTS_FIG9.md). This version has to pass on data neither fit has seen
-before it is more than an option.
+(benchmarks/published_cranfield_fingered_hub/RESULTS_FIG9.md). This version then MISSED its first blind test on
+another disc, a pin-vented anti-coning disc (Mingozzi et al., Cranfield 2023): 58 to 76 % high at every point, where
+brake_thermal.h_rotating_disc was within 17 % (benchmarks/published_cranfield_pin_disc/RESULTS.md). The channels add
+as much as the disc pumps, and the constants carry the Lotus disc's curved vanes. Do not use it for another disc
+design; it is kept as the record of what the Lotus disc needed.
 """
 from __future__ import annotations
 

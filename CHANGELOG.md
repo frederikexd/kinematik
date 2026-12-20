@@ -37,6 +37,12 @@ when the disc spins with the air, because it does not credit the cross flow thro
 (`RESULTS_FIG9.md`, `docs/case-studies/vented-rotor-misses.md`). It is not a default: KinematiK's brake model is
 unchanged.
 
+**Blind test on a second disc: KinematiK passes, the vented-disc model misses.** A pin-vented anti-coning disc on a
+spin rig (Mingozzi et al., Cranfield 2023), registered before the paper was opened: KinematiK's existing convection
+is within 30 % at all 16 measured points (9 to 17 % low); the vented-disc model, fitted on a curved-vane disc, is 58
+to 76 % high at all 16 (`benchmarks/published_cranfield_pin_disc/RESULTS.md`). Its documentation now says not to use
+it for another disc design. The Brakes panel's area helper says how far KinematiK read low on each disc.
+
 **Vented-disc model, version 2: the cross flow drives the channels too.** After version 1 missed the Cranfield
 cross-flow chart, `suspension/vented_disc.py` puts the air speed through the vane channels as the vanes' tip speed and
 a fitted multiple of the cross flow, combined in quadrature. Both constants are fitted on the two Cranfield charts
