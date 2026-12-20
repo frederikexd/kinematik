@@ -1,0 +1,13 @@
+{
+ "source": "NACA TN 1671, Latko and Cowan, effect of taper ratio on 45 degree swept wings of aspect ratio 2.61",
+ "model": "KinematiK vortex lattice, thin flat tapered plate, quarter-chord swept 45 deg, free air, 40 x 10 panels, +/-1 deg",
+ "consistency_checks": {
+  "untapered AR 2.61 sweep 45 (NACA TN 1669 prediction 0.04577)": 0.04577,
+  "untapered AR 4 unswept (ARC CP-916 prediction 0.06417)": 0.06417
+ },
+ "lift_slope_per_deg": {
+  "taper 1.00": 0.04577,
+  "taper 0.50": 0.04823,
+  "taper 0.25": 0.04915
+ }
+}
