@@ -11,7 +11,7 @@ author; GitHub's own push times, where shown, are an independent clock.
 
 | Test | Domain | Status | Verdict | Registered | Results | Check |
 |---|---|---|---|---|---|---|
-| [Double-wishbone camber, 1:5 scale model](fsae_suspension/benchmarks/published_chalmers_scale) | Suspension kinematics | scored | 2 hits, 1 partial | `a4e6b5d` 2026-12-11 22:33 (pushed 2026-12-12T06:46:02Z) | `11d3f6c` 2026-12-11 22:38 (pushed 2026-12-12T06:46:02Z) | ok |
+| [Double-wishbone camber, 1:5 scale model](fsae_suspension/benchmarks/published_chalmers_scale) | Suspension kinematics | listed apart | 2 hits, 1 partial | `a4e6b5d` 2026-12-11 22:33 (pushed 2026-12-12T06:46:02Z) | `11d3f6c` 2026-12-11 22:38 (pushed 2026-12-12T06:46:02Z) | as described |
 | [MacPherson camber, 1:5 scale model](fsae_suspension/benchmarks/published_chalmers_macpherson) | Suspension kinematics | scored | 2 hits, 1 miss | `2487116` 2026-12-11 22:46 (pushed 2026-12-12T06:46:02Z) | `0acd4d9` 2026-12-11 22:50 (pushed 2026-12-12T06:50:20Z) | ok |
 | [Wing lift-curve slope, five rectangular wings](fsae_suspension/benchmarks/published_arc_cp916) | Aerodynamics | scored | 2 hits, 2 partials, 1 miss | `16be36c` 2026-12-11 23:47 (pushed 2026-12-12T07:47:56Z) | `2bf21e8` 2026-12-11 23:51 (pushed 2026-12-12T07:51:37Z) | ok |
 | [Wing lift-curve slope, nine swept and unswept wings](fsae_suspension/benchmarks/published_naca_tn1669) | Aerodynamics | scored | 7 hits, 1 partial, 1 miss | `08dc5ac` 2026-12-19 21:14 | `2de8ad9` 2026-12-19 21:18 | ok |
@@ -36,7 +36,7 @@ author; GitHub's own push times, where shown, are an independent clock.
 
 ## Notes and flags
 
-- **Double-wishbone camber, 1:5 scale model** (Öhammar et al., Chalmers 2017): 1 checksum verified; results edited in 1 later commit: 68c899b.
+- **Double-wishbone camber, 1:5 scale model** (Öhammar et al., Chalmers 2017): listed apart: the registration was committed five minutes before the result, but GitHub's push log shows both first reaching GitHub in one push (2026-12-12 06:46 UTC), so it cannot show the registration was public first; flag: registration and results first reached GitHub in the same push, 2026-12-12T06:46:02Z; 1 checksum verified; results edited in 2 later commits: 68c899b, f10ed3a.
 - **MacPherson camber, 1:5 scale model** (Öhammar et al., Chalmers 2017): 1 checksum verified; results edited in 1 later commit: 68c899b.
 - **Wing lift-curve slope, five rectangular wings** (Brebner and Wyatt, ARC CP-916, 1967): 1 checksum verified.
 - **Wing lift-curve slope, nine swept and unswept wings** (Goodman and Brewer, NACA TN 1669, 1948): 3 checksums verified.
@@ -53,7 +53,7 @@ author; GitHub's own push times, where shown, are an independent clock.
 - **Microchannel radiator heat rejection** (UNT thesis): 5 checksums verified.
 - **Vented disc still-air cooling chart (Lotus Elise disc)** (Tirovic et al., Cranfield 2020): listed apart: the paper's text had been read before the prediction; the chart itself was not; 3 checksums verified.
 - **Vented disc cross-flow chart, fitted model** (Tirovic et al., Cranfield 2020): listed apart: same paper as above, whose text had been read; 5 checksums verified.
-- **Parked-rotor cooling, 434 mm disc in still air** (Galindo-López, Cranfield 2009): listed apart: rules and checksum were written before the thesis was opened, but committed together with the result, so the history cannot show the order; flag: registration and results first appear in the same commit; 0 checksums verified.
+- **Parked-rotor cooling, 434 mm disc in still air** (Galindo-López, Cranfield 2009): listed apart: rules and checksum were written before the thesis was opened, but committed together with the result, so the history cannot show the order; flag: registration and results first appear in the same commit; flag: registration and results first reached GitHub in the same push, 2026-12-10T20:34:53Z; 0 checksums verified.
 - **Suspension link forces, strain-gauged links** (a team's gauged links (Manchester Stinger Motorsports)): 0 checksums verified; 3 for files held privately (team data and the full registration, held privately until the team agrees in writing), verifiable only with those files.
 - **Brake rotor temperatures over a session** (a team's IR rotor sensors (Knights Racing, UCF)): 0 checksums verified; 2 for files held privately (team data and the full registration, held privately until the team agrees in writing), verifiable only with those files; REGISTRATION.md amended in fd598bf: named the team, with the team's written approval; no prediction or rule changed.
 - **Link forces against a team's own calculator** (a team's load calculator): 0 checksums verified; 4 for files held privately (team data and the full registration, held privately until the team agrees in writing), verifiable only with those files.
