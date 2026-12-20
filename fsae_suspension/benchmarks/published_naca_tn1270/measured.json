@@ -1,0 +1,16 @@
+{
+ "source": "NACA TN 1270 Table II (smooth leading edge), experimental dC_L/d alpha per degree, read from the scanned table (page 14 of the report)",
+ "lift_slope_per_deg": {
+  "2.5-8-44,16": {"R": 4.32e6, "measured": 0.0820},
+  "2.5-10-44,20": {"R": 3.49e6, "measured": 0.0860},
+  "2.5-12-44,24": {"R": 2.87e6, "measured": 0.0870},
+  "2.5-8-44,24": {"R": 4.32e6, "measured": 0.0795},
+  "3.5-8-44,14.7": {"R": 4.00e6, "measured": 0.0812},
+  "3.5-10-44,18.4": {"R": 4.00e6, "measured": 0.0852},
+  "3.5-12-44,22.1": {"R": 4.00e6, "measured": 0.0870}
+ },
+ "report_calculated_generalized_for_reference": {
+  "2.5-8-44,16": 0.0823, "2.5-10-44,20": 0.0827, "2.5-12-44,24": 0.0848, "2.5-8-44,24": 0.0795,
+  "3.5-8-44,14.7": 0.0810, "3.5-10-44,18.4": 0.0833, "3.5-12-44,22.1": 0.0852
+ }
+}

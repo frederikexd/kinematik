@@ -1,0 +1,99 @@
+{
+ "summary": {
+  "before": {
+   "verdicts": {
+    "hit": 4,
+    "partial": 3
+   },
+   "median_abs_pct": 3.65,
+   "median_signed_pct": 3.65
+  },
+  "after": {
+   "verdicts": {
+    "hit": 7
+   },
+   "median_abs_pct": 3.84,
+   "median_signed_pct": -3.84
+  },
+  "correction_judged_better": false
+ },
+ "wings": [
+  {
+   "wing": "2.5-8-44,16",
+   "R": 4320000.0,
+   "measured": 0.082,
+   "before": 0.08387,
+   "after": 0.07812,
+   "before_pct": 2.3,
+   "after_pct": -4.7,
+   "before_verdict": "hit",
+   "after_verdict": "hit"
+  },
+  {
+   "wing": "2.5-10-44,20",
+   "R": 3490000.0,
+   "measured": 0.086,
+   "before": 0.08835,
+   "after": 0.08196,
+   "before_pct": 2.7,
+   "after_pct": -4.7,
+   "before_verdict": "hit",
+   "after_verdict": "hit"
+  },
+  {
+   "wing": "2.5-12-44,24",
+   "R": 2870000.0,
+   "measured": 0.087,
+   "before": 0.09153,
+   "after": 0.08468,
+   "before_pct": 5.2,
+   "after_pct": -2.7,
+   "before_verdict": "partial",
+   "after_verdict": "hit"
+  },
+  {
+   "wing": "2.5-8-44,24",
+   "R": 4320000.0,
+   "measured": 0.0795,
+   "before": 0.08387,
+   "after": 0.07812,
+   "before_pct": 5.5,
+   "after_pct": -1.7,
+   "before_verdict": "partial",
+   "after_verdict": "hit"
+  },
+  {
+   "wing": "3.5-8-44,14.7",
+   "R": 4000000.0,
+   "measured": 0.0812,
+   "before": 0.08378,
+   "after": 0.07805,
+   "before_pct": 3.2,
+   "after_pct": -3.9,
+   "before_verdict": "hit",
+   "after_verdict": "hit"
+  },
+  {
+   "wing": "3.5-10-44,18.4",
+   "R": 4000000.0,
+   "measured": 0.0852,
+   "before": 0.08831,
+   "after": 0.08193,
+   "before_pct": 3.7,
+   "after_pct": -3.8,
+   "before_verdict": "hit",
+   "after_verdict": "hit"
+  },
+  {
+   "wing": "3.5-12-44,22.1",
+   "R": 4000000.0,
+   "measured": 0.087,
+   "before": 0.09153,
+   "after": 0.08468,
+   "before_pct": 5.2,
+   "after_pct": -2.7,
+   "before_verdict": "partial",
+   "after_verdict": "hit"
+  }
+ ]
+}

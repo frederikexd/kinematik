@@ -3,6 +3,13 @@
 
 ## Unreleased
 
+**Blind A/B test of the section-slope correction (NACA TN 1270).** Seven tapered NACA 44-series wings of aspect
+ratio 8 to 12, both models registered before the report was opened. Default model: 4 hits, 3 partials, 2 to 6 % high.
+With section slope 0.100 per degree: 7 hits, 2 to 5 % low. The rule fixed beforehand needed more hits and a smaller
+median error; the median error was 3.8 % against 3.7 %, so the correction is not judged better here. The measurements
+sit between the two: at 2.9 to 4.3 million Reynolds number the section loss is about half what the default assumes
+(TN 2445 ran at 0.6 to 1.25 million). The correction stays off by default (`benchmarks/published_naca_tn1270`).
+
 **Section lift-curve slope for the vortex lattice.** The lattice lifts at the thin-airfoil 2 pi per radian; real
 sections at tunnel and FSAE Reynolds numbers lift less, which is why airfoil-section wings read high in the NACA TN 2445
 blind test while its flat plates matched. `spec.extra["section_lift_slope_per_deg"]` now takes the section slope and
