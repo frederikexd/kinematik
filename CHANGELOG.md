@@ -15,6 +15,12 @@ At small steer it reproduces the single-track yaw gain to 1e-4, rigid and with f
 car, 0.5 deg/kN of rear toe-out under braking tightens the turn. Not yet checked against a logged run. Mutation score
 100 %.
 
+**Blind registration: a vented rotor cooling in still air.** A used 285 mm vented rotor, warmed and left to cool
+standing upright, with two predictions of its half time registered before it was heated
+(`benchmarks/home_rotor_cooling`, `scripts/home_rotor_cooling.py`): KinematiK as it is, and one that radiates only
+from the outer surfaces. At these temperatures radiation carries about two thirds of the heat, so the run checks the
+whole standstill heat loss. Pass: half time within 30 %.
+
 ## 1.8.1 (2026-12-19)
 
 **Datum check on hardpoint import.** A point table can mix height or lateral datums: chassis pickups measured from

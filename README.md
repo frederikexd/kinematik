@@ -53,8 +53,8 @@ comes back, and how your files are handled.
 
 - **Blind, against measurements.** Predictions pushed to GitHub before the data were read, pass limits set in the same
   commit: 6 hits, 3 partials and 11 misses on a 1:5 scale suspension model, five wind-tunnel wings, a team's
-  logged track run and two cars' logged acceleration runs; one team's strain-gauge test and another's rotor temperature
-  session are registered and waiting for their data
+  logged track run and two cars' logged acceleration runs; one team's strain-gauge test, another's rotor temperature
+  session and a parked-rotor cooling run are registered and waiting for their data
   ([table](#blind-tests-against-measured-data)).
 - **Against established solvers.** Suspension angles within 0.00003° of Adams View over ±25 mm of wheel travel, and link
   forces within 0.0009 N across three corners and four load cases, with pass limits written down before the runs.
@@ -165,6 +165,7 @@ same commit. The verdicts stand as registered, misses included.
 | Standing start, speed against time | An EV's logged run (Squadra Corse PoliTo SC18, Marongiu thesis) | 4 misses: each speed from 40 to 100 km/h reached 34 to 37 % sooner than logged; the car slipped its tyres more than the default tyre allows ([details](fsae_suspension/benchmarks/published_polito_sc18_accel/RESULTS.md)) |
 | Suspension link forces | A team's strain-gauged links (Manchester Stinger Motorsports) | Registered 2026-12-09, waiting for the team's test ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)) |
 | Brake rotor temperatures over a session | A team's IR rotor sensors (Knights Racing Formula SAE, UCF) | Registered 2026-12-16, waiting for the team's session ([registration](fsae_suspension/benchmarks/team_brake_rotor/REGISTRATION.md)) |
+| Vented rotor cooling in still air | A used 285 mm vented rotor, warmed and logged with a probe (the author's own test) | Registered 2026-12-20, two predictions, waiting for the run ([registration](fsae_suspension/benchmarks/home_rotor_cooling/REGISTRATION.md)) |
 
 One more test passed but is listed apart, because the commit history cannot show its order: parked-rotor cooling
 against a 434 mm disc measured in still air (Galindo-López, Cranfield 2009), 4 of 4 points within the 30 % limit. The

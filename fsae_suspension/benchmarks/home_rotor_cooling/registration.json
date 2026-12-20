@@ -1,0 +1,97 @@
+{
+ "registered_utc": "2026-12-20T03:16:00Z",
+ "what": "A used 285 mm vented car rotor (radial vanes), warmed in hot tap water and left to cool hanging upright in still room air. The author's own test; registered before the rotor was heated.",
+ "quantity": "half time: minutes from the first reading after the rotor hangs until its excess temperature over the room has halved",
+ "model": "scripts/home_rotor_cooling.py predict(): lumped cooling, specific heat and emissivity from BrakeThermalParams defaults (460 J/kgK, 0.55), convection h_rotating_disc at 0 m/s (KinematiK's standstill coefficient) over the wetted area",
+ "model_files_sha256": {
+  "suspension/brake_thermal.py": "e41876516b143a3d92b25106fa2eda7633a909c532a54037a8684d5b8df9134c",
+  "scripts/home_rotor_cooling.py": "bad4dd7d9edeedb850836b825875634ba1f0688e6e2d0de9a7cb41693b4f1fc2"
+ },
+ "predictions": {
+  "as_is": "KinematiK today: radiation over the whole wetted area, as its lumped rotor model applies it",
+  "envelope": "radiation over the outer surfaces only (faces, rims, hat): the vane channels mostly radiate into each other"
+ },
+ "geometry": {
+  "outer_diameter_mm": 285.0,
+  "ring_inner_diameter_mm": 139.0,
+  "ring_thickness_mm": 22.4,
+  "plate_thickness_mm": 7.0,
+  "vane_count": 54,
+  "vane_width_mm": 7.0,
+  "vane_length_mm": 58.0,
+  "hat_outer_diameter_mm": 163.0,
+  "hat_height_mm": 29.0,
+  "centre_bore_mm": 59.0,
+  "mass_kg": 6.0
+ },
+ "areas_m2": {
+  "wetted": 0.2646,
+  "outer": 0.1806,
+  "parts": {
+   "outboard_face": 0.04293,
+   "inboard_face": 0.04862,
+   "outer_rim_plates": 0.01253,
+   "inner_rim": 0.00306,
+   "channel_plates": 0.03888,
+   "vane_sides": 0.05262,
+   "hat": 0.06597
+  }
+ },
+ "mass_note": "6.0 kg as weighed on a luggage scale. The measured dimensions give about 7 to 7.8 kg with the hat, so either the scale reads low or ruler readings of the plates and vanes read high. Scored at 6.0 kg. If the scale is checked before scoring against a known weight of at least 2 kg (three readings, photographed) and is off by more than 3 %, the mass is corrected by that ratio; the check and both results are reported either way.",
+ "procedure": [
+  "rotor sealed in a freezer bag and soaked in the hottest tap water for about 30 minutes",
+  "dried, hung upright on a string away from drafts, fans and the stove",
+  "probe taped on a face at mid-radius, under a small cloth",
+  "room temperature read at the start and at the end; their mean is the room temperature",
+  "t = 0 at the first reading after hanging; every 30 s for 10 minutes, then every minute, until the excess has at least halved",
+  "the display filmed throughout"
+ ],
+ "limit_pct": 30,
+ "pass_rule": "each prediction on its own passes when its half time, computed from the logged start temperature and room temperature and nothing else, is within 30 % of the logged half time",
+ "not_scorable": [
+  "the start is less than 15 K above the room",
+  "the log ends before the excess has halved"
+ ],
+ "reported_not_scored": [
+  "RMS difference between the predicted and logged temperatures over the log",
+  "both predictions at emissivity 0.3 and 0.8"
+ ],
+ "example_50c_start_20c_room": {
+  "as_is": {
+   "half_time_min": 20.6,
+   "at_min": {
+    "30": 31.2,
+    "60": 24.73,
+    "90": 22.15
+   }
+  },
+  "envelope": {
+   "half_time_min": 25.45,
+   "at_min": {
+    "30": 33.37,
+    "60": 26.57,
+    "90": 23.45
+   }
+  }
+ },
+ "emissivity_spread_half_time_min": {
+  "as_is": {
+   "0.3": 28.33,
+   "0.8": 16.19
+  },
+  "envelope": {
+   "0.3": 33.05,
+   "0.8": 20.69
+  }
+ },
+ "declared_uncertainties": [
+  "emissivity: the plates are shiny with mild rust, the vanes rusty; 0.55 is scored",
+  "mass: the scale against the measured geometry (see mass_note)",
+  "probe contact with the face and the cloth over it",
+  "air movement in the room",
+  "the hat simplified to a cylinder of its outer diameter and height",
+  "the vane gap taken as the ring thickness less both plates"
+ ],
+ "no_tuning": "No change against this data. Any change is registered with its reason and scored on a new run.",
+ "computed_utc": "2026-12-20T00:46:33Z (predictions computed then; pushed at registered_utc)"
+}

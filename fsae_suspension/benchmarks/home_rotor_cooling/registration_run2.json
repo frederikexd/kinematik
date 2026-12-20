@@ -1,0 +1,21 @@
+{
+ "registered_utc": "2026-12-20T03:16:00Z",
+ "applies_to": "the next run of the same rotor after this registration is pushed (run 2)",
+ "predictions": "unchanged: scripts/home_rotor_cooling.py predict(), variants as_is and envelope, same geometry, mass and defaults as registration.json",
+ "changes_from_registration_json": [
+  "heating: dry heat (no water on the rotor); the method is recorded, and after heating the rotor rests 10 minutes wrapped in a dry towel so the iron evens out",
+  "dryness: the rotor, its vane channels and hat are dry at setup, checked and photographed; a run with a wet rotor is reported but not scored",
+  "settling: t = 0 is the first reading 3 minutes after the rotor is set up with the probe attached; earlier readings are reported, not scored, and times are counted from that t = 0",
+  "probe: pressed on bare iron at mid-radius on a face, under a small foil patch, taped, then covered with a cloth",
+  "support: standing on edge and leaning against a thin support (a door edge or chair leg), both faces open, in place of hanging on a string",
+  "room: read at the start and end with the same thermometer, away from the rotor; their mean is the room temperature"
+ ],
+ "limit_pct": 30,
+ "pass_rule": "each prediction on its own passes when its half time, from the logged temperature at t = 0 and the room temperature and nothing else, is within 30 % of the logged half time",
+ "not_scorable": [
+  "the temperature at t = 0 is less than 15 K above the room",
+  "the log ends before the excess has halved",
+  "the rotor was wet at setup"
+ ],
+ "run_1_note": "A first run on 2026-12-20 around 02:45 UTC was made before any registration was pushed: the push of the earlier commit failed. The rotor came out of the water bath wet. It is reported separately as an unregistered, wet run and not as a blind test."
+}
