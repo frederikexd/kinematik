@@ -25,8 +25,8 @@ comes back, and how your files are handled.
 
 **Contents:** [In 30 seconds](#in-30-seconds) · [What it found on real cars](#what-it-has-found-on-real-cars) ·
 [Screenshots](#screenshots) · [How it is tested](#how-it-is-tested) ·
-[What it can and cannot do](#what-it-can-and-cannot-do) · [How far to trust each part](#how-far-to-trust-each-part) ·
-[What it does](#what-it-does) · [Blind tests](#blind-tests) · [Run it locally](#run-it-locally) ·
+[What it does, and how far it is proven](#what-it-does-and-how-far-it-is-proven) ·
+[How far to trust each part](#how-far-to-trust-each-part) · [Blind tests](#blind-tests) · [Run it locally](#run-it-locally) ·
 [Check a board offline](#check-a-board-offline) · [Known limitations](#known-limitations) ·
 [Acknowledgments](#acknowledgments) · [Contributing](#contributing) · [License](#license)
 
@@ -35,11 +35,12 @@ comes back, and how your files are handled.
 - **What it is.** A free, open-source design checker for Formula Student cars: suspension, aero, brakes, cooling,
   accumulator, chassis, wiring and circuit boards, run before parts are made.
 - **How it is tested.** Blind predictions pushed to GitHub before the measurements were read: 22 hits, 17 partials and
-  25 misses so far, all published. One script checks every test against the git history
+  25 misses so far on a 1:5 scale suspension model, 52 wind-tunnel wings and three cars' logged runs, all published;
+  a brake-disc test passed and a circuit-board chart test missed. One script checks every test against the git history
   ([BLIND_TESTS.md](BLIND_TESTS.md)). Six Formula Student teams have shared data for checks or blind tests
   ([below](#what-it-has-found-on-real-cars)).
-- **What a miss led to.** Thirteen of 28 wings in one wind-tunnel report missed, reading high because the model gives
-  every airfoil section a thin plate's lift slope. A correction raised the hits on the 45 wings already scored from 16
+- **What a miss led to.** Thirteen of 28 wings in one wind-tunnel report missed, all reading high, while its flat
+  plates did not: the model gives every airfoil section a thin plate's lift slope. A correction raised the hits on the 45 wings already scored from 16
   to 26, but those results had been seen, so the next blind test was registered with both models. The corrected one
   was not better by the rule set beforehand, and that verdict stands
   ([details](fsae_suspension/benchmarks/published_naca_tn1270/RESULTS.md)).
@@ -99,20 +100,58 @@ Integration tools, where every subsystem's numbers meet:
 - **Misses are published,** including two Lotus SHARK studies, MathWorks' K&C rig and 11 of 39 metrics in a blind
   powertrain test ([what missed](docs/EVIDENCE.md#what-missed)).
 
-## What it can and cannot do
+## What it does, and how far it is proven
 
-> **Suspension.** It can correct and synthesize suspension geometry for part design and setup
-> decisions, and give motion ratios and link and pickup forces, within the vehicle's operating range. The kinematics and
-> pickup loads assume rigid links; the Compliance tab adds link, joint and pickup stiffness, checked against two
-> independent solvers but not yet against a measured K&C test. It cannot model transients, and absolute grip depends on
-> the tire data you load. Whole-car results use a separate rear corner once you enter one.
->
-> **Chassis.** It provides suspension-derived pickup loads as inputs to chassis design; those
-> loads have been checked against Adams View and an independent static solver for the benchmark cases below. The
-> frame-triangulation audit and bracket checks are early screening tools, not a full chassis structural analysis.
-> 
-> **Boards.** It reads the copper and the gaps from the board file. It cannot see whether a
-> bridge formed, a part is missing or rotated, or a signal is wrong.
+Each subsystem with its maturity, what it has been benchmarked against, and what it cannot do. Every number in full:
+[maturity table](docs/EVIDENCE.md#what-it-does-maturity-of-each-subsystem) and
+[benchmark highlights](docs/EVIDENCE.md#benchmark-highlights). Full feature list: [FEATURES.md](FEATURES.md).
+
+- **Suspension: most benchmarked.** A 3D constraint solver for double wishbone, MacPherson, multi-link and solid
+  axle: camber gain, bump steer, roll-center migration, load transfer, motion ratios, link and pickup forces. It can
+  correct and synthesize geometry for part design and setup decisions within the vehicle's operating range.
+  *Benchmarks:* Adams View, Simscape, Chrono and Lotus; load transfer against OpenSees, tyre forces against MFeval;
+  camber blind-tested against a measured 1:5 scale model (static and jounce within 0.5°, rebound missed by up to 1.1°).
+  *Cannot:* the kinematics and pickup loads assume rigid links; the Compliance tab adds link, joint and pickup
+  stiffness, checked against two independent solvers but not yet against a measured K&C test. No transients, and
+  absolute grip depends on the tire data you load. Whole-car results use a separate rear corner once you enter one.
+- **Aero: benchmarked for prevalidation.** Underfloor duct model, vortex lattice for wings, source-panel method for
+  bluff bodies. Upload an STL, get a ride-height sweep. *Benchmarks:* a wing in ground effect failed twice, then came within 9 %
+  of a wind tunnel above about h/c 0.3 once its section profile is given (added after the misses, so not blind); lift
+  slope blind-tested against 52 wind-tunnel wings (20 hits, 17 partials, 15 misses; airfoil sections read
+  high). *Cannot:* the underfloor model ranks designs right (91 % of pairs against a measured diffuser body) but its
+  downforce is 6 to 47 times too high, so confirm the number with CFD or a tunnel. Neither model shows the loss of
+  downforce right at the ground. No whole-car comparison.
+- **Brakes: partly benchmarked.** Bias, lock-up, hydraulic sizing, rotor thermal and fade. *Benchmarks:* torque and
+  the rotor solver against published examples and Ansys; rotor cooling taken from one measured FSAE car (fitted to it, so not an independent test); a blind
+  pin-vented disc, 16 of 16 points; rotor temperature against a railway dyno, one stop just misses. *Cannot:*
+  a curved-vane vented disc (Lotus Elise) read about half its measured cooling.
+- **Accumulator: partly benchmarked.** Cell sizing, pack topology, FSAE-EV rules checks, thermal model.
+  *Benchmarks:* pack electrics and thermal model against PyBaMM, liionpack and ngspice. *Cannot:* out of the box, pack
+  temperature reads 56 to 83 % low against a measured air-cooled pack; calibrated to the cell it matched held-out
+  charge rates within 8 %, so calibrate before quoting temperatures. The even parallel-cell split misses 52 of 54
+  measured modules.
+- **Chassis: benchmarked against other tools.** Frame graph with triangulation and load-path audit, bracket factor of
+  safety, weight and CG ledger, and suspension-derived pickup loads as inputs to chassis design. *Benchmarks:*
+  whole-frame torsion and the frame solver against OpenSees and Ansys verification problems; bracket bending against
+  commercial solvers; welds, bolted joints, bearing and tear-out against Shigley and AISC; pickup loads against Adams
+  View and an independent static solver. *Cannot:* nothing against a measured frame (a built frame is softer: joints,
+  tabs, bends). The audit and bracket checks are early screening, not a full chassis structural analysis.
+- **Electrics: benchmarked.** Import a routed board (KiCad, Altium) and check current capacity, voltage drop,
+  clearance and impedance; check a harness's wiring tables against the ECU tune (Performance Electronics PE3).
+  *Benchmarks:* board reading against KiCad and Altium, resistance against SPICE; the harness check tested on one
+  team's car ([Calvin Racing](docs/case-studies/calvin-harness-ecu.md)). *Cannot:* it reads the copper and the gaps
+  from the board file, so it cannot see whether a bridge formed, a part is missing or rotated, or a signal is wrong.
+  Its trace current limits are optimistic against IPC-2152 (a blind miss).
+- **Powertrain: benchmarked.** Predicted event performance across motor architectures; flags configurations over
+  modeled fuse limits. *Benchmarks:* FASTSim, GT-SUITE studies and a blind MathWorks model; lap time against TUM's
+  simulator; engine heat within the measured range of one engine; a Formula SAE engine missed by 34 % and passes
+  only since the default changed (not blind). *Cannot:* standing starts, blind against two cars, missed (one
+  7.5 to 10.1 % slow with the order of three gearings right, the other about 35 % fast); lap time not compared with a
+  real car.
+- **Integration: early.** Every subsystem declares mass, CG, torque, heat and load into one ledger: change a number,
+  see which other subsystems it moves. Bookkeeping only; no outside benchmark.
+
+Most tabs export a DXF you can open in SolidWorks as a 2D sketch.
 
 ## How far to trust each part
 
@@ -140,23 +179,6 @@ What each result is good for:
 The evidence behind each row, against tools and against measurements:
 [the full table](docs/EVIDENCE.md#how-far-to-trust-each-part-full-table). Sorted by what to use as is and what to
 check first: [docs/WHERE_TO_TRUST_IT.md](docs/WHERE_TO_TRUST_IT.md).
-
-## What it does
-
-- **Suspension.** 3D constraint solver: double wishbone, MacPherson, multi-link, solid axle. Camber gain, bump steer,
-  roll-center migration, load transfer, link loads.
-- **Aero.** Underfloor duct model, vortex lattice for wings, source-panel method for bluff bodies. Upload an STL, get a
-  ride-height sweep.
-- **Brakes.** Bias, lock-up, hydraulic sizing, rotor thermal and fade.
-- **Accumulator.** Cell sizing, pack topology, FSAE-EV rules checks, thermal model.
-- **Chassis.** Frame graph with triangulation and load-path audit, bracket factor of safety, weight and CG ledger.
-- **Electrics.** Check a routed board (KiCad, Altium) for current capacity, voltage drop, clearance and impedance, and
-  a harness's wiring tables against the ECU tune (Performance Electronics PE3).
-- **Powertrain.** Predicted event performance across motor architectures; flags configurations over modeled fuse limits.
-- **Integration.** Every subsystem declares mass, CG, torque, heat and load into one ledger.
-
-Most tabs export a DXF you can open in SolidWorks as a 2D sketch. How far each is benchmarked:
-[maturity table](docs/EVIDENCE.md#what-it-does-maturity-of-each-subsystem). Full list: [FEATURES.md](FEATURES.md).
 
 ## Blind tests
 
