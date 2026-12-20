@@ -179,7 +179,7 @@ def github_pushes(owner_repo=OWNER_REPO, pages=3):
 
 def first_push(root, commit, pushes):
     for when, head in pushes:
-        if exists_at(root, head, ".") and (
+        if git(root, "cat-file", "-e", f"{head}^{{commit}}", check=False).returncode == 0 and (
                 head == commit or git(root, "merge-base", "--is-ancestor", commit, head, check=False).returncode == 0):
             return when
     return None
@@ -242,6 +242,9 @@ def main(argv=None) -> int:
     tests = json.loads(Path(a.registry).read_text())["tests"]
     results = [check_test(root, t) for t in tests]
     pushes = github_pushes() if a.github else None
+    if pushes is not None:
+        matched = sum(bool(r["reg"] and first_push(root, r["reg"], pushes)) for r in results)
+        print(f"GitHub: {len(pushes)} pushes to main in its events log; {matched} registrations matched to a push")
     bad = 0
     for t, r in zip(tests, results):
         expected = t["status"] in EXPECTED

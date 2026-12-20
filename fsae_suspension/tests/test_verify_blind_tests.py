@@ -115,3 +115,15 @@ def test_the_scoreboard_marks_flags(repo):
     assert vbt.scoreboard(repo, [t], [ok]).count("| ok |") == 1
     assert "| FLAG |" in vbt.scoreboard(repo, [t], [bad])
     assert "| as described |" in vbt.scoreboard(repo, [dict(t, status="listed_apart", listed_apart="why")], [bad])
+
+
+def test_first_push_finds_the_earliest_push_that_contains_a_commit(repo):
+    a = _commit(repo, {"a.txt": "1"})
+    b = _commit(repo, {"b.txt": "2"})
+    pushes = [("2026-01-01T00:00:00Z", "f" * 40), ("2026-01-02T00:00:00Z", a), ("2026-01-03T00:00:00Z", b)]
+    assert vbt.first_push(repo, a, pushes) == "2026-01-02T00:00:00Z"
+    assert vbt.first_push(repo, b, pushes) == "2026-01-03T00:00:00Z"
+    assert vbt.first_push(repo, b, pushes[:2]) is None
+    t = _test(title="T", domain="D", verdict="v", source="s", results=[], registration=["a.txt"], folder=".")
+    r = dict(id="t1", flags=[], notes=[], reg=a, res=None)
+    assert "(pushed 2026-01-02T00:00:00Z)" in vbt.scoreboard(repo, [t], [r], pushes)
