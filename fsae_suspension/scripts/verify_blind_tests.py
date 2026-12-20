@@ -163,8 +163,10 @@ def github_pushes(owner_repo=OWNER_REPO, pages=3):
     out = []
     for page in range(1, pages + 1):
         url = f"https://api.github.com/repos/{owner_repo}/events?per_page=100&page={page}"
+        if not url.startswith("https://api.github.com/"):
+            raise ValueError(f"refusing to fetch {url}")
         req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with urllib.request.urlopen(req, timeout=30) as r:  # nosec B310 (fixed https://api.github.com URL, checked above)
             events = json.loads(r.read().decode())
         if not events:
             break
