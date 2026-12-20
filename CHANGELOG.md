@@ -3,6 +3,14 @@
 
 ## Unreleased
 
+**Blind test: 28 wings (NACA TN 2445).** Lift-curve slopes of 28 plan forms (swept back and forward to 60°, aspect
+ratio 1.27 to 6, tapered, flat plates and a triangle) registered before any result was read: 6 hits, 9 partials, 13
+misses, median 9.6 % high. The three flat plates, which match the model's thin-plate assumption, came out -7.8 %,
++2.3 % and -0.9 %; wings with airfoil sections read high, thicker sections more (NACA 0015 median +13 %). The report
+gives no table, so the slopes were read off its scanned charts by `digitize.py`, every calibration and hand-picked
+point recorded (`benchmarks/published_naca_tn2445`). A section lift-slope factor would fix most of it in hindsight; it
+needs its own registration on unseen data.
+
 **Braking in a turn with toe compliance (ISO 7975 style).** The step steer panel lumps each axle into one tyre and
 folds compliance steer into an effective cornering stiffness, so it cannot show rear toe-out under braking, the
 difference between the loaded outer wheel and the unloaded inner one, or compliance near the grip limit.

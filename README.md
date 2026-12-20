@@ -52,7 +52,7 @@ comes back, and how your files are handled.
 ## How it is tested
 
 - **Blind, against measurements.** Predictions pushed to GitHub before the data were read, pass limits set in the same
-  commit: 14 hits, 6 partials and 12 misses on a 1:5 scale suspension model, seventeen wind-tunnel wings, a team's
+  commit: 20 hits, 15 partials and 25 misses on a 1:5 scale suspension model, forty-five wind-tunnel wings, a team's
   logged track run and two cars' logged acceleration runs. On a published spin-rig test of a pin-vented disc,
   registered before the paper was opened, KinematiK's convection passed 16 of 16 points and a vented-disc model fitted
   on another disc missed all 16. One team's strain-gauge test, another's rotor temperature session and a parked-rotor
@@ -164,6 +164,7 @@ same commit. The verdicts stand as registered, misses included.
 | Wing lift-curve slope | Wind tunnel, five rectangular wings (Brebner and Wyatt, ARC CP-916, 1967) | 2 hits, 2 partials, 1 miss: within 4 % at aspect ratios 4 and 2.5, 14 % high at 0.5 ([details](fsae_suspension/benchmarks/published_arc_cp916/RESULTS.md)) |
 | Wing lift-curve slope, swept and unswept | Wind tunnel, nine untapered wings, aspect ratio 1.34 to 5.16, sweep 0 to 60° (Goodman and Brewer, NACA TN 1669, 1948) | 7 hits, 1 partial, 1 miss: within 4.2 % at every swept wing and at aspect ratio 5.16; 6.4 % high at 2.61 and 18.7 % at 1.34 unswept ([details](fsae_suspension/benchmarks/published_naca_tn1669/RESULTS.md)) |
 | Wing lift-curve slope, tapered and swept | Wind tunnel, three 45° swept wings of aspect ratio 2.61, taper 1.00 to 0.25 (Letko and Cowan, NACA TN 1671, 1948) | 1 hit, 2 partials: the two tapered wings 8 to 9 % high (the tunnel found taper barely changes the slope; the model has it rising); the untapered wing, seen before, within 1 % ([details](fsae_suspension/benchmarks/published_naca_tn1671/RESULTS.md)) |
+| Wing lift-curve slope, 28 plan forms | Wind tunnel, swept back and forward ±60°, aspect ratio 1.27 to 6, tapered, flat plates and a triangle (Purser and Spearman, NACA TN 2445, 1951) | 6 hits, 9 partials, 13 misses: median 9.6 % high. The three flat plates within 8 % (median -0.9 %); airfoil-section wings high, thicker ones more ([details](fsae_suspension/benchmarks/published_naca_tn2445/RESULTS.md)) |
 | Coolant temperature on track | A team's logged run (University of Nottingham Racing) | 2 misses: peak 28.8 °C predicted against 17.1 °C logged, RMS 8.1 K against a 3 K limit ([case study](docs/case-studies/uon-cooling-blind-miss.md)) |
 | Standing-start 75 m times | A car's timed runs with three gearings (Waikato W-FS-18, Piebenga 2021 thesis) | 3 misses: 7.5 to 10.1 % slower than the measured means; the order of the gearings right ([details](fsae_suspension/benchmarks/published_waikato_accel/RESULTS.md)) |
 | Standing start, speed against time | An EV's logged run (Squadra Corse PoliTo SC18, Marongiu thesis) | 4 misses: each speed from 40 to 100 km/h reached 34 to 37 % sooner than logged; the car slipped its tyres more than the default tyre allows ([details](fsae_suspension/benchmarks/published_polito_sc18_accel/RESULTS.md)) |
