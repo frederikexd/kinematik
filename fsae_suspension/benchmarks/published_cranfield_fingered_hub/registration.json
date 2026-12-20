@@ -1,0 +1,45 @@
+{
+ "registered_utc": "2026-12-20T03:53:00Z",
+ "source": "Tirovic, Topouris, Sherwood, Experimental investigation of the cooling characteristics of a monobloc cast iron brake disc with fingered hub, Proc IMechE Part D 234(1) 2020 85-97, doi:10.1177/0954407019838642 (author accepted manuscript, CC BY-NC 4.0, Cranfield CERES)",
+ "what_was_seen_before_registering": "The paper's full text, including its Table 1 (disc geometry) and the cross-flow statements in its Section 5 (lowest about 55 W/m2K, highest about 110 W/m2K). Figure 7, the only place the solid hub disc's still-air values are given, had NOT been viewed. So this is not a blind test of the paper: it is a prediction of Figure 7 made before that figure was looked at.",
+ "scored": "Figure 7: average convective heat transfer coefficient of the ORIGINAL (solid hub) disc rotating in still air at 275 C, at every rotational speed plotted (437 to 2219 rpm). The fingered disc is reported, not scored. Values are read off the chart to the nearest half of its smallest gridline, and each reading is recorded.",
+ "inputs_from_table_1": {
+  "outer_diameter_mm": 288.0,
+  "wetted_area_m2": 0.2495,
+  "mass_kg": 6.0
+ },
+ "model": "h_rotating_disc(288, v, wheel_radius_mm=303.5, crossflow_ms=0, t_disc_c=275, t_amb_c=20), with v = omega x 0.3035 m so that omega is the plotted rotational speed (the paper maps 437 to 2219 rpm to 50 to 250 km/h, a 303.5 mm wheel). The rig's ambient is not stated; 20 C is assumed and barely matters to this correlation.",
+ "variants": {
+  "V1": "KinematiK's h over the disc's wetted area (convective_area_m2 given wetted_area_m2, as its docstring says for a vented rotor): compared directly with the measured h, which the paper defines over the same wetted area",
+  "V2": "KinematiK's h over its default area (area_factor 2.4 on the friction annulus, 0.0748 m2): compared as conductance, h x area, so its h-equivalent is h x 0.0748 / 0.2495"
+ },
+ "model_frozen_sha256": {
+  "suspension/brake_thermal.py": "e41876516b143a3d92b25106fa2eda7633a909c532a54037a8684d5b8df9134c"
+ },
+ "limit_pct": 30,
+ "pass_rule": "each variant on its own passes when every plotted point is within 30 % of the reading; the share of points within 30 % is reported either way",
+ "not_scorable": "if Figure 7 cannot be read to better than 15 % (no gridlines or axis values), it is recorded as not scorable and nothing is built on it",
+ "predictions_at_50_100_150_200_250_kmh": {
+  "437": {
+   "V1_h_w_m2K": 17.83,
+   "V2_h_equivalent_w_m2K": 5.35
+  },
+  "874": {
+   "V1_h_w_m2K": 31.05,
+   "V2_h_equivalent_w_m2K": 9.31
+  },
+  "1311": {
+   "V1_h_w_m2K": 42.94,
+   "V2_h_equivalent_w_m2K": 12.87
+  },
+  "1748": {
+   "V1_h_w_m2K": 54.06,
+   "V2_h_equivalent_w_m2K": 16.2
+  },
+  "2185": {
+   "V1_h_w_m2K": 64.62,
+   "V2_h_equivalent_w_m2K": 19.37
+  }
+ },
+ "no_tuning": "No change to the model against this figure. Any change is registered with its reason and scored on new data."
+}
