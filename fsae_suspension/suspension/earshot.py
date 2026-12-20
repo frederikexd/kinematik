@@ -432,11 +432,20 @@ def _earned_grade(rel_unc: float) -> EvidenceGrade:
 
 def resolve_tilt_cg(mass_kg: float, wheelbase_mm: float, cg_height_mm: float,
                     tilt_deg: float, scale_res_kg: float,
-                    angle_sigma_deg: float, repeats: int = 1) -> DeliveredResolution:
+                    angle_sigma_deg: float, repeats: int = 1, *,
+                    loaded_radius_mm: float = 230.0, radius_sigma_mm: float = 2.0) -> DeliveredResolution:
     """
-    Tilt / axle-lift CG-height test:  h = ΔW · L / (W · tanθ)
-    where ΔW = W · h · tanθ / L is the expected weight transfer read off the
-    scales. First-order relative band, terms RSS'd:
+    Tilt / axle-lift CG-height test:  h = r + ΔW · L / (W · tanθ)
+    The scales see the CG's height above the AXLES, h_a = h − r (r the loaded wheel radius), so the expected
+    weight transfer is ΔW = W · h_a · tanθ / L. Using the full height h (before 2026-12-20) made the angle term
+    h / h_a times too large, about 4x on an FSAE car (docs/PHYSICS_REVIEW.md, section 31). Bands are relative to h,
+    terms RSS'd:
+
+        angle term  : (h_a / h) · σθ / (sinθ · cosθ)
+        scale term  : (h_a / h) · √2 · res / ΔW      (= √2 · res · L / (W · tanθ · h), independent of h_a)
+        radius term : σr / h                          (r is measured once: repeats do not shrink it)
+
+    The first two divide by √repeats.
 
         angle term : σθ / (sinθ · cosθ)   [d(ln tanθ)/dθ = 1/(sinθ cosθ)]
         scale term : σ_ΔW / ΔW, with σ_ΔW = scale resolution (per reading;
@@ -449,14 +458,19 @@ def resolve_tilt_cg(mass_kg: float, wheelbase_mm: float, cg_height_mm: float,
     th = math.radians(tilt_deg)
     if not (0 < tilt_deg < 45):
         raise ValueError("tilt angle must be in (0, 45) degrees")
-    dW = mass_kg * cg_height_mm * math.tan(th) / wheelbase_mm
-    term_angle = math.radians(angle_sigma_deg) / (math.sin(th) * math.cos(th))
-    term_scale = (math.sqrt(2.0) * scale_res_kg) / dW if dW > 0 else math.inf
-    rel = math.sqrt(term_angle ** 2 + term_scale ** 2) / math.sqrt(max(1, repeats))
+    h_a = cg_height_mm - loaded_radius_mm
+    if h_a <= 0:
+        raise ValueError("the CG must be above the axles: CG height must exceed the loaded wheel radius")
+    frac = h_a / cg_height_mm
+    dW = mass_kg * h_a * math.tan(th) / wheelbase_mm
+    term_angle = frac * math.radians(angle_sigma_deg) / (math.sin(th) * math.cos(th))
+    term_scale = frac * (math.sqrt(2.0) * scale_res_kg) / dW if dW > 0 else math.inf
+    term_radius = radius_sigma_mm / cg_height_mm
+    n = math.sqrt(max(1, repeats))
+    rel = math.sqrt((term_angle / n) ** 2 + (term_scale / n) ** 2 + term_radius ** 2)
     return DeliveredResolution(
         "tilt_cg", f"Tilt test at {tilt_deg:.0f}°", "cg_z_mm", rel,
-        {"angle": term_angle / math.sqrt(max(1, repeats)),
-         "scale_resolution": term_scale / math.sqrt(max(1, repeats))},
+        {"angle": term_angle / n, "scale_resolution": term_scale / n, "loaded_radius": term_radius},
         _earned_grade(rel))
 
 

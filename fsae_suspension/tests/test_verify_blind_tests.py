@@ -113,6 +113,8 @@ def test_the_scoreboard_marks_flags(repo):
     bad = dict(ok, flags=["something"])
     assert "| [Wing](" + F + ") | Aero | scored | 1 hit |" in vbt.scoreboard(repo, [t], [ok])
     assert vbt.scoreboard(repo, [t], [ok]).count("| ok |") == 1
+    assert "| ok | author |" in vbt.scoreboard(repo, [t], [ok])
+    assert "| ok | a lab |" in vbt.scoreboard(repo, [dict(t, scored_by="a lab")], [ok])
     assert "| FLAG |" in vbt.scoreboard(repo, [t], [bad])
     assert "| as described |" in vbt.scoreboard(repo, [dict(t, status="listed_apart", listed_apart="why")], [bad])
 

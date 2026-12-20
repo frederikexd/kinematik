@@ -207,9 +207,11 @@ def test_build_map_defaults_and_the_constant_fallback(tmp_path):
     assert m.provenance is None and m.synthesized is True
     ref = B.build_convective_map(speeds_ms=[12.0], rolling_radius_m=0.3, rho=1.0, workdir=str(tmp_path))
     pt = B.WheelTunnelPoint(12.0, rolling_radius_m=0.3, rho=1.0)
-    assert ref.h_face.tolist() == [pytest.approx(_h(pt))]
+    # the default is the on-car coefficient (brake_thermal.h_rotating_disc), not the surrogate
+    assert ref.h_face.tolist() == [pytest.approx(33.0 + 0.74 * 12.0)]
+    assert ref.h_face.tolist() != [pytest.approx(_h(pt))]
     assert ref.mdot_barrel.tolist() == [pytest.approx(1.0 * 0.018 * 12.0 * 1.2)]
-    assert ref.provenance.backend == "reference-rotor-cfd"
+    assert ref.provenance.backend == "on-car-rotor-convection"
 
 
 # ------------------------------------------------------------------ geometry
@@ -714,3 +716,44 @@ def test_brake_edges_and_pass_through(monkeypatch):
     assert built == [(solver, 0.24)]
     empty = B.optimize_rotor(lap3, lp, [], cmap=CMAP, baseline=geom)
     assert empty.provenance == "no candidates"
+
+
+def test_on_car_convection_is_the_measured_line():
+    from suspension.brake_thermal import h_rotating_disc, h_still_air_disc
+    b = B.OnCarRotorConvection()
+    assert (b.diameter_mm, b.t_disc_c, b.t_amb_c, b.vent_h_multiplier, b.barrel_area_m2) == (220.0, 300.0, 25.0, 1.6, 0.018)
+    for v in (4.5, 10.0, 22.35):
+        r = b.run_case(B.WheelTunnelPoint(v, rolling_radius_m=0.25, rho=1.1))
+        assert r.h_face_w_m2k == pytest.approx(33.0 + 0.74 * v, rel=1e-12)
+        assert r.h_face_w_m2k == h_rotating_disc(220.0, v, wheel_radius_mm=250.0, t_disc_c=300.0, t_amb_c=25.0)
+        assert r.h_vent_w_m2k == pytest.approx(1.6 * r.h_face_w_m2k, rel=1e-12)
+        assert r.mdot_barrel_kg_s == pytest.approx(1.1 * 0.018 * v * 1.2, rel=1e-12)
+        assert r.converged is True and r.notes == "measured on-car coefficient (brake_thermal.h_rotating_disc)"
+        assert r.point is not None and r.point.speed_ms == v and 0.0 <= r.wall_clock_s < 5.0
+    slow = B.OnCarRotorConvection(diameter_mm=200.0, t_disc_c=150.0, t_amb_c=20.0, vent_h_multiplier=2.0,
+                                  barrel_area_m2=0.02).run_case(B.WheelTunnelPoint(0.0))
+    hs = h_still_air_disc(200.0, 150.0, 20.0)
+    assert slow.h_face_w_m2k == pytest.approx(hs, rel=1e-12) and slow.h_vent_w_m2k == pytest.approx(2.0 * hs)
+    assert slow.mdot_barrel_kg_s == 0.0
+    p = b.provenance()
+    assert (p.backend, p.fidelity, p.is_correlated, p.rotating_wall) == (
+        "on-car-rotor-convection", B.RotorCFDFidelity.CORRELATION, True, True)
+    assert "Auburn, SAE 2006-01-1974" in p.status() and "UNCORRELATED" not in p.status()
+    assert p.correlated_against == ("an FSAE car's on-track rotor cooling (Auburn, SAE 2006-01-1974), one solid rotor")
+    assert p.turbulence_model == "none (measured on-car coefficient)"
+    assert p.notes.startswith("brake_thermal.h_rotating_disc with no cross flow")
+    assert b.write_case(B.WheelTunnelPoint(10.0), "") == ""
+    assert b.read_result(B.WheelTunnelPoint(10.0), "").h_face_w_m2k == pytest.approx(33.0 + 7.4)
+
+
+def test_the_surrogate_spin_gain_is_a_constant():
+    s = B.ReferenceRotorCFD(spin_augment=0.5)
+    base = B.ReferenceRotorCFD(spin_augment=0.0)
+    for v in (5.0, 20.0):
+        pt = B.WheelTunnelPoint(v)
+        assert s._h_face(pt) == pytest.approx(1.5 * base._h_face(pt), rel=1e-12)
+
+
+def test_the_surrogate_reports_its_wall_clock():
+    r = B.ReferenceRotorCFD().run_case(B.WheelTunnelPoint(10.0))
+    assert 0.0 <= r.wall_clock_s < 5.0 and r.point.speed_ms == 10.0

@@ -190,7 +190,9 @@ def render():
             sres = _units.unum(c3, "Scale resolution (kg)", 0.05, 5.0, 0.5, 'kg')
             asig = c3.number_input("Angle σ (°)", 0.05, 3.0, 0.5)
             rep = int(c3.number_input("Independent repeats", 1, 10, 1))
-            r = ea.resolve_tilt_cg(m, wb, h, ang, sres, asig, rep)
+            rr = _units.unum(c1, "Loaded wheel radius (mm)", 100.0, 400.0, 230.0, 'mm')
+            rsig = _units.unum(c2, "Wheel radius σ (mm)", 0.0, 20.0, 2.0, 'mm')
+            r = ea.resolve_tilt_cg(m, wb, h, ang, sres, asig, rep, loaded_radius_mm=rr, radius_sigma_mm=rsig)
         elif test.startswith("Coast"):
             c1, c2, c3 = st.columns(3)
             m = _units.unum(c1, "Mass (kg)", 100.0, 500.0, 250.0, 'kg')

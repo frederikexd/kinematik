@@ -1,0 +1,16 @@
+{
+ "queue": "Wings near the ground, measured",
+ "committed_before_any_item_was_screened": true,
+ "how_the_list_was_made": "One web search on 2026-12-20 (query: 'NASA technical note wind tunnel wings in ground effect proximity lift aspect ratio ntrs.nasa.gov'). Every distinct NACA or NASA report it returned is listed, in the order returned; none was left out or reordered. The search snippets showed titles and parts of abstracts (for example, that D-926's wings gained lift-curve slope near the ground and roughly followed Wieselsberger's theory, and that D-970's wings without end plates agreed with that theory). No report was opened.",
+ "disclosure": "An eligibility rule was meant to be written before the search and was not; taking every returned report instead leaves no choice to the registrant.",
+ "rules": "docs/TEST_SELECTION.md",
+ "items": [
+  {"n": 1, "report": "NASA TN D-926", "title": "Aerodynamic characteristics of low-aspect-ratio wings in close proximity to the ground", "authors": "Fink and Lastinger, 1961", "ntrs": "19980231058", "status": "queued"},
+  {"n": 2, "report": "NASA TN D-5662", "title": "Effects of ground proximity on the longitudinal aerodynamic characteristics of an unswept aspect-ratio-10 wing", "authors": "Carter, 1970", "ntrs": "19700009363", "status": "queued"},
+  {"n": 3, "report": "NACA TN 705", "title": "Wind-tunnel investigation of ground effect on wings with flaps", "authors": "Recant, 1939", "ntrs": "19930081443", "status": "queued"},
+  {"n": 4, "report": "NASA TP 2068", "title": "An experimental and theoretical investigation of thick wings at various sweep angles in and out of ground effect", "authors": "Paulson and Kjelgaard, 1982", "ntrs": "19830001746", "status": "queued"},
+  {"n": 5, "report": "NASA TN D-970", "title": "Effect of ground proximity on the aerodynamic characteristics of aspect-ratio-1 airfoils with and without end plates", "authors": "Carter, 1961", "ntrs": "19980228064", "status": "queued"},
+  {"n": 6, "report": "NASA TN D-4237", "title": "Effect of ground proximity on the longitudinal, lateral, and control aerodynamic characteristics of a ... (title cut off in the search result)", "authors": "", "ntrs": "19680002051", "status": "queued"},
+  {"n": 7, "report": "NASA TN (Rolls and Koenig)", "title": "Flight-measured ground effect on a low-aspect-ratio ogee wing including a comparison with wind-tunnel results", "authors": "Rolls and Koenig", "ntrs": "19660018215", "status": "queued"}
+ ]
+}

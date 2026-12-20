@@ -3,6 +3,26 @@
 
 ## Unreleased
 
+**The rotor optimiser no longer reads rotors too cool; the tilt-test planner uses the height above the axles.**
+The physics review (`docs/PHYSICS_REVIEW.md`) found the rotor design optimiser (`brakes.py`) taking its convection from
+an analytic surrogate that gave 1.5 to 2.7 times KinematiK's measured on-car coefficient at 10 to 30 m/s, so it
+predicted rotors too cool. `OnCarRotorConvection`, the on-car coefficient from `brake_thermal.h_rotating_disc`, is now
+the default; the surrogate stays as an explicit backend, its constant spin gain written as a constant. Rotor sizes the
+optimiser returns will be heavier. `earshot.resolve_tilt_cg` now takes the loaded wheel radius and its uncertainty: the
+test measures the CG's height above the axles, so the old angle term was about four times too large (pessimistic) and
+the radius term was missing. The review also passed over all 33 sections of PHYSICS.md: five document fixes, no other
+code errors. Brakes mutation score 99.2 %.
+
+**How far to trust each part, how tests are chosen, and a note on a correction that lost.** The README now opens
+its evidence with a table: one row per area, what it was checked against (established tools, measurements, blind
+tests), and what to use it for. The misses are in it: the diffuser body, the wing in ground effect, the coolant run,
+the standing starts. [docs/TEST_SELECTION.md](docs/TEST_SELECTION.md) registers how tests are chosen, not only what they
+predict: a queue of reports is committed before any is screened, worked through in order, every item scored or screened
+out. The first queue is seven NACA and NASA reports on wings near the ground. Also: `BLIND_TESTS.md` no longer says it
+lists every registered test, because older ones are still only in BENCHMARK.md. And
+[docs/case-studies/section-slope-reynolds.md](docs/case-studies/section-slope-reynolds.md) explains why the
+section-slope correction over-corrected at higher Reynolds number, with the section slope each TN 1270 wing implies.
+
 **GitHub's push log checked, and one test moved apart.** `verify_blind_tests.py --github` now reads GitHub's own
 record of when each commit reached the repository (a clock no author can set) and flags any test whose registration
 and results arrived in the same push. Of the 12 registrations still in the log, 11 arrived first or are still waiting

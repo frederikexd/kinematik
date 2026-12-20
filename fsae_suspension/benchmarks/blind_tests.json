@@ -1,5 +1,5 @@
 {
- "about": "Every registered blind test, scored or not. scripts/verify_blind_tests.py checks each against the git history and writes BLIND_TESTS.md. Paths are relative to the test folder unless they start with fsae_suspension/ or docs/. 'amendments' lists every commit allowed to touch a registered file after registration, with the reason.",
+ "about": "Every registered blind test, scored or not. scripts/verify_blind_tests.py checks each against the git history and writes BLIND_TESTS.md. Paths are relative to the test folder unless they start with fsae_suspension/ or docs/. 'amendments' lists every commit allowed to touch a registered file after registration, with the reason. 'scored_by' says who scored the test (docs/OUTSIDE_SCORER.md); a team that checked the author's comparison is named as checking it, not as scoring it.",
  "tests": [
   {
    "id": "chalmers_scale",
@@ -15,7 +15,8 @@
    "status": "listed_apart",
    "verdict": "2 hits, 1 partial",
    "source": "Öhammar et al., Chalmers 2017",
-   "listed_apart": "the registration was committed five minutes before the result, but GitHub's push log shows both first reaching GitHub in one push (2026-12-12 06:46 UTC), so it cannot show the registration was public first"
+   "listed_apart": "the registration was committed five minutes before the result, but GitHub's push log shows both first reaching GitHub in one push (2026-12-12 06:46 UTC), so it cannot show the registration was public first",
+   "scored_by": "author"
   },
   {
    "id": "chalmers_macpherson",
@@ -30,7 +31,8 @@
    ],
    "status": "scored",
    "verdict": "2 hits, 1 miss",
-   "source": "Öhammar et al., Chalmers 2017"
+   "source": "Öhammar et al., Chalmers 2017",
+   "scored_by": "author"
   },
   {
    "id": "arc_cp916",
@@ -45,7 +47,8 @@
    ],
    "status": "scored",
    "verdict": "2 hits, 2 partials, 1 miss",
-   "source": "Brebner and Wyatt, ARC CP-916, 1967"
+   "source": "Brebner and Wyatt, ARC CP-916, 1967",
+   "scored_by": "author"
   },
   {
    "id": "naca_tn1669",
@@ -61,7 +64,8 @@
    ],
    "status": "scored",
    "verdict": "7 hits, 1 partial, 1 miss",
-   "source": "Goodman and Brewer, NACA TN 1669, 1948"
+   "source": "Goodman and Brewer, NACA TN 1669, 1948",
+   "scored_by": "author"
   },
   {
    "id": "naca_tn1671",
@@ -77,7 +81,8 @@
    ],
    "status": "scored",
    "verdict": "1 hit, 2 partials (one wing not independent)",
-   "source": "Letko and Cowan, NACA TN 1671, 1948"
+   "source": "Letko and Cowan, NACA TN 1671, 1948",
+   "scored_by": "author"
   },
   {
    "id": "naca_tn2445",
@@ -93,7 +98,8 @@
    ],
    "status": "scored",
    "verdict": "6 hits, 9 partials, 13 misses",
-   "source": "Purser and Spearman, NACA TN 2445, 1951"
+   "source": "Purser and Spearman, NACA TN 2445, 1951",
+   "scored_by": "author"
   },
   {
    "id": "naca_tn1270",
@@ -109,7 +115,8 @@
    ],
    "status": "scored",
    "verdict": "default 4 hits, 3 partials; with the section-slope correction 7 hits, not judged better",
-   "source": "Neely et al., NACA TN 1270, 1947"
+   "source": "Neely et al., NACA TN 1270, 1947",
+   "scored_by": "author"
   },
   {
    "id": "uon_cooling",
@@ -125,7 +132,8 @@
    "status": "scored",
    "verdict": "2 misses",
    "source": "a team's logged run (University of Nottingham Racing)",
-   "private_files": "team data and the full registration, held privately until the team agrees in writing"
+   "private_files": "team data and the full registration, held privately until the team agrees in writing",
+   "scored_by": "author; the comparison checked by the team (Echo Newbery, University of Nottingham Racing)"
   },
   {
    "id": "waikato_accel",
@@ -141,7 +149,8 @@
    ],
    "status": "scored",
    "verdict": "3 misses, order of the gearings right",
-   "source": "Piebenga, Waikato W-FS-18, 2021"
+   "source": "Piebenga, Waikato W-FS-18, 2021",
+   "scored_by": "author"
   },
   {
    "id": "polito_sc18_accel",
@@ -157,7 +166,8 @@
    ],
    "status": "scored",
    "verdict": "4 misses",
-   "source": "Marongiu, Squadra Corse PoliTo SC18"
+   "source": "Marongiu, Squadra Corse PoliTo SC18",
+   "scored_by": "author"
   },
   {
    "id": "ipc2152_jouppi",
@@ -176,7 +186,8 @@
    "source": "Jouppi 2010, IPC-2152",
    "amendments": {
     "7d97756": "lint only (an f-string), two minutes after registration and before the results; predictions.json unchanged"
-   }
+   },
+   "scored_by": "author"
   },
   {
    "id": "cranfield_pin_disc",
@@ -193,7 +204,8 @@
    ],
    "status": "scored",
    "verdict": "KinematiK pass, 16 of 16; a fitted vented-disc model 0 of 16",
-   "source": "Mingozzi et al., Cranfield 2023"
+   "source": "Mingozzi et al., Cranfield 2023",
+   "scored_by": "author"
   },
   {
    "id": "polito_bench",
@@ -208,7 +220,8 @@
    ],
    "status": "not_scored",
    "verdict": "not scorable as registered: no registered point could be read",
-   "source": "PoliTO thesis bench"
+   "source": "PoliTO thesis bench",
+   "scored_by": "author"
   },
   {
    "id": "ijht_radiator",
@@ -225,7 +238,8 @@
    ],
    "status": "not_scored",
    "verdict": "not scorable: the paper lacks the core geometry",
-   "source": "IJHT FSAE radiator paper"
+   "source": "IJHT FSAE radiator paper",
+   "scored_by": "author"
   },
   {
    "id": "unt_radiator",
@@ -242,7 +256,8 @@
    ],
    "status": "not_scored",
    "verdict": "not scorable: no measured heat rejection",
-   "source": "UNT thesis"
+   "source": "UNT thesis",
+   "scored_by": "author"
   },
   {
    "id": "cranfield_fig7",
@@ -260,7 +275,8 @@
    "status": "listed_apart",
    "verdict": "miss, about half the measured convection",
    "listed_apart": "the paper's text had been read before the prediction; the chart itself was not",
-   "source": "Tirovic et al., Cranfield 2020"
+   "source": "Tirovic et al., Cranfield 2020",
+   "scored_by": "author"
   },
   {
    "id": "cranfield_fig9",
@@ -278,7 +294,8 @@
    "status": "listed_apart",
    "verdict": "9 of 18 points within 30 %",
    "listed_apart": "same paper as above, whose text had been read",
-   "source": "Tirovic et al., Cranfield 2020"
+   "source": "Tirovic et al., Cranfield 2020",
+   "scored_by": "author"
   },
   {
    "id": "galindo_rotor",
@@ -295,7 +312,8 @@
    "verdict": "pass, 4 of 4 within 30 %",
    "listed_apart": "rules and checksum were written before the thesis was opened, but committed together with the result, so the history cannot show the order",
    "source": "Galindo-López, Cranfield 2009",
-   "results_commit": "282e2ff"
+   "results_commit": "282e2ff",
+   "scored_by": "author"
   },
   {
    "id": "team_gauged_links",
@@ -309,7 +327,8 @@
    "status": "waiting",
    "verdict": "waiting for the team's test",
    "source": "a team's gauged links (Manchester Stinger Motorsports)",
-   "private_files": "team data and the full registration, held privately until the team agrees in writing"
+   "private_files": "team data and the full registration, held privately until the team agrees in writing",
+   "scored_by": "author"
   },
   {
    "id": "team_brake_rotor",
@@ -326,7 +345,8 @@
    "amendments": {
     "fd598bf": "named the team, with the team's written approval; no prediction or rule changed"
    },
-   "private_files": "team data and the full registration, held privately until the team agrees in writing"
+   "private_files": "team data and the full registration, held privately until the team agrees in writing",
+   "scored_by": "author"
   },
   {
    "id": "team_link_crosscheck",
@@ -340,7 +360,8 @@
    "status": "withheld",
    "verdict": "scored against a calculation, not a measurement; published once the team approves the text",
    "source": "a team's load calculator",
-   "private_files": "team data and the full registration, held privately until the team agrees in writing"
+   "private_files": "team data and the full registration, held privately until the team agrees in writing",
+   "scored_by": "author"
   },
   {
    "id": "home_rotor",
@@ -355,7 +376,8 @@
    "results": [],
    "status": "waiting",
    "verdict": "waiting for run 2 (run 1 was wet and is logged unscored)",
-   "source": "the author's own rotor"
+   "source": "the author's own rotor",
+   "scored_by": "author"
   }
  ]
 }

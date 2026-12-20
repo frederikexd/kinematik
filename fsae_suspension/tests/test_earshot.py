@@ -77,8 +77,28 @@ def test_ordering_verdicts():
 # ---------------------------------------------------------------- instruments
 def test_tilt_angle_term_hand_check():
     r = ea.resolve_tilt_cg(250, 1550, 300, 20.0, 0.5, 0.5)
-    # 0.5° = 0.0087266 rad; sin20·cos20 = 0.32139 → 0.027153
-    assert r.terms["angle"] == pytest.approx(0.027153, abs=1e-3)
+    # 0.5° = 0.0087266 rad; sin20·cos20 = 0.32139 → 0.027153, times h_a/h = 70/300
+    assert r.terms["angle"] == pytest.approx(0.027153 * 70 / 300, rel=1e-4)
+    # scale: √2·0.5 kg·1550 / (250·tan20·300) = 0.040150, independent of the radius
+    assert r.terms["scale_resolution"] == pytest.approx(0.0401504, rel=1e-5)
+    assert r.terms["loaded_radius"] == pytest.approx(2.0 / 300, rel=1e-12)
+    assert r.delivered_rel_unc == pytest.approx((0.0063356 ** 2 + 0.0401504 ** 2 + (2 / 300) ** 2) ** 0.5, rel=1e-4)
+    # the old reading (radius ignored) put the angle term at the full 0.027153
+    old = ea.resolve_tilt_cg(250, 1550, 300, 20.0, 0.5, 0.5, loaded_radius_mm=0.0, radius_sigma_mm=0.0)
+    assert old.terms["angle"] == pytest.approx(0.027153, rel=1e-4)
+    assert old.terms["scale_resolution"] == pytest.approx(r.terms["scale_resolution"], rel=1e-12)
+
+
+def test_tilt_repeats_shrink_the_test_not_the_radius():
+    one = ea.resolve_tilt_cg(250, 1550, 300, 20.0, 0.5, 0.5, 1)
+    four = ea.resolve_tilt_cg(250, 1550, 300, 20.0, 0.5, 0.5, 4)
+    assert four.terms["angle"] == pytest.approx(one.terms["angle"] / 2, rel=1e-12)
+    assert four.terms["scale_resolution"] == pytest.approx(one.terms["scale_resolution"] / 2, rel=1e-12)
+    assert four.terms["loaded_radius"] == one.terms["loaded_radius"]
+    with pytest.raises(ValueError, match="the CG must be above the axles"):
+        ea.resolve_tilt_cg(250, 1550, 220, 20.0, 0.5, 0.5, loaded_radius_mm=230.0)
+    with pytest.raises(ValueError, match="the CG must be above the axles"):
+        ea.resolve_tilt_cg(250, 1550, 230, 20.0, 0.5, 0.5, loaded_radius_mm=230.0)
 
 
 def test_tilt_steeper_is_sharper_and_moot_logic():

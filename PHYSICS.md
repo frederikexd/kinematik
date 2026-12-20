@@ -294,6 +294,10 @@ SVy = Fz · ((PVY1 + PVY2·dfz)·LVY + (PVY3 + PVY4·dfz)·g)   vertical shift
 Fy  = Dy · sin(Cy · arctan(By·αy − Ey·(By·αy − arctan(By·αy)))) + SVy
 ```
 
+This is the simple path. Standard MF 5.2 also scales the nominal load by LFZO in `dfz` and in the first factor of Ky,
+and multiplies SVy by LMUY; with those factors at 1 (the defaults) the two agree. A loaded `.tir` file takes the full
+path, which applies them.
+
 **Fixes pinned by the tests:** `LGAY` scales camber before it enters every camber-dependent term (Dy, Ey, Ky, SHy, SVy), not SVy alone; the curvature term keys off the sign of the **shifted** slip `αy`, not the raw `α`, so the asymmetry break sits in the right place when `SHy ≠ 0`.
 
 **Peak friction** `mu_peak(Fz, γ) = max|Fy| / Fz` over a slip sweep of ±15° (121 points), widened to ±30° when the peak lands on the edge of the sweep.
@@ -405,7 +409,7 @@ z̈_u,i = (Fz_tyre,i − Fz_spring,i − Fz_damper,i) / m_unsprung
 
 ```
 Fz_i = static_load ± lateral_transfer ± longitudinal_transfer ± aero
-α_ss = arctan((v ± r·a) / u)     (steady-state slip angle at each corner)
+α_ss = arctan((v + r·a) / u) − δ   front,   arctan((v − r·b) / u)   rear     (steady-state slip angle; δ the road-wheel steer)
 Fy_i = Pacejka(α_i, Fz_i, γ_i)
 Fx_i = demand, friction-ellipse limited: |Fx| ≤ √(F_cap_i² − Fy_i²)
 ```
@@ -561,21 +565,32 @@ Does not capture: profile drag, viscous separation, stall. Induced drag only.
 
 ## 12. Brake Thermal Model (`brakes.py`)
 
-Explicit lumped-capacitance thermal network: friction ring → hat → hub → caliper/fluid branch.
+Explicit lumped-capacitance thermal network: friction ring → hat → hub → caliper/fluid branch, with a small path from
+the ring through the pad to the caliper. Used by the rotor design optimiser.
 
-**Heat input:** `P_brake = F_brake · v` deposited into the friction ring on every braking sample.
+**Heat input.** From the lap simulation's speed and deceleration, `P = m·|a|·v` while braking, split front/rear by the
+brake bias and halved per rotor; 92 % goes into the disc and 8 % to the pad. The deceleration is the lap's total, so
+aerodynamic drag and rolling resistance are counted as brake heat: this overestimates the heat, the safe side.
 
-**Thermal network (forward-Euler with adaptive sub-steps):**
+**Thermal network (forward Euler with adaptive sub-steps):**
 
 ```
-C_ring · dT_ring/dt = P_brake − h_c · A_ring · (T_ring − T_ambient) − k_hat · (T_ring − T_hat)
+C_ring · dT_ring/dt = q_disc − (h_face·A_face + h_vent·A_vent)·(T_ring − T_amb) − ε·σ·A_face·(T_ring⁴ − T_amb⁴)
+                      − k_hat·(T_ring − T_hat) − k_pad·(T_ring − T_cal)          (h_vent = 1.6 h_face)
 C_hat  · dT_hat/dt  = k_hat · (T_ring − T_hat) − k_hub · (T_hat − T_hub)
 ...
 ```
 
-**Convective coefficient** `h_c(speed)` from a CFD map (or analytic surrogate until calibrated).
+**Convective coefficient** `h_c(speed)`: by default `OnCarRotorConvection`, which is `brake_thermal.h_rotating_disc`
+without a cross-flow speed, the coefficient measured on an FSAE car on track (Auburn: h = 33.0 + 0.74 v W/m²K above
+4.5 m/s, blended from still air below; section 22). Vent channels take 1.6 times the face value, an unmeasured
+assumption. Until 2026-12-20 the default was `ReferenceRotorCFD`, a turbulent flat-plate surrogate (Nu = 0.0296 Re^0.8
+Pr^(1/3) on 0.16 m, times a constant 1.35 for wheel spin) that gave 1.5 to 2.7 times the on-car coefficient at 10 to
+30 m/s, so the optimiser read rotors too cool. It remains available as an explicit backend. See
+docs/PHYSICS_REVIEW.md.
 
-**Design loop:** thin the friction ring until `T_peak < T_pad_limit` AND `T_fluid < T_boil`. Returns lightest rotor that passes both limits, or reports that none in the search does.
+**Design loop:** thin the friction ring until `T_peak < T_pad_limit` AND `T_fluid < T_boil`. Returns lightest rotor
+that passes both limits, or reports that none in the search does.
 
 ---
 
@@ -625,7 +640,7 @@ wall ≥ wall_minimum
 
 ```
 F_fastener = p_load · pitch²        (pressure × tributary area per fastener)
-deflection  = 5 · p_load · a⁴ / (384 · E · I)    (simply-supported plate between fasteners)
+deflection  = 5 · p_load · a⁴ / (384 · E · I)    (simply-supported plate strip between fasteners; I = t³/12 per unit width)
 ```
 
 The frame beam model used for torsion and pickup stiffness is §18.5; link buckling and rocker bearings are §17.
@@ -1720,7 +1735,7 @@ Each hedge on a shared number is expressed as `z_i = (f_i − 1) |value| / σ` a
 A/B laps:      n per configuration = 2 ((z_{1−α/2} + z_power) σ / δ)²,    MDE(n) = (z_{1−α/2} + z_power) σ √(2/n)
                miss probability = Φ( δ / (σ √(2/n)) − z_{1−α/2} )
 ordering bias: drift × difference in mean lap index (AABB biased; ABBA cancels linear drift)
-tilt CG:       h = ΔW L / (W tan θ),  σ from the angle term σ_θ/(sin θ cos θ) and the scale term σ_ΔW/ΔW
+tilt CG:       h = r + ΔW L / (W tan θ)   (r the loaded wheel radius; the test measures the height above the axles),  σ from the angle term σ_θ/(sin θ cos θ) and the scale term σ_ΔW/ΔW
 coast-down:    F = A + B v²,   B = m (a_h − a_l) / (v_h² − v_l²),   CdA = 2B/ρ
 corner scales: σ_total = √4 × pad resolution
 ```
@@ -1892,7 +1907,7 @@ Camber and toe agree to within the precision of reading the source's plots. The 
 
 ## 33. Test Coverage
 
-The formulas in this document are pinned by the test suite (`fsae_suspension/tests/`); the exception is the underfloor channel (§21.1), which has no dedicated test yet. Key tests and files:
+The formulas in this document are pinned by the test suite (`fsae_suspension/tests/`), the underfloor channel (§21.1) included (`test_underfloor.py`, `test_underbody_diffuser_benchmark.py`). Key tests and files:
 
 | Test | What it pins |
 |------|-------------|
@@ -1921,7 +1936,7 @@ The formulas in this document are pinned by the test suite (`fsae_suspension/tes
 | `test_flexgen.py`, `test_generic_compliance.py`, `test_morphmesh.py`, `test_ghost_topology.py`, `test_phantom_envelope.py`, `test_topology.py` | Flexures, generic compliance, SIMP, deformed geometry, envelopes, multibody kernel |
 | `test_kinematik_stochastic.py`, `test_proof_engine.py`, `test_phantom_car.py`, `test_earshot.py`, `test_arch_synth.py` | Tolerance and robust nudge, evidence grades, stacked margins, test power, architecture search |
 
-About 3,500 tests; `pytest --collect-only -q` gives the current count.
+About 6,900 tests (6,929 on 2026-12-20); `pytest --collect-only -q` gives the current count.
 
 ---
 

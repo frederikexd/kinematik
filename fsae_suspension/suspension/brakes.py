@@ -309,9 +309,9 @@ class ReferenceRotorCFD:
         nu = 0.0296 * (re ** 0.8) * (0.71 ** (1.0 / 3.0))
         k_air = 0.026                       # W/(m·K), air
         h = nu * k_air / self.char_length_m
-        # wheel spin pumps barrel air over the rotor: augment with rim tip speed.
-        v_tip = pt.wheel_rad_s * pt.rolling_radius_m   # == road speed, but explicit
-        h *= (1.0 + self.spin_augment * (v_tip / max(pt.speed_ms, 0.1) - 1.0 + 1.0))
+        # Wheel spin: for a rolling wheel the rim speed equals road speed, so this is a constant gain of
+        # (1 + spin_augment), not a speed effect (docs/PHYSICS_REVIEW.md, section 12).
+        h *= 1.0 + self.spin_augment
         return float(max(h, 5.0)) * self.face_area_ratio
 
     def run_case(self, pt: WheelTunnelPoint, workdir: str = "") -> ConvectiveResult:
@@ -336,6 +336,52 @@ class ReferenceRotorCFD:
 
     def read_result(self, pt: WheelTunnelPoint, workdir: str) -> ConvectiveResult:
         return self.run_case(pt, workdir)  # pragma: no mutate  (the surrogate writes nothing)
+
+
+class OnCarRotorConvection:
+    """
+    The default convection for a rotor on the car: `brake_thermal.h_rotating_disc` without a cross-flow speed,
+    which is the coefficient measured on an FSAE car on track (Auburn, SAE 2006-01-1974: h = 33.0 + 0.74 v W/m²K
+    above 4.5 m/s, blended from still air below). Replaced `ReferenceRotorCFD` as the default of
+    `build_convective_map` on 2026-12-20: that surrogate gave 1.5 to 2.7 times this coefficient at 10 to 30 m/s,
+    so the optimiser read rotors too cool (docs/PHYSICS_REVIEW.md, section 12). Vent channels take
+    `vent_h_multiplier` times the face value, an assumption carried over from the surrogate, not measured.
+    """
+
+    name = "on-car-rotor-convection"
+
+    def __init__(self, diameter_mm: float = 220.0, t_disc_c: float = 300.0, t_amb_c: float = 25.0,
+                 vent_h_multiplier: float = 1.6, barrel_area_m2: float = 0.018):
+        self.diameter_mm = diameter_mm
+        self.t_disc_c = t_disc_c
+        self.t_amb_c = t_amb_c
+        self.vent_h_multiplier = vent_h_multiplier
+        self.barrel_area_m2 = barrel_area_m2
+
+    def provenance(self) -> RotorCFDProvenance:
+        return RotorCFDProvenance(
+            backend=self.name, fidelity=RotorCFDFidelity.CORRELATION, is_correlated=True,
+            turbulence_model="none (measured on-car coefficient)", rotating_wall=True,
+            correlated_against="an FSAE car's on-track rotor cooling (Auburn, SAE 2006-01-1974), one solid rotor",
+            notes="brake_thermal.h_rotating_disc with no cross flow; one car and rotor size, calibrate to quote it")
+
+    def run_case(self, pt: WheelTunnelPoint, workdir: str = "") -> ConvectiveResult:
+        from .brake_thermal import h_rotating_disc
+        t0 = time.time()
+        # no cross flow: the on-car line, which depends on speed only (the wheel radius sets nothing here)
+        h_face = h_rotating_disc(self.diameter_mm, pt.speed_ms, t_disc_c=self.t_disc_c, t_amb_c=self.t_amb_c)
+        mdot = pt.rho * self.barrel_area_m2 * max(pt.speed_ms, 0.0) * 1.2
+        return ConvectiveResult(
+            point=pt, h_face_w_m2k=h_face, h_vent_w_m2k=h_face * self.vent_h_multiplier,
+            mdot_barrel_kg_s=float(mdot), converged=True,
+            wall_clock_s=time.time() - t0, provenance=self.provenance(),
+            notes="measured on-car coefficient (brake_thermal.h_rotating_disc)")
+
+    def write_case(self, pt: WheelTunnelPoint, workdir: str) -> str:
+        return ""
+
+    def read_result(self, pt: WheelTunnelPoint, workdir: str) -> ConvectiveResult:
+        return self.run_case(pt)
 
 
 class OpenFOAMRotorCFD:
@@ -433,7 +479,7 @@ def build_convective_map(solver: RotorCFDSolver | None = None,
     out and a warning is recorded — the map never invents an h_c to fill the hole.
     Never raises.
     """
-    solver = solver or ReferenceRotorCFD()
+    solver = solver or OnCarRotorConvection()
     if workdir is None:                                   # a private temp dir, not a fixed path anyone can pre-create
         import tempfile
         workdir = tempfile.mkdtemp(prefix="kinematik_wheeltunnel_")

@@ -19,7 +19,7 @@ feature, is in [BENCHMARK.md](BENCHMARK.md).
 | Powertrain, EV and combustion | Measured: Argonne National Laboratory dyno (BMW i3, Chevrolet Blazer), a Formula Student team's race telemetry | Energy 3.7 % and fuel 3.8 % on average; launch within 1 %; pack voltage sag 3.7 % | `scripts/gt_suite_benchmark.py`, `tests/test_gt_suite_benchmark.py` |
 | Input checks | Sealed garbage-in benchmark, three rounds, random errors seeded by each seal's commit | At entry: 0 of 120 before the checks; 64 of 83 harmful errors on two held-out Formula Student cars (77 %, 95 % CI 67–85 %); as a second opinion beside FASTSim, every harmful error; no false alarm in any round | `scripts/gigo_benchmark.py`, `scripts/gigo_round3.py`, `tests/test_gigo_round3.py` |
 | Synthesis reproducibility | Re-runs by SIT Formula Racing and Elbee Racing on their own machines | Identical to the recorded outputs: coordinates to 1e-6 mm, fits and yield to 1e-9 | `scripts/verify_run.py` |
-| Published numbers | Recomputed from the manifests | 499 of 499 claims match | `scripts/paper_check.py`, weekly in CI |
+| Published numbers | Recomputed from the manifests | 472 of 499 claims match in CI; the other 27, packaging clearances, need the ChassisV10 CAD file, which is not in the repository, and are skipped there | `scripts/paper_check.py`, weekly in CI |
 | Final corners | Re-solved from the manifests | Match the recorded outputs | `scripts/verify_run.py`, weekly in CI |
 | Statics and load cases | Virtual work, global equilibrium, closed-form beams | Pass | §32.1, `tests/test_load_case_physics.py` |
 | Panel method | Sphere in potential flow | Cp minimum −1.248 against −1.250; mean error 0.009, largest 0.028 | `scripts/aero_closed_form.py` |
@@ -27,8 +27,8 @@ feature, is in [BENCHMARK.md](BENCHMARK.md).
 | Vortex lattice, measured | Wind tunnel, five rectangular wings (ARC CP-916, 1967), predictions pushed before the results were read | 2 hits, 2 partials, 1 miss: +3.9 % and +3.0 % at aspect ratio 4.0 and 2.5, +13.8 % at 0.5 | `benchmarks/published_arc_cp916/predict.py` |
 | Cooling loop, measured | University of Nottingham Racing's radiator-inlet coolant temperature over a logged track run, predictions registered before the logged temperatures were received | 2 misses: peak 28.8 °C predicted against 17.1 °C logged (+11.6 K), RMS 8.1 K, both against a 3 K limit. About half the assumed heat reached the coolant, and the radiator shed about 1.4 times its core-geometry rating | [case study](docs/case-studies/uon-cooling-blind-miss.md), `fsae_suspension/benchmarks/team_cooling_trace/REGISTRATION.md` |
 | Suspension kinematics, measured | 1:5 scale double-wishbone and MacPherson models, hand-measured (Chalmers 2017), predictions committed before the results were read; the MacPherson prediction was on GitHub first, the double-wishbone one reached GitHub in the same push as its result (listed apart, see BLIND_TESTS.md) | Static and jounce camber within 0.5° on both (4 hits); rebound 0.59° (partial) and 1.11° (miss) | `benchmarks/published_chalmers_scale/predict.py`, `benchmarks/published_chalmers_macpherson/predict.py` |
-| Code | About 3,500 tests, lint, CodeQL, dependency audit, bandit | Green on every push | badges in the README |
-| The tests themselves | Mutation testing of every physics module; property-based invariants on random corners | every physics module at 99% or better on its own (83 files in 80 groups, 60,223 of 60,443 mutants caught; kinematics and statics 100%); 14 laws hold on 100 random cases each; core solvers and seven physics, model and workbook modules at 100% statement and branch coverage | `.github/workflows/mutation.yml`, `tests/test_invariants_property.py` |
+| Code | About 6,900 tests, lint, CodeQL, dependency audit, bandit | Green on every push | badges in the README |
+| The tests themselves | Mutation testing of every physics module; property-based invariants on random corners | every physics module at 99% or better on its own (152 files in 142 groups, each held at 99 % or better whenever it changes; at the last full run, on 2026-10-29, 60,223 of 60,443 mutants were caught across the 83 files in 80 groups the gate held then; kinematics and statics 100%); 14 laws hold on 100 random cases each; core solvers and seven physics, model and workbook modules at 100% statement and branch coverage | `.github/workflows/mutation.yml`, `tests/test_invariants_property.py` |
 
 ## Kinematics
 
@@ -66,8 +66,8 @@ Every synthesis run writes a manifest with SHA-256 hashes of its inputs and
 outputs. SIT Formula Racing (Singapore Institute of Technology) and Jonathan
 Iglesias of Elbee Racing re-ran `front_v11_final` from the published code and got
 the recorded result to 1e-6 mm. The `reproduce` workflow repeats this weekly for
-the front and rear corners and recomputes all 499 published numbers from the
-manifests. This shows the result reproduces; it is not a physical test of a car.
+the front and rear corners and recomputes the published numbers from the
+manifests (472 of 499; the other 27 need a CAD file that is not in the repository). This shows the result reproduces; it is not a physical test of a car.
 
 ## Testing the tests
 
@@ -107,8 +107,9 @@ every refusal message and the edge of each "must be positive" check, pull-test s
 the load-stepped solve checked as a fixed point (each pickup's deflection is its compliance times the force on the
 deflected geometry), and the series sums of link, tab and joint.
 
-Every physics module in `suspension/` and `powertrain/` is now in the gate: 83 files in 80 groups, each at 99% or
-better on its own, 60,223 of the 60,443 mutants caught (99.6%). Most of the new suites (`tests/test_mutation_*.py`, one per
+Every physics module in `suspension/` and `powertrain/` is in the gate: 152 files in 142 groups on 2026-12-20, each
+held at 99% or better on its own whenever its code changes. At the last full run (2026-10-29, when the gate held 83
+files in 80 groups), 60,223 of the 60,443 mutants were caught (99.6%). Most of the new suites (`tests/test_mutation_*.py`, one per
 group) are golden-master characterizations. `tests/_golden.py` flattens what a function returns (dataclasses, arrays,
 enums, nested results) to JSON and compares it with a file recorded under `tests/golden/`, floats at a relative
 1e-9 and booleans by type, so a mutant that changes any recorded number, string or flag fails. The inputs are chosen

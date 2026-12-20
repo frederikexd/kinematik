@@ -175,5 +175,7 @@
   "as_is": 21.5,
   "envelope": 26.9
  },
- "reading": "about 90 W lost in the first 5 minutes against about 40 W that still-air convection and radiation allow; an evaporating film of about 11 g of water accounts for it. Nothing reliable about the model; it changed the procedure for run 2 (registration_run2.json)."
+ "reading": "about 89 W lost in the first 5 minutes (6.0 kg x 460 J/kgK x 9.7 K over 300 s). KinematiK's model (scripts/home_rotor_cooling.py) allows about 20 W from still-air convection and radiation at the logged temperatures; a generous hand estimate (h = 6 W/m2K, emissivity 0.9) gives about 45 W. Evaporating roughly 6 to 9 g of water (2.4 kJ/g) covers the difference. Nothing reliable about the model; it changed the procedure for run 2 (registration_run2.json).",
+ "support": "stood on edge, leaning against a doorframe (recorded from the author on 2026-12-20; not written down at the run)",
+ "correction": "2026-12-20: an earlier reading here, repeated in REGISTRATION.md, said 'about 40 W' allowed and 'about 11 g of water accounts for it'. 40 W was a loose upper bound, not the model's value, and 11 g is the water needed to carry all of the 27 kJ lost, not the difference. REGISTRATION.md is left as registered; this file supersedes that sentence."
 }

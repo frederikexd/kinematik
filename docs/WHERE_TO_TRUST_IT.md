@@ -12,7 +12,7 @@ the measurement was read. Matching other tools shows the sums are right, not tha
 
 | Area | Why |
 |---|---|
-| Suspension geometry: camber, toe, caster, kingpin, scrub and motion ratio through travel and steer | Within 0.00003° of Adams View on the same hardpoints, and checked against Simscape, Chrono and Lotus. Camber blind-tested on two measured 1:5 models: static and bump within 0.5°, rebound off by 0.6° and 1.1°. An independent solve of a test bench's published points gives the same wheel path, steer and camber |
+| Suspension geometry: camber, toe, caster, kingpin, scrub and motion ratio through travel and steer | Within 0.00003° of Adams View on the same hardpoints, and checked against Simscape, Chrono and Lotus. Camber tested on two measured 1:5 models: static and bump within 0.5°, rebound off by 0.6° and 1.1° (the MacPherson blind; the double wishbone's registration reached GitHub with its result, so it is listed apart). An independent solve of a test bench's published points gives the same wheel path, steer and camber |
 | Link and pickup forces from a given wheel load | Matches an independent solve to 0.02 N; the tie-rod force checks by hand ([HAND_CHECK_LINK_LOADS.md](HAND_CHECK_LINK_LOADS.md)). A team's strain-gauge test is registered and waiting |
 | Board import and copper resistance | Reads boards as KiCad and Altium do; net resistance against SPICE, misses published |
 | Frame stiffness as a model | Matches OpenSees and Ansys verification problems |
@@ -26,7 +26,7 @@ its joints. A built frame is softer than its model.
 |---|---|
 | Acceleration with different gearings on one car | Blind on one car's runs: the order of three final drives right, every time 7.5 to 10.1 % slow ([result](../fsae_suspension/benchmarks/published_waikato_accel/RESULTS.md)). Blind on a second car, an EV: about 35 % fast ([result](../fsae_suspension/benchmarks/published_polito_sc18_accel/RESULTS.md)). So the absolute time can miss either way; compare setups, don't quote the time. The FS results ledger, a hindcast: acceleration 7.1 % and skidpad 4.8 % mean error |
 | Underfloor and diffuser designs | Ranks designs right in 91 % of pairs against a measured body, but the downforce is 6 to 47 times too high: confirm any number with CFD or a tunnel |
-| Wings | Lift slope within 4 % of a wind tunnel at aspect ratios 2.5 and 4, blind; 14 % high at 0.5 |
+| Wings | Blind on 52 wind-tunnel wings: 20 hits, 17 partials, 15 misses. Flat plates match (within 8 %); wings with airfoil sections read high, by a median of about 4 % at 3 to 4 million Reynolds number (TN 1270) and 10 % at about 1 million (TN 2445), up to about 20 %. A section-slope correction is available but was not judged better blind ([note](case-studies/section-slope-reynolds.md)). Free air only: a wing in ground effect fails |
 
 ## Check another way before relying on the number
 
@@ -34,6 +34,7 @@ its joints. A built frame is softer than its model.
 |---|---|
 | Coolant temperature over a run | Blind on one team's run: two misses, 11.6 K too hot at the peak (the safe side). The motor's held heat can now be modelled; not yet tested blind |
 | Radiator heat rejection from a rating | Against two measured radiators: misses narrowly, worst 11.4 %, with a fixed rating on the unsafe side at low air speed. Use the flow-scaled rating |
+| Brake rotor cooling | Blind on a pin-vented disc: within 17 % at all 16 points. On a curved-vane vented disc, about half the measured convection, so temperatures read high (the safe side); an FSAE rotor on track misses. Give a vented rotor its wetted area ([case study](case-studies/vented-rotor-misses.md)). The rotor design optimiser in `brakes.py` used a convection surrogate 1.5 to 2.7 times the on-car coefficient until 2026-12-20, reading rotors too cool; it now uses the on-car coefficient ([review](PHYSICS_REVIEW.md)) |
 | Pack temperature | 56 to 83 % low out of the box against a measured pack; within 8 % once calibrated to the cell. Calibrate first |
 | Wide PCB traces near their current limit | Blind against IPC-2152's worst-case chart: KinematiK's IPC-2221 equation allows more current, up to twice as much on wide traces at low rises. The IPC-2152 warning flags those traces; it is fitted to that chart, not yet validated |
 | Lap time | Matches TUM's simulator, not tested against a measured lap |

@@ -79,6 +79,30 @@ comes back, and how your files are handled.
 > **Boards.** It reads the copper and the gaps from the board file. It cannot see whether a
 > bridge formed, a part is missing or rotated, or a signal is wrong.
 
+## How far to trust each part
+
+KinematiK is large, and its parts are not equally proven. Before relying on a result, check its row. "Established
+tools" means agreement with Adams, ANSYS, OpenSees and similar on the same inputs: it shows the equations are solved
+right, not that they describe a real car. Only measurements show that. A longer version, sorted by what to use as is and what to check first: [docs/WHERE_TO_TRUST_IT.md](docs/WHERE_TO_TRUST_IT.md). Details for every row: [BENCHMARK.md](BENCHMARK.md),
+[VALIDATION.md](VALIDATION.md), [BLIND_TESTS.md](BLIND_TESTS.md).
+
+| Area | Against established tools | Against measurements | Use it for |
+|---|---|---|---|
+| Suspension kinematics | Adams View, Lotus, Project Chrono, MathWorks' K&C rig, an independent solver: within 0.00003° | Blind, 1:5 scale models: MacPherson 2 hits, 1 miss; double wishbone 2 hits, 1 partial (listed apart). A bench test could not be scored | Geometry and setup decisions. The strongest part |
+| Suspension loads, compliance | Link forces within 0.0009 N of Adams View and 0.02 N of an independent solver; compliance against two independent solvers | None yet. A team's strain-gauged links are registered, waiting | Static loads; compliance unmeasured |
+| Tyres | Magic Formula against MFeval | Fits a measured bicycle tyre at three pressures | Only as good as the tyre data you load; the default tyre is synthetic |
+| Launch, lap time | TUM's published lap-time simulation, OpenSees load transfer | Blind standing starts on two cars: 7 misses, 7 to 37 % off | Comparing setups, not absolute times |
+| Powertrain energy | FASTSim 20 of 20 within 0.04 %; GT-SUITE studies 41 of 44 within 5 % | Argonne dyno: energy within 3.7 % on average (not blind) | Energy, efficiency, gearing |
+| Wings (vortex lattice) | Tuck's exact values within 2.4 % | Blind, 52 wind-tunnel wings: 20 hits, 17 partials, 15 misses; airfoil sections read high. A wing in ground effect fails | Lift slope of a plan form in free air. Not absolute downforce near the ground |
+| Underfloor, bodies (panel method) | Sphere in potential flow | A diffuser body: ranks designs right in 91 % of pairs, but the downforce is 6 to 47 times too high | Ranking designs; not downforce numbers |
+| Cooling | Exact crossflow exchanger solution | Measured radiators: narrow miss. Coolant on track, blind: 2 misses (28.8 °C predicted, 17.1 °C logged) | Radiator rating, roughly; not loop temperature |
+| Brake thermal | ANSYS VM110 | Blind pin-vented disc: pass, 16 of 16. Curved-vane vented discs read about half. An FSAE rotor on track: fails | Solid and low-pumping discs. The rotor design optimiser uses the on-car coefficient since 2026-12-20; before that it read rotors too cool ([review](docs/PHYSICS_REVIEW.md)) |
+| Brake hydraulics, pedal box | Hand calculations, Shigley, OpenSees | None | Forces and pressures |
+| Frame, brackets, bolts, welds | ANSYS verification manual, OpenSees, scikit-fem, SfePy, Shigley | None | Early screening, not full structural analysis |
+| Accumulator | ngspice and PyBaMM within 0.005 K | An air-cooled pack: 56 to 83 % low out of the box, within 8 % once calibrated. 54 parallel modules: miss | Electrical behaviour; calibrate before trusting cell temperatures |
+| PCB traces | IEC and NEC tables | IPC-2152 chart, blind: miss (23 of 68 points) | Treat current limits as optimistic |
+| Input checks | Sealed garbage-in benchmark | 77 % of harmful errors caught on two held-out cars | Catching typos before they cost a run |
+
 ## Example: a team board, checked after the fact
 
 A Formula SAE team's clutch-control board from the previous season, designed in Altium and assembled and reflowed
@@ -157,8 +181,11 @@ injected code faults that the tests catch).
 Each prediction was committed and pushed to GitHub before the measurements were read, with its pass bands set in the
 same commit. The verdicts stand as registered, misses included.
 
-**Check it yourself.** [BLIND_TESTS.md](BLIND_TESTS.md) lists all 22 registered tests, including those waiting for
-data and those that could not be scored. On a full clone, `python fsae_suspension/scripts/verify_blind_tests.py`
+**Check it yourself.** [BLIND_TESTS.md](BLIND_TESTS.md) lists the 22 tests registered in their own folders,
+including those waiting for data and those that could not be scored. Older tests whose limits were set before the
+run are in [BENCHMARK.md](BENCHMARK.md) and not yet in that list. How the next ones are chosen, so the choice can't be
+steered either: [docs/TEST_SELECTION.md](docs/TEST_SELECTION.md). Every test so far was scored by the author; how someone independent can score one instead:
+[docs/OUTSIDE_SCORER.md](docs/OUTSIDE_SCORER.md). On a full clone, `python fsae_suspension/scripts/verify_blind_tests.py`
 checks each one against the git history. It confirms that the registration commit came before the results, that
 every claimed checksum matches the file as registered, and that nothing registered changed afterwards, apart from
 listed amendments.
