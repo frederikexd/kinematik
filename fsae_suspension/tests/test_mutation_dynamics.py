@@ -321,3 +321,35 @@ def test_a_lifted_axle_carries_its_weight_and_passes_on_the_rest():
     moment = (i0["ltd_front"] * 1250 + i0["ltd_rear"] * 1150) * 15
     assert info["ltd_front"] * 1250 + info["ltd_rear"] * 1150 == pytest.approx(moment, rel=1e-9)
     assert info["ltd_rear"] == pytest.approx(wr / 2) and not info["wheel_lift_front"]
+
+
+def _first_axle_limit(car, df, af):
+    """Independent reference: the lateral g where the first axle saturates, with `df` N of downforce split
+    `af` front / (1 - af) rear and evenly left/right, the demand staying the inertial weight."""
+    from scipy.optimize import brentq
+    from suspension.dynamics import CornerLoads
+    W = car.p.mass * car.p.g
+    wf = car.p.weight_dist_front
+    a_f, a_r = df * af / 2.0, df * (1.0 - af) / 2.0
+
+    def margin(g):
+        L, _ = car.lateral_load_transfer(g)
+        f, r = car.axle_grip(CornerLoads(L.fl + a_f, L.fr + a_f, L.rl + a_r, L.rr + a_r))
+        return min(f / (W * wf), r / (W * (1.0 - wf))) - g
+    return brentq(margin, 0.1, 3.0, xtol=1e-14)
+
+
+def test_max_lateral_g_with_downforce_is_the_first_axle_with_the_aero_split():
+    from suspension.dynamics import VehicleDynamics, VehicleParams
+    car = VehicleDynamics(VehicleParams())
+    base = car.max_lateral_g()
+    assert car.max_lateral_g(downforce_n=0.0) == base and car.max_lateral_g(downforce_n=-300.0) == base
+    for df, af in ((500.0, 0.45), (800.0, 0.30), (800.0, 1.0), (800.0, 0.0), (250.0, 0.6)):
+        assert car.max_lateral_g(downforce_n=df, aero_front_frac=af) == pytest.approx(
+            _first_axle_limit(car, df, af), abs=1e-9)
+    # the default split is 45 % front, and downforce raises the limit
+    assert car.max_lateral_g(downforce_n=500.0) == car.max_lateral_g(downforce_n=500.0, aero_front_frac=0.45)
+    assert car.max_lateral_g(downforce_n=500.0) > base
+    # where the downforce goes matters: all of it on the axle that saturates first helps most
+    assert car.max_lateral_g(downforce_n=800.0, aero_front_frac=0.0) != car.max_lateral_g(downforce_n=800.0,
+                                                                                             aero_front_frac=1.0)

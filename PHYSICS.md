@@ -318,7 +318,7 @@ Standard elliptic combined-slip approximation. Flagged uncalibrated until drive/
 dα/dt = (|V| / σ) · (α_ss − α)
 ```
 
-where σ is the relaxation length (typically 0.3–0.5 m for FSAE tyres; 0.47 m by default) and α_ss the steady-state slip. Used in the transient solver (§6) and the steering-response model (§16.6).
+where σ is the relaxation length (typically 0.3–0.5 m for FSAE tyres; by default σ = 0.45 m · (Fz / FNOMIN)^0.4, so 0.43 m at 1000 N) and α_ss the steady-state slip. Used in the transient solver (§6) and the steering-response model (§16.6).
 
 ---
 
@@ -327,11 +327,12 @@ where σ is the relaxation length (typically 0.3–0.5 m for FSAE tyres; 0.47 m 
 The g-g-V envelope: for each forward speed V, the boundary in (longitudinal g, lateral g) space that the car can sustain in steady state.
 
 ```
-Lateral limit:    a_y_max = Fy_max(Fz_loaded) / m
-                  where Fz_loaded includes lateral load transfer from VehicleDynamics
+Lateral limit:    a_y_max = min(F_y,front / (W·w_f), F_y,rear / (W·(1 − w_f))) · g   (first axle to saturate)
+                  each axle's grip from VehicleDynamics with lateral load transfer and its share of
+                  downforce (aero_balance_front); the demand stays the inertial weight W = m·g
 
 Traction limit:   a_x_max = min(P / (m·V), F_traction_cap / m)
-                  F_traction = drive_grip_frac · μ · (m·g + Fz_aero)
+                  F_traction = μ · μ_x/μ_y · (m·g + Fz_aero) · (drive axle's static weight share)
 
 Brake limit:      a_x_min = −(μ_front·Fz_front + μ_rear·Fz_rear) / m
 
@@ -351,8 +352,12 @@ Quasi-steady-state (QSS) point-mass simulation on a track defined as a sequence 
 ```
 v_corner = √(a_y_max · R)
 
-a_y_max from VehicleDynamics lateral grip at that speed (load-sensitive Pacejka),
-iterated because the grip depends on the speed through downforce
+a_y_max = VehicleDynamics.max_lateral_g(downforce at that speed): the first axle to
+saturate, with lateral load transfer and the downforce split by aero_balance_front,
+iterated because the grip depends on the speed through downforce. Before 2026-12-20
+the corner grip put each tyre at a quarter of the load, leaving load transfer out
+(4.4 to 5.5 % more grip than the car's own limit). Straight-line traction still uses
+that whole-car μ, since there is no lateral transfer on a straight.
 ```
 
 ### 5.2 Three-Pass Speed Profile

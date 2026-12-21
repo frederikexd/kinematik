@@ -214,8 +214,9 @@ class TractionResult:
 
 
 def _mu_car(veh: VehicleDynamics, fz_total_n: float) -> float:
-    """The same whole-car effective mu the lap sim uses, so the returned
-    drive_grip_frac plugs into lapsim without a unit or definition mismatch."""
+    """The whole-car effective mu for the lap sim's traction (dimensionless), with the
+    load split by the static weight distribution. The lap sim's own _grip_mu splits it
+    into four equal quarters, about 0.04 % apart on the default car."""
     p = veh.p
     try:
         loads, _ = veh.lateral_load_transfer(0.0)

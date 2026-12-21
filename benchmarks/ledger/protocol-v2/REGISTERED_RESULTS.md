@@ -49,3 +49,5 @@ Pooled over both years:
 The numbers above are the registered results and are not edited. Code changes that move them are rerun and recorded under `reruns` in `registered_results.json`.
 
 **2026-11-25, lap solver braking-pass fix** ([benchmarks/laptime](../../../fsae_suspension/benchmarks/laptime/results.json)). Test B (autocross pace) mean absolute error: 2023 6.88 → 6.87 %, 2024 8.06 → 8.10 %, 2025 12.56 → 12.58 %, 2026 10.00 → 9.98 %. Rank correlation and the count within 5 % are unchanged in every year. Test A (skidpad and acceleration) does not use the lap solver and is unchanged.
+
+**2026-12-20, corner grip with lateral load transfer** (CHANGELOG, Unreleased: the GGV's lateral limit, which `laptime` uses, is now the first axle to saturate rather than the sum of both axles). Test B (autocross pace) mean absolute error: 2023 6.87 → 6.90 %, 2024 8.10 → 7.81 %, 2025 12.58 → 12.51 %, 2026 9.98 → 9.94 %. The count within 5 % is unchanged in every year; rank correlation is unchanged except 2026, 0.60 → 0.57. Test A and the calibration factors reproduce unchanged.

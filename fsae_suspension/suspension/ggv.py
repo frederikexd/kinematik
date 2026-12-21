@@ -225,8 +225,14 @@ class GGVGenerator:
             except Exception:
                 self._warn("axle_grip failed at a point; clamped.")
                 return -1.0  # pragma: no mutate
-            capacity_g = (Ff + Fr) / base_W      # demand normalised by INERTIAL weight
-            return capacity_g - lat_g
+            # LIMITED BY THE FIRST AXLE TO SATURATE, as VehicleDynamics.max_lateral_g:
+            # in steady state each axle's demand is locked to its weight share, so
+            # one axle's spare grip is unreachable. Summing both axles (before
+            # 2026-12-20) read up to 3.5 % high on an unbalanced setup.
+            wf = p.weight_dist_front
+            cap_f = Ff / (base_W * wf) if wf > 0 else float("inf")
+            cap_r = Fr / (base_W * (1.0 - wf)) if wf < 1 else float("inf")
+            return min(cap_f, cap_r) - lat_g
 
         lo, hi = 0.05, 4.0  # pragma: no mutate
         try:
@@ -351,7 +357,7 @@ class GGVGenerator:
         tire limit uses total vertical load (weight + total downforce) times the
         LONGITUDINAL friction coefficient (mu_lat * mu_x_ratio), then capped by
         the mechanical brake ceiling brake_g_cap — exactly as laptime._decel_long
-        does. Aero drag and rolling resistance help. Brake bias is assumed matched
+        does. Aero drag helps (rolling resistance is left out, which is conservative). Brake bias is assumed matched
         to the load split; if your real bias is off, true brake g is lower.
         """
         p = self.p

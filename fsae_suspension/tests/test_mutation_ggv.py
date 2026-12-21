@@ -11,7 +11,7 @@ import pytest
 from scipy.optimize import brentq
 
 from suspension import ggv
-from suspension.dynamics import CornerLoads
+from suspension.dynamics import CornerLoads, VehicleDynamics, VehicleParams
 
 G = 9.81
 
@@ -50,7 +50,8 @@ def _lat(car, v, gp):
         L, _ = car.lateral_load_transfer(g)
         L = CornerLoads(max(L.fl + af, 0), max(L.fr + af, 0), max(L.rl + ar, 0), max(L.rr + ar, 0))
         f, r = car.axle_grip(L)
-        return (f + r) / W - g
+        wf = car.p.weight_dist_front       # the first axle to saturate sets the limit
+        return min(f / (W * wf), r / (W * (1 - wf))) - g
     return brentq(cap, 0.05, 4.0, xtol=1e-14)
 
 
@@ -572,3 +573,23 @@ def test_the_braking_only_note_at_the_tolerance_edge(monkeypatch):
             "REGRESSION: lateral and accel agree; the only divergence is braking. laptime._decel_long and "
             "_accel_long are supposed to share one combined-slip envelope (ellipse + mu_x_ratio). They have drifted "
             "apart — fix the longitudinal models, do not widen this tolerance.")
+
+
+def test_the_lateral_limit_is_the_first_axle_not_the_sum():
+    """A stiff rear bar unbalances the car: the GGV must agree with the vehicle's own
+    first-axle limit, not credit the front's spare grip (the sum read 2.9 % high)."""
+    car = VehicleDynamics(VehicleParams(roll_stiffness_front=250.0, roll_stiffness_rear=600.0))
+    gen = ggv.GGVGenerator(car, ggv.GGVParams(cl_a=0.0))
+    assert gen._max_lateral_g_at_speed(10.0) == pytest.approx(car.max_lateral_g(), abs=1e-9)
+    assert car.max_lateral_g() == pytest.approx(1.3211, abs=1e-4)
+
+
+@pytest.mark.parametrize("wf", [0.0, 1.0, 0.3])
+def test_the_lateral_limit_with_all_the_weight_on_one_axle(wf):
+    """An axle carrying no weight has no demand, so it cannot be the one that saturates: the GGV must
+    still agree with the vehicle's own limit, not divide by zero."""
+    car = VehicleDynamics(VehicleParams(weight_dist_front=wf))
+    gen = ggv.GGVGenerator(car, ggv.GGVParams(cl_a=0.0))
+    got = gen._max_lateral_g_at_speed(10.0)
+    assert math.isfinite(got) and got > 0.5
+    assert got == pytest.approx(car.max_lateral_g(), abs=1e-9)

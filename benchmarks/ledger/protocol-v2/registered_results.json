@@ -851,6 +851,52 @@
      }
     }
    }
+  },
+  {
+   "date": "2026-12-20",
+   "why": "corner grip with lateral load transfer: the GGV's lateral limit (used by laptime) is the first axle to saturate, not the sum of both axles (CHANGELOG, Unreleased): the registered numbers above stay as registered; this is the same test_b rerun on the fixed code",
+   "test_b": {
+    "2023": {
+     "model": {
+      "n": 9,
+      "mae_pct": 6.904348659886647,
+      "median_abs_pct": 4.222302042216139,
+      "bias_pct": -1.8235329040137616,
+      "within_5pct": 5,
+      "spearman": 0.7166666666666666
+     }
+    },
+    "2024": {
+     "model": {
+      "n": 10,
+      "mae_pct": 7.808067499346819,
+      "median_abs_pct": 6.0793350928398295,
+      "bias_pct": -2.746985558060598,
+      "within_5pct": 4,
+      "spearman": -0.5878787878787879
+     }
+    },
+    "2025": {
+     "model": {
+      "n": 12,
+      "mae_pct": 12.513518111948592,
+      "median_abs_pct": 10.366134281051252,
+      "bias_pct": -3.743167406030606,
+      "within_5pct": 0,
+      "spearman": 0.11888111888111888
+     }
+    },
+    "2026": {
+     "model": {
+      "n": 15,
+      "mae_pct": 9.940811393104891,
+      "median_abs_pct": 8.796176421939094,
+      "bias_pct": -2.310913878600859,
+      "within_5pct": 2,
+      "spearman": 0.5714285714285714
+     }
+    }
+   }
   }
  ]
 }

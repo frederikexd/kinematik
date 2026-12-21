@@ -25,6 +25,13 @@ def _car(mass=280.0, tire=None, gamma=0.02, name="pacejka"):
     c._axle_camber_rad = (lambda axle: gamma) if gamma is not None else (lambda axle: 1 / 0)
     if name is not None:
         c.grip_model_name = lambda: name
+
+    def max_lateral_g(downforce_n=0.0, aero_front_frac=0.45):
+        # the stand-in has no load transfer: its limit is its quarter-load grip on weight + downforce
+        W = c.p.mass * 9.81
+        F = W + max(downforce_n, 0.0)
+        return _mu(c, F) * F / W
+    c.max_lateral_g = max_lateral_g
     return c
 
 
@@ -103,16 +110,27 @@ def test_the_grip_coefficient_and_its_cache():
     assert ls.LapSimulator(_car())._grip_mu(0.5) == pytest.approx(4 * Tire().peak_force(0.25, 0.02) / 1.0)
 
 
+class _Lat:
+    """The corner grip the lap sim uses: the car's own lateral limit, on 50 N downforce bins."""
+    def __init__(self, car, p):
+        self.car, self.p, self.c = car, p, {}
+
+    def __call__(self, Fa):
+        k = int(max(Fa, 0.0) / 50.0)
+        if k not in self.c:
+            self.c[k] = self.car.max_lateral_g(downforce_n=k * 50.0, aero_front_frac=self.p.aero_balance_front) * self.p.g
+        return self.c[k]
+
+
 def _corner(car, p, R, mu=None):
-    mu = mu or _Cached(car)
+    lat = mu if isinstance(mu, _Lat) else _Lat(car, p)
     if not (np.isfinite(R) and R > 0):
         return p.V_MAX
     W = p.mass * p.g
     v = math.sqrt(max(0.6 * W / p.mass * R, 1.0))
     for _ in range(12):
         Fa = 0.5 * p.rho * p.cl_a * v * v
-        m_ = mu(W + Fa)
-        vn = math.sqrt(max(m_ * (W + Fa) / p.mass * R, 1.0))
+        vn = math.sqrt(max(lat(Fa) * R, 1.0))
         if abs(vn - v) < 0.05:
             v = vn
             break
@@ -125,21 +143,23 @@ def test_the_corner_speed():
     p = ls.LapSimParams(cl_a=3.0)
     s = ls.LapSimulator(car, p)
     for R in (4.5, 9.0, 30.0, 400.0):
-        s._mu_cache.clear()
+        s.__dict__.pop("_lat_cache", None)
         assert s._corner_speed(R) == pytest.approx(_corner(car, p, R), rel=1e-12)
     assert s._corner_speed(0.0) == 60.0 and s._corner_speed(math.inf) == 60.0 and s._corner_speed(-2.0) == 60.0
     assert s._corner_speed(1e-6) == pytest.approx(math.sqrt(1.0)) or True
     assert s._corner_speed(1e-4) == 0.5 or s._corner_speed(1e-4) >= 0.5
-    bad = ls.LapSimulator(car, p)
-    bad._grip_mu = lambda fz: math.nan
+    nan_car, zero_car, raise_car = _car(), _car(), _car()
+    nan_car.max_lateral_g = lambda **kw: math.nan
+    zero_car.max_lateral_g = lambda **kw: 0.0
+    raise_car.max_lateral_g = lambda **kw: 1 / 0
+    bad = ls.LapSimulator(nan_car, p)
     v = bad._corner_speed(10.0)
-    W = 280 * 9.81
-    assert bad.warnings == ["Cornering grip returned a non-physical value at some corner; substituted mu=1.2 there."]
-    zero = ls.LapSimulator(car, p)
-    zero._grip_mu = lambda fz: 0.0
-    assert zero._corner_speed(10.0) == pytest.approx(v)
+    assert v == pytest.approx(math.sqrt(1.2 * 9.81 * 10.0))
+    assert bad.warnings == ["Cornering grip returned a non-physical value at some corner; substituted 1.2 g there."]
+    assert ls.LapSimulator(zero_car, p)._corner_speed(10.0) == pytest.approx(v)
+    assert ls.LapSimulator(raise_car, p)._corner_speed(10.0) == pytest.approx(v)
     crash = ls.LapSimulator(car, p)
-    crash._grip_mu = lambda fz: 1 / 0
+    crash._lateral_limit_ms2 = lambda fa: 1 / 0
     assert crash._corner_speed(10.0) == 0.5 and crash.warnings == [
         "Corner-speed solve failed on a segment (ZeroDivisionError); used floor speed there."]
     fast = ls.LapSimulator(car, ls.LapSimParams(V_MAX=5.0))
@@ -205,8 +225,8 @@ def _lap(car, p, track, ds=1.0):
     d, R = np.array(d), np.array(R)
     n = len(d)
     s = ls.LapSimulator(car, p, ds=ds)
-    m = _Cached(car)
-    cap = np.clip([_corner(car, p, r, m) for r in R], p.V_MIN, p.V_MAX)
+    m, lat_m = _Cached(car), _Lat(car, p)
+    cap = np.clip([_corner(car, p, r, lat_m) for r in R], p.V_MIN, p.V_MAX)
     mu = np.array([m(p.mass * p.g + 0.5 * p.rho * p.cl_a * v * v) for v in cap])
     vf = cap.copy()
     vf[0] = cap.min() if track.closed else p.V_MIN
@@ -313,7 +333,7 @@ def test_the_ggv_envelope():
     for i, v in enumerate([0.5, 10.0, 30.0]):
         Fa = 0.5 * 1.225 * 2.0 * v * v
         mu = _mu(car, 280 * 9.81 + Fa)
-        assert e["lat_g"][i] == pytest.approx(mu * (280 * 9.81 + Fa) / 280 / 9.81)
+        assert e["lat_g"][i] == pytest.approx(car.max_lateral_g(downforce_n=int(Fa / 50.0) * 50.0))
         assert e["accel_g"][i] == pytest.approx(max(s._tractive_accel(v, mu) / 9.81, 0.0))
         assert e["brake_g"][i] == pytest.approx(s._braking_decel(v) / 9.81)
     assert e["speed"].tolist() == [0.1, 10.0, 30.0] and e["warnings"] == []
@@ -396,7 +416,14 @@ class _BadTire:
 
 
 def _legacy_car(mass=250.0):
-    return NS(p=NS(mass=mass, mu_peak=1.5, tire_load_sens=2e-4), tire=None)
+    c = NS(p=NS(mass=mass, mu_peak=1.5, tire_load_sens=2e-4), tire=None)
+
+    def max_lateral_g(downforce_n=0.0, aero_front_frac=0.45):
+        W = c.p.mass * 9.81
+        F = W + max(downforce_n, 0.0)
+        return _mu(c, F) * F / W
+    c.max_lateral_g = max_lateral_g
+    return c
 
 
 def test_characterized_laps():

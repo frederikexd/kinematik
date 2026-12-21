@@ -22,14 +22,14 @@
     "mass effect (exact — the part's mass enters the vehicle model)"
    ]
   },
-  "resolution": 32.384249512412595,
+  "resolution": 32.19512808750524,
   "results": [
    {
     "acquisition_usd": 900.0,
     "actionable": true,
-    "delta_points_median": 54.47486771619279,
-    "delta_points_p05": 47.838544834514764,
-    "delta_points_p95": 80.22279434692736,
+    "delta_points_median": 54.5515860135379,
+    "delta_points_p05": 48.13590863351463,
+    "delta_points_p95": 80.33103672101987,
     "fab_hours": 6.0,
     "label": "lsd",
     "nominal": {
@@ -43,16 +43,16 @@
      "t_total_nm": 360.7075466122314,
      "times": {
       "acceleration": 5.967111003972214,
-      "autocross": 35.054801407401065,
-      "skidpad": 4.927229934946219
+      "autocross": 35.761652815081916,
+      "skidpad": 5.087559520880718
      }
     },
     "notes": [],
     "sign_stable": true,
-    "usd_per_point": 16.521380183773676
+    "usd_per_point": 16.498145439376405
    }
   ],
-  "text": "SEPARABLE FROM THE BASELINE. 'lsd' beats 'open' by +54.5 points (90% band +47.8 … +80.2); the sign holds across the whole swept band at $17 per point, plus 6 team-hours of fabrication."
+  "text": "SEPARABLE FROM THE BASELINE. 'lsd' beats 'open' by +54.6 points (90% band +48.1 … +80.3); the sign holds across the whole swept band at $16 per point, plus 6 team-hours of fabrication."
  },
  "compare.floor": {
   "baseline": "open",
@@ -75,14 +75,14 @@
     "mass effect (exact — the part's mass enters the vehicle model)"
    ]
   },
-  "resolution": 51.49873235479461,
+  "resolution": 51.988767982734146,
   "results": [
    {
     "acquisition_usd": 900.0,
     "actionable": false,
-    "delta_points_median": 56.12812762477,
-    "delta_points_p05": 39.44317521947595,
-    "delta_points_p95": 90.94190757427056,
+    "delta_points_median": 56.361296859690725,
+    "delta_points_p05": 39.15074266484967,
+    "delta_points_p95": 91.13951064758382,
     "fab_hours": 6.0,
     "label": "lsd",
     "nominal": {
@@ -96,8 +96,8 @@
      "t_total_nm": 360.7075466122314,
      "times": {
       "acceleration": 5.967111003972214,
-      "autocross": 35.054801407401065,
-      "skidpad": 4.927229934946219
+      "autocross": 35.761652815081916,
+      "skidpad": 5.087559520880718
      }
     },
     "notes": [],
@@ -128,14 +128,14 @@
     "mass effect (exact — the part's mass enters the vehicle model)"
    ]
   },
-  "resolution": 51.49873235479461,
+  "resolution": 51.988767982734146,
   "results": [
    {
     "acquisition_usd": null,
     "actionable": true,
-    "delta_points_median": 56.12812762477,
-    "delta_points_p05": 39.44317521947595,
-    "delta_points_p95": 90.94190757427056,
+    "delta_points_median": 56.361296859690725,
+    "delta_points_p05": 39.15074266484967,
+    "delta_points_p95": 91.13951064758382,
     "fab_hours": 0.0,
     "label": "free",
     "nominal": {
@@ -149,8 +149,8 @@
      "t_total_nm": 360.7075466122314,
      "times": {
       "acceleration": 5.967111003972214,
-      "autocross": 35.054801407401065,
-      "skidpad": 4.927229934946219
+      "autocross": 35.761652815081916,
+      "skidpad": 5.087559520880718
      }
     },
     "notes": [],
@@ -158,7 +158,7 @@
     "usd_per_point": null
    }
   ],
-  "text": "SEPARABLE FROM THE BASELINE. 'free' beats 'open' by +56.1 points (90% band +39.4 … +90.9); the sign holds across the whole swept band."
+  "text": "SEPARABLE FROM THE BASELINE. 'free' beats 'open' by +56.4 points (90% band +39.2 … +91.1); the sign holds across the whole swept band."
  },
  "compare.negative": {
   "baseline": "open",
@@ -181,14 +181,14 @@
     "mass effect (exact — the part's mass enters the vehicle model)"
    ]
   },
-  "resolution": 3.6181583754242412,
+  "resolution": 4.212522920645414,
   "results": [
    {
     "acquisition_usd": 400.0,
     "actionable": true,
-    "delta_points_median": -8.914980861209528,
-    "delta_points_p05": -10.066678882168947,
-    "delta_points_p95": -6.448520506744706,
+    "delta_points_median": -9.506908114336625,
+    "delta_points_p05": -11.399140411534608,
+    "delta_points_p95": -7.186617490889194,
     "fab_hours": 0.0,
     "label": "heavy",
     "nominal": {
@@ -202,8 +202,8 @@
      "t_total_nm": 270.94339672066707,
      "times": {
       "acceleration": 7.5932194806137945,
-      "autocross": 37.67226570711234,
-      "skidpad": 4.9931212712112725
+      "autocross": 38.49299340430846,
+      "skidpad": 5.160305923618551
      }
     },
     "notes": [],
@@ -211,7 +211,7 @@
     "usd_per_point": null
    }
   ],
-  "text": "SEPARABLE, AND NEGATIVE. Every separable option is WORSE than 'open'; 'heavy' loses -8.9 points. Do not buy on lap time."
+  "text": "SEPARABLE, AND NEGATIVE. Every separable option is WORSE than 'open'; 'heavy' loses -9.5 points. Do not buy on lap time."
  },
  "compare.spool": {
   "baseline": "open",
@@ -220,9 +220,9 @@
   "decidable": true,
   "pairwise": {
    "spool|lsd": {
-    "median": 0.30602787691361755,
-    "p05": 0.2357645278648647,
-    "p95": 0.491375061290978,
+    "median": 0.42244529690754007,
+    "p05": 0.39932277068666056,
+    "p95": 0.43165226134137813,
     "separable": false,
     "sign_stable": true
    }
@@ -242,14 +242,14 @@
     "mass effect (exact — the part's mass enters the vehicle model)"
    ]
   },
-  "resolution": 51.516322546561604,
+  "resolution": 52.0099211488061,
   "results": [
    {
     "acquisition_usd": 150.0,
     "actionable": true,
-    "delta_points_median": 56.459009011208764,
-    "delta_points_p05": 39.78581156176855,
-    "delta_points_p95": 91.2547937814453,
+    "delta_points_median": 56.811950652077655,
+    "delta_points_p05": 39.601871958839936,
+    "delta_points_p95": 91.58081387880063,
     "fab_hours": 0.0,
     "label": "spool",
     "nominal": {
@@ -263,20 +263,20 @@
      "t_total_nm": 358.6809894018575,
      "times": {
       "acceleration": 5.964485216578971,
-      "autocross": 70.08664430398991,
-      "skidpad": 4.925869811972003
+      "autocross": 71.48004583949762,
+      "skidpad": 5.084484948690194
      }
     },
     "notes": [],
     "sign_stable": true,
-    "usd_per_point": 2.656794772473258
+    "usd_per_point": 2.6402895566571147
    },
    {
     "acquisition_usd": 900.0,
     "actionable": true,
-    "delta_points_median": 56.152981134295146,
-    "delta_points_p05": 39.46105266571059,
-    "delta_points_p95": 90.9773752122722,
+    "delta_points_median": 56.389505355170115,
+    "delta_points_p05": 39.170894828403206,
+    "delta_points_p95": 91.1808159772093,
     "fab_hours": 6.0,
     "label": "lsd",
     "nominal": {
@@ -290,16 +290,16 @@
      "t_total_nm": 360.7075466122314,
      "times": {
       "acceleration": 5.967111003972214,
-      "autocross": 70.10960281480213,
-      "skidpad": 4.927229934946219
+      "autocross": 71.52330563016383,
+      "skidpad": 5.087559520880718
      }
     },
     "notes": [],
     "sign_stable": true,
-    "usd_per_point": 16.02764415744135
+    "usd_per_point": 15.960416647234924
    }
   ],
-  "text": "SEPARABLE FROM THE BASELINE. 'spool' beats 'open' by +56.5 points (90% band +39.8 … +91.3); the sign holds across the whole swept band at $3 per point.\n\nBUT IT IS NOT SEPARABLE FROM: lsd. Paired across every draw, the points difference between them changes sign, so this model cannot say the winner is actually the better part."
+  "text": "SEPARABLE FROM THE BASELINE. 'spool' beats 'open' by +56.8 points (90% band +39.6 … +91.6); the sign holds across the whole swept band at $3 per point.\n\nBUT IT IS NOT SEPARABLE FROM: lsd. Paired across every draw, the points difference between them changes sign, so this model cannot say the winner is actually the better part."
  },
  "compare.tie": {
   "baseline": "open",
@@ -343,8 +343,8 @@
      "t_total_nm": 228.4456991018308,
      "times": {
       "acceleration": 7.579126622025491,
-      "autocross": 37.22214522593812,
-      "skidpad": 4.912106741873275
+      "autocross": 37.97803348141862,
+      "skidpad": 5.0721567724611
      }
     },
     "notes": [],
@@ -397,14 +397,14 @@
     "mass effect (exact — the part's mass enters the vehicle model)"
    ]
   },
-  "resolution": 51.49873235479461,
+  "resolution": 51.988767982734146,
   "results": [
    {
     "acquisition_usd": 900.0,
     "actionable": true,
-    "delta_points_median": 56.12812762477,
-    "delta_points_p05": 39.44317521947595,
-    "delta_points_p95": 90.94190757427056,
+    "delta_points_median": 56.361296859690725,
+    "delta_points_p05": 39.15074266484967,
+    "delta_points_p95": 91.13951064758382,
     "fab_hours": 6.0,
     "label": "lsd",
     "nominal": {
@@ -418,20 +418,20 @@
      "t_total_nm": 360.7075466122314,
      "times": {
       "acceleration": 5.967111003972214,
-      "autocross": 35.054801407401065,
-      "skidpad": 4.927229934946219
+      "autocross": 35.761652815081916,
+      "skidpad": 5.087559520880718
      }
     },
     "notes": [],
     "sign_stable": true,
-    "usd_per_point": 16.03474119102486
+    "usd_per_point": 15.968404741298187
    },
    {
     "acquisition_usd": 600.0,
     "actionable": true,
-    "delta_points_median": 56.12812762477,
-    "delta_points_p05": 39.44317521947595,
-    "delta_points_p95": 90.94190757427056,
+    "delta_points_median": 56.361296859690725,
+    "delta_points_p05": 39.15074266484967,
+    "delta_points_p95": 91.13951064758382,
     "fab_hours": 0.0,
     "label": "lsd2",
     "nominal": {
@@ -445,20 +445,20 @@
      "t_total_nm": 360.7075466122314,
      "times": {
       "acceleration": 5.967111003972214,
-      "autocross": 35.054801407401065,
-      "skidpad": 4.927229934946219
+      "autocross": 35.761652815081916,
+      "skidpad": 5.087559520880718
      }
     },
     "notes": [],
     "sign_stable": true,
-    "usd_per_point": 10.689827460683242
+    "usd_per_point": 10.645603160865457
    },
    {
     "acquisition_usd": 1500.0,
     "actionable": true,
-    "delta_points_median": 56.12812762477,
-    "delta_points_p05": 39.44317521947595,
-    "delta_points_p95": 90.94190757427056,
+    "delta_points_median": 56.361296859690725,
+    "delta_points_p05": 39.15074266484967,
+    "delta_points_p95": 91.13951064758382,
     "fab_hours": 0.0,
     "label": "lsd3",
     "nominal": {
@@ -472,16 +472,16 @@
      "t_total_nm": 360.7075466122314,
      "times": {
       "acceleration": 5.967111003972214,
-      "autocross": 35.054801407401065,
-      "skidpad": 4.927229934946219
+      "autocross": 35.761652815081916,
+      "skidpad": 5.087559520880718
      }
     },
     "notes": [],
     "sign_stable": true,
-    "usd_per_point": 26.724568651708104
+    "usd_per_point": 26.614007902163646
    }
   ],
-  "text": "SEPARABLE FROM THE BASELINE. 'lsd' beats 'open' by +56.1 points (90% band +39.4 … +90.9); the sign holds across the whole swept band at $16 per point, plus 6 team-hours of fabrication.\n\nBUT IT IS NOT SEPARABLE FROM: lsd2; lsd3. Paired across every draw, the points difference between them changes sign, so this model cannot say the winner is actually the better part. Cheaper and equally indistinguishable: lsd2 ($600, 0 h). On points alone there is no case for the more expensive one — the case has to be made on what the model is not simulating."
+  "text": "SEPARABLE FROM THE BASELINE. 'lsd' beats 'open' by +56.4 points (90% band +39.2 … +91.1); the sign holds across the whole swept band at $16 per point, plus 6 team-hours of fabrication.\n\nBUT IT IS NOT SEPARABLE FROM: lsd2; lsd3. Paired across every draw, the points difference between them changes sign, so this model cannot say the winner is actually the better part. Cheaper and equally indistinguishable: lsd2 ($600, 0 h). On points alone there is no case for the more expensive one — the case has to be made on what the model is not simulating."
  },
  "compare.winner": {
   "baseline": "open",
@@ -504,14 +504,14 @@
     "mass effect (exact — the part's mass enters the vehicle model)"
    ]
   },
-  "resolution": 51.49873235479461,
+  "resolution": 51.988767982734146,
   "results": [
    {
     "acquisition_usd": 900.0,
     "actionable": true,
-    "delta_points_median": 56.12812762477,
-    "delta_points_p05": 39.44317521947595,
-    "delta_points_p95": 90.94190757427056,
+    "delta_points_median": 56.361296859690725,
+    "delta_points_p05": 39.15074266484967,
+    "delta_points_p95": 91.13951064758382,
     "fab_hours": 6.0,
     "label": "lsd",
     "nominal": {
@@ -525,16 +525,16 @@
      "t_total_nm": 360.7075466122314,
      "times": {
       "acceleration": 5.967111003972214,
-      "autocross": 35.054801407401065,
-      "skidpad": 4.927229934946219
+      "autocross": 35.761652815081916,
+      "skidpad": 5.087559520880718
      }
     },
     "notes": [],
     "sign_stable": true,
-    "usd_per_point": 16.03474119102486
+    "usd_per_point": 15.968404741298187
    }
   ],
-  "text": "SEPARABLE FROM THE BASELINE. 'lsd' beats 'open' by +56.1 points (90% band +39.4 … +90.9); the sign holds across the whole swept band at $16 per point, plus 6 team-hours of fabrication."
+  "text": "SEPARABLE FROM THE BASELINE. 'lsd' beats 'open' by +56.4 points (90% band +39.2 … +91.1); the sign holds across the whole swept band at $16 per point, plus 6 team-hours of fabrication."
  },
  "cost": [
   50.0,
@@ -566,8 +566,8 @@
    "t_total_nm": 270.94339672066707,
    "times": {
     "acceleration": 7.5932194806137945,
-    "autocross": 37.67226570711234,
-    "skidpad": 4.9931212712112725
+    "autocross": 38.49299340430846,
+    "skidpad": 5.160305923618551
    }
   },
   {
@@ -581,8 +581,8 @@
    "t_total_nm": 308.93651745692927,
    "times": {
     "acceleration": 7.181007557862062,
-    "autocross": 38.91688156648414,
-    "skidpad": 5.311196694882743
+    "autocross": 39.69649937242507,
+    "skidpad": 5.460930195660933
    }
   }
  ],
@@ -598,8 +598,8 @@
    "t_total_nm": 360.7075466122314,
    "times": {
     "acceleration": 5.967111003972214,
-    "autocross": 35.054801407401065,
-    "skidpad": 4.927229934946219
+    "autocross": 35.761652815081916,
+    "skidpad": 5.087559520880718
    }
   },
   {
@@ -613,8 +613,8 @@
    "t_total_nm": 361.53632181798594,
    "times": {
     "acceleration": 6.4128993165264765,
-    "autocross": 38.81480843504506,
-    "skidpad": 5.496286386558371
+    "autocross": 39.44385119206103,
+    "skidpad": 5.614684658753316
    }
   }
  ],
@@ -629,8 +629,8 @@
   "t_total_nm": 360.7075466122314,
   "times": {
    "acceleration": 5.967111003972214,
-   "autocross": 35.054801407401065,
-   "skidpad": 4.927229934946219
+   "autocross": 35.761652815081916,
+   "skidpad": 5.087559520880718
   }
  },
  "eval.open": [
@@ -645,8 +645,8 @@
    "t_total_nm": 228.4456991018308,
    "times": {
     "acceleration": 7.579126622025491,
-    "autocross": 37.22214522593812,
-    "skidpad": 4.912106741873275
+    "autocross": 37.97803348141862,
+    "skidpad": 5.0721567724611
    }
   },
   {
@@ -660,8 +660,8 @@
    "t_total_nm": 261.82628995942423,
    "times": {
     "acceleration": 7.141176559031108,
-    "autocross": 38.365057578616245,
-    "skidpad": 5.224959257648507
+    "autocross": 39.0789032027914,
+    "skidpad": 5.35890148069928
    }
   }
  ],
@@ -677,8 +677,8 @@
    "t_total_nm": 358.6809894018575,
    "times": {
     "acceleration": 5.964485216578971,
-    "autocross": 35.04332215199496,
-    "skidpad": 4.925869811972003
+    "autocross": 35.74002291974881,
+    "skidpad": 5.084484948690194
    }
   },
   {
@@ -692,8 +692,8 @@
    "t_total_nm": 359.5208455827918,
    "times": {
     "acceleration": 6.41010195774189,
-    "autocross": 38.79440712338156,
-    "skidpad": 5.4906375029286325
+    "autocross": 39.421080918857484,
+    "skidpad": 5.611136671768275
    }
   }
  ],

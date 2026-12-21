@@ -1,7 +1,7 @@
 {
  "lap": [
-  24.934992,
-  24.737112
+  24.954508,
+  24.75727
  ],
  "powertrain": [
   60.0,
@@ -16,64 +16,64 @@
   "raised": "ValueError"
  },
  "sens.mass": {
-  "baseline_s": 24.934991516613515,
+  "baseline_s": 24.954507581632292,
   "best_value": 280.0,
   "channel": "mass_kg",
   "rows": [
    [
     280.0,
-    24.835175222443915
+    24.855013241932706
    ],
    [
     300.0,
-    24.934991516613515
+    24.954507581632292
    ],
    [
     320.0,
-    25.036151337220183
+    25.05545259907557
    ]
   ],
-  "spread_s": 0.20097611477626742,
+  "spread_s": 0.2004393571428622,
   "track_length_m": 334.0
  },
  "sens.share": {
-  "baseline_s": 24.934991516613515,
+  "baseline_s": 24.954507581632292,
   "best_value": 0.6,
   "channel": "front_roll_share",
   "rows": [
    [
     0.4,
-    25.100203000896332
+    25.168381783992103
    ],
    [
     0.6,
-    25.02259117760915
+    25.075906515389747
    ]
   ],
-  "spread_s": 0.07761182328718164,
+  "spread_s": 0.09247526860235666,
   "track_length_m": 334.0
  },
  "sens.share_springs": {
-  "baseline_s": 25.350921008211582,
+  "baseline_s": 25.44667408935259,
   "best_value": 0.5,
   "channel": "front_roll_share",
   "rows": [
    [
     0.5,
-    24.969755629163352
+    25.009665526994116
    ]
   ],
   "spread_s": 0.0,
   "track_length_m": 334.0
  },
  "sens.track": {
-  "baseline_s": 9.124796974440997,
+  "baseline_s": 9.12873607108718,
   "best_value": 290.0,
   "channel": "mass_kg",
   "rows": [
    [
     290.0,
-    9.10620869254282
+    9.11015203659331
    ]
   ],
   "spread_s": 0.0,
@@ -115,7 +115,7 @@
  ],
  "summary.rig": {
   "balance_index": 0.005792718493426663,
-  "body_roll_deg": 3.801522033182323,
+  "body_roll_deg": 3.801522033182283,
   "front_roll_share": 0.5845916452809556,
   "grip_model": "Pacejka MF5.2",
   "inside_front_liftoff_g": 1.6412596049544304,
@@ -128,8 +128,8 @@
   },
   "rc_front_mm": 35.405612752485084,
   "rc_rear_mm": 35.405612752485084,
-  "roll_stiffness_front": 143.6968433569593,
-  "roll_stiffness_rear": 102.11037013460262,
+  "roll_stiffness_front": 143.6968433569608,
+  "roll_stiffness_rear": 102.1103701346037,
   "roll_stiffness_source": "spring rates × MR² + ARB"
  },
  "summary.zero_roll": "NaN",

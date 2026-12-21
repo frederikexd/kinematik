@@ -467,8 +467,12 @@ class VehicleDynamics:
                                       outer=outer, long_g=long_g)
         return corner.solve(load, **solve_kw)
 
-    def max_lateral_g(self):
+    def max_lateral_g(self, downforce_n: float = 0.0, aero_front_frac: float = 0.45):
         """Bisection for the steady-state lateral g the car can sustain.
+
+        `downforce_n` (N, default 0) adds aero load to the tyres, split front/rear by
+        `aero_front_frac` and evenly left/right, without adding inertial demand: the
+        lap sim's corner speed uses this, so its grip includes load transfer.
 
         LIMITED BY THE FIRST AXLE TO SATURATE, not by the sum of both. In steady
         state there is no yaw acceleration, so moment balance about the CG fixes
@@ -492,9 +496,13 @@ class VehicleDynamics:
         w_f = p.mass * p.g * p.weight_dist_front
         w_r = p.mass * p.g * (1.0 - p.weight_dist_front)
         lo, hi = 0.1, 3.0
+        add_f = max(float(downforce_n), 0.0) * aero_front_frac / 2.0
+        add_r = max(float(downforce_n), 0.0) * (1.0 - aero_front_frac) / 2.0
         for _ in range(40):  # pragma: no mutate (bisection count)
             mid = 0.5 * (lo + hi)
             loads, _ = self.lateral_load_transfer(mid)
+            if add_f or add_r:
+                loads = CornerLoads(loads.fl + add_f, loads.fr + add_f, loads.rl + add_r, loads.rr + add_r)
             Ff, Fr = self.axle_grip(loads)
             # capacity in g of each axle against its own fixed share of demand
             cap_f = Ff / w_f if w_f > 0 else math.inf

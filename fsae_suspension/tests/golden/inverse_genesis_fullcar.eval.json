@@ -1,7 +1,7 @@
 {
  "eval.cool": {
   "accel_s": 4.578047481487089,
-  "autocross_s": 25.568226297126298,
+  "autocross_s": 25.583431793205808,
   "config": {
    "architecture": "single_diff",
    "final_drive": 3.8,
@@ -22,9 +22,9 @@
    "usable_kwh": 8.34624
   },
   "endurance_laps": 66,
-  "endurance_s": 1687.5029356103357,
-  "energy_event_kwh": 6.161226623909595,
-  "energy_margin_kwh": 2.1850133760904047,
+  "endurance_s": 1688.5064983515833,
+  "energy_event_kwh": 6.157432560068679,
+  "energy_margin_kwh": 2.1888074399313213,
   "kill_reasons": [],
   "ok": true,
   "overheat_lap": null,
@@ -79,14 +79,14 @@
  },
  "eval.derate": {
   "accel_s": 4.578047481487089,
-  "autocross_s": 25.568226297126298,
+  "autocross_s": 25.583431793205808,
   "config": {
    "architecture": "single_diff",
    "final_drive": 3.8,
    "parallel": 5,
    "series": 112
   },
-  "derate_penalty_s": 7.6704592284823265,
+  "derate_penalty_s": 7.675020872155664,
   "derived": {
    "mass_kg": 271.84000000000003,
    "n_cells": 560,
@@ -100,7 +100,7 @@
    "usable_kwh": 8.34624
   },
   "endurance_laps": 66,
-  "endurance_s": 2193.753244690169,
+  "endurance_s": 2195.0578759138575,
   "energy_event_kwh": 7392000.0,
   "energy_margin_kwh": -7391991.65376,
   "kill_reasons": [
@@ -116,13 +116,13 @@
   "tv_yaw_note": "",
   "verdict": "ENERGY_SHORT",
   "warnings": [
-   "pack covers 0% of endurance energy; derate +7.67 s/lap (planning-grade)"
+   "pack covers 0% of endurance energy; derate +7.68 s/lap (planning-grade)"
   ]
  },
  "eval.energy": [
   {
    "accel_s": 4.691369748834585,
-   "autocross_s": 25.684944275039022,
+   "autocross_s": 25.69919773423555,
    "config": {
     "architecture": "single_diff",
     "final_drive": 3.8,
@@ -143,7 +143,7 @@
     "usable_kwh": 8.34624
    },
    "endurance_laps": 66,
-   "endurance_s": 1695.2063221525755,
+   "endurance_s": 1696.1470504595463,
    "energy_event_kwh": 0.0,
    "energy_margin_kwh": 8.34624,
    "kill_reasons": [],
@@ -173,7 +173,7 @@
  ],
  "eval.feasible": {
   "accel_s": 4.578047481487089,
-  "autocross_s": 25.568226297126298,
+  "autocross_s": 25.583431793205808,
   "config": {
    "architecture": "single_diff",
    "final_drive": 3.8,
@@ -194,9 +194,9 @@
    "usable_kwh": 8.34624
   },
   "endurance_laps": 66,
-  "endurance_s": 1687.5029356103357,
-  "energy_event_kwh": 6.161226623909595,
-  "energy_margin_kwh": 2.1850133760904047,
+  "endurance_s": 1688.5064983515833,
+  "energy_event_kwh": 6.157432560068679,
+  "energy_margin_kwh": 2.1888074399313213,
   "kill_reasons": [],
   "ok": true,
   "overheat_lap": null,
@@ -211,7 +211,7 @@
  },
  "eval.inf_energy": {
   "accel_s": 4.578047481487089,
-  "autocross_s": 25.568226297126298,
+  "autocross_s": 25.583431793205808,
   "config": {
    "architecture": "single_diff",
    "final_drive": 3.8,
@@ -232,7 +232,7 @@
    "usable_kwh": 8.34624
   },
   "endurance_laps": 66,
-  "endurance_s": 1687.5029356103357,
+  "endurance_s": 1688.5064983515833,
   "energy_event_kwh": "inf",
   "energy_margin_kwh": "-inf",
   "kill_reasons": [
@@ -376,7 +376,7 @@
  "eval.overheat": [
   {
    "accel_s": 4.578047481487089,
-   "autocross_s": 25.568226297126298,
+   "autocross_s": 25.583431793205808,
    "config": {
     "architecture": "single_diff",
     "final_drive": 3.8,
@@ -397,9 +397,9 @@
     "usable_kwh": 8.34624
    },
    "endurance_laps": 66,
-   "endurance_s": 1687.5029356103357,
-   "energy_event_kwh": 6.161226623909595,
-   "energy_margin_kwh": 2.1850133760904047,
+   "endurance_s": 1688.5064983515833,
+   "energy_event_kwh": 6.157432560068679,
+   "energy_margin_kwh": 2.1888074399313213,
    "kill_reasons": [
     "cell reaches the 60 °C limit on endurance lap 7 of 66"
    ],
@@ -428,7 +428,7 @@
  ],
  "eval.regen_only": {
   "accel_s": 4.578047481487089,
-  "autocross_s": 25.568226297126298,
+  "autocross_s": 25.583431793205808,
   "config": {
    "architecture": "single_diff",
    "final_drive": 3.8,
@@ -449,7 +449,7 @@
    "usable_kwh": 8.34624
   },
   "endurance_laps": 66,
-  "endurance_s": 1687.5029356103357,
+  "endurance_s": 1688.5064983515833,
   "energy_event_kwh": 0.0,
   "energy_margin_kwh": 8.34624,
   "kill_reasons": [],
@@ -466,7 +466,7 @@
  },
  "eval.rwd_twin": {
   "accel_s": 4.744415287254417,
-  "autocross_s": 25.833195065976653,
+  "autocross_s": 25.84859823135193,
   "config": {
    "architecture": "twin_axle",
    "final_drive": 3.2,
@@ -487,9 +487,9 @@
    "usable_kwh": 8.34624
   },
   "endurance_laps": 66,
-  "endurance_s": 1704.990874354459,
-  "energy_event_kwh": 5.772136190534707,
-  "energy_margin_kwh": 2.574103809465293,
+  "endurance_s": 1706.0074832692274,
+  "energy_event_kwh": 5.768808150448525,
+  "energy_margin_kwh": 2.577431849551475,
   "kill_reasons": [],
   "ok": true,
   "overheat_lap": null,
@@ -504,14 +504,14 @@
  },
  "eval.short": {
   "accel_s": 4.642954701392341,
-  "autocross_s": 25.331255913965077,
+  "autocross_s": 25.35020043169465,
   "config": {
    "architecture": "single_diff",
    "final_drive": 4.0,
    "parallel": 3,
    "series": 88
   },
-  "derate_penalty_s": 2.170716340185017,
+  "derate_penalty_s": 2.1675521764349015,
   "derived": {
    "mass_kg": 241.796,
    "n_cells": 264,
@@ -525,11 +525,11 @@
    "usable_kwh": 3.934656
   },
   "endurance_laps": 66,
-  "endurance_s": 1815.1301687739062,
-  "energy_event_kwh": 5.507976375447879,
-  "energy_margin_kwh": -1.5733203754478793,
+  "endurance_s": 1816.1716721365503,
+  "energy_event_kwh": 5.503126749822436,
+  "energy_margin_kwh": -1.5684707498224362,
   "kill_reasons": [
-   "endurance needs 5.51 kWh, pack holds 3.93 kWh usable (-1.57 kWh)"
+   "endurance needs 5.50 kWh, pack holds 3.93 kWh usable (-1.57 kWh)"
   ],
   "ok": true,
   "overheat_lap": null,
@@ -546,14 +546,14 @@
  },
  "eval.short_and_hot": {
   "accel_s": 4.642954701392341,
-  "autocross_s": 25.331255913965077,
+  "autocross_s": 25.35020043169465,
   "config": {
    "architecture": "single_diff",
    "final_drive": 4.0,
    "parallel": 3,
    "series": 88
   },
-  "derate_penalty_s": 2.170716340185017,
+  "derate_penalty_s": 2.1675521764349015,
   "derived": {
    "mass_kg": 241.796,
    "n_cells": 264,
@@ -567,9 +567,9 @@
    "usable_kwh": 3.934656
   },
   "endurance_laps": 66,
-  "endurance_s": 1815.1301687739062,
-  "energy_event_kwh": 5.507976375447879,
-  "energy_margin_kwh": -1.5733203754478793,
+  "endurance_s": 1816.1716721365503,
+  "energy_event_kwh": 5.503126749822436,
+  "energy_margin_kwh": -1.5684707498224362,
   "kill_reasons": [
    "cell reaches the 60 °C limit on endurance lap 3 of 66"
   ],
@@ -588,14 +588,14 @@
  },
  "eval.small_energy": {
   "accel_s": 4.578047481487089,
-  "autocross_s": 25.568226297126298,
+  "autocross_s": 25.583431793205808,
   "config": {
    "architecture": "single_diff",
    "final_drive": 3.8,
    "parallel": 5,
    "series": 112
   },
-  "derate_penalty_s": 7.670467889137889,
+  "derate_penalty_s": 7.675029537961742,
   "derived": {
    "mass_kg": 271.84000000000003,
    "n_cells": 560,
@@ -609,7 +609,7 @@
    "usable_kwh": 0.0
   },
   "endurance_laps": 66,
-  "endurance_s": 2193.753816293436,
+  "endurance_s": 2195.0584478570586,
   "energy_event_kwh": 0.14784,
   "energy_margin_kwh": -0.14784,
   "kill_reasons": [
@@ -625,12 +625,12 @@
   "tv_yaw_note": "",
   "verdict": "ENERGY_SHORT",
   "warnings": [
-   "pack covers 0% of endurance energy; derate +7.67 s/lap (planning-grade)"
+   "pack covers 0% of endurance energy; derate +7.68 s/lap (planning-grade)"
   ]
  },
  "eval.tv": {
   "accel_s": 4.127096765621274,
-  "autocross_s": 25.15147792339397,
+  "autocross_s": 25.163984244745635,
   "config": {
    "architecture": "four_tv",
    "final_drive": 4.5,
@@ -651,9 +651,9 @@
    "usable_kwh": 8.9424
   },
   "endurance_laps": 66,
-  "endurance_s": 1659.997542944002,
-  "energy_event_kwh": 7.272614202526574,
-  "energy_margin_kwh": 1.6697857974734251,
+  "endurance_s": 1660.8229601532119,
+  "energy_event_kwh": 7.26731161017504,
+  "energy_margin_kwh": 1.6750883898249596,
   "kill_reasons": [],
   "ok": true,
   "overheat_lap": null,
@@ -725,7 +725,7 @@
  ],
  "eval.zero_energy": {
   "accel_s": 4.578047481487089,
-  "autocross_s": 25.568226297126298,
+  "autocross_s": 25.583431793205808,
   "config": {
    "architecture": "single_diff",
    "final_drive": 3.8,
@@ -746,7 +746,7 @@
    "usable_kwh": 0.0
   },
   "endurance_laps": 66,
-  "endurance_s": 1687.5029356103357,
+  "endurance_s": 1688.5064983515833,
   "energy_event_kwh": 0.0,
   "energy_margin_kwh": 0.0,
   "kill_reasons": [],

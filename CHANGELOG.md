@@ -3,6 +3,17 @@
 
 ## Unreleased
 
+**Cornering grip now includes load transfer everywhere.** Working each physics area out by hand found two
+places that read optimistic. The GGV's lateral limit (`ggv.py`, also used by `laptime.py`) added both axles'
+grip; a steady car is limited by the first axle to saturate, as `VehicleDynamics.max_lateral_g` already was. The
+gap was 0.05 % on the default car and 2.9 to 3.5 % on an unbalanced one (stiff rear bar). The lap sim's corner
+speed (`lapsim.py`) put each tyre at a quarter of the load, leaving load transfer out: 4.4 to 5.5 % more grip
+than the car's own limit, about 2 to 3 % too fast through corners. It now takes `max_lateral_g` with the
+downforce added (`LapSimParams.aero_balance_front`, default 0.45). Lap times get slower: the default car's skidpad
+goes from 4.909 to 5.067 s. The registered FSG lap-time test is rerun and recorded as a rerun, the registered
+numbers unchanged: autocross mean error 6.87 to 6.90 % (2023), 8.10 to 7.81 % (2024), 12.58 to 12.51 % (2025), 9.98 to
+9.94 % (2026). PHYSICS.md sections 3 to 5 corrected to match the code.
+
 **A shorter README.** It opens with a 30-second summary; the benchmark tables, blind-test table, misses, hand check, full trust table, maturity table, team-board example and re-run commands moved unchanged to `docs/EVIDENCE.md`.
 
 **The rotor optimiser no longer reads rotors too cool; the tilt-test planner uses the height above the axles.**

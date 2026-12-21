@@ -310,9 +310,9 @@
   "buildable": true,
   "delta": {
    "acceleration": -8.1,
-   "autocross": -8.6,
-   "skidpad": -7.1,
-   "total": -23.8
+   "autocross": -8.3,
+   "skidpad": -6.7,
+   "total": -23.1
   },
   "findings": [
    {
@@ -367,12 +367,12 @@
   },
   "real": {
    "acceleration": 91.85345223489583,
-   "autocross": 116.42916408970791,
-   "skidpad": 67.90598480632947,
-   "total": 276.1886011309332
+   "autocross": 116.66599206033538,
+   "skidpad": 68.3446433382367,
+   "total": 276.8640876334679
   },
-  "text": "BUILDABLE. Reconciled build is +60.0 kg and -11 mm CG vs the paper baseline, costing an estimated -23.8 points across the dynamic events. That gap is the price of the estimates meeting reality — close it by attacking the heaviest over-budget subsystem, not by re-optimising suspension in a vacuum.",
-  "total": -23.8
+  "text": "BUILDABLE. Reconciled build is +60.0 kg and -11 mm CG vs the paper baseline, costing an estimated -23.1 points across the dynamic events. That gap is the price of the estimates meeting reality — close it by attacking the heaviest over-budget subsystem, not by re-optimising suspension in a vacuum.",
+  "total": -23.1
  },
  "assess.heavy": {
   "any_estimate": false,
@@ -380,9 +380,9 @@
   "buildable": true,
   "delta": {
    "acceleration": -12.0,
-   "autocross": -12.3,
-   "skidpad": -10.1,
-   "total": -34.4
+   "autocross": -11.9,
+   "skidpad": -11.8,
+   "total": -35.7
   },
   "findings": [
    {
@@ -447,12 +447,12 @@
   },
   "real": {
    "acceleration": 87.9925421328149,
-   "autocross": 112.68874544350544,
-   "skidpad": 64.94983820337573,
-   "total": 265.63112577969605
+   "autocross": 113.08398816652189,
+   "skidpad": 63.2239860417911,
+   "total": 264.3005163411279
   },
-  "text": "BUILDABLE. Reconciled build is +90.0 kg and -9 mm CG vs the paper baseline, costing an estimated -34.4 points across the dynamic events. That gap is the price of the estimates meeting reality — close it by attacking the heaviest over-budget subsystem, not by re-optimising suspension in a vacuum.",
-  "total": -34.4
+  "text": "BUILDABLE. Reconciled build is +90.0 kg and -9 mm CG vs the paper baseline, costing an estimated -35.7 points across the dynamic events. That gap is the price of the estimates meeting reality — close it by attacking the heaviest over-budget subsystem, not by re-optimising suspension in a vacuum.",
+  "total": -35.7
  },
  "assess.kin": {
   "any_estimate": false,
@@ -460,9 +460,9 @@
   "buildable": true,
   "delta": {
    "acceleration": -9.2,
-   "autocross": -10.3,
-   "skidpad": -9.0,
-   "total": -28.5
+   "autocross": -10.2,
+   "skidpad": -7.4,
+   "total": -26.8
   },
   "findings": [
    {
@@ -517,12 +517,12 @@
   },
   "real": {
    "acceleration": 90.83186877162876,
-   "autocross": 114.72809367382317,
-   "skidpad": 65.97783066340097,
-   "total": 271.5377931088529
+   "autocross": 114.82266753829987,
+   "skidpad": 67.56188544551979,
+   "total": 273.21642175544844
   },
-  "text": "BUILDABLE. Reconciled build is +60.0 kg and -11 mm CG vs the paper baseline, costing an estimated -28.5 points across the dynamic events. That gap is the price of the estimates meeting reality — close it by attacking the heaviest over-budget subsystem, not by re-optimising suspension in a vacuum.",
-  "total": -28.5
+  "text": "BUILDABLE. Reconciled build is +60.0 kg and -11 mm CG vs the paper baseline, costing an estimated -26.8 points across the dynamic events. That gap is the price of the estimates meeting reality — close it by attacking the heaviest over-budget subsystem, not by re-optimising suspension in a vacuum.",
+  "total": -26.8
  },
  "assess.laps": {
   "any_estimate": false,
@@ -530,9 +530,9 @@
   "buildable": true,
   "delta": {
    "acceleration": -6.8,
-   "autocross": -7.3,
-   "skidpad": -6.1,
-   "total": -20.2
+   "autocross": -7.0,
+   "skidpad": -5.5,
+   "total": -19.3
   },
   "findings": [
    {
@@ -587,12 +587,12 @@
   },
   "real": {
    "acceleration": 93.16874260159543,
-   "autocross": 117.67397887114736,
-   "skidpad": 68.93774200650269,
-   "total": 279.78046347924544
+   "autocross": 118.00705178791821,
+   "skidpad": 69.52735009225596,
+   "total": 280.7031444817696
   },
-  "text": "BUILDABLE. Reconciled build is +50.0 kg and -11 mm CG vs the paper baseline, costing an estimated -20.2 points across the dynamic events. That gap is the price of the estimates meeting reality — close it by attacking the heaviest over-budget subsystem, not by re-optimising suspension in a vacuum.",
-  "total": -20.2
+  "text": "BUILDABLE. Reconciled build is +50.0 kg and -11 mm CG vs the paper baseline, costing an estimated -19.3 points across the dynamic events. That gap is the price of the estimates meeting reality — close it by attacking the heaviest over-budget subsystem, not by re-optimising suspension in a vacuum.",
+  "total": -19.3
  },
  "assess.light": {
   "any_estimate": false,
@@ -911,9 +911,9 @@
   "buildable": true,
   "delta": {
    "acceleration": -8.1,
-   "autocross": -8.6,
-   "skidpad": -7.1,
-   "total": -23.8
+   "autocross": -8.3,
+   "skidpad": -6.6,
+   "total": -23.0
   },
   "findings": [
    {
@@ -968,12 +968,12 @@
   },
   "real": {
    "acceleration": 91.85345223489583,
-   "autocross": 116.42916408970791,
-   "skidpad": 67.90598480632947,
-   "total": 276.1886011309332
+   "autocross": 116.74895909818609,
+   "skidpad": 68.38125351548773,
+   "total": 276.9836648485697
   },
-  "text": "BUILDABLE. Reconciled build is +60.0 kg and -11 mm CG vs the paper baseline, costing an estimated -23.8 points across the dynamic events. That gap is the price of the estimates meeting reality — close it by attacking the heaviest over-budget subsystem, not by re-optimising suspension in a vacuum.",
-  "total": -23.8
+  "text": "BUILDABLE. Reconciled build is +60.0 kg and -11 mm CG vs the paper baseline, costing an estimated -23.0 points across the dynamic events. That gap is the price of the estimates meeting reality — close it by attacking the heaviest over-budget subsystem, not by re-optimising suspension in a vacuum.",
+  "total": -23.0
  },
  "assess.sim": {
   "any_estimate": false,
@@ -981,9 +981,9 @@
   "buildable": true,
   "delta": {
    "acceleration": -8.3,
-   "autocross": -9.4,
-   "skidpad": -8.2,
-   "total": -25.8
+   "autocross": -9.2,
+   "skidpad": -9.7,
+   "total": -27.2
   },
   "findings": [
    {
@@ -1038,12 +1038,12 @@
   },
   "real": {
    "acceleration": 91.73722562746478,
-   "autocross": 115.63825537857295,
-   "skidpad": 66.83943210718492,
-   "total": 274.2149131132227
+   "autocross": 115.77503678958658,
+   "skidpad": 65.30962510022277,
+   "total": 272.82188751727415
   },
-  "text": "BUILDABLE. Reconciled build is +60.0 kg and -11 mm CG vs the paper baseline, costing an estimated -25.8 points across the dynamic events. That gap is the price of the estimates meeting reality — close it by attacking the heaviest over-budget subsystem, not by re-optimising suspension in a vacuum.",
-  "total": -25.8
+  "text": "BUILDABLE. Reconciled build is +60.0 kg and -11 mm CG vs the paper baseline, costing an estimated -27.2 points across the dynamic events. That gap is the price of the estimates meeting reality — close it by attacking the heaviest over-budget subsystem, not by re-optimising suspension in a vacuum.",
+  "total": -27.2
  },
  "assume.blank": [
   {
@@ -1786,18 +1786,18 @@
  "times": [
   {
    "acceleration": 3.7089149172002593,
-   "autocross": 30.359970035306677,
-   "skidpad": 4.799298814916458
+   "autocross": 30.81496767519704,
+   "skidpad": 4.887862296954138
   },
   {
    "acceleration": 3.7438963492693693,
-   "autocross": 30.20413767361058,
-   "skidpad": 4.753452405684161
+   "autocross": 30.65608513619136,
+   "skidpad": 4.842705040717553
   },
   {
    "acceleration": 3.7089149172002593,
-   "autocross": 60.719940070613355,
-   "skidpad": 4.799298814916458
+   "autocross": 61.62993535039408,
+   "skidpad": 4.887862296954138
   }
  ],
  "times.fake": {

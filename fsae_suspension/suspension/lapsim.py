@@ -108,6 +108,7 @@ class LapSimParams:
     rho: float = 1.225               # air density, kg/m^3
     cl_a: float = 2.5                # downforce coefficient * frontal area, m^2 (ClA)
     cd_a: float = 1.2                # drag coefficient * frontal area, m^2 (CdA)
+    aero_balance_front: float = 0.45  # share of downforce on the front axle (corner grip)
     # Rolling / driveline drag as an equivalent constant decel, g
     rolling_g: float = 0.015
     g: float = 9.81
@@ -230,13 +231,8 @@ class LapSimulator:
             for _ in range(12):
                 # downforce at current v adds to vertical load -> more grip
                 Fz_aero = 0.5 * p.rho * p.cl_a * v * v
-                mu = self._grip_mu(W + Fz_aero)
-                if not np.isfinite(mu) or mu <= 0:
-                    mu = 1.2                       # safe physical default
-                    self._warn("Cornering grip returned a non-physical value at "
-                               "some corner; substituted mu=1.2 there.")
-                # available lateral accel = mu*(W+DF)/m ; required = v^2/R
-                a_lat = mu * (W + Fz_aero) / p.mass
+                # available lateral accel, WITH load transfer ; required = v^2/R
+                a_lat = self._lateral_limit_ms2(Fz_aero)
                 v_new = math.sqrt(max(a_lat * radius, 1.0))
                 if abs(v_new - v) < 0.05:  # pragma: no mutate (tolerance)
                     v = v_new
@@ -247,6 +243,33 @@ class LapSimulator:
             self._warn(f"Corner-speed solve failed on a segment ({type(e).__name__}); "
                        "used floor speed there.")
             return p.V_MIN
+
+    def _lateral_limit_ms2(self, Fz_aero: float) -> float:
+        """
+        Steady cornering limit (m/s^2) at this downforce (N), WITH lateral load
+        transfer: VehicleDynamics.max_lateral_g, the first axle to saturate, with the
+        downforce on the tyres but not in the inertial demand. Before 2026-12-20 the
+        corner speed used _grip_mu, which puts each tyre at a quarter of the load and
+        so left load transfer out: 4.4 to 5.5 % more grip than the car's own limit.
+        _grip_mu still sets straight-line traction, where there is no lateral transfer.
+        Cached on 50 N downforce bins; never raises.
+        """
+        p = self.p
+        key = int(max(Fz_aero, 0.0) / 50.0)  # pragma: no mutate (50 N buckets)
+        cache = self.__dict__.setdefault("_lat_cache", {})
+        if key in cache:
+            return cache[key]
+        try:
+            g_lat = float(self.veh.max_lateral_g(downforce_n=key * 50.0,
+                                                 aero_front_frac=p.aero_balance_front))
+            if not np.isfinite(g_lat) or g_lat <= 0:
+                raise ValueError
+        except Exception:
+            g_lat = 1.2
+            self._warn("Cornering grip returned a non-physical value at some corner; "
+                       "substituted 1.2 g there.")
+        cache[key] = g_lat * p.g
+        return cache[key]
 
     def _grip_mu(self, Fz_total: float) -> float:
         """
@@ -519,7 +542,7 @@ class LapSimulator:
                 v = float(max(v, p.V_MIN))
                 Fz_aero = 0.5 * p.rho * p.cl_a * v * v
                 mu = self._grip_mu(p.mass * p.g + Fz_aero)
-                lat.append(mu * (p.mass * p.g + Fz_aero) / p.mass / p.g)
+                lat.append(self._lateral_limit_ms2(Fz_aero) / p.g)
                 acc.append(max(self._tractive_accel(v, mu) / p.g, 0.0))
                 brk.append(self._braking_decel(v) / p.g)
             return dict(speed=speeds,
