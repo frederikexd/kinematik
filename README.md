@@ -295,6 +295,8 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
 - Jack Chester, MEng ACGI AMIMechE, Technical Manager at Procter & Chester (Measurements) Ltd (PCM), reviewed the
   measurement side of an earlier draft of the methodology paper, and his review shaped the gauged-link design module
   ([PCM Formula Student support](https://www.pcm-uk.com/about/formula-student)).
+- Kyle Streuter (PFC Brakes) suggested the effusivity-based heat split between rotor and pads, the parked-rotor
+  blower case and the surface-layer mass, and named vane and natural convection as the model's biggest uncertainties.
 
 Acknowledgment records feedback received and does not imply endorsement.
 
