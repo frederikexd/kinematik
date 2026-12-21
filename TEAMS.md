@@ -1,6 +1,6 @@
 # Who has tried KinematiK
 
-Members of 30+ Formula Student teams have tried KinematiK. No team runs it in its own design cycle yet.
+Members of 40+ Formula Student teams have tried KinematiK. No team runs it in its own design cycle yet.
 
 Where KinematiK has been checked against a team's real car, the results are written up as case studies, misses
 included: [What it has found on real cars](README.md#what-it-has-found-on-real-cars).
