@@ -16,12 +16,12 @@ G = 1.4
 def test_the_constants_and_the_open_area():
     assert (td.R_AIR, td.GAMMA) == (287.0, 1.4)
     for th in (0.0, 0.3, 1.0, math.pi / 2):
-        frac = 0.5 * (1 - math.cos(2 * th))
+        frac = 1 - math.cos(th)                       # thin plate: the bore less its projection A cos(theta)
         assert td.throttle_flow_area(th, 2e-3) == pytest.approx(2e-3 * (0.02 + 0.98 * frac), rel=1e-12)
         assert td.throttle_flow_area(th, 2e-3, 0.1) == pytest.approx(2e-3 * (0.1 + 0.9 * frac), rel=1e-12)
     assert td.throttle_flow_area(2.5, 2e-3) == pytest.approx(2e-3)                   # past 90 deg: full bore
     assert td.throttle_flow_area(-0.4, 2e-3) == pytest.approx(2e-3 * 0.02)           # below closed: the leak
-    assert td.throttle_flow_area(0.5, 2e-3, -0.3) == pytest.approx(2e-3 * 0.5 * (1 - math.cos(1.0)))
+    assert td.throttle_flow_area(0.5, 2e-3, -0.3) == pytest.approx(2e-3 * (1 - math.cos(0.5)))
 
 
 def _mdot(A, pu, pd, T=298.0, Cd=0.7):
@@ -70,7 +70,7 @@ def _oracle(springs, inertia, man, res, theta_open_deg, coeff, dt, t_max):
             a = 0.0
         else:
             a = (drive - math.copysign(cap, drive)) / I
-        A = man.bore_area_m2 * (0.02 + 0.98 * 0.5 * (1 - math.cos(2 * min(max(th, 0.0), math.pi / 2))))
+        A = man.bore_area_m2 * (0.02 + 0.98 * (1 - math.cos(min(max(th, 0.0), math.pi / 2))))
         md = _mdot(A, pa, p, man.T_ambient_K, man.Cd) if p < pa else 0.0
         return om, a, 287.0 * man.T_ambient_K / V * (md - max(man.engine_draw_kgps, 0.0))
     th, om, p, t = th_open, 0.0, (man.p_manifold0_Pa if man.p_manifold0_Pa is not None else pa), 0.0

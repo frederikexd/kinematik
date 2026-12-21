@@ -677,7 +677,8 @@ class RotorThermalParams:
     """
     ambient_c: float = 35.0
     ambient_is_local: bool = False
-    fric_to_rotor: float = 0.92      # fraction of brake power into the disc (rest -> pad)
+    fric_to_rotor: float = 0.92      # fraction of brake power into the disc; the rest enters the pad and,
+                                     # through its backing plate and pistons, the caliper node
 
     # conduction conductances (W/K) between lumped nodes
     k_ring_hat: float = 14.0         # friction ring  <-> hat/bell
@@ -764,8 +765,12 @@ class RotorThermalModel:
         ring:    C_ring·dT/dt = Q_brake − Q_conv(face,vent) − Q_rad
                                  − k_ring_hat·(T_ring−T_hat) − k_pad_caliper·(T_ring−T_cal)
         hat:     C_hat·dT/dt  = k_ring_hat·(T_ring−T_hat) − k_hat_hub·(T_hat−T_hub)
-        caliper: C_cal·dT/dt  = k_pad_caliper·(T_ring−T_cal) − k_caliper_fluid·(T_cal−T_fluid)
+        caliper: C_cal·dT/dt  = Q_pad + k_pad_caliper·(T_ring−T_cal) − k_caliper_fluid·(T_cal−T_fluid)
                                  − fluid_to_ambient·(T_cal−T_amb)
+
+    Q_brake = fric_to_rotor·q and Q_pad = (1 − fric_to_rotor)·q, so all of the braking
+    heat enters the network. The pad has no node of its own (its heat capacity is small
+    next to the caliper's), so its share goes to the caliper it is pressed against.
         fluid:   C_fluid·dT/dt= k_caliper_fluid·(T_cal−T_fluid)
         hub:     large sink, drifts up slowly.
 
@@ -868,6 +873,12 @@ class RotorThermalModel:
                                "results near that step are coarse.")
                 dt = dt_macro / n_sub
                 q_brake = p.fric_to_rotor * q_in[s]
+                #  THE PAD SHARE IS HEAT TOO. It used to be dropped: 92 % went into the
+                #  ring and the other 8 % into nothing, so the caliper and fluid saw only
+                #  what conducted across k_pad_caliper and the fluid-boil check read cool,
+                #  the unsafe side. The pad presses on the pistons, so its share goes to
+                #  the caliper node; the network now conserves the braking energy.
+                q_pad = (1.0 - p.fric_to_rotor) * q_in[s]
                 hf = h_face[s]; hv = h_vent[s]
                 for _ in range(n_sub):
                     # ring losses
@@ -884,7 +895,7 @@ class RotorThermalModel:
                     # caliper
                     q_cal_fluid = p.k_caliper_fluid * (T_cal - T_fluid)
                     q_cal_amb = p.fluid_to_ambient_w_k * (T_cal - Tamb)
-                    dT_cal = (q_ring_cal - q_cal_fluid - q_cal_amb) * (dt / C_cal)
+                    dT_cal = (q_pad + q_ring_cal - q_cal_fluid - q_cal_amb) * (dt / C_cal)
                     # fluid
                     dT_fluid = (q_cal_fluid) * (dt / C_fluid)
                     # hub (slow sink)

@@ -3,6 +3,15 @@
 
 ## Unreleased
 
+**Two places where the code disagreed with the physics it states, found by working the derivations out by
+hand.** The throttle's open area (`throttle_dynamics.throttle_flow_area`) is now the bore less the plate's
+projection, A (1 - cos theta), as its docstring says; the code computed sin^2(theta), which opened 1.9x the area at
+30 deg and 1.7x at 45 deg (full throttle is unchanged). The rotor thermal network (`brakes.RotorThermalModel`) sent
+`fric_to_rotor` (92 %) of the braking heat into the ring and dropped the rest; the pad's share now goes into the
+caliper node, so the network conserves the braking energy and the caliper and fluid no longer read cool, the
+unsafe side for a fluid-boil check. Neither model is used by a registered blind test: the Knights rotor
+registration uses `brake_session`, and the Waikato launch runs at full throttle.
+
 **Cornering grip now includes load transfer everywhere.** Working each physics area out by hand found two
 places that read optimistic. The GGV's lateral limit (`ggv.py`, also used by `laptime.py`) added both axles'
 grip; a steady car is limited by the first axle to saturate, as `VehicleDynamics.max_lateral_g` already was. The

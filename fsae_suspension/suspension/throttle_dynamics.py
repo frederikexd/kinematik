@@ -79,7 +79,11 @@ def throttle_flow_area(theta_rad: float, bore_area_m2: float,
     normalised so theta=90° gives ~ the full bore. A small leak area at closed
     (theta≈0) keeps the idle path open and avoids a divide-by-zero in flow.
     """
-    frac = 0.5 * (1.0 - math.cos(2.0 * min(max(theta_rad, 0.0), math.pi / 2)))
+    #  1 − cos(theta), as stated above: a thin plate tilted theta from closed blocks
+    #  its projection A·cos(theta). This used to compute 0.5·(1 − cos 2·theta) =
+    #  sin²(theta), which also reaches the full bore at 90° but opened 1.9x the area
+    #  at 30° (0.25 against 0.134) and 1.7x at 45°.
+    frac = 1.0 - math.cos(min(max(theta_rad, 0.0), math.pi / 2))
     frac = max(frac, 0.0)
     leak = max(theta_closed_area_frac, 0.0)
     return bore_area_m2 * (leak + (1.0 - leak) * frac)

@@ -377,7 +377,8 @@ def _network(geom, cmap, p, t, q, v, laps=1):
                 hu = p.k_hat_hub * (H - U)
                 cf, ca = p.k_caliper_fluid * (C - F), p.fluid_to_ambient_w_k * (C - Ta)
                 R, H, C, F, U = (R + (p.fric_to_rotor * q[s] + conv - rad - rh - rc) * dt / Cr,
-                                 H + (rh - hu) * dt / Ch, C + (rc - cf - ca) * dt / Cc, F + cf * dt / Cf,
+                                 H + (rh - hu) * dt / Ch, C + ((1.0 - p.fric_to_rotor) * q[s] + rc - cf - ca) * dt / Cc,
+                                 F + cf * dt / Cf,
                                  U + (hu - 8.0 * (U - Ta)) * dt / Cu)
             R, F = (Ta if math.isnan(R) else R), (Ta if math.isnan(F) else F)
         out[:, s] = (R, H, C, F)
