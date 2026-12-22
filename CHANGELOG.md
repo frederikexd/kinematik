@@ -3,6 +3,11 @@
 
 ## Unreleased
 
+**The CAN check in the app.** The Data Acquisition tab has a panel (`ui/can_check.py`) that takes .dbc files with C
+headers, or a zip of a repository, and shows each finding with the lines it came from; the report downloads as text. A
+zip is opened in memory, a folder that every file sits in is dropped from the paths, and files over 5 MB or past 50 MB
+of source in total are left out and named. `suspension/can_check.py` still runs on its own, with only Python installed.
+
 **A CAN definition check: a team's .dbc files against the CAN IDs its firmware defines.** `python -m
 suspension.can_check FOLDER` reads every `.dbc` and the team-written C headers and sources in a folder (vendor
 Drivers, CMSIS and Middlewares folders skipped) and reports eight kinds of disagreement: a firmware ID with no DBC

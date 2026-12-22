@@ -1,11 +1,14 @@
-"""CAN definition check: DBC parsing, bit layout, and rules R1-R8 on small hand-made files."""
+"""CAN definition check: DBC parsing, bit layout, and rules R1-R9 on small hand-made files."""
 from __future__ import annotations
 
+import io
+import zipfile
 from pathlib import Path
 
 import pytest
 
 from suspension import can_check as cc
+from ui import can_check as panel
 
 DBC = """VERSION ""
 
@@ -229,3 +232,70 @@ def test_zero_length_signal_is_reported_not_a_crash():
 @pytest.mark.parametrize("line", ["BO_ 5 M005_Ok: 1 X", "BO_ 5 M005_Ok : 1 X"])
 def test_bo_spacing(line):
     assert cc.parse_dbc(line + "\n", "a.dbc")[0].name == "M005_Ok"
+
+
+def _zip(entries: dict[str, bytes]) -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        for name, data in entries.items():
+            z.writestr(name, data)
+    return buf.getvalue()
+
+
+def test_unpack_reads_a_repository_zip_like_the_folder(tmp_path: Path):
+    tree = {"CAN/EV.dbc": DBC.encode(), "TB/inc/comms.h": b"#define CAN_ID_ERRORS 10\n",
+            "TB/Drivers/hal.h": b"#define CAN_ID_VENDOR 1234\n", "README.md": b"#define CAN_ID_NOT_CODE 5\n"}
+    for name, data in tree.items():
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_bytes(data)
+    files, skipped = cc.unpack([("repo.zip", _zip({f"repo-main/{n}": d for n, d in tree.items()}))])
+    assert [n for n, _ in files] == ["CAN/EV.dbc", "TB/inc/comms.h"] and skipped == []
+    assert cc.read_texts(files) == cc.scan(tmp_path)
+
+
+def test_unpack_keeps_paths_when_the_zip_has_no_single_top_folder():
+    files, _ = cc.unpack([("a.zip", _zip({"EV.dbc": b"", "TB/comms.h": b""}))])
+    assert [n for n, _ in files] == ["EV.dbc", "TB/comms.h"]
+
+
+def test_unpack_plain_files_and_what_is_left_out(monkeypatch):
+    monkeypatch.setattr(cc, "MAX_FILE_BYTES", 10)
+    monkeypatch.setattr(cc, "MAX_TOTAL_BYTES", 15)
+    files, skipped = cc.unpack([("EV.dbc", b"BO_"), ("big.dbc", b"x" * 11), ("bad.zip", b"not a zip"),
+                                ("t.zip", _zip({"a.h": b"y" * 11, "b.h": b"y" * 10, "c.h": b"y" * 6, "d.h": b"y"}))])
+    assert files == [("EV.dbc", "BO_"), ("b.h", "y" * 10)]
+    assert [s.split(":")[0] for s in skipped] == ["big.dbc", "bad.zip", "a.h", "t.zip"]
+    assert "stopped at c.h" in skipped[-1]
+
+
+def test_panel_escape():
+    assert panel.escape("M0_A [0|6553.6] <b> $x$") == r"M0\_A \[0\|6553.6\] \<b\> \$x\$"
+
+
+def _panel(uploads):
+    from streamlit.testing.v1 import AppTest
+    root = str(Path(__file__).resolve().parents[1])
+    return AppTest.from_string(
+        f"import sys\nsys.path.insert(0, {root!r})\n"
+        "import streamlit as st\nfrom ui import can_check\n"
+        "class U:\n    def __init__(s, n, d): s.name, s.d = n, d\n    def getvalue(s): return s.d\n"
+        f"_real = st.file_uploader\nst.file_uploader = lambda *a, **k: [U(n, d) for n, d in {uploads!r}]\n"
+        "try:\n    can_check.render()\nfinally:\n    st.file_uploader = _real\n", default_timeout=60).run()
+
+
+def test_panel_empty_no_dbc_and_findings():
+    pytest.importorskip("streamlit")
+    at = _panel([])
+    assert not at.exception and not at.info
+    at = _panel([("a.h", b"#define CAN_ID_ERRORS 10\n")])
+    assert not at.exception and "No DBC messages" in at.info[0].value
+    at = _panel([("EV.dbc", DBC.encode()), ("a.h", b"#define CAN_ID_ERRORS 10\n")])
+    text = "\n".join(m.value for m in at.markdown)
+    assert not at.exception and "Disagrees" in text and "M010\\_Pack\\_Errors" in text
+    assert "**1** firmware IDs" in text and any("a.h:1 CAN_ID_ERRORS = 10" in c.value for c in at.code)
+
+
+def test_panel_clean_file_without_firmware():
+    pytest.importorskip("streamlit")
+    at = _panel([("EV.dbc", b'BO_ 5 M005_A: 1 TB\n SG_ A : 0|8@1+ (1,0) [0|255] "" X\n')])
+    assert not at.exception and at.success and "only the DBC files" in at.info[0].value

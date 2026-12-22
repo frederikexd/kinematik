@@ -24,7 +24,7 @@ What it reads and what it does not:
     message timing, or anything on the car. A clean report means the definitions
     agree, not that the bus works.
 
-Rules (R1-R8), each a Finding with level "mismatch", "check" or "info":
+Rules (R1-R9), each a Finding with level "mismatch", "check" or "info":
   R1  a firmware ID with no DBC message at that ID
   R2  a DBC message named M<digits>_... whose digits (decimal) differ from its ID
   R3  one ID used by differently named messages in two DBC files
@@ -41,9 +41,13 @@ IDs, and R9 was added for a 1-bit signed flag that a hand review found and no ru
 """
 from __future__ import annotations
 
+import io
 import json
 import re
 import sys
+import zipfile
+import zlib
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -51,6 +55,8 @@ STANDARD_MAX = 0x7FF
 EXTENDED_FLAG = 0x80000000
 VENDOR_DIRS = {"drivers", "cmsis", "middlewares"}
 SOURCE_SUFFIXES = {".h", ".c", ".hpp", ".cpp"}
+MAX_FILE_BYTES = 5_000_000          # one uploaded DBC or source file
+MAX_TOTAL_BYTES = 50_000_000        # everything read out of one upload
 
 
 @dataclass
@@ -328,22 +334,69 @@ def _is_vendor(rel: Path) -> bool:
     return any(p.lower() in VENDOR_DIRS for p in rel.parts[:-1])
 
 
+def _wanted(rel: Path) -> bool:
+    ext = rel.suffix.lower()
+    return ext == ".dbc" or (ext in SOURCE_SUFFIXES and not _is_vendor(rel))
+
+
+def read_texts(files: Iterable[tuple[str, str]]) -> tuple[list[DbcMessage], list[FirmwareId], list[str]]:
+    """Every DBC message and firmware CAN ID in (path, text) pairs, and the paths that held any (unitless)."""
+    messages, ids, used = [], [], []
+    for path, text in files:
+        rel = Path(path)
+        if not _wanted(rel):
+            continue
+        if rel.suffix.lower() == ".dbc":
+            messages += parse_dbc(text, path)
+            used.append(path)
+        elif found := read_defines(text, path):
+            ids += found
+            used.append(path)
+    return messages, ids, used
+
+
 def scan(root: Path) -> tuple[list[DbcMessage], list[FirmwareId], list[str]]:
     """Every DBC message and firmware CAN ID under a folder, and the files read (unitless)."""
-    messages, ids, files = [], [], []
-    for p in sorted(root.rglob("*")):
-        if not p.is_file() or ".git" in p.parts:
+    paths = (p for p in sorted(root.rglob("*")) if p.is_file() and ".git" not in p.parts)
+    wanted = ((p, p.relative_to(root)) for p in paths)
+    return read_texts((rel.as_posix(), p.read_text(errors="replace")) for p, rel in wanted if _wanted(rel))
+
+
+def unpack(uploads: Iterable[tuple[str, bytes]]) -> tuple[list[tuple[str, str]], list[str]]:
+    """(path, text) pairs from uploaded files, zips opened in memory, and a note for each file left out (unitless).
+
+    Only .dbc files and team-written C files are read. A folder every file in a zip sits in (GitHub's download adds
+    one) is dropped from the paths. Files over MAX_FILE_BYTES, and anything past MAX_TOTAL_BYTES, are left out."""
+    out: list[tuple[str, str]] = []
+    skipped: list[str] = []
+    total = 0
+    for name, data in uploads:
+        if not name.lower().endswith(".zip"):
+            if len(data) > MAX_FILE_BYTES:
+                skipped.append(f"{name}: over {MAX_FILE_BYTES // 1_000_000} MB")
+            else:
+                out.append((name, data.decode(errors="replace")))
             continue
-        rel = p.relative_to(root)
-        if p.suffix.lower() == ".dbc":
-            messages += parse_dbc(p.read_text(errors="replace"), rel.as_posix())
-            files.append(rel.as_posix())
-        elif p.suffix.lower() in SOURCE_SUFFIXES and not _is_vendor(rel):
-            found = read_defines(p.read_text(errors="replace"), rel.as_posix())
-            if found:
-                ids += found
-                files.append(rel.as_posix())
-    return messages, ids, files
+        try:
+            with zipfile.ZipFile(io.BytesIO(data)) as zf:
+                members = [m for m in zf.infolist() if not m.is_dir()]
+                tops = {m.filename.split("/", 1)[0] if "/" in m.filename else "" for m in members}
+                cut = len(next(iter(tops))) + 1 if len(tops) == 1 and "" not in tops else 0
+                for m in sorted(members, key=lambda m: m.filename):
+                    path = m.filename[cut:]
+                    if not _wanted(Path(path)) or ".git" in Path(path).parts:
+                        continue
+                    if m.file_size > MAX_FILE_BYTES:
+                        skipped.append(f"{path}: over {MAX_FILE_BYTES // 1_000_000} MB")
+                        continue
+                    if total + m.file_size > MAX_TOTAL_BYTES:
+                        skipped.append(f"{name}: stopped at {path}, over {MAX_TOTAL_BYTES // 1_000_000} MB of source")
+                        break
+                    total += m.file_size
+                    out.append((path, zf.read(m).decode(errors="replace")))
+        except (zipfile.BadZipFile, NotImplementedError, RuntimeError, OSError, ValueError, zlib.error) as e:
+            skipped.append(f"{name}: could not be opened ({e})")
+    return out, skipped
 
 
 def format_report(findings: list[Finding], messages: list[DbcMessage], ids: list[FirmwareId]) -> str:

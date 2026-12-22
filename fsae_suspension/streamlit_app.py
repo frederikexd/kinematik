@@ -8064,7 +8064,7 @@ _FREETEXT_KEYWORDS: list[tuple[list[str], str, str]] = [
     # --- coverage-audit additions: every remaining tool gets a note route ----
     #  Without these, a member who types the exact problem a tool solves is
     #  never handed that tool. Keywords are the words a member actually uses.
-    (["daq", "sensor", "logger", "logging", "telemetry", "can bus", "canbus",
+    (["daq", "sensor", "logger", "logging", "telemetry", "can bus", "canbus", "dbc",
       "sample rate", "aliasing", "nyquist"],
      "daq",
      "Your note mentions data acquisition \u2014 the DAQ planner checks Nyquist "
@@ -17574,6 +17574,12 @@ with tab_daq:
         _daq_mod.render()
     except Exception as _daq_err:           # noqa: BLE001 — a broken tab must
         st.error(f"Data Acquisition failed to render: {_daq_err}")  # not kill the app
+    # --- Check your CAN definitions: DBC files against firmware IDs (ui/can_check.py). --- #
+    try:
+        from ui import can_check as _can_check_ui
+        _can_check_ui.render()
+    except Exception as _can_err:           # noqa: BLE001 — a broken panel must not kill the tab
+        st.error(f"CAN definition check failed to render: {_can_err}")
 tab_car = tab4
 
 # Global live notifier: polls the shared store and toasts every session when any
