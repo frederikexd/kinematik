@@ -33,6 +33,9 @@ jobs:
       # every decoder but PNG and JPEG (and the PDF writer) before any mesh is loaded, which closes all eight
       # (TIFF, GIF, PPM/PGM, EPS, PDF append). tests/test_image_safety.py holds that true. Remove these ignores
       # once Streamlit allows Pillow 13.
+      # CVE-2026-137940 (Pillow 13.0.0 and earlier, no fixed release yet) needs an ImageMath divide or modulo on an
+      # untrusted mode "I" image. KinematiK never calls ImageMath, and the TIFF decoder that would supply such an
+      # image is removed by image_safety.py. Remove this ignore once a fixed Pillow is released.
       - name: Known vulnerabilities in the dependencies
         run: >-
           pip-audit -r requirements.txt -r fsae_suspension/requirements.txt
@@ -44,5 +47,6 @@ jobs:
           --ignore-vuln CVE-2026-112395
           --ignore-vuln CVE-2026-112404
           --ignore-vuln CVE-2026-112899
+          --ignore-vuln CVE-2026-137940
       - name: Source security lint (medium and high severity)
         run: bandit -r fsae_suspension -x fsae_suspension/tests -ll -q
