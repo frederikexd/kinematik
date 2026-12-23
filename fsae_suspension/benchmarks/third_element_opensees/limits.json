@@ -1,0 +1,15 @@
+{
+  "registered": "2026-12-22, before the OpenSees model was built or run",
+  "reference_tool": "OpenSeesPy 3.8 (Pacific Earthquake Engineering Research Center), large-displacement static: both front corners of the car as pin-jointed stiff corotational bars (wishbones, tie rod, upright, pushrod, rocker) with the third element as a soft bar between the rockers. No KinematiK code is used in it. The wheel-centre height of each side is imposed; the element length comes from its end nodes, the wheel rate from the change in the vertical force at the wheel centre.",
+  "known_before_the_run": "Reading the code for this benchmark showed that SuspensionKinematics.solve_at_travel moves the LOWER BALL JOINT by the travel, while third_element.py documents its travel, motion ratio and wheel rate as wheel-centre values. The limits below are set for wheel-centre travel, as documented, so a miss of about the ratio between the two is expected. Any fix is made afterwards and labelled as such.",
+  "travel_mm": [-25, -15, -5, 0, 5, 15, 25],
+  "element_rate_n_per_mm": 100.0,
+  "cases": {
+    "default":        {"hardpoints": {}, "rocker_point_mm": [-5.0, 335.0, 360.0]},
+    "offset_point":   {"hardpoints": {}, "rocker_point_mm": [20.0, 345.0, 352.0]},
+    "skewed_rocker":  {"hardpoints": {"rocker_axis": [1.0, 0.15, 0.10]}, "rocker_point_mm": [10.0, 340.0, 355.0]},
+    "steeper_arms":   {"hardpoints": {"upper_front_inner": [-100.0, 245.0, 262.0], "upper_rear_inner": [130.0, 245.0, 250.0], "upper_outer": [18.0, 525.0, 298.0], "lower_outer": [-8.0, 560.0, 112.0], "tie_rod_outer": [88.0, 545.0, 152.0]}, "rocker_point_mm": [-5.0, 335.0, 360.0]}
+  },
+  "quantities": ["heave_length_mm", "roll_length_mm", "mr_heave", "heave_wheel_rate_n_per_mm"],
+  "limits": {"length_mm": 0.01, "mr_heave_rel": 0.001, "wheel_rate_rel": 0.002}
+}

@@ -1,0 +1,14 @@
+{
+  "registered": "2026-12-22, before the published values were read or the OpenSees model was run",
+  "what": "IntegrationLedger.mass_rollup (suspension/interfaces.py): total mass and combined CG from each subsystem's declared mass and CG. The ledger's pass/fail rules (envelopes, airflow, LV power, torque, mount loads) are comparisons of declared numbers and are not covered.",
+  "published": {
+    "source": "R. Mueller, Full Vehicle Dynamics Model of a Formula SAE Racecar Using ADAMS/Car, MSc thesis, Texas A&M University, 2005, tables 9 to 13: driver, ballast and frame masses and CGs of the 2002 TAMU car and their published combination",
+    "limits": {"mass_kg": 0.1, "cg_mm": 1.0},
+    "rule": "Every configuration whose parts and total are both printed is scored. The limits are the rounding of the printed values."
+  },
+  "opensees": {
+    "reference_tool": "OpenSeesPy 3.8 as a virtual set of corner scales: each subsystem is a load on a stiff frame standing on four supports. x and y come from the four reactions with the car level, z from the shift in the reactions with the car tilted 30 degrees, as on a real tilt test.",
+    "cases": "25 cars of eight subsystems, numpy default_rng(20261222): mass 2 to 60 kg, x -400 to 2200 mm, y -400 to 400 mm, z 50 to 900 mm",
+    "limits": {"mass_kg": 0.001, "cg_mm": 0.01}
+  }
+}
