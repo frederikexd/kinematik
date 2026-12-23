@@ -83,6 +83,9 @@ def test_the_diffuser_screen_is_the_equivalent_conical_half_angle():
     ang = math.degrees(math.atan2(math.sqrt(a[-1] / math.pi) - math.sqrt(a[i_t] / math.pi), xs[-1] - xs[i_t]))
     assert r.diffuser_angle_deg == pytest.approx(ang)
     assert r.attached == (ang <= uf.SEPARATION_ANGLE_DEG)
+    xs, a, w = _duct(np.interp(np.linspace(0, 1, 50), [0, 0.4, 1], [0.04, 0.02, 0.4]))
+    past = uf._solve_channel(xs, a, w, 20.0, 1.24, 1.225, 0.75)
+    assert not past.attached and "WARNING" in past.notes
     steep = uf.solve_parametric(exit_rise_mm=250.0, throat_frac=0.7)
     assert not steep.attached and "WARNING" in steep.notes and "upper bound" in steep.notes
     gentle = uf.solve_parametric(exit_rise_mm=40.0)

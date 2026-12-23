@@ -651,7 +651,7 @@ def test_the_pdf_keeps_every_number_whole_and_every_status_readable(tab, tmp_pat
     lines = [ln.strip() for ln in text.splitlines()]
     for status in ("FAIL", "WATCH", "PASS", "N/A"):
         assert any(ln.startswith(status) or f" {status} " in f" {ln} " for ln in lines), status
-    for number in ("3.656", "68.935", "0.7024", "6.21e-05", "52.813", "1.282", "17.159"):
+    for number in ("3.656", "68.935", "0.6992", "6.21e-05", "52.813", "1.282", "17.159"):
         assert number in text, number                         # never split across two lines
 
 

@@ -616,13 +616,12 @@ class SuspensionKinematics:
         solve_at_travel moves the lower ball joint, and the wheel centre moves with it but not by the same amount:
         about 0.6 % more on the default corner, 4 % on steeply angled arms. Use this one wherever a result is quoted
         per mm of wheel travel or over a wheel-travel range."""
-        joint = float(travel_mm)
-        for _ in range(30):  # pragma: no mutate (iteration cap: it settles in under ten)
+        joint, miss, tries = float(travel_mm), 1.0, 30  # pragma: no mutate (any start; it settles in under ten tries)
+        while abs(miss) >= 1e-9 and tries > 0:  # pragma: no mutate (float threshold and iteration cap)
             state = self.solve_at_travel(joint)
             miss = travel_mm - float(state.wheel_center[2] - self.static.wheel_center[2])
-            if abs(miss) < 1e-9:  # pragma: no mutate (float threshold)
-                break
             joint += miss
+            tries -= 1  # pragma: no mutate (iteration cap)
         return state
 
     def sweep(self, travel_min=-30.0, travel_max=30.0, n=41):
