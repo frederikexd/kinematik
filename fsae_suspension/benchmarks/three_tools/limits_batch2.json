@@ -1,0 +1,39 @@
+{
+  "registered": "2026-12-22, before any of the new reference models below was built or run",
+  "rule": "As limits.json. References marked 'already run' come from the named benchmark, with the limits registered there; the new tools are held to the same limits.",
+  "checks": {
+    "coolant_pipe": {
+      "what": "powertrain/engine.PipeSegment.audit, friction pressure loss, Pa; 60 C water (983 kg/m3, 4.7e-4 Pa s), 1.5e-6 m roughness, no fittings. Haaland's explicit formula is quoted at about 2 % of Colebrook, so the limit is 3 %",
+      "tools": ["fluids (Colebrook)", "WNTR (EPANET)", "pandapipes"], "pipes_d_length_flow": [[0.016, 1.0, 0.0001666667], [0.019, 2.0, 0.0003333333], [0.025, 1.5, 0.0005]], "limit_rel": 0.03
+    },
+    "radiator_effectiveness": {
+      "what": "cooling.crossflow_effectiveness, both streams unmixed",
+      "tools": ["finite difference (already run, benchmarks/radiator)", "ht", "Octave: the exact Bessel-function integral of the crossflow exchanger, by quadrature"], "ntu": [0.5, 1.0, 2.0, 4.0], "cr": [0.25, 0.5, 1.0], "limit_rel": 0.002
+    },
+    "load_transfer": {
+      "what": "VehicleDynamics.lateral_load_transfer, four wheel loads and roll angle, the four cars of benchmarks/load_transfer",
+      "tools": ["OpenSees (already run, benchmarks/load_transfer)", "MuJoCo", "Pinocchio"], "limit_wheel_load_N": 0.5, "limit_roll_deg": 0.001
+    },
+    "pedal_box": {
+      "what": "pedal_box.balance_bar_bias, front and rear master-cylinder force, the cases of benchmarks/pedal_box",
+      "tools": ["OpenSees (already run, benchmarks/pedal_box)", "PyNite", "anaStruct"], "limit_rel": 1e-6
+    },
+    "frame": {
+      "what": "frame_fe.Frame on the 64-tube space frame of benchmarks/frame_torsion_opensees: torsion, bending, mount stiffness. The two new tools get the unsplit tubes",
+      "tools": ["OpenSees (already run, benchmarks/frame_torsion_opensees)", "PyNite", "Frame3DD"], "limit_rel": 0.001
+    },
+    "compliance_steer": {
+      "what": "compliance.CompliantCorner: compliance toe, camber and contact-patch shift, the corner and four load cases of benchmarks/compliance",
+      "tools": ["independent nonlinear solve and OpenSees (already run, benchmarks/compliance)", "PyNite", "Pinocchio"], "limit_angle_deg": 0.002, "limit_patch_mm": 0.005, "limit_rel": 0.03, "note": "within the absolute or the relative limit, as registered there"
+    },
+    "precharge": {
+      "what": "tractive_system.simulate_precharge, capacitor voltage, 400 V, 500 uF, 1000 ohm",
+      "tools": ["ngspice", "python-control", "Octave"], "times_s": [0.1, 0.5, 1.0, 2.0], "limit_rel": 0.001
+    },
+    "brake_in_turn": {
+      "what": "brake_in_turn.simulate, yaw rate, forward speed and lateral speed at the listed times. Tyre for this check: Fy = -1.6 Fz tanh(12 alpha), passed to every model",
+      "tools": ["MuJoCo (rigid body and integration)", "Pinocchio (rigid body), SciPy (integration)", "Octave (ode45)"],
+      "cars": {"rigid": {}, "compliant": {"cy_f": -2e-6, "cy_r": 2e-6, "cx_f": 1e-6, "cx_r": 3e-6}}, "speed_ms": 15.0, "steer_deg": 2.5, "brake_g": 0.5, "times_s": [1.0, 2.4, 2.8, 3.4, 4.0], "limit_rel": 0.005, "limit_lateral_speed_ms": 0.005
+    }
+  }
+}
