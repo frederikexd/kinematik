@@ -3,6 +3,13 @@
 
 ## Unreleased
 
+**Seventeen features now checked against at least three tools each.** Air viscosity, restrictor and throttle flow, large
+flexure deflection, quarter-car response, ISO 7401 yaw response, throttle return, tube buckling, the third element, the
+ledger's mass and CG, coolant pipes, radiator effectiveness, cornering load transfer, the balance bar, frame stiffness,
+compliance steer, precharge and braking in a turn. Limits were committed before the runs; all are within them, so no
+code changed. They show the equations are solved correctly, not that a real car behaves that way
+(`benchmarks/three_tools`).
+
 **Third element: travel is now the wheel's, not the ball joint's.** The solver moves the lower ball joint, and
 `third_element.py` took that as wheel travel. Its heave motion ratio read 0.55 to 3.6 % high and its wheel rate 1.1 to
 7.2 %, most on steeply angled arms. Found by a new benchmark against an OpenSees model of both corners, which missed on

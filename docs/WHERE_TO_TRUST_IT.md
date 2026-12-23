@@ -49,9 +49,9 @@ joints. A built frame is softer than its model.
 - The third element between the rockers: matches an OpenSees model of both corners within 0.01 mm of element length and
   0.02 % of wheel rate. Its first run missed (motion ratio up to 3.6 % high, wheel rate up to 7.2 %) and led to a fix on
   2026-12-22 ([runs](../fsae_suspension/benchmarks/third_element_opensees)).
-- ISO 7401 step steer and sine sweep: checked against independent integration and closed-form results only.
+- ISO 7401 step steer and sine sweep: the yaw response matches python-control, ngspice and Octave within 0.0001°.
 - Braking in a turn (four wheels, toe compliance under braking and side force): matches the single-track model at small
-  steer, rigid and compliant; no logged run yet.
+  steer, and the same equations solved in MuJoCo, Pinocchio and Octave within 0.01 %; no logged run yet.
 - The integration ledger (bookkeeping across subsystems): total mass and centre of gravity match a published Formula SAE
   car and OpenSees ([run](../fsae_suspension/benchmarks/ledger_mass_cg)). Its pass/fail rules (space, airflow, LV power,
   torque, mount loads) compare declared numbers and have no outside check.

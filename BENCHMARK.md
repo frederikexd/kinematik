@@ -24,7 +24,8 @@ A tab that several roles use is listed in full under the first role that uses it
 **Roles:** [Shared by every role](#shared-by-every-role) · [Suspension / Dynamics](#suspension--dynamics) ·
 [Aerodynamics](#aerodynamics) · [Powertrain / Drivetrain](#powertrain--drivetrain) · [Electrics](#electrics) ·
 [Cooling](#cooling) · [Data Acquisition](#data-acquisition) · [Brakes](#brakes) · [Chassis / Frame](#chassis--frame) ·
-[Cost / Business](#cost--business) · [Power-user tabs](#power-user-tabs)
+[Cost / Business](#cost--business) · [Power-user tabs](#power-user-tabs) ·
+[Three tools per feature](#three-tools-per-feature)
 
 ## Shared by every role
 
@@ -283,6 +284,33 @@ Tabs outside every role's list, shown under "All tabs".
 |---|---|---|---|
 | Phantom Envelope | Vectorised clearances match the scalar distance; capsule boundary points lie on the skin | Closed form | `tests/test_phantom_envelope.py::test_point_segment_batch_matches_scalar`, `::test_single_capsule_boundary_points_lie_on_skin` |
 | Ghost Topology | Member critical load against the Euler formula | Closed form | `tests/test_ghost_topology.py::test_euler_pcr_matches_formula` |
+
+## Three tools per feature
+
+Seventeen features that had a formula, or one or two tools behind them, each against at least three. Limits were
+committed before the new reference models were built or run; all are within them. These show the equations are solved
+correctly, not that a real car behaves that way ([what it shows, and the largest
+differences](fsae_suspension/benchmarks/three_tools/README.md)).
+
+| Feature | Benchmark | Kind | Re-run |
+|---|---|---|---|
+| Air viscosity | CoolProp, Cantera, fluids at 0 to 40 °C: within 1.3 % (limit 2 %) | Another tool | `scripts/three_tools_benchmark.py`, `tests/test_three_tools.py` |
+| Restrictor and throttle flow | CoolProp, Cantera, fluids, subsonic and choked: within 0.07 % (limit 1 %) | Another tool | as above |
+| FlexGen, large deflection | OpenSees, CalculiX and the exact elastica (Bisshopp and Drucker 1945), tip up to 0.49 of the length: within 0.15 % (limit 1 %) | Another tool, published | as above |
+| Quarter-car tyre load response | python-control, MuJoCo, ngspice, 0.5 to 25 Hz: within 1e-10 % (limit 0.5 %) | Another tool | as above |
+| ISO 7401 yaw response, with compliance steer | python-control, ngspice, Octave, 0.2 to 4 Hz: gain within 1e-5 %, phase within 0.0001° (limits 0.5 %, 0.5°) | Another tool | as above |
+| Throttle return time | MuJoCo, Octave, ngspice: within 0.77 % (limit 1 %) | Another tool | as above |
+| Tube buckling | OpenSees, CalculiX, scikit-fem: within 0.9 % (limit 1 %) | Another tool | as above |
+| Third element | MuJoCo and Pinocchio, besides OpenSees: element length within 0.0001 mm (limit 0.01 mm). Run on the corrected code | Another tool | as above |
+| Ledger mass and CG | MuJoCo and Pinocchio, besides OpenSees: within 1e-6 mm (limit 0.01 mm) | Another tool | as above |
+| Coolant pipe pressure loss | fluids, EPANET, pandapipes: within 1.2 % (limit 3 %) | Another tool | `scripts/three_tools_batch2.py`, `tests/test_three_tools.py` |
+| Radiator effectiveness | ht and Octave, besides the finite-difference solution: within 0.003 % (limit 0.2 %) | Another tool | as above |
+| Cornering load transfer | MuJoCo and Pinocchio, besides OpenSees: wheel loads within 0.002 N (limit 0.5 N) | Another tool | as above |
+| Pedal box balance bar | PyNite and anaStruct, besides OpenSees: within 1e-12 % | Another tool | as above |
+| Frame torsion, bending, mount stiffness | PyNite and Frame3DD, besides OpenSees: within 4e-6 % (limit 0.1 %) | Another tool | as above |
+| Compliance steer | PyNite and Pinocchio, besides OpenSees and the independent solve: within 0.0027° (limit 0.002° or 3 %) | Another tool | as above |
+| Precharge | python-control and Octave, besides ngspice: within 0.0001 % (limit 0.1 %) | Another tool | as above |
+| Braking in a turn | MuJoCo, Pinocchio, Octave, rigid and compliant: yaw rate and speed within 0.01 % (limit 0.5 %) | Another tool | as above |
 
 ## Adding a benchmark
 
