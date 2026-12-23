@@ -1,0 +1,42 @@
+{
+  "registered": "2026-12-22, before any of these reference models was built or run, except where a check says so",
+  "rule": "A check passes when KinematiK is within the limit of all three references at every point. A reference that fails on its own side (not converged, wrong units) is repaired and the repair recorded; KinematiK's code and the limits are not changed for the registered run.",
+  "checks": {
+    "air_viscosity": {
+      "what": "aero/scale_model.air_kinematic_viscosity, m^2/s, dry air at 101.325 kPa",
+      "tools": ["CoolProp", "Cantera", "fluids"], "temps_c": [0, 15, 25, 40], "limit_rel": 0.02
+    },
+    "compressible_flow": {
+      "what": "throttle_dynamics.compressible_mass_flow, kg/s, Cd 1, 101.325 kPa and 298 K upstream, 20 mm throat; the restrictor (ice_powertrain.choked_mass_flow_kg_s) is the choked case",
+      "tools": ["CoolProp", "Cantera", "fluids"], "pressure_ratios": [0.95, 0.8, 0.6, 0.3], "limit_rel": 0.01
+    },
+    "flexure_large_deflection": {
+      "what": "flexgen.PRBChain tip deflection of a uniform cantilever blade under a transverse tip force, over length",
+      "tools": ["OpenSees", "CalculiX", "Bisshopp and Drucker 1945, exact elastica (elliptic integrals)"], "alpha_PL2_over_EI": [0.5, 1.0, 2.0], "limit_rel": 0.01
+    },
+    "quarter_car": {
+      "what": "contact_patch.QuarterCar.load_frf, tyre load per road height, N/m, magnitude",
+      "tools": ["python-control", "MuJoCo", "ngspice"], "car": {"m_s": 60.0, "m_u": 11.0, "k": 30000.0, "c": 1500.0, "k_t": 100000.0}, "freqs_hz": [0.5, 3.0, 10.0, 16.0, 25.0], "limit_rel": 0.005
+    },
+    "yaw_response": {
+      "what": "iso7401.frequency_response, yaw rate per steer: gain (1/s) and phase (deg), with compliance steer",
+      "tools": ["python-control", "ngspice", "Octave"], "car": {"mass_kg": 280.0, "a_m": 0.8215, "b_m": 0.7285, "iz": 110.0, "speed_ms": 15.0, "cf_n_per_rad": 40000.0, "cr_n_per_rad": 45000.0, "sigma_m": 0.35, "e_f_rad_per_n": 2e-6}, "freqs_hz": [0.2, 1.0, 2.0, 4.0], "limit_rel": 0.005, "limit_phase_deg": 0.5
+    },
+    "throttle_return": {
+      "what": "throttle_return.simulate_return_snap, time from wide open to closed, s",
+      "tools": ["MuJoCo", "Octave", "ngspice"], "cases": [{"inertia_kgm2": 0.0005, "torque_closed_Nm": 0.3, "torque_open_Nm": 0.8, "friction_Nm": 0.05}, {"inertia_kgm2": 0.0002, "torque_closed_Nm": 0.15, "torque_open_Nm": 0.3, "friction_Nm": 0.08}], "limit_rel": 0.01
+    },
+    "tube_buckling": {
+      "what": "transducer.euler_load_n, pinned-pinned steel tube, N",
+      "tools": ["OpenSees", "CalculiX", "scikit-fem"], "E_mpa": 205000.0, "tubes_od_wall_length_mm": [[15.875, 0.889, 350.0], [25.4, 1.65, 900.0]], "limit_rel": 0.01
+    },
+    "third_element": {
+      "what": "third_element.ThirdElement, element length over +-25 mm of wheel travel, heave motion ratio; the four layouts of benchmarks/third_element_opensees",
+      "tools": ["OpenSees (already run, benchmarks/third_element_opensees)", "MuJoCo", "Pinocchio"], "note": "KinematiK was corrected after the OpenSees run, so for this feature these two are confirmation of the corrected code, not a first test", "limit_length_mm": 0.01, "limit_rel": 0.001
+    },
+    "ledger_mass_cg": {
+      "what": "IntegrationLedger.mass_rollup, 25 random cars of benchmarks/ledger_mass_cg",
+      "tools": ["OpenSees (already run, benchmarks/ledger_mass_cg)", "MuJoCo", "Pinocchio"], "limit_mass_kg": 0.001, "limit_cg_mm": 0.01
+    }
+  }
+}
