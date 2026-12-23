@@ -1,0 +1,14 @@
+{
+  "registered": "2026-12-22, with predictions.json in the same commit",
+  "model": "suspension/aero/underfloor.py, solve_open_floor, as in this commit",
+  "constants": {"recovery": 0.83, "body_top_cp": -0.32, "base_cp": -0.25, "side_slot_cd": 0.61, "peak_height_ratio": 0.65},
+  "where_they_come_from": "recovery and body_top_cp were fitted together on the nine measured points of the 2003 Southampton body (benchmarks/underbody_diffuser), which this model has therefore seen. base_cp is that body's measured base pressure, side_slot_cd the textbook sharp-edged orifice, peak_height_ratio the 2003 paper's own statement of the ride height of greatest downforce. body_top_cp is the average pressure on the top of a bluff body (on its plan area); a tunnel balance measures it with the floor, the model does not compute it, and it is used in this benchmark only.",
+  "held_out": "NOT blind. The Cranfield 2019 value (1.915) and the rake body's two values (0.360 without rake, 0.573 with) had been read before this model was written. They were not used to choose or fit it.",
+  "blind": "Both papers were asked for geometry only. The force values had not been read by the author or the assistant when this was committed.",
+  "blind_no_fences": "Mahon, Zhang and Gage, The Evolution of Edge Vortices Underneath a Diffuser Equipped Bluff Body (eprints.soton.ac.uk/22957): the same body without side plates on the ramp, C_L on the frontal area, at the three combinations the text states. EXPECTED TO READ HIGH: all three ride heights are below the height of greatest downforce, where the measured force falls away and this model only stops rising.",
+  "blind_delft": "Battegazzore, Grille Guerra and Sciacchitano 2024, On-Site Characterization of Automotive Diffuser Aerodynamics by 3D LPT (repository.tudelft.nl): a radio-controlled car over still ground, underbody downforce in N for 5, 10, 15 and 20 deg diffusers, Table 1. The speed is the stated average, 6 m/s, and the density is assumed; the paper integrates a centreline pressure over the underbody, which does not see the edges.",
+  "rake_body": {"length_m": 0.8, "width_m": 0.4, "height_m": 0.31, "diffuser_length_m": 0.2, "diffuser_deg": 6.2, "h1_m": 0.04, "nose_radius_m": 0.064},
+  "delft_car": {"floor_m": 0.37, "diffuser_m": 0.18, "width_m": 0.2, "h_m": 0.02, "speed_ms": 6.0, "rho": 1.2},
+  "limit_relative": 0.3,
+  "rule": "Every held-out and blind point is graded against 30 %. Misses stand. No constant changes after the values are read."
+}

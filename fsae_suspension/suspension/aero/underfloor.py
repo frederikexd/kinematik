@@ -225,6 +225,86 @@ def _solve_channel(xs_l, area_l, width_l, speed_ms, ref_area_m2, rho,
                             notes=notes)
 
 
+# ---------------------------------------------------------------------- #
+#  The open-floor model
+#
+#  The channel above lets the exit set the flow at freestream speed whatever
+#  the diffuser loses, so its suction goes with the square of the exit/throat
+#  ratio; and no air comes in at the sides. Against three wind-tunnel bodies
+#  that read 4 to 48 times the measured downforce. Three things limit a real
+#  floor:
+#    1. the diffuser recovers only part of the throat's dynamic pressure, and
+#       the exit sits at the base pressure, which together fix the suction;
+#    2. air comes in under the open sides, so ahead of the diffuser the flow,
+#       and with it the suction, fades towards the nose;
+#    3. below a ride height set by the ramp and the floor's half-width the edge
+#       vortices break down and lowering the floor further gains nothing.
+#  How far to trust it: benchmarks/underfloor_open.
+# ---------------------------------------------------------------------- #
+
+#: Share of the throat's dynamic pressure an attached diffuser recovers, over the ideal 1 - 1/AR^2. Fitted, with
+#: BODY_TOP_CP, on nine measured points of one body (Ruhrmann and Zhang 2003, benchmarks/underbody_diffuser).
+DIFFUSER_RECOVERY = 0.83
+
+#: Pressure coefficient behind a blunt base, where the diffuser lets out (measured on the same body, Fig. 8).
+BASE_CP = -0.25
+
+#: Discharge coefficient of a sharp-edged slot: air coming in under an open side.
+SIDE_SLOT_CD = 0.61
+
+#: Ride height of greatest downforce over (floor half-width x ramp slope), from the same paper's text (0.58 to 0.69).
+PEAK_HEIGHT_RATIO = 0.65
+
+
+def solve_open_floor(xs, gap, width, open_sides=True, recovery: float = DIFFUSER_RECOVERY, base_cp: float = BASE_CP):
+    """Pressure coefficient along an open-sided floor, and its downforce area: (cp per station, C_L A in m^2, positive
+    is downforce). Dimensionless in speed.
+
+    ``xs`` (m, nose to exit), ``gap`` (m) and ``width`` (m) describe the duct. ``open_sides`` is True or False, or one
+    value per station: False where a skirt, or a side plate reaching near the ground, closes the side.
+
+    From the throat (the last station of least area) to the exit, Cp = Cp_t + recovery * ((u_t/V)^2 - (u/V)^2), and Cp_t
+    is what brings the exit to ``base_cp``. Ahead of the throat, Bernoulli with the freestream total pressure. Along
+    open sides the flow Q changes by a slot flow on both sides: dQ/dx = 2 g Cd V sqrt|Cp|, inwards under suction.
+    """
+    import numpy as np
+    from scipy.optimize import brentq
+
+    xs, gap, width = (np.asarray(v, dtype=float) for v in (xs, gap, width))
+    if len(xs) < 2 or float(np.min(gap * width)) <= 1e-9:
+        raise ValueError("gap closes completely")
+    side = np.broadcast_to(np.asarray(open_sides, dtype=bool), xs.shape)
+    area = gap * width
+    t = len(xs) - 1 - int(np.argmin(area[::-1]))
+    if t < len(xs) - 1 and side.any():
+        slope = (gap[-1] - gap[t]) / (xs[-1] - xs[t])
+        least = PEAK_HEIGHT_RATIO * 0.5 * float(width[t]) * slope
+        gap = gap + max(least - float(gap[t]), 0.0)
+        area = gap * width
+    dx = np.diff(xs)
+
+    def slot(k, c):                                           # flow in through both sides per metre, over V
+        return 2.0 * gap[k] * SIDE_SLOT_CD * math.copysign(math.sqrt(abs(c)), -c) if side[k] else 0.0
+
+    def diffuser(cp_t):
+        cp = np.empty(len(xs) - t)
+        cp[0], flow, head = cp_t, area[t] * math.sqrt(1.0 - cp_t), 1.0 - cp_t
+        for i in range(1, len(cp)):
+            k = t + i
+            flow += slot(k - 1, cp[i - 1]) * dx[k - 1]
+            cp[i] = cp_t + recovery * (head - (flow / area[k]) ** 2)
+        return cp
+
+    cp_t = brentq(lambda c: diffuser(c)[-1] - base_cp, -200.0, 0.99)
+    cp = np.empty_like(xs)
+    cp[t:] = diffuser(cp_t)
+    flow = area[t] * math.sqrt(1.0 - cp_t)
+    for k in range(t - 1, -1, -1):
+        flow = max(flow - slot(k, cp[k + 1]) * dx[k], 0.0)
+        cp[k] = 1.0 - (flow / area[k]) ** 2
+    return cp, -float(np.trapezoid(cp * width, xs))
+
+
 def solve(geometry_path: str, ride_height_mm: float, speed_ms: float,
           ref_area_m2: float, rho: float = 1.225,
           discharge: float = DEFAULT_DISCHARGE,
