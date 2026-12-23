@@ -1,0 +1,239 @@
+{
+  "registered": "2026-12-22, before KinematiK was run on any new case below and before any new reference model was built. DISCLOSURE: every published answer listed here had been read to write this file. The brake pressures and the stopping energy are simple enough that they were checked by eye while reading, so for those two the result was known; the diffuser bodies, the tyre library, the lap tools, the images, the aerofoil and the launch had not been run.",
+  "rule": "Each check has three independent references: tools, published numbers or measurements. References marked 'already run' keep their own registered limits. A miss stays a miss. KinematiK's code is not changed for the registered run.",
+  "checks": {
+    "lap_time": {
+      "what": "laptime.simulate_lap on the 334 m circuit and point-mass car of benchmarks/laptime",
+      "references": [
+        "TUM laptime-simulation and an independent RK4 integration (already run, benchmarks/laptime)",
+        "OpenLAP (Halkiopoulos, GPL-3.0), its solver functions unmodified in Octave",
+        "CasADi/IPOPT: the same car as a minimum-time optimal control problem"
+      ],
+      "limit_rel_time": 0.02,
+      "limit_rel_corner_speed": 0.03
+    },
+    "tyre_formula": {
+      "what": "tiremodel.PacejkaLateral, pure lateral force",
+      "references": [
+        "MFeval 4.3.1 (already run, benchmarks/tyre)",
+        "magic-formula-tyre-library (teasit, MATLAB code run in Octave), on the MF6.1/6.2 .tir files and points of benchmarks/tyre",
+        "CommonRoad vehicle models, PAC2002 lateral formula, with its own published tyre parameters for the BMW 320i, at camber 0 and the load where its simplified cornering stiffness is the full formula's (PKY2 = 1, Fz = FNOMIN)"
+      ],
+      "limit_abs_N": 1.0,
+      "limit_rel_to_peak": 0.001,
+      "commonroad_alpha_rad": [
+        -0.2,
+        -0.12,
+        -0.06,
+        -0.02,
+        0.0,
+        0.02,
+        0.06,
+        0.12,
+        0.2
+      ],
+      "commonroad_fz_N": 3000.0,
+      "mapping": "the library uses the sine of the camber angle where KinematiK and MFeval use the angle, so it is given asin(camber); slip angle as is; nominal pressure"
+    },
+    "brake_pressure": {
+      "what": "pedal_box.balance_bar_bias: line pressure from pedal force",
+      "references": [
+        "Tesi, Politecnico di Torino, webthesis 18714 (Formula Student driverless brake system), Fig. 24",
+        "WPI Formula SAE report (digital.wpi.edu/downloads/8c97kv95k)",
+        "MuJoCo: pedal lever, balance bar and pistons as bodies, fluid volume as a joint constraint"
+      ],
+      "polito_18714": {
+        "pedal_ratio": 3.0,
+        "mc_mm": 16.0,
+        "cases": [
+          {
+            "pedal_N": 568.3,
+            "front_bar": 38.15,
+            "rear_bar": 46.7
+          },
+          {
+            "pedal_N": 305.6,
+            "front_bar": 20.47,
+            "rear_bar": 25.14
+          }
+        ],
+        "note": "the bar position is not printed, so only the sum of the two pressures is graded; cases without the pedal spring"
+      },
+      "wpi": {
+        "pedal_N": 475.0,
+        "pedal_ratio": 3.4,
+        "mc_front_mm": 15.875,
+        "mc_rear_mm": 25.4,
+        "front_bar": 40.8,
+        "rear_bar": 15.9
+      },
+      "limit_rel": 0.005
+    },
+    "brake_bias": {
+      "what": "brake_bias.BrakeHydraulics.bias, front share of brake torque",
+      "references": [
+        "Politecnico di Torino, webthesis 18714: 65:35, from its pressures 38.15 and 46.70 bar, 4 x 24 mm and 2 x 24 mm pistons, 94 and 83 mm radii, pad friction 0.4",
+        "WPI report: 71.9 % from the cylinder bores alone (equal calipers and radii)",
+        "MuJoCo: torque at the wheels of the same mechanism"
+      ],
+      "limit_abs": 0.005,
+      "note": "calculated or simulated references, not a bias measured on a car"
+    },
+    "stopping_energy": {
+      "what": "brake_thermal.BrakeThermalModel.single_stop, total braking energy, J",
+      "references": [
+        "Published worked problem (Cedarville University, phys16_55): 1500 kg from 11.1 m/s, 92,408 J",
+        "MuJoCo: a car with four spinning wheels braked to rest, energy taken by the brake joints",
+        "Octave: brake power integrated over the stop"
+      ],
+      "car": {
+        "mass_kg": 300.0,
+        "wheel_inertia_kgm2": 0.25,
+        "wheel_radius_m": 0.23,
+        "v0_ms": 27.0
+      },
+      "limit_rel": 0.005,
+      "note": "a worked example at NPTEL (138.2 kJ) was read and left out: its answer does not follow from its own inputs"
+    },
+    "piv": {
+      "what": "aero/piv.PIVProcessor on a real particle-image pair (OpenPIV's exp1_001, a jet experiment) and on a synthetic pair moved 3.4 px and -1.7 px; displacement per 32 px window, 50 % overlap",
+      "references": [
+        "OpenPIV",
+        "OpenCV normalised template matching",
+        "scikit-image phase cross-correlation"
+      ],
+      "limit_median_px": 0.15,
+      "limit_fraction_within_half_px": 0.9,
+      "note": "vectors KinematiK marks valid; differences are per component"
+    },
+    "pressure_taps": {
+      "what": "aero/pressure_tap: transducer volts to Cp to section normal force, from 30 taps per side",
+      "references": [
+        "exact Joukowski aerofoil, lift from circulation (Kutta-Joukowski)",
+        "SU2 (Euler, NACA 4412 at 4 deg), its own integrated surface force",
+        "measured taps: Coles and Wadcock's NACA 4412 at 13.87 deg (NASA turbulence modelling resource), contour integral done in Octave"
+      ],
+      "limit_rel": 0.03
+    },
+    "underfloor": {
+      "what": "aero/underfloor quasi-1D floor model, downforce coefficient on frontal area. Expected to miss: it already read 6 to 47 times too high on one measured body",
+      "references": [
+        "Southampton body, Ruhrmann and Zhang 2003 (already run, benchmarks/underbody_diffuser: miss)",
+        "Cranfield body, Ehirim et al. 2019 (doi 10.1007/s12239-019-0002-2): 17 deg ramp, h/d 0.191, measured downforce coefficient 1.915",
+        "Southampton body with rake, Kekus-Kumor and Angland (eprints.soton.ac.uk/509221): 6.2 deg diffuser, h/H 0.129, no rake, measured 0.360",
+        "SU2: two-dimensional RANS, moving ground, of the 2003 body's centre section. Two-dimensional means no air enters from the sides, as the model assumes"
+      ],
+      "ehirim": {
+        "length_m": 1.315,
+        "width_m": 0.314,
+        "height_m": 0.326,
+        "ramp_deg": 17.0,
+        "h_over_d": 0.191,
+        "d_m": 0.157,
+        "cl": 1.915,
+        "assumed": "ramp from 4.95 d and the nose of Ruhrmann and Zhang's body, which this one follows; neither is printed"
+      },
+      "kekus_kumor": {
+        "length_m": 0.8,
+        "width_m": 0.4,
+        "height_m": 0.31,
+        "diffuser_length_m": 0.2,
+        "diffuser_deg": 6.2,
+        "h_m": 0.04,
+        "nose_radius_m": 0.064,
+        "cl": 0.36,
+        "note": "0.129 x 310 mm = 40 mm; the paper's figure caption says 0.194"
+      },
+      "su2_cases_theta_h_over_d": [
+        [
+          5,
+          0.2
+        ],
+        [
+          5,
+          0.3
+        ],
+        [
+          10,
+          0.2
+        ],
+        [
+          10,
+          0.3
+        ]
+      ],
+      "su2_graded": "floor pressure force only, as the model computes",
+      "limit_rel": 0.3
+    },
+    "voltage_drop": {
+      "what": "harness.WireRun resistance, so voltage drop per amp, 1 km of annealed copper",
+      "references": [
+        "ngspice (already run, tests/test_electrical_benchmark.py)",
+        "NBS Handbook 100, copper wire tables 10 and 11, ohm/km at 20, 75 and 100 C",
+        "pandapower load flow on a wire of the handbook's resistance"
+      ],
+      "nbs_ohm_per_km": {
+        "8": [
+          2.061,
+          2.506,
+          2.708
+        ],
+        "10": [
+          3.277,
+          3.985,
+          4.307
+        ],
+        "12": [
+          5.21,
+          6.34,
+          6.85
+        ],
+        "14": [
+          8.28,
+          10.1,
+          10.9
+        ],
+        "16": [
+          13.2,
+          16.0,
+          17.3
+        ],
+        "18": [
+          21.0,
+          25.5,
+          27.5
+        ],
+        "20": [
+          33.2,
+          40.4,
+          43.7
+        ]
+      },
+      "temps_c": [
+        20,
+        75,
+        100
+      ],
+      "limit_rel": 0.01,
+      "note": "the wire only: connectors, crimps and fuses on a real car add to it and are not covered"
+    },
+    "launch": {
+      "what": "powertrain/engine.simulate_launch, grip-limited standing start",
+      "references": [
+        "closed form (Gillespie, Fundamentals of Vehicle Dynamics, traction-limited acceleration with load transfer), no drag or rolling resistance",
+        "MuJoCo: a car on a frictional floor, rear wheels driven, wheel loads from its contacts",
+        "Octave ode45 with drag and rolling resistance"
+      ],
+      "measured": "three outside measurements already exist and stay as scored: Waikato W-FS-18 (blind, miss, 7.5 to 10.1 % slow), SC18 (blind, miss, 34 to 37 % fast), official Formula Student 75 m times",
+      "car": {
+        "mass_kg": 280.0,
+        "mu": 1.4,
+        "driven_weight_frac": 0.52,
+        "cg_height_m": 0.28,
+        "wheelbase_m": 1.55
+      },
+      "limit_rel": 0.01,
+      "note": "checks the equations; the grip itself is an input that only a measurement of the car's tyres can give"
+    }
+  }
+}
