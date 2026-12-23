@@ -1,0 +1,9 @@
+{
+  "source": "R. Mueller, MSc thesis, Texas A&M University, 2005, tables 10 to 13 (https://oaktrust.library.tamu.edu/handle/1969.1/2600). The 2002 TAMU Formula SAE car: masses in kg, CGs in mm, x rearward, z up. No lateral CG is printed, so y is not scored.",
+  "configurations": {
+    "driver_75kg":          {"parts": {"driver": [75.30, 643.55, 464.25], "ballast": [0.0, 1900.0, 520.0], "frame": [123.5, 1066.0, 491.06]},   "printed_total": [198.8, 905.98, 480.90]},
+    "driver_88kg":          {"parts": {"driver": [88.45, 643.55, 464.25], "ballast": [0.0, 1900.0, 520.0], "frame": [123.5, 1066.0, 491.06]},   "printed_total": [211.9, 889.69, 479.87]},
+    "driver_75kg_ballast":  {"parts": {"driver": [75.30, 643.55, 464.25], "ballast": [20.41, 1900.0, 520.0], "frame": [123.5, 1066.0, 491.06]}, "printed_total": [219.2, 998.55, 484.54]},
+    "driver_88kg_ballast":  {"parts": {"driver": [88.45, 643.55, 464.25], "ballast": [20.41, 1900.0, 520.0], "frame": [123.5, 1066.0, 491.06]}, "printed_total": [232.3, 978.45, 483.40]}
+  }
+}
