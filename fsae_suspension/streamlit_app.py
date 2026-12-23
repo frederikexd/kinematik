@@ -16672,8 +16672,8 @@ def _render_rotor_thermal(_bt, _mass, kin):
             st.warning("Elevated crack risk — worth meshing to check the surface "
                        "stress, not just the bulk temperature.")
 
-    _bo_ui.surface_layer(_tk_dia, _tk_th, _tk_v0 / 3.6, _single.q_per_rotor_j, _ft_mat)
-    _bo_ui.parked_cooldown(_tk_dia, _trace.rotor_mass_kg, float(_tk_area), _ft_mat)
+    _bo_ui.render(_tk_dia, _tk_th, _tk_v0 / 3.6, _single.q_per_rotor_j, _trace.rotor_mass_kg, float(_tk_area),
+                  _ft_mat)
 
     # ---- Material comparison: same test, every material ---------------------
     with st.expander("Compare rotor materials on this exact fade test"):

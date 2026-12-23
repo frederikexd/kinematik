@@ -114,3 +114,11 @@ def parked_cooldown(diameter_mm: float, rotor_mass_kg: float, area_factor: float
         m1, m2 = st.columns(2)
         m1.metric("Still air (min)", round(still / 60.0, 1))
         m2.metric("With the blower (min)", round(blown / 60.0, 1))
+
+
+def render(diameter_mm: float, thickness_mm: float, v0_ms: float, q_rotor_j: float, rotor_mass_kg: float,
+           area_factor: float, material_key: str, key: str = "_bo") -> None:
+    """Draw the two panels that only show numbers: the surface layer (mm, m/s, J) and the parked cool-down (mm, kg).
+    `heat_split` is drawn on its own, earlier in the view, because the rest of the view uses what it returns."""
+    surface_layer(diameter_mm, thickness_mm, v0_ms, q_rotor_j, material_key, key=key)
+    parked_cooldown(diameter_mm, rotor_mass_kg, area_factor, material_key, key=key)

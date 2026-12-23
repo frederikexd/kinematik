@@ -73,3 +73,8 @@ def test_the_blower_cools_faster_and_bad_temperatures_are_refused():
     assert got["With the blower (min)"] < got["Still air (min)"]
     at.number_input(key="_bo_t1").set_value(400.0).run()
     assert not at.exception and at.warning and "Check the temperatures" in at.warning[0].value and not at.metric
+
+
+def test_render_draws_both_panels():
+    at = _panel("bo.render(220.0, 4.0, 25.0, 30000.0, 0.65, 2.4, 'grey_cast_iron')")
+    assert {"Heat depth in this stop (mm)", "Still air (min)", "With the blower (min)"} <= set(_metrics(at))
