@@ -26,7 +26,7 @@ responsible for all of it. Where code came from doesn't show whether it is right
 
 I also don't check it alone. Formula Student and Formula SAE teams have shared their own parts and data
 ([case studies](../case-studies/)), and industry engineers and design judges have given detailed feedback on specific
-parts ([who did what](../../README.md#acknowledgments)). I changed the work because of it. That is feedback, not an
+parts ([acknowledgments](../../README.md#acknowledgments)). I changed the work because of it. That is feedback, not an
 endorsement, and nobody has reviewed the whole code.
 
 Found something wrong? [Open an issue](https://github.com/frederikexd/kinematik/issues) with the input and the answer
