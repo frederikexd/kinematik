@@ -140,10 +140,17 @@ def step_steer(car: SingleTrack, delta_deg: float = 1.0, ramp_s: float = 0.1, t_
     z[5] = d0 / ramp_s
     hist = np.empty((n, 5))
     hist[0] = z[:5]
+    n_ramp = int(ramp_s / dt_s + 1e-9)  # pragma: no mutate (whole steps in the ramp; 1e-9 only absorbs rounding)
+    rest = ramp_s - n_ramp * dt_s                          # the ramp's last part, inside the next step
     for k in range(1, n):
-        z = step @ z
-        if z[4] >= d0:  # pragma: no mutate (float threshold: > and >= differ only on exact equality)
-            z[4], z[5] = d0, 0.0
+        if k == n_ramp + 1:
+            z = expm(M * rest) @ z
+            z[5] = 0.0
+            z = expm(M * (dt_s - rest)) @ z
+        else:
+            z = step @ z
+        if k > n_ramp:
+            z[4] = d0                                      # held: no rounding drift
         hist[k] = z[:5]
     r = hist[:, 1]
     r_ss = steady_state(car)["yaw_gain_per_s"] * d0

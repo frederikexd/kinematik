@@ -7,8 +7,13 @@
 flexure deflection, quarter-car response, ISO 7401 yaw response, throttle return, tube buckling, the third element, the
 ledger's mass and CG, coolant pipes, radiator effectiveness, cornering load transfer, the balance bar, frame stiffness,
 compliance steer, precharge and braking in a turn. Limits were committed before the runs; all are within them, so no
-code changed. They show the equations are solved correctly, not that a real car behaves that way
+code changed for them. They show the equations are solved correctly, not that a real car behaves that way
 (`benchmarks/three_tools`).
+
+**ISO 7401 step steer: the ramp now ends on time.** `iso7401.step_steer` ended the steering ramp when the summed steer
+reached its target, so rounding could hold it for one step too long, and a ramp that is not a whole number of steps ran
+to the end of the step. Yaw rate was up to 0.04 % of its steady value off in the cases tried. Found by an existing test
+that passed on some machines and failed on another; it now agrees with an independent integration within 1e-9 rad/s.
 
 **Third element: travel is now the wheel's, not the ball joint's.** The solver moves the lower ball joint, and
 `third_element.py` took that as wheel travel. Its heave motion ratio read 0.55 to 3.6 % high and its wheel rate 1.1 to

@@ -73,6 +73,20 @@ def test_step_matches_an_independent_integration(car):
     assert run.t_s[1] == pytest.approx(0.002) and len(run.t_s) == 1001
 
 
+@pytest.mark.parametrize("car", CARS)
+@pytest.mark.parametrize("ramp_s", [0.0333, 0.05, 0.1007, 0.12])
+def test_the_ramp_ends_on_time_when_it_is_not_a_whole_number_of_steps(car, ramp_s):
+    """The ramp used to run on to the end of a step, or one step more, depending on rounding."""
+    run = iso.step_steer(car, delta_deg=1.0, ramp_s=ramp_s, t_end_s=1.0, dt_s=0.002)
+    A, B = iso.state_matrices(car)
+    d0, kw = math.radians(1.0), {"method": "DOP853", "rtol": 1e-11, "atol": 1e-13, "dense_output": True}
+    up = solve_ivp(lambda t, x: A @ x + B * d0 * t / ramp_s, (0.0, ramp_s), np.zeros(4), **kw)
+    held = solve_ivp(lambda t, x: A @ x + B * d0, (ramp_s, 1.001), up.y[:, -1], **kw)
+    ref = np.where(run.t_s <= ramp_s, up.sol(np.minimum(run.t_s, ramp_s))[1], held.sol(np.maximum(run.t_s, ramp_s))[1])
+    assert np.max(np.abs(ref - run.yaw_rate_rad_s)) < 1e-9
+    assert np.max(np.abs(run.delta_rad - d0 * np.minimum(run.t_s / ramp_s, 1.0))) < 1e-12
+
+
 def test_the_step_settles_on_the_steady_state():
     car = SingleTrack(e_f_rad_per_n=1e-6)
     run = iso.step_steer(car, delta_deg=2.0, t_end_s=6.0)
