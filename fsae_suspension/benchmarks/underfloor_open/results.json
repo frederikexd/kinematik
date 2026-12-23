@@ -1,0 +1,68 @@
+{
+ "held_out": {
+  "Cranfield 17 deg, h/d 0.191": {
+   "predicted": 1.7428986895461906,
+   "measured": 1.915,
+   "rel": -0.08987013600721117,
+   "passes": true
+  },
+  "rake body, no rake": {
+   "predicted": 0.002488993007501358,
+   "measured": 0.36,
+   "rel": -0.9930861305347185,
+   "passes": false
+  },
+  "rake body, 4.8 deg rake": {
+   "predicted": 0.8020030302467392,
+   "measured": 0.573,
+   "rel": 0.39965624824910884,
+   "passes": false
+  }
+ },
+ "blind_no_fences": {
+  "10 deg, h/d 0.0446": {
+   "predicted": -0.5619025914088597,
+   "measured": 1.48,
+   "rel": -1.3796639131140944,
+   "passes": false
+  },
+  "15 deg, h/d 0.0446": {
+   "predicted": -0.46312230224894596,
+   "measured": 1.66,
+   "rel": -1.2789893387041844,
+   "passes": false
+  },
+  "17 deg, h/d 0.0573": {
+   "predicted": -0.4320377815845723,
+   "measured": 1.77,
+   "rel": -1.2440891421381763,
+   "passes": false
+  }
+ },
+ "blind_delft_N": {
+  "5 deg": {
+   "predicted": 1.0896597031977286,
+   "measured": 0.35,
+   "rel": 2.1133134377077964,
+   "passes": false
+  },
+  "10 deg": {
+   "predicted": 1.683408459047477,
+   "measured": 0.57,
+   "rel": 1.9533481737675036,
+   "passes": false
+  },
+  "15 deg": {
+   "predicted": 2.020768864909101,
+   "measured": 0.48,
+   "rel": 3.209935135227294,
+   "passes": false
+  },
+  "20 deg": {
+   "predicted": 2.112959052260795,
+   "measured": 0.32,
+   "rel": 5.602997038314983,
+   "passes": false
+  }
+ }
+}
