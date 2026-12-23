@@ -389,6 +389,8 @@ def heat_partition_rotor(*, rotor_effusivity: float, rotor_area_m2: float,
     and areas: e_r·A_r / (e_r·A_r + e_p·A_p) (the classic two-body split, e.g. Limpert, Brake Design and Safety).
 
     rotor_area_m2: the rotor's rubbed area, both faces; pad_area_m2: the pads' contact area, all pads on the rotor.
+    Which rotor area belongs here changes the answer a lot: on a 220 mm rotor the full swept ring gives 96 to 99 % for
+    three typical pads, the pad contact area on both sides 64 to 90 %. Neither has been checked against a measurement.
     It splits the heat between rotor and pads only: heat to the caliper, hub and air during the stop is not in it.
     An option for BrakeThermalParams.heat_to_rotor, not its default (0.90)."""
     if rotor_effusivity <= 0 or pad_effusivity <= 0 or rotor_area_m2 <= 0 or pad_area_m2 <= 0:
@@ -424,6 +426,37 @@ def surface_layer_mass_kg(*, rho_kg_m3: float, rubbed_area_m2: float, layer_mm: 
     if rho_kg_m3 <= 0 or rubbed_area_m2 <= 0 or layer_mm <= 0:
         raise ValueError("density, area and layer thickness must all be positive")
     return float(rho_kg_m3 * rubbed_area_m2 * layer_mm / 1000.0)
+
+
+def heat_depth_mm(*, k_w_mK: float, rho_kg_m3: float, cp_j_kgK: float, time_s: float) -> float:
+    """How deep heat travels into a solid in `time_s` seconds: sqrt(k·t / (ρ·c)), mm. If a stop is long enough for this
+    to reach the middle of the rotor, the whole rotor takes part and a surface layer is the wrong mass to use."""
+    if min(k_w_mK, rho_kg_m3, cp_j_kgK, time_s) <= 0:
+        raise ValueError("conductivity, density, specific heat and time must all be positive")
+    return 1000.0 * math.sqrt(k_w_mK * time_s / (rho_kg_m3 * cp_j_kgK))
+
+
+def parked_cooldown_s(*, rotor_mass_kg: float, cp_j_kgK: float, area_m2: float, diameter_mm: float,
+                      t_start_c: float, t_end_c: float, t_amb_c: float = 25.0, air_speed_ms: float = 0.0,
+                      emissivity: float = 0.55, steps: int = 400) -> float:
+    """Seconds for a parked rotor (one lumped mass, kg; surface m²) to cool from t_start_c to t_end_c (°C) in air at
+    t_amb_c, by h_parked_blower's convection at `air_speed_ms` (m/s over the rotor, 0 for still air) and radiation.
+    Heat into the hub, wheel and pads is left out, so a rotor on the car cools faster. Not checked against a
+    measurement with a blower."""
+    if not t_start_c > t_end_c > t_amb_c:
+        raise ValueError("temperatures must run start > end > ambient")
+    if min(rotor_mass_kg, cp_j_kgK, area_m2) <= 0 or steps < 1:
+        raise ValueError("mass, specific heat, area and steps must all be positive")
+    d_t = (t_start_c - t_end_c) / steps
+    t_amb_k = t_amb_c + 273.15
+    total = 0.0
+    for i in range(steps):
+        t = t_start_c - (i + 0.5) * d_t
+        h = h_parked_blower(diameter_mm, air_speed_ms=air_speed_ms, t_disc_c=t, t_amb_c=t_amb_c)
+        q = area_m2 * (h * (t - t_amb_c)
+                       + emissivity * BrakeThermalParams._SIGMA * ((t + 273.15) ** 4 - t_amb_k ** 4))
+        total += rotor_mass_kg * cp_j_kgK * d_t / q
+    return float(total)
 
 
 # ---------------------------------------------------------------------------
@@ -634,7 +667,7 @@ class TransientTrace:
     t_s: list                       # time stamps
     T_rotor_c: list                 # rotor bulk temperature trace
     T_pad_c: list                   # pad temperature trace
-    p_in_w: list                    # heat into the rotor at each step
+    p_in_w: list                    # friction heat, rotor and pads together, at each step
     T_rotor_peak_c: float
     T_pad_peak_c: float
     T_rotor_final_c: float
@@ -647,9 +680,11 @@ class TransientTrace:
 class TwoNodeRotorPad:
     """Rotor + pad, two lumped masses, integrated through a power-vs-time input.
 
-    Drive it with `simulate(power_series, dt)` where power_series is the heat
-    flowing into ONE front rotor at each timestep (W). Helpers below build that
-    series for a repeated-stop fade test or straight from a lap-sim trace.
+    Drive it with `simulate(power_series, dt)` where power_series is the friction
+    heat at ONE front corner at each timestep (W), rotor and pads together: the
+    model sends `pad_heat_fraction` of it to the pad and the rest to the rotor.
+    Helpers below build that series for a repeated-stop fade test or straight from
+    a lap-sim trace.
     """
 
     def __init__(self, params: TwoNodeParams | None = None):
@@ -668,8 +703,8 @@ class TwoNodeRotorPad:
 
     def simulate(self, power_series, dt: float,
                  v_series=None) -> TransientTrace:
-        """Integrate rotor+pad temperatures. `power_series[i]` is heat into the
-        rotor (W) for step i; `v_series[i]` (m/s) sets the convection coefficient
+        """Integrate rotor+pad temperatures. `power_series[i]` is the friction heat
+        of rotor and pads together (W) for step i; `v_series[i]` (m/s) sets the convection coefficient
         that step (defaults to a standstill value if omitted)."""
         p = self.p
         Tamb = p.T_ambient_c
@@ -937,11 +972,15 @@ class OneDRotor:
 def fade_test_power_series(*, mass_kg: float, v0_ms: float, front_bias: float,
                            n_stops: int, decel_g: float = 1.2,
                            gap_s: float = 8.0, dt: float = 0.1,
-                           heat_to_rotor: float = 0.90):
+                           heat_to_rotor: float = 1.0):
     """Build a (power_series, v_series) for a repeated-stop fade test: `n_stops`
     hard stops from v0, each followed by `gap_s` of cooling at cruise. This is
     the classic 'do the brakes survive the back half of endurance' check.
-    Returns lists ready for TwoNodeRotorPad.simulate."""
+    Returns lists ready for TwoNodeRotorPad.simulate.
+
+    The power (W) is ALL the friction heat at one front corner. The models take the pads' share off it themselves
+    (`TwoNodeParams.pad_heat_fraction`), so `heat_to_rotor` stays at 1 when feeding them. It used to default to 0.90,
+    which took the pads' share off twice: the rotor got 81 % of the heat instead of 90 % and 10 % went nowhere."""
     g = 9.81
     a = max(decel_g * g, 0.5)
     t_stop = v0_ms / a                       # s to stop
@@ -961,11 +1000,12 @@ def fade_test_power_series(*, mass_kg: float, v0_ms: float, front_bias: float,
 
 
 def lap_power_series(distance, speed, *, mass_kg: float, front_bias: float,
-                     dt: float = 0.1, long_g=None, heat_to_rotor: float = 0.90):
+                     dt: float = 0.1, long_g=None, heat_to_rotor: float = 1.0):
     """Resample a lap-sim distance/speed trace into a uniform (power, v, dt)
-    series for the transient model: braking power into one front rotor over time,
+    series for the transient model: friction heat at one front corner over time (W),
     zero where the car isn't braking. Lets you watch the rotor heat up corner by
-    corner over a real lap."""
+    corner over a real lap. As in fade_test_power_series, the models take the pads' share off this themselves, so
+    `heat_to_rotor` stays at 1 when feeding them."""
     n = min(len(distance), len(speed))
     if n < 2:
         return [0.0], [0.0], dt
@@ -1086,13 +1126,14 @@ class OptimisationResult:
 
 def _evaluate_candidate(dia, th, vent, mat, *, mass_kg, v0_ms, front_bias,
                         n_stops, gap_s, area_factor, duct_gain,
-                        T_constraint_c, screen_cracks=False) -> RotorCandidate:
+                        T_constraint_c, screen_cracks=False,
+                        pad_heat_fraction=0.10) -> RotorCandidate:
     """Run the transient fade test for one geometry and score it. If
     `screen_cracks`, also run the 1-D through-thickness model to get the surface
     spike and a thermal-crack risk, and fold 'high' crack risk into infeasible."""
     tn = TwoNodeParams(rotor_mat=mat, diameter_mm=dia, thickness_mm=th,
                        vented_fraction=vent, area_factor=area_factor,
-                       duct_gain=duct_gain)
+                       duct_gain=duct_gain, pad_heat_fraction=pad_heat_fraction)
     pw, vs, dt = fade_test_power_series(mass_kg=mass_kg, v0_ms=v0_ms,
                                         front_bias=front_bias, n_stops=n_stops,
                                         gap_s=gap_s)
@@ -1132,11 +1173,12 @@ def optimise_rotor(*, mass_kg: float, v0_ms: float, front_bias: float,
                    n_stops: int = 8, gap_s: float = 6.0,
                    area_factor: float = 2.4, duct_gain: float = 1.0,
                    screen_cracks: bool = False,
-                   calibrated: bool = False) -> OptimisationResult:
+                   calibrated: bool = False,
+                   pad_heat_fraction: float = 0.10) -> OptimisationResult:
     """Search rotor geometry (diameter × thickness × vent × material) for the
     LIGHTEST rotor that still stays under `T_constraint_c` over a repeated-stop
     fade test. Returns the winner, the full Pareto front (mass vs peak temp), and
-    every candidate so the trade space is visible.
+    every candidate so the trade space is visible. `pad_heat_fraction` is the pads' share of the friction heat (0 to 1).
 
     The default grid is ~10×6×3×N candidates — each a millisecond-scale transient
     solve, so even four materials finish in ~1–2 s. That is the forty-Ansys-runs
@@ -1161,7 +1203,7 @@ def optimise_rotor(*, mass_kg: float, v0_ms: float, front_bias: float,
                         front_bias=front_bias, n_stops=n_stops, gap_s=gap_s,
                         area_factor=area_factor, duct_gain=duct_gain,
                         T_constraint_c=T_constraint_c,
-                        screen_cracks=screen_cracks))
+                        screen_cracks=screen_cracks, pad_heat_fraction=pad_heat_fraction))
 
     feasible = [c for c in cands if c.feasible]
     best = min(feasible, key=lambda c: c.rotor_mass_kg) if feasible else None

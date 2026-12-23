@@ -3,6 +3,19 @@
 
 ## Unreleased
 
+**Fix: the fade test and the rotor optimiser gave the rotor too little heat.** The heat series took the pads' 10 % off, and
+the rotor model took it off again, so the rotor got 81 % of the friction heat at its corner instead of 90 % and a tenth
+went nowhere. Rotors and pads read too cool, the unsafe side: 586 °C instead of 639 °C at the rotor after ten stops from
+100 km/h on a 300 kg car with the default rotor. The series now carries all the friction heat and the model splits it
+once. **Run rotor choices made with the fade test or the optimiser again.** The single stop, the endurance equilibrium, the
+session prediction and every published brake benchmark took the split once and do not change.
+
+**Three brake heat options in the app.** The Rotor thermal view has panels (`ui/brake_options.py`) for the heat split from
+the rotor's and pads' materials, a surface layer for short stops, and a parked rotor's cool-down with or without a blower.
+They stay off unless switched on, and none has been checked against a measurement. The split shows both areas that can go
+into the formula, because they give very different answers: 96 to 99 % into a 220 mm rotor with the full swept ring, 64 to
+90 % with the pad contact area for both.
+
 **A new underfloor model.** The first one let the exit set the flow whatever the diffuser lost, let no air in at the sides,
 and grew without bound near the ground: 784 N at 20 m/s on the app's default floor, 5,500 N at 10 mm. `solve_open_floor`
 limits the suction by the diffuser's recovery and the base pressure, lets air in along open sides, and stops rising below

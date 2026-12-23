@@ -10,6 +10,8 @@ SI units (W, J, kg, m/s) with temperatures in degrees C and rotor dimensions in 
 import sys
 from pathlib import Path
 
+import math
+
 import numpy as np
 import pytest
 
@@ -94,28 +96,28 @@ def test_the_mass_temperature_sweep_is_the_single_stop_at_each_diameter():
 # --------------------------------------------------------------------------- #
 #  Power series carry the energy they claim
 # --------------------------------------------------------------------------- #
-def test_a_fade_test_puts_each_stops_kinetic_energy_into_the_rotor():
-    """Per stop, the energy into one front rotor is 1/2 m v0^2 x bias x share-to-rotor / 2 (up to the last partial
+def test_a_fade_test_puts_each_stops_kinetic_energy_into_one_front_corner():
+    """Per stop, the friction heat at one front corner, rotor and pads together, is 1/2 m v0^2 x bias / 2 (up to the last partial
     time step); the gaps carry no power at 60% of v0."""
     m, v0, bias, dt = 300.0, 25.0, 0.65, 0.01
     pw, vs, dt_out = bt.fade_test_power_series(mass_kg=m, v0_ms=v0, front_bias=bias, n_stops=3, dt=dt)
-    e = 0.5 * m * v0 ** 2 * bias * 0.90 / 2
+    e = 0.5 * m * v0 ** 2 * bias / 2
     assert dt_out == dt and np.sum(pw) * dt == pytest.approx(3 * e, rel=0.01)
     assert vs[0] == v0 and min(v for v, p in zip(vs, pw) if p == 0.0) == pytest.approx(0.6 * v0)
 
 
 def test_a_lap_trace_is_resampled_without_losing_braking_energy():
     """One straight, one braking zone from 30 to 10 m/s over 80 m: the resampled power integrates to the energy the
-    lap-energy routine counts for one front rotor."""
+    lap-energy routine counts for one front rotor, over the rotor's 90 % share."""
     d = np.linspace(0.0, 400.0, 401)
     v = np.where(d < 300.0, 30.0, np.maximum(30.0 - (d - 300.0) * 0.25, 10.0))
     g = np.where(np.diff(v, append=v[-1]) < 0, -1.0, 0.0)
     pw, vs, dt = bt.lap_power_series(d, v, mass_kg=300.0, front_bias=0.65, dt=0.005, long_g=g)
     le = bt.lap_brake_energy(d, v, mass_kg=300.0, front_bias=0.65, lap_time_s=20.0, long_g=g)
     assert le.q_lap_j == pytest.approx(0.5 * 300.0 * (30.0 ** 2 - 10.0 ** 2))
-    assert np.sum(pw) * dt == pytest.approx(le.q_front_lap_j / 2.0, rel=0.02)
+    assert np.sum(pw) * dt == pytest.approx(le.q_front_lap_j / 2.0 / 0.90, rel=0.02)
     assert le.p_front_avg_w == pytest.approx(le.q_front_lap_j / 2 / 20.0) and le.n_brake_samples == 80
-    assert le.v_brake_mean_ms == pytest.approx(20.0, rel=0.01) and le.p_front_peak_w == pytest.approx(max(pw), rel=1e-9)
+    assert le.v_brake_mean_ms == pytest.approx(20.0, rel=0.01) and le.p_front_peak_w == pytest.approx(0.90 * max(pw), rel=1e-9)
 
 
 def test_coasting_is_not_braking_when_the_longitudinal_g_says_so():
@@ -290,3 +292,84 @@ def test_the_surface_layer_mass_is_density_times_area_times_thickness():
                dict(rho_kg_m3=7850.0, rubbed_area_m2=0.023, layer_mm=0.0)):
         with pytest.raises(ValueError, match="must all be positive"):
             bt.surface_layer_mass_kg(**kw)
+
+
+# --------------------------------------------------------------------------- #
+#  The pads' share is taken off once, not twice
+# --------------------------------------------------------------------------- #
+@pytest.mark.parametrize("model", [bt.TwoNodeRotorPad, bt.OneDRotor])
+def test_the_rotor_gets_its_share_of_a_stop_once(model):
+    """One stop with no cooling and no conduction to the pad: the rotor's heat is 90 % of the friction heat at that
+    corner. It was 81 %, because the series and the model each took the pads' 10 % off."""
+    pw, vs, dt = bt.fade_test_power_series(mass_kg=300.0, v0_ms=25.0, front_bias=0.6, n_stops=1, gap_s=0.1, dt=0.01)
+    p = bt.TwoNodeParams(k_pad_rotor=0.0, area_factor=0.1, enable_radiation=False)
+    m = model(p)
+    tr = m.simulate(pw, dt, v_series=vs)
+    if model is bt.TwoNodeRotorPad:
+        mean = tr.T_rotor_final_c
+    else:                                   # half cells at the face and the centre
+        t = tr.T_field_c
+        mean = (sum(t) - 0.5 * (t[0] + t[-1])) / (len(t) - 1)
+    heat = m.m_rotor * m.mat.cp_j_kgK * (mean - p.T_ambient_c)
+    friction = sum(pw) * dt
+    assert friction == pytest.approx(0.5 * 300.0 * 25.0 ** 2 * 0.6 / 2, rel=0.01)
+    assert heat == pytest.approx(0.90 * friction, rel=0.02)
+
+
+def test_the_optimiser_passes_the_pads_share_on():
+    kw = dict(mass_kg=300.0, v0_ms=22.0, front_bias=0.62, T_constraint_c=900.0, dia_steps=1, th_steps=1, vent_steps=1,
+              n_stops=3)
+    base, all_rotor = bt.optimise_rotor(**kw), bt.optimise_rotor(pad_heat_fraction=0.0, **kw)
+    assert bt.optimise_rotor(pad_heat_fraction=0.10, **kw).best.T_rotor_peak_c == base.best.T_rotor_peak_c
+    assert all_rotor.best.T_rotor_peak_c > base.best.T_rotor_peak_c
+
+
+# --------------------------------------------------------------------------- #
+#  How deep a stop's heat goes, and a parked rotor's cool-down
+# --------------------------------------------------------------------------- #
+def test_heat_depth_is_the_square_root_of_diffusivity_and_time():
+    assert bt.heat_depth_mm(k_w_mK=50.0, rho_kg_m3=5000.0, cp_j_kgK=1000.0, time_s=4.0) == pytest.approx(
+        1000.0 * math.sqrt(50.0 * 4.0 / 5e6))
+    ok = dict(k_w_mK=50.0, rho_kg_m3=5000.0, cp_j_kgK=1000.0, time_s=4.0)
+    assert bt.heat_depth_mm(**{**ok, "time_s": 1.0}) == pytest.approx(0.5 * bt.heat_depth_mm(**ok))
+    for name in ok:
+        with pytest.raises(ValueError, match="^conductivity, density, specific heat and time must all be positive$"):
+            bt.heat_depth_mm(**{**ok, name: 0.0})
+
+
+_PARKED = dict(rotor_mass_kg=0.65, cp_j_kgK=460.0, area_m2=0.054, diameter_mm=220.0, t_start_c=300.0, t_end_c=100.0,
+               t_amb_c=20.0)
+
+
+def test_a_blown_rotor_without_radiation_cools_exponentially():
+    """With a constant coefficient and no radiation the time is m c / (h A) ln((T0 - Ta) / (T1 - Ta))."""
+    h = bt.h_parked_blower(220.0, air_speed_ms=10.0)
+    want = 0.65 * 460.0 / (h * 0.054) * math.log(280.0 / 80.0)
+    assert bt.parked_cooldown_s(air_speed_ms=10.0, emissivity=0.0, **_PARKED) == pytest.approx(want, rel=1e-4)
+
+
+def test_a_rotor_cooling_by_radiation_and_still_air_matches_a_time_integration():
+    t, time, dt = 300.0, 0.0, 0.05
+    while t > 100.0:
+        q = 0.054 * (bt.h_still_air_disc(220.0, t, 20.0) * (t - 20.0)
+                     + 0.55 * 5.670374419e-8 * ((t + 273.15) ** 4 - 293.15 ** 4))
+        t -= q * dt / (0.65 * 460.0)
+        time += dt
+    still = bt.parked_cooldown_s(**_PARKED)
+    assert still == pytest.approx(time, rel=1e-3)
+    assert bt.parked_cooldown_s(air_speed_ms=5.0, **_PARKED) < still
+    assert bt.parked_cooldown_s(**{**_PARKED, "t_amb_c": 25.0}) == bt.parked_cooldown_s(
+        **{k: v for k, v in _PARKED.items() if k != "t_amb_c"})
+
+
+def test_a_cooldown_refuses_inputs_that_cannot_cool():
+    for bad in (dict(t_end_c=300.0), dict(t_end_c=20.0), dict(t_start_c=90.0)):
+        with pytest.raises(ValueError, match="^temperatures must run start > end > ambient$"):
+            bt.parked_cooldown_s(**{**_PARKED, **bad})
+    for bad in (dict(rotor_mass_kg=0.0), dict(cp_j_kgK=0.0), dict(area_m2=0.0), dict(steps=0)):
+        with pytest.raises(ValueError, match="^mass, specific heat, area and steps must all be positive$"):
+            bt.parked_cooldown_s(**{**_PARKED, **bad})
+    # one step: everything at the middle temperature
+    q = 0.054 * (bt.h_still_air_disc(220.0, 200.0, 20.0) * 180.0 + 0.55 * 5.670374419e-8 * (473.15 ** 4 - 293.15 ** 4))
+    assert bt.parked_cooldown_s(steps=1, **_PARKED) == pytest.approx(0.65 * 460.0 * 200.0 / q, rel=1e-12)
+    assert bt.parked_cooldown_s(steps=400, **_PARKED) == bt.parked_cooldown_s(**_PARKED)

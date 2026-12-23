@@ -373,11 +373,11 @@ def test_the_fade_test_series():
     P, V, dt = bt.fade_test_power_series(mass_kg=300.0, v0_ms=20.0, front_bias=0.6, n_stops=0)
     a = 1.2 * 9.81
     steps = int(20.0 / a / 0.1)
-    assert len(P) == steps + 80 and P[0] == pytest.approx(300 * a * 0.6 * 20 * 0.9 / 2)
+    assert len(P) == steps + 80 and P[0] == pytest.approx(300 * a * 0.6 * 20 / 2)
     P, V, dt = bt.fade_test_power_series(mass_kg=300.0, v0_ms=0.3, front_bias=0.6, n_stops=1, decel_g=0.0,
                                          gap_s=0.01, dt=0.1)
     steps = max(int(0.3 / 0.5 / 0.1), 1)
-    assert P == pytest.approx([300 * 0.5 * 0.6 * max(0.3 - 0.5 * s * 0.1, 0.0) * 0.9 / 2 for s in range(steps)]
+    assert P == pytest.approx([300 * 0.5 * 0.6 * max(0.3 - 0.5 * s * 0.1, 0.0) / 2 for s in range(steps)]
                               + [0.0])
     assert V == pytest.approx([max(0.3 - 0.5 * s * 0.1, 0.0) for s in range(steps)] + [0.18])
 
@@ -401,11 +401,11 @@ def test_the_lap_power_series():
         want_p.append(p[j]); want_v.append(v[j])
     assert dt == 0.2 and P == pytest.approx(want_p) and V == pytest.approx(want_v) and max(P) > 0
     g = bt.lap_power_series(d, v, mass_kg=300.0, front_bias=0.6, dt=0.2, long_g=[0.0, 0.1, -1.0])
-    assert max(g[0]) == pytest.approx(p[2] / 0.8 * 0.9)        # only sample 2 is a braking sample (and default 0.9)
+    assert max(g[0]) == pytest.approx(p[2] / 0.8)        # only sample 2 is a braking sample (and default 1)
     short = bt.lap_power_series([0.0, 0.01], [5.0, 4.0], mass_kg=300.0, front_bias=0.5)
-    assert short[0] == [pytest.approx(0.5 * 300 * 9 * 0.5 * 0.9 / 2 / max(0.01 / 4.5, 1e-4))]
+    assert short[0] == [pytest.approx(0.5 * 300 * 9 * 0.5 / 2 / max(0.01 / 4.5, 1e-4))]
     same = bt.lap_power_series([0.0, 0.0001], [5.0, 4.0], mass_kg=300.0, front_bias=0.5, dt=1e-6)
-    assert same[0][0] == pytest.approx(0.5 * 300 * 9 * 0.5 * 0.9 / 2 / 1e-4)
+    assert same[0][0] == pytest.approx(0.5 * 300 * 9 * 0.5 / 2 / 1e-4)
 
 
 def test_the_duct_gain_inversion():

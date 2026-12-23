@@ -16363,6 +16363,11 @@ def _render_rotor_thermal(_bt, _mass, kin):
                               "measurements' below.")
     from ui import rotor_area as _ra_ui
     _ra_ui.render(_tk_dia, float(_tk_area))
+    from ui import brake_options as _bo_ui
+    _bo_mat = st.session_state.get("bt_mat", "grey_cast_iron")
+    _rotor_share = _bo_ui.heat_split(_tk_dia, _bo_mat)
+    _pad_share = 0.10 if _rotor_share is None else 1.0 - _rotor_share
+    _rotor_share = 0.90 if _rotor_share is None else _rotor_share
     # If the lap-sim button ran on the previous rerun, it parked results in
     # staging keys. Apply them to the widget keys HERE — before the widgets are
     # instantiated — which is the only point Streamlit allows writing a widget's
@@ -16411,7 +16416,7 @@ def _render_rotor_thermal(_bt, _mass, kin):
                 _lbe = _bt_mod_le(
                     _res_b.distance, _res_b.speed, mass_kg=float(_mass),
                     front_bias=_tk_bias, lap_time_s=_res_b.lap_time,
-                    long_g=_res_b.long_g)
+                    long_g=_res_b.long_g, heat_to_rotor=_rotor_share)
                 st.session_state["brake_lap_pwr"] = float(min(max(
                     round(_lbe.p_front_avg_w, 0), 200.0), 8000.0))
                 st.session_state["brake_lap_air"] = float(min(max(
@@ -16432,7 +16437,7 @@ def _render_rotor_thermal(_bt, _mass, kin):
         st.caption("From lap sim: " + st.session_state["brake_lap_meta"]
                    + ". Power & airflow above are filled from this lap.")
 
-    _bt_params = _bt.BrakeThermalParams(area_factor=float(_tk_area))
+    _bt_params = _bt.BrakeThermalParams(area_factor=float(_tk_area), heat_to_rotor=_rotor_share)
     _bt_model = _bt.BrakeThermalModel(_bt_params)
 
     _single = _bt_model.single_stop(
@@ -16542,7 +16547,7 @@ def _render_rotor_thermal(_bt, _mass, kin):
     _tn = _bt.TwoNodeParams(
         rotor_mat=_ft_mat, diameter_mm=_tk_dia, thickness_mm=_tk_th,
         vented_fraction=_tk_vent, area_factor=float(_tk_area),
-        duct_gain=float(_ft_duct))
+        duct_gain=float(_ft_duct), pad_heat_fraction=_pad_share)
     _pw, _vs, _dt = _bt.fade_test_power_series(
         mass_kg=_mass, v0_ms=_tk_v0 / 3.6, front_bias=_tk_bias,
         n_stops=int(_ft_n), gap_s=float(_ft_gap))
@@ -16667,6 +16672,9 @@ def _render_rotor_thermal(_bt, _mass, kin):
             st.warning("Elevated crack risk — worth meshing to check the surface "
                        "stress, not just the bulk temperature.")
 
+    _bo_ui.surface_layer(_tk_dia, _tk_th, _tk_v0 / 3.6, _single.q_per_rotor_j, _ft_mat)
+    _bo_ui.parked_cooldown(_tk_dia, _trace.rotor_mass_kg, float(_tk_area), _ft_mat)
+
     # ---- Material comparison: same test, every material ---------------------
     with st.expander("Compare rotor materials on this exact fade test"):
         _rows = []
@@ -16676,7 +16684,7 @@ def _render_rotor_thermal(_bt, _mass, kin):
             _tt = _bt.TwoNodeRotorPad(_bt.TwoNodeParams(
                 rotor_mat=_mk, diameter_mm=_tk_dia, thickness_mm=_tk_th,
                 vented_fraction=_tk_vent, area_factor=float(_tk_area),
-                duct_gain=float(_ft_duct))).simulate(_pw, _dt, v_series=_vs)
+                duct_gain=float(_ft_duct), pad_heat_fraction=_pad_share)).simulate(_pw, _dt, v_series=_vs)
             _m = _bt.ROTOR_MATERIALS[_mk]
             _mass_disp = (round(units_mod.from_metric(_tt.rotor_mass_kg, "kg"), 2)
                           if units_mod.is_us() else round(_tt.rotor_mass_kg * 1000))
@@ -16818,7 +16826,7 @@ def _render_rotor_thermal(_bt, _mass, kin):
                         T_constraint_c=float(_opt_Tcon), materials=_opt_mats,
                         n_stops=int(_opt_nstops), area_factor=float(_tk_area),
                         duct_gain=float(st.session_state.get("bt_duct", 1.0)),
-                        screen_cracks=bool(_opt_crack), **_opt_kwargs)
+                        screen_cracks=bool(_opt_crack), pad_heat_fraction=_pad_share, **_opt_kwargs)
                 except Exception as _opt_e:
                     try:
                         _axn.error("brakes", _opt_e, kind="optimise_rotor_failed")
