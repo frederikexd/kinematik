@@ -38,4 +38,11 @@ why GitHub runs the same checks on KinematiK whoever or whatever wrote the chang
 | Check | Why: the mistake it guards against | How |
 |---|---|---|
 | [Tests](../../.github/workflows/tests.yml) | A change breaks something that worked | Runs the test suite on every push to main. The four core solvers must have every line and branch tested |
-| [Mutation testing](../../.github/workflows/mutation.yml) | The tests pass, but would pass
+| [Mutation testing](../../.github/workflows/mutation.yml) | The tests pass, but would pass with wrong code too | Puts small errors in the code, like a flipped sign, and checks that the tests notice. Each listed file must catch at least 99 % |
+| [Reproduce](../../.github/workflows/reproduce.yml) | A published number no longer matches the code | Recalculates the published results every week, with fixed library versions |
+| [Lint](../../.github/workflows/lint.yml) | Simple slips, like a name that doesn't exist | Checks the code without running it, and allows no findings |
+| [CodeQL](../../.github/workflows/codeql.yml) | A security hole in my own code | GitHub's scanner follows how data moves through the code |
+| [Security](../../.github/workflows/security.yml) | A known security hole in a library I use, or an unsafe pattern in my code | Checks the libraries against a public list of known problems, and scans the code |
+
+These show that the code does what I meant and keeps doing it. They can't show that the physics is right. That is what
+the hand calculations, benchmarks and blind tests are for.
