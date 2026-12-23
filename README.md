@@ -149,7 +149,8 @@ Each subsystem with its maturity, what it has been benchmarked against, and what
   7.5 to 10.1 % slow with the order of three gearings right, the other about 35 % fast); lap time not compared with a
   real car.
 - **Integration: early.** Every subsystem declares mass, CG, torque, heat and load into one ledger: change a number,
-  see which other subsystems it moves. Bookkeeping only; no outside benchmark.
+  see which other subsystems it moves. Bookkeeping only. *Benchmarks:* mass and centre of
+  gravity against a published Formula SAE car and OpenSees; its pass/fail rules have no outside check.
 
 Most tabs export a DXF you can open in SolidWorks as a 2D sketch.
 

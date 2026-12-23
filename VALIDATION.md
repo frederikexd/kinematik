@@ -179,7 +179,8 @@ lateral load-case signs, pushrod statics, scrub datum, instant-centre
 construction, anti-dive sign, anti-squat path, degenerate roll centre, the tyre
 model's camber scaling and curvature sign, and the damping-ratio rate (PHYSICS.md §32.3). In October 2026 three
 more were fixed: EV energy at constant speed, brake rotor spin speed, and tyre gas
-heating (`tests/test_energy_rotor_gas_physics.py`).
+heating (`tests/test_energy_rotor_gas_physics.py`). In December 2026 the third element's motion ratio, which used
+ball-joint travel for wheel travel (`tests/test_opensees_ledger_third_element.py`).
 
 ## Aero
 

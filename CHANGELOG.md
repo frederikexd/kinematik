@@ -3,6 +3,14 @@
 
 ## Unreleased
 
+**Third element: travel is now the wheel's, not the ball joint's.** The solver moves the lower ball joint, and
+`third_element.py` took that as wheel travel. Its heave motion ratio read 0.55 to 3.6 % high and its wheel rate 1.1 to
+7.2 %, most on steeply angled arms. Found by a new benchmark against an OpenSees model of both corners, which missed on
+its first run (kept) and passes after the fix. The corner's own motion ratio was not affected.
+
+**The integration ledger's mass and centre of gravity have an outside check.** They match the 2002 Texas A&M Formula SAE
+car in four published configurations, and 25 random cars weighed on OpenSees corner scales, level and tilted.
+
 **The CAN check in the app.** The Data Acquisition tab has a panel (`ui/can_check.py`) that takes .dbc files with C
 headers, or a zip of a repository, and shows each finding with the lines it came from; the report downloads as text. A
 zip is opened in memory, a folder that every file sits in is dropped from the paths, and files over 5 MB or past 50 MB

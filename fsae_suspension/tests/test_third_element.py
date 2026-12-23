@@ -48,10 +48,20 @@ def test_length_matches_the_hand_written_rotation(kin, point, right, left):
 
 
 def test_the_rocker_angle_is_the_corners_own(kin, element):
-    for t in (-20.0, 0.0, 17.0):
-        _l, theta, _ok = kin.spring_length_at(kin.solve_at_travel(t))
-        assert element.rocker_angle(t) == pytest.approx(theta, abs=1e-12)
+    static = kin.solve_at_travel(0.0).wheel_center[2]
+    for joint in (-20.0, 0.0, 17.0):            # the solver takes ball-joint travel, the element wheel travel
+        state = kin.solve_at_travel(joint)
+        _l, theta, _ok = kin.spring_length_at(state)
+        assert element.rocker_angle(state.wheel_center[2] - static) == pytest.approx(theta, abs=1e-9)
     assert element.rocker_angle(0.0) == pytest.approx(0.0, abs=1e-9)
+
+
+def test_travel_is_the_wheel_centres_not_the_ball_joints(kin, element):
+    static = kin.solve_at_travel(0.0).wheel_center[2]
+    for travel in (-25.0, -3.0, 25.0):
+        state = element._state_at_wheel_travel(travel)
+        assert state.wheel_center[2] - static == pytest.approx(travel, abs=1e-8)
+        assert abs(state.lower_outer[2] - kin.hp.lower_outer[2] - travel) > 0.01
 
 
 def test_roll_is_symmetric_and_has_no_first_order_stroke(element):

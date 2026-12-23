@@ -61,10 +61,22 @@ class ThirdElement:
         self.kin = kin
         self.point = p
 
+    def _state_at_wheel_travel(self, travel_mm: float):
+        """The corner with its WHEEL CENTRE travel_mm (mm) above static. The solver moves the lower ball joint, which
+        travels a little less or more than the wheel, so the ball-joint travel is corrected until the wheel is there."""
+        static_z = float(self.kin.static.wheel_center[2])
+        joint = travel_mm
+        for _ in range(30):  # pragma: no mutate (iteration cap: it settles in under ten)
+            state = self.kin.solve_at_travel(joint)
+            miss = travel_mm - (float(state.wheel_center[2]) - static_z)
+            if abs(miss) < 1e-9:  # pragma: no mutate (float threshold)
+                break
+            joint += miss
+        return state
+
     def rocker_angle(self, travel_mm: float) -> float:
         """The right rocker's rotation from static, rad, at a wheel-centre travel in mm."""
-        state = self.kin.solve_at_travel(float(travel_mm))
-        _length, theta, ok = self.kin.spring_length_at(state)
+        _length, theta, ok = self.kin.spring_length_at(self._state_at_wheel_travel(float(travel_mm)))
         if not ok:
             raise ValueError(f"the rocker could not be solved at {travel_mm} mm of travel")
         return float(theta)

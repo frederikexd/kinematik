@@ -46,11 +46,15 @@ joints. A built frame is softer than its model.
 
 - Brake bias and lock-up, harness voltage drop, and suspension compliance: checked against other tools or published
   worked examples only.
-- The third element between the rockers: checked against hand-written rotation and its own stored energy only.
+- The third element between the rockers: matches an OpenSees model of both corners within 0.01 mm of element length and
+  0.02 % of wheel rate. Its first run missed (motion ratio up to 3.6 % high, wheel rate up to 7.2 %) and led to a fix on
+  2026-12-22 ([runs](../fsae_suspension/benchmarks/third_element_opensees)).
 - ISO 7401 step steer and sine sweep: checked against independent integration and closed-form results only.
 - Braking in a turn (four wheels, toe compliance under braking and side force): matches the single-track model at small
   steer, rigid and compliant; no logged run yet.
-- The integration ledger (bookkeeping across subsystems): no outside check at all.
+- The integration ledger (bookkeeping across subsystems): total mass and centre of gravity match a published Formula SAE
+  car and OpenSees ([run](../fsae_suspension/benchmarks/ledger_mass_cg)). Its pass/fail rules (space, airflow, LV power,
+  torque, mount loads) compare declared numbers and have no outside check.
 
 Use these to organise and compare, and check any number that matters.
 
