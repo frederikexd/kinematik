@@ -3,6 +3,11 @@
 
 ## Unreleased
 
+**The last ten parts short of three outside checks.** Lap time, the tyre formula, brake pressure, brake bias, stopping
+energy, PIV, pressure taps, wire voltage drop and the grip-limited launch are within limits committed before the runs. The
+underfloor model misses against three wind-tunnel bodies, 4 to 48 times too high, so it stays a tool for ranking only. No
+code changed (`benchmarks/three_tools`).
+
 **Seventeen features now checked against at least three tools each.** Air viscosity, restrictor and throttle flow, large
 flexure deflection, quarter-car response, ISO 7401 yaw response, throttle return, tube buckling, the third element, the
 ledger's mass and CG, coolant pipes, radiator effectiveness, cornering load transfer, the balance bar, frame stiffness,

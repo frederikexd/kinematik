@@ -287,8 +287,8 @@ Tabs outside every role's list, shown under "All tabs".
 
 ## Three tools per feature
 
-Seventeen features that had a formula, or one or two tools behind them, each against at least three. Limits were
-committed before the new reference models were built or run; all are within them. These show the equations are solved
+Twenty-seven parts, each against at least three outside checks. Limits were committed before the new reference models were
+built or run; all but the underfloor are within them. These show the equations are solved
 correctly, not that a real car behaves that way ([what it shows, and the largest
 differences](fsae_suspension/benchmarks/three_tools/README.md)).
 
@@ -311,6 +311,16 @@ differences](fsae_suspension/benchmarks/three_tools/README.md)).
 | Compliance steer | PyNite and Pinocchio, besides OpenSees and the independent solve: within 0.0027° (limit 0.002° or 3 %) | Another tool | as above |
 | Precharge | python-control and Octave, besides ngspice: within 0.0001 % (limit 0.1 %) | Another tool | as above |
 | Braking in a turn | MuJoCo, Pinocchio, Octave, rigid and compliant: yaw rate and speed within 0.01 % (limit 0.5 %) | Another tool | as above |
+| Lap time | TUM, OpenLAP, a CasADi optimal control solution and an RK4 integration: within 0.4 % (limit 2 %) | Another tool | `scripts/three_tools_batch3.py`, `tests/test_three_tools_batch3.py` |
+| Magic Formula lateral force | MFeval, magic-formula-tyre-library and CommonRoad: within 0.011 N over 2,334 points (limit 1 N or 0.1 % of peak) | Another tool | as above |
+| Brake line pressure | A Politecnico di Torino thesis, a WPI Formula SAE report and MuJoCo: within 0.23 % (limit 0.5 %) | Published, another tool | as above |
+| Brake bias, calculated | The same thesis and report, and MuJoCo: within 0.1 percentage points (limit 0.5). Not a bias measured on a car | Published, another tool | as above |
+| Stopping energy | A published worked problem, MuJoCo with spinning wheels, Octave: within 0.001 % (limit 0.5 %) | Published, another tool | as above |
+| PIV | OpenPIV, OpenCV and scikit-image on a real jet image pair and a synthetic pair: median 0.07 px or less (limit 0.15 px) | Another tool | as above |
+| Pressure taps to normal force | An exact Joukowski aerofoil, SU2, and Coles and Wadcock's measured NACA 4412 taps: within 0.2 % (limit 3 %) | Closed form, another tool, published | as above |
+| Wire voltage drop | NBS Handbook 100 at 20, 75 and 100 °C, ngspice, pandapower: within 0.32 % (limit 1 %). The wire only, no connectors | Published, another tool | as above |
+| Grip-limited launch | Gillespie's closed form, MuJoCo, Octave: within 0.04 % (limit 1 %). Grip is an input; the measured launches above missed | Closed form, another tool | as above |
+| Underfloor downforce | **Miss** on three wind-tunnel bodies (Southampton 2003, Cranfield 2019, Southampton rake body): 4 to 48 times too high (limit 30 %) | Published | as above |
 
 ## Adding a benchmark
 
