@@ -28,7 +28,7 @@ joints. A built frame is softer than its model.
 | Area | Evidence |
 |---|---|
 | Acceleration with different gearings | Blind on two cars. On one, every time 7.5 to 10.1 % slow, but the three final drives in the right order ([result](../fsae_suspension/benchmarks/published_waikato_accel/RESULTS.md)). On the other, an EV, about 35 % fast ([result](../fsae_suspension/benchmarks/published_polito_sc18_accel/RESULTS.md)). Compare setups; don't quote the time. A hindcast on FS results: acceleration 7.1 % and skidpad 4.8 % mean error |
-| Underfloor and diffuser designs | Ranks designs right in 91 % of pairs against a measured body, but the downforce is 4 to 48 times too high against three measured bodies. Confirm any number with CFD or a tunnel |
+| Underfloor and diffuser designs | A new model, fitted on one wind-tunnel body (within 20 %, 33 of 34 design pairs in the right order). Tested on others: 1 of 3 held-out points and 0 of 7 blind points within 30 %. After a fix, 4 of the 6 wind-tunnel points are within 10 %, but three of those led to the fix, and a small model car still reads 3 to 7 times high ([result](../fsae_suspension/benchmarks/underfloor_open/RESULTS.md)). Confirm any number with CFD or a tunnel |
 | Wings | Blind on 52 wind-tunnel wings: 20 hits, 17 partials, 15 misses. Flat plates within 8 %. Airfoil sections read high: a median of about 4 % at 3 to 4 million Reynolds number and 10 % at about 1 million, up to about 20 % ([note](case-studies/section-slope-reynolds.md)). Free air only: a wing in ground effect fails |
 
 ## 3. Check another way before relying on the number

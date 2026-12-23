@@ -19,18 +19,14 @@
 #  A floor does not make downforce by being a wing. It makes downforce by being
 #  a duct: the gap between the underside and the road converges to a throat,
 #  the flow speeds up, the static pressure drops, and the diffuser recovers it.
-#  That is a continuity-and-Bernoulli problem, and modelling it directly gives
-#  the right behaviour in the 30–60 mm band FSAE floors run in, where the
-#  vortex lattice has already diverged. It is not free of the same limit:
-#  with an inlet ramp the inlet/throat ratio grows as the gap closes, so the
-#  suction still rises without bound as the ride height goes to zero, just far
-#  lower than the lattice's singularity (see RIDE HEIGHT below).
+#  That is a continuity-and-Bernoulli problem with a lossy diffuser and air
+#  leaking in at the sides (solve_open_floor).
 #
 #  WHAT IT DOES NOT DO. It is one-dimensional: no spanwise pressure variation,
-#  no vortices off the edges, no yaw sensitivity. It assumes the diffuser stays
-#  attached and says so loudly when the ramp angle makes that doubtful, which
-#  is the single assumption most likely to be wrong on a real car. It is a
-#  screening model for gap geometry, not a substitute for CFD.
+#  no yaw, no stall, and no loss of downforce below the best ride height. It
+#  assumes the diffuser stays attached and says so when the ramp angle makes
+#  that doubtful. It is for comparing floors, not a substitute for CFD: see
+#  benchmarks/underfloor_open for how it did on bodies it was not fitted on.
 # ============================================================================
 """Underfloor downforce from the gap distribution, by quasi-1D continuity."""
 
@@ -110,10 +106,9 @@ def _lower_surface(mesh, nx: int, ny: int):
 
 def _solve_channel(xs_l, area_l, width_l, speed_ms, ref_area_m2, rho,
                    discharge):
-    """The physics, given a duct: station positions, flow area and wetted
-    width. Split out so the STL path and the parametric what-if path solve
-    exactly the same equations — a sweep that used a second implementation
-    would eventually disagree with the file it was meant to be exploring.
+    """The first floor model, kept unchanged so that the recorded benchmarks
+    rerun (benchmarks/underbody_diffuser). It read 4 to 48 times the measured
+    downforce of three wind-tunnel bodies; the app uses solve_open_floor.
     """
     import numpy as np
 
@@ -256,12 +251,29 @@ SIDE_SLOT_CD = 0.61
 PEAK_HEIGHT_RATIO = 0.65
 
 
+def _diffuser_start(xs, gap, throat: int) -> int:
+    """Station where the diffuser starts: the bend aft of the throat, where the gap (m) lies furthest under the straight
+    line from the throat to the exit. A straight ramp has no bend, so it starts at the throat; on a raked floor it starts
+    where the ramp does."""
+    import numpy as np
+
+    if throat >= len(xs) - 1:  # pragma: no mutate (the throat is never past the last station, and one interval has no bend)
+        return len(xs) - 1
+    x, g = xs[throat:], gap[throat:]
+    under = g[0] + (g[-1] - g[0]) * (x - x[0]) / (x[-1] - x[0]) - g
+    k = int(np.argmax(under))
+    bent = under[k] > 0.02 * abs(g[-1] - g[0])  # pragma: no mutate (tolerance for a straight ramp)
+    return throat + k if bent else throat
+
+
 def solve_open_floor(xs, gap, width, open_sides=True, recovery: float = DIFFUSER_RECOVERY, base_cp: float = BASE_CP):
     """Pressure coefficient along an open-sided floor, and its downforce area: (cp per station, C_L A in m^2, positive
     is downforce). Dimensionless in speed.
 
     ``xs`` (m, nose to exit), ``gap`` (m) and ``width`` (m) describe the duct. ``open_sides`` is True or False, or one
-    value per station: False where a skirt, or a side plate reaching near the ground, closes the side.
+    value per station: False where a skirt closes the side. The diffuser itself, from the floor's bend to the exit, always
+    counts as closed: air coming in beside a ramp rolls into edge vortices that keep the suction, and a measured body with
+    and without side plates there makes about the same greatest downforce.
 
     From the throat (the last station of least area) to the exit, Cp = Cp_t + recovery * ((u_t/V)^2 - (u/V)^2), and Cp_t
     is what brings the exit to ``base_cp``. Ahead of the throat, Bernoulli with the freestream total pressure. Along
@@ -270,10 +282,10 @@ def solve_open_floor(xs, gap, width, open_sides=True, recovery: float = DIFFUSER
     import numpy as np
     from scipy.optimize import brentq
 
-    xs, gap, width = (np.asarray(v, dtype=float) for v in (xs, gap, width))
-    if len(xs) < 2 or float(np.min(gap * width)) <= 1e-9:
+    xs, gap, width = (np.asarray(v, dtype=float) for v in (xs, gap, width))  # pragma: no mutate (floats already)
+    if len(xs) < 2 or float(np.min(gap * width)) <= 1e-9:  # pragma: no mutate (closed or not, any small number)
         raise ValueError("gap closes completely")
-    side = np.broadcast_to(np.asarray(open_sides, dtype=bool), xs.shape)
+    side = np.broadcast_to(np.asarray(open_sides, dtype=bool), xs.shape)  # pragma: no mutate (only its truth is used)
     area = gap * width
     t = len(xs) - 1 - int(np.argmin(area[::-1]))
     if t < len(xs) - 1 and side.any():
@@ -281,35 +293,64 @@ def solve_open_floor(xs, gap, width, open_sides=True, recovery: float = DIFFUSER
         least = PEAK_HEIGHT_RATIO * 0.5 * float(width[t]) * slope
         gap = gap + max(least - float(gap[t]), 0.0)
         area = gap * width
+    bend = _diffuser_start(xs, gap, t)
     dx = np.diff(xs)
 
-    def slot(k, c):                                           # flow in through both sides per metre, over V
-        return 2.0 * gap[k] * SIDE_SLOT_CD * math.copysign(math.sqrt(abs(c)), -c) if side[k] else 0.0
+    def _slot(k, c):                                           # flow in through both sides per metre, over V
+        return 2.0 * gap[k] * SIDE_SLOT_CD * math.copysign(math.sqrt(abs(c)), -c) if side[k] and k < bend else 0.0
 
-    def diffuser(cp_t):
+    def _diffuser(cp_t):
         cp = np.empty(len(xs) - t)
         cp[0], flow, head = cp_t, area[t] * math.sqrt(1.0 - cp_t), 1.0 - cp_t
         for i in range(1, len(cp)):
             k = t + i
-            flow += slot(k - 1, cp[i - 1]) * dx[k - 1]
+            flow = max(flow + _slot(k - 1, cp[i - 1]) * dx[k - 1], 0.0)
             cp[i] = cp_t + recovery * (head - (flow / area[k]) ** 2)
         return cp
 
-    cp_t = brentq(lambda c: diffuser(c)[-1] - base_cp, -200.0, 0.99)
+    cp_t = brentq(lambda c: _diffuser(c)[-1] - base_cp, -200.0, 0.99)  # pragma: no mutate (bracket)
     cp = np.empty_like(xs)
-    cp[t:] = diffuser(cp_t)
+    cp[t:] = _diffuser(cp_t)
     flow = area[t] * math.sqrt(1.0 - cp_t)
     for k in range(t - 1, -1, -1):
-        flow = max(flow - slot(k, cp[k + 1]) * dx[k], 0.0)
+        flow = max(flow - _slot(k, cp[k + 1]) * dx[k], 0.0)
         cp[k] = 1.0 - (flow / area[k]) ** 2
     return cp, -float(np.trapezoid(cp * width, xs))
 
 
+def _open_result(xs, area, width, speed_ms: float, ref_area_m2: float, rho: float, open_sides) -> UnderfloorResult:
+    """:func:`solve_open_floor` on a duct of the given area (m^2) and width (m) per station, as the app reports it."""
+    import numpy as np
+
+    xs, area, width = (np.asarray(v, dtype=float) for v in (xs, area, width))  # pragma: no mutate (floats already)
+    _, cla = solve_open_floor(xs, area / width, width, open_sides)
+    i, span = int(np.argmin(area)), float(xs[-1] - xs[0])
+    a_t, a_e = float(area[i]), float(area[-1])
+    angle = math.degrees(math.atan2(math.sqrt(a_e / math.pi) - math.sqrt(a_t / math.pi), float(xs[-1] - xs[i])))
+    attached = angle <= SEPARATION_ANGLE_DEG  # pragma: no mutate
+    frac = float(xs[i] - xs[0]) / span
+    notes = (f"open-floor model: throat at {100 * frac:.0f}% of floor length, inlet/throat area ratio {float(area[0]) / a_t:.2f}, "
+             f"diffuser half-angle {angle:.1f}°.")
+    if not attached:
+        notes += (f" WARNING: past the {SEPARATION_ANGLE_DEG:.0f}° where a plane diffuser is normally taken to separate. The "
+                  f"model assumes the flow stays attached, so treat the number as an upper bound.")
+    notes += " " + OPEN_FLOOR_TRUST
+    return UnderfloorResult(c_lift=-cla / float(ref_area_m2), downforce_N=0.5 * rho * speed_ms ** 2 * cla,
+                            throat_x_frac=frac, area_ratio=float(area[0]) / a_t, diffuser_angle_deg=angle, attached=attached,
+                            notes=notes)
+
+
+#: What the comparison with measurements supports (benchmarks/underfloor_open); shown with every result.
+OPEN_FLOOR_TRUST = ("COMPARE, DO NOT QUOTE: fitted on one wind-tunnel body. On bodies like it the total downforce came within "
+                    "about 20 %; on a differently shaped body it missed by up to 0.35 in C_L, and on a small model car it read 3 to 7 "
+                    "times high. Confirm the downforce with CFD or a tunnel.")
+
+
 def solve(geometry_path: str, ride_height_mm: float, speed_ms: float,
-          ref_area_m2: float, rho: float = 1.225,
-          discharge: float = DEFAULT_DISCHARGE,
+          ref_area_m2: float, rho: float = 1.225, open_sides: bool = True,
           nx: int = 80, ny: int = 40) -> UnderfloorResult:
-    """Downforce from the shape of the gap between the underside and the road.
+    """Downforce from the shape of the gap between the underside and the road, with :func:`solve_open_floor`.
+    ``open_sides`` False is a floor skirted to the ground.
 
     `ride_height_mm` is the clearance at the LOWEST point of the underside,
     which for a floor with a throat is the throat itself — the number a team
@@ -344,8 +385,7 @@ def solve(geometry_path: str, ride_height_mm: float, speed_ms: float,
         raise ValueError("underside too narrow to form a duct")
     xs_l, area_l, width_l = xs[live], area[live], width[live]
 
-    return _solve_channel(xs_l, area_l, width_l, speed_ms, ref_area_m2,
-                          rho, discharge)
+    return _open_result(xs_l, area_l, width_l, speed_ms, ref_area_m2, rho, open_sides)
 
 
 
@@ -358,21 +398,16 @@ def solve(geometry_path: str, ride_height_mm: float, speed_ms: float,
 #  idea is slow enough that teams stop asking. The duct solve is milliseconds,
 #  so the parameters can be swept directly.
 #
-#  Both paths call _solve_channel, so a sweep cannot drift away from the file
+#  Both paths call _open_result, so a sweep cannot drift away from the file
 #  it is meant to be exploring.
 #
-#  EXIT HEIGHT. The exit sets the mass flow (see _solve_channel), so a bigger
-#  exit pulls more air under the car and deepens the throat suction, until it
-#  asks for more than SPILL_LIMIT times the inlet can supply; past that the
-#  force stops growing (628 N at a 60 mm exit, 784 N at 115 mm and at 225 mm on
-#  the default floor). Read the large exits for their effect on the SEPARATION
-#  flag: the steepest ramp in a sweep is also the one most likely to separate.
+#  EXIT HEIGHT. A bigger exit deepens the suction while the diffuser recovers
+#  pressure, with less and less gain as the area ratio grows. Read the large
+#  exits for their effect on the SEPARATION flag.
 #
-#  RIDE HEIGHT. With an inlet ramp the inlet/throat ratio is about
-#  (rise + h)/h, so it grows without limit as h -> 0 and so does the suction:
-#  784 N at 40 mm, 1.9 kN at 20 mm, 17 kN at 5 mm on the default floor. There is
-#  no boundary-layer or stall model to stop it. Below about 20 mm read the
-#  number as an upper bound, not a prediction.
+#  RIDE HEIGHT. Lowering the floor stops helping below a height set by the ramp
+#  slope and the half-width (PEAK_HEIGHT_RATIO). A real floor then LOSES
+#  downforce as its edge vortices break down; the model only stops rising.
 # ---------------------------------------------------------------------- #
 
 #: The four numbers a floor is actually iterated on, with sane FSAE bounds.
@@ -433,16 +468,14 @@ def channel_from_params(length_m=1.55, width_m=0.80, throat_frac=0.45,
     return xs, area, width
 
 
-def solve_parametric(speed_ms=20.0, ref_area_m2=1.24, rho=1.225,
-                     discharge=DEFAULT_DISCHARGE, **geom) -> UnderfloorResult:
+def solve_parametric(speed_ms=20.0, ref_area_m2=1.24, rho=1.225, open_sides=True, **geom) -> UnderfloorResult:
     """Same physics as :func:`solve`, on a duct described by numbers."""
     xs, area, width = channel_from_params(**geom)
-    return _solve_channel(xs, area, width, speed_ms, ref_area_m2, rho,
-                          discharge)
+    return _open_result(xs, area, width, speed_ms, ref_area_m2, rho, open_sides)
 
 
 def sweep(param_x: str, values_x, param_y: str = None, values_y=None,
-          speed_ms=20.0, ref_area_m2=1.24, discharge=DEFAULT_DISCHARGE,
+          speed_ms=20.0, ref_area_m2=1.24, open_sides=True,
           baseline=None, **fixed):
     """Solve a 1-D or 2-D grid and return rows ready for a table or heatmap.
 
@@ -462,7 +495,7 @@ def sweep(param_x: str, values_x, param_y: str = None, values_y=None,
             try:
                 r = solve_parametric(speed_ms=speed_ms,
                                      ref_area_m2=ref_area_m2,
-                                     discharge=discharge, **g)
+                                     open_sides=open_sides, **g)
             except Exception:                            # noqa: BLE001
                 continue
             row = {param_x: vx, "C_L": round(r.c_lift, 4),
@@ -476,15 +509,9 @@ def sweep(param_x: str, values_x, param_y: str = None, values_y=None,
 
     #  RELATIVE, BECAUSE THAT IS WHAT THIS MODEL SUPPORTS.
     #
-    #  The parametric duct is an idealisation of a meshed one and the two do
-    #  not agree on magnitude — measured on the sample floor, the sweep runs
-    #  about 1.5x the STL solve, and the gap widens as the car is lowered. I
-    #  tried to calibrate it away by matching areas and it does not work: a
-    #  uniform area scale cancels out of the velocity ratio entirely, and
-    #  matching the inlet-to-throat ratio instead only closes part of it,
-    #  because a turned-up edge takes area out of a 1-D duct in a way one
-    #  fitted constant cannot describe. Chasing it further would be fitting one
-    #  sample floor and calling it physics.
+    #  The parametric duct is an idealisation of a meshed one: a turned-up edge
+    #  takes area out of a 1-D duct in a way one fitted constant cannot
+    #  describe, so the two do not agree on magnitude.
     #
     #  So the sweep reports CHANGE against its own baseline cell. That is the
     #  question being asked — which way do I move — and it is the part the

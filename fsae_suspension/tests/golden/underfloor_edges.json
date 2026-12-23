@@ -1,40 +1,40 @@
 {
  "base20": [
   {
-   "C_L": -6.3845,
+   "C_L": -1.1517,
    "attached": true,
    "diffuser_deg": 5.6,
-   "downforce_N": 1939.6,
+   "downforce_N": 349.9,
    "inlet/throat": 3.74,
    "ride_height_mm": 20.0,
    "vs_baseline_pct": 0.0
   },
   {
-   "C_L": -3.694,
+   "C_L": -1.1517,
    "attached": true,
    "diffuser_deg": 5.1,
-   "downforce_N": 1122.2,
+   "downforce_N": 349.9,
    "inlet/throat": 2.83,
    "ride_height_mm": 30.0,
-   "vs_baseline_pct": -42.1
+   "vs_baseline_pct": 0.0
   },
   {
-   "C_L": -2.5796,
+   "C_L": -1.1067,
    "attached": true,
    "diffuser_deg": 4.8,
-   "downforce_N": 783.7,
+   "downforce_N": 336.2,
    "inlet/throat": 2.37,
    "ride_height_mm": 40.0,
-   "vs_baseline_pct": -59.6
+   "vs_baseline_pct": -3.9
   },
   {
-   "C_L": -1.986,
+   "C_L": -1.0117,
    "attached": true,
    "diffuser_deg": 4.5,
-   "downforce_N": 603.3,
+   "downforce_N": 307.4,
    "inlet/throat": 2.1,
    "ride_height_mm": 50.0,
-   "vs_baseline_pct": -68.9
+   "vs_baseline_pct": -12.1
   }
  ],
  "offset": {

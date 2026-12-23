@@ -56,35 +56,24 @@ def test_suction_at_the_throat_is_continuity_and_bernoulli():
     assert r.area_ratio == pytest.approx(a_in / a_t) and r.throat_x_frac == pytest.approx(xs[i_t] / 1.5)
 
 
-def test_force_scales_with_dynamic_pressure_and_linearly_with_discharge():
+def test_force_scales_with_dynamic_pressure():
     base = uf.solve_parametric(speed_ms=20.0)
     assert uf.solve_parametric(speed_ms=40.0).downforce_N == pytest.approx(4 * base.downforce_N, rel=1e-12)
     assert uf.solve_parametric(speed_ms=40.0).c_lift == pytest.approx(base.c_lift, rel=1e-12)
     assert uf.solve_parametric(rho=1.0).downforce_N == pytest.approx(base.downforce_N / 1.225, rel=1e-12)
-    assert uf.solve_parametric(discharge=0.375).downforce_N == pytest.approx(base.downforce_N / 2, rel=1e-12)
 
 
-def test_the_exit_sets_the_flow_until_the_inlet_spills():
-    """A bigger exit pulls more air under the car and deepens the suction, until the exit asks for more than
-    SPILL_LIMIT times the inlet can supply; past that the force stops growing."""
-    f = [uf.solve_parametric(exit_rise_mm=e).downforce_N for e in (40.0, 60.0, 90.0)]
-    assert f[0] < f[1] < f[2]
-    a_in = uf.channel_from_params()[1][0]
-    big = [uf.solve_parametric(exit_rise_mm=e) for e in (200.0, 250.0)]
-    assert uf.channel_from_params(exit_rise_mm=200.0)[1][-1] > uf.SPILL_LIMIT * a_in
-    assert big[0].downforce_N == pytest.approx(big[1].downforce_N, rel=1e-12)
+def test_a_bigger_exit_helps_less_and_less():
+    f = [uf.solve_parametric(exit_rise_mm=e).downforce_N for e in (40.0, 80.0, 120.0, 160.0)]
+    gain = np.diff(f)
+    assert all(gain > 0) and gain[0] > gain[1] > gain[2]
 
 
-def test_lowering_the_car_raises_the_suction_without_bound_while_the_inlet_has_a_ramp():
-    """With an inlet ramp, the inlet/throat ratio is about (rise + h)/h, so it grows without limit as h -> 0 and so
-    does the force. The model has no ground-effect stall: below about 20 mm on this floor treat it as an upper
-    bound."""
-    hs = [60.0, 40.0, 20.0, 10.0]
-    rs = [uf.solve_parametric(ride_height_mm=h) for h in hs]
-    assert all(a.downforce_N < b.downforce_N for a, b in zip(rs, rs[1:]))
-    assert all(a.area_ratio < b.area_ratio for a, b in zip(rs, rs[1:]))
-    flat = [uf.solve_parametric(ride_height_mm=h, inlet_rise_mm=0.0) for h in (40.0, 10.0)]
-    assert flat[1].area_ratio == pytest.approx(1.0) and flat[0].area_ratio == pytest.approx(1.0)
+def test_open_sides_cost_downforce_and_lowering_the_floor_stops_helping():
+    """The first model's force grew without bound as the gap closed (5,500 N at 10 mm on this floor)."""
+    assert uf.solve_parametric().downforce_N < uf.solve_parametric(open_sides=False).downforce_N
+    f = [uf.solve_parametric(ride_height_mm=h).downforce_N for h in (80.0, 60.0, 40.0, 20.0, 10.0)]
+    assert f[0] < f[1] < f[2] < f[3] < 1.1 * f[2] and f[4] == pytest.approx(f[3], rel=1e-9)
 
 
 def test_the_diffuser_screen_is_the_equivalent_conical_half_angle():
@@ -97,7 +86,7 @@ def test_the_diffuser_screen_is_the_equivalent_conical_half_angle():
     steep = uf.solve_parametric(exit_rise_mm=250.0, throat_frac=0.7)
     assert not steep.attached and "WARNING" in steep.notes and "upper bound" in steep.notes
     gentle = uf.solve_parametric(exit_rise_mm=40.0)
-    assert gentle.attached and "inside the" in gentle.notes
+    assert gentle.attached and "WARNING" not in gentle.notes
 
 
 def test_a_closed_gap_is_refused():
@@ -145,11 +134,12 @@ def _floor_stl(path, relief_fn, length=1.5, width=0.8, nx=91, ny=21, z0=0.1):
     return mesh
 
 
-def test_a_flat_underside_gives_no_force_from_the_stl(tmp_path):
+def test_a_flat_underside_gives_little_force_from_the_stl(tmp_path):
+    """Only the base pressure at the exit pulls on it, and the open sides feed that away ahead of the exit."""
     p = tmp_path / "flat.stl"
     _floor_stl(p, lambda x: 0.0 * x)
     r = uf.solve(str(p), ride_height_mm=40.0, speed_ms=20.0, ref_area_m2=1.24)
-    assert r.downforce_N == pytest.approx(0.0, abs=1e-9) and r.area_ratio == pytest.approx(1.0)
+    assert 0.0 < r.c_lift * -1 < 0.05 and r.area_ratio == pytest.approx(1.0)
 
 
 def test_the_stl_and_parametric_paths_agree_on_the_same_floor(tmp_path):

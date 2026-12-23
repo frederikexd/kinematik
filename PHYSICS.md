@@ -1179,17 +1179,18 @@ Every term is combined in quadrature after conversion to a standard uncertainty 
 
 ### 21.1 Underfloor Channel (`aero/underfloor.py`)
 
-A floor makes downforce as a duct, not a wing: the gap converges to a throat, the flow speeds up, and the diffuser recovers the pressure. Quasi-1D incompressible continuity plus Bernoulli on the gap area A(x):
+A floor makes downforce as a duct, not a wing: the gap narrows to a throat, the flow speeds up, and the diffuser recovers the pressure. The model is one-dimensional and incompressible (`solve_open_floor`), with gap g(x), width w(x), area A = g·w and flow Q(x):
 
 ```
-A_flow  = min( A_exit, 1.15 · A_inlet )            the base wake sets the exit flow; the inlet may over-capture by 15%
-v/V∞    = A_flow / A(x)
-Cp(x)   = C_d · (1 − (A_flow / A(x))²)             up to the throat (C_d = 0.75, a loss factor on the suction)
-Cp(x)   = Cp_throat · (1 − η · ξ)                  aft of the throat, ξ from 0 at the throat to 1 at the exit, η = 0.80
-L       = Σ Cp · q · w(x) · Δx,    q = ½ ρ V²,    C_L = L / (q · A_ref)
+diffuser   Cp(x) = Cp_t + η · [ (u_t/V∞)² − (u/V∞)² ],   (u_t/V∞)² = 1 − Cp_t,   η = 0.83
+exit       Cp(x_exit) = Cp_b = −0.25                      the base pressure; this fixes Cp_t
+ahead      Cp(x) = 1 − (Q / (A V∞))²                      Bernoulli from the freestream
+sides      dQ/dx = ± 2 g · C_d · V∞ · √|Cp|,  C_d = 0.61  inwards where Cp < 0, from the nose to the floor's bend
+low floor  g is not taken below 0.65 · (w/2) · (diffuser slope) at the throat
+force      C_L·A_ref = −∫ Cp · w dx  (downforce positive),   F = ½ ρ V∞² · C_L·A_ref
 ```
 
-A constant-area duct gives Cp = 0 at any C_d. Because the inlet and throat both shrink as the car is lowered, their ratio, and so the suction, saturates instead of diverging as thin-surface theory does. The diffuser is screened by its equivalent conical half-angle, `atan((r_exit − r_throat) / length)` with r = √(A/π); above 7° the attached-flow recovery is flagged as optimistic. No spanwise variation, edge vortices or yaw. This module has no dedicated test yet.
+With no side flow the throat follows in closed form: Cp_t = (Cp_b − R)/(1 − R), R = η (1 − A_t²/A_exit²). The diffuser itself counts as closed at the sides, because air coming in beside a ramp rolls into edge vortices that keep the suction. η is fitted, together with an average pressure on the top of the body that only the benchmark uses, on one wind-tunnel body; C_d is a textbook value, and Cp_b and 0.65 come from the same body's paper. The diffuser is screened by its equivalent conical half-angle, `atan((r_exit − r_throat) / length)` with r = √(A/π); above 7° the attached-flow assumption is flagged. No yaw, no stall, and no loss of downforce below the best ride height. How it did against bodies it was not fitted on: `benchmarks/underfloor_open/RESULTS.md`. The first model (`_solve_channel`) is kept only so that its recorded misses rerun.
 
 ### 21.2 Aero Map and Lap-Sim Coupling (`aero/aeromap.py`, `aero/coupling.py`, `aero/backends.py`)
 

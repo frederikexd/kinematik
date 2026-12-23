@@ -26,7 +26,7 @@ injected code faults that the tests catch).
 | Brackets and plate FE | Published verification problems of Ansys, MSC Nastran, Creo Simulate, Autodesk Nastran and Abaqus (above); scikit-fem, SfePy and OpenSees | Bracket root-bending stress equals each manual's theory value; the plate solver (MorphMesh) within 0.01–0.71 % of the tools' published deflections |
 | Powertrain | NREL FASTSim 3.1.0, five published GT-SUITE studies, MathWorks' Formula Student model (blind: 7 cases sealed on GitHub before they ran), Argonne dyno data | FASTSim 20 of 20 within 0.04 %; GT-SUITE 41 of 44 within 5 %; blind 28 of 39 within 3 %; dyno energy 3.7 % on average |
 | Electrics | KiCad 7 and 9, Altium Designer 26, SPICE (ngspice), PyBaMM, liionpack | Board reading matched KiCad and Altium on every count tested (30 of 30 on native Altium boards); precharge within 0.001 %; net resistance with copper pours 203 of 204 within 2 % |
-| Twenty-seven further parts | At least three outside checks each, among them CoolProp, Cantera, EPANET, CalculiX, OpenSees, MuJoCo, Pinocchio, ngspice and Octave | 26 of 27 within limits set before the runs: largest difference 1.3 % (air viscosity). The underfloor misses, 4 to 48 times too high ([table](../BENCHMARK.md#three-tools-per-feature)) |
+| Twenty-seven further parts | At least three outside checks each, among them CoolProp, Cantera, EPANET, CalculiX, OpenSees, MuJoCo, Pinocchio, ngspice and Octave | 26 of 27 within limits set before the runs: largest difference 1.3 % (air viscosity). The first underfloor model missed, 4 to 48 times too high, and has been replaced ([table](../BENCHMARK.md#three-tools-per-feature)) |
 | Real cars | Official Formula Student skidpad and acceleration times (FSG 2023 to 2026, FS Czech, FS Italy), predicted from each team's public car data. Hindcasts: the results were public, but the protocol and calibration were registered first | Registered tests on FSG 2023 and 2024: skidpad 4.8 % mean error (17 of 26 within 5 %), acceleration 7.1 % (17 of 29). Autocross pace did not beat a spec-blind baseline |
 | Wrong inputs | Sealed rounds of realistic input errors (pounds for kilograms, percent for fraction, typos) | 64 of 83 harmful errors caught at entry on two cars the checks were never written against, 0 false alarms on the valid inputs in those rounds |
 
@@ -104,8 +104,9 @@ Full tables, limits and links to each run: [BENCHMARK.md](../BENCHMARK.md), [VAL
   flaws, the solder-bridge screen two missed custom pads. All fixed and re-run.
 - **Brackets:** at a fully fixed root, 3D FEA puts the stress 12–47 % above the hand calculation, so a tab whose root
   governs still needs FEA.
-- **Other misses:** the underfloor model's downforce is 6 to 47 times a measured diffuser
-  body's; pack temperature with a datasheet resistance reads 56 to 83 % low against a measured air-cooled pack; the
+- **Other misses:** the first underfloor model read 4 to 48 times a measured diffuser
+  body's downforce, and its replacement hit 1 of 3 held-out and 0 of 7 blind points
+  ([result](../fsae_suspension/benchmarks/underfloor_open/RESULTS.md)); pack temperature with a datasheet resistance reads 56 to 83 % low against a measured air-cooled pack; the
   even parallel-cell split misses 52 of 54 measured modules (a resistive ladder halves the error and still misses);
   vented-rotor cooling with the default area reads 57 to 66 % low against CFD; a blind test against IPC-2152's 1-oz internal chart
   missed (23 of 68 points): KinematiK's trace check allows more current than IPC-2152's worst-case board, up to twice as
@@ -167,7 +168,7 @@ right, not that they describe a real car. Only measurements show that. A longer 
 | Launch, lap time | TUM's published lap-time simulation, OpenSees load transfer | Blind standing starts on two cars: 7 misses, 7 to 37 % off | Comparing setups, not absolute times |
 | Powertrain energy | FASTSim 20 of 20 within 0.04 %; GT-SUITE studies 41 of 44 within 5 % | Argonne dyno: energy within 3.7 % on average (not blind) | Energy, efficiency, gearing |
 | Wings (vortex lattice) | Tuck's exact values within 2.4 % | Blind, 52 wind-tunnel wings: 20 hits, 17 partials, 15 misses; airfoil sections read high. A wing in ground effect: fails without its section profile, within 9 % with it above about h/c 0.3 (not blind) | Lift slope of a plan form in free air. Not absolute downforce near the ground |
-| Underfloor, bodies (panel method) | Sphere in potential flow | A diffuser body: ranks designs right in 91 % of pairs, but the downforce is 6 to 47 times too high | Ranking designs; not downforce numbers |
+| Underfloor, bodies (panel method) | Sphere in potential flow | Floors: 33 of 34 pairs ranked right on the body it was fitted on; 1 of 3 held-out and 0 of 7 blind points within 30 % | Ranking designs; not downforce numbers |
 | Cooling | Exact crossflow exchanger solution | Measured radiators: narrow miss. Coolant on track, blind: 2 misses (28.8 °C predicted, 17.1 °C logged) | Radiator rating, roughly; not loop temperature |
 | Brake thermal | ANSYS VM110 | Blind pin-vented disc: pass, 16 of 16. A curved-vane vented disc (Lotus Elise) read about half. An FSAE rotor on track: fails | Solid and low-pumping discs. The rotor design optimiser uses the on-car coefficient since 2026-12-20; before that it read rotors too cool ([review](../docs/PHYSICS_REVIEW.md)) |
 | Brake hydraulics, pedal box | Hand calculations, Shigley, OpenSees | None | Forces and pressures |

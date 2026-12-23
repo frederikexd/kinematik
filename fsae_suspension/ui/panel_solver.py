@@ -697,16 +697,15 @@ def render(st, default_area_m2: float = 1.0,
                 st.caption(
                     "**Change against the 45% / 40 mm cell**, not absolute "
                     "force — the parametric duct is an idealisation of your "
-                    "meshed one and runs about 1.5x its magnitude, so the two "
-                    "are comparable in direction and ranking but not in "
-                    "newtons. For absolute numbers, solve the STL above. ⚠ "
+                    "meshed one, so the two are comparable in direction and "
+                    "ranking but not in newtons. For absolute numbers, solve the STL above. ⚠ "
                     "marks a diffuser past the 7° attachment limit, where the "
                     "figure is an upper bound.")
 
             st.caption(
                 "**Screening model.** One-dimensional: no spanwise variation, "
-                "no edge vortices, no yaw. It assumes the diffuser stays "
-                "attached, which is the assumption most likely to be wrong on "
+                "no yaw, and no loss of downforce very close to the ground. "
+                "It assumes open sides and a diffuser that stays attached, which is the assumption most likely to be wrong on "
                 "a real car — the angle above is the check. Compare floors "
                 "against each other; correlate before quoting absolutes.")
         except Exception as _de:                        # noqa: BLE001

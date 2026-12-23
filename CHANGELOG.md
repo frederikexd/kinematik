@@ -3,6 +3,15 @@
 
 ## Unreleased
 
+**A new underfloor model.** The first one let the exit set the flow whatever the diffuser lost, let no air in at the sides,
+and grew without bound near the ground: 784 N at 20 m/s on the app's default floor, 5,500 N at 10 mm. `solve_open_floor`
+limits the suction by the diffuser's recovery and the base pressure, lets air in along open sides, and stops rising below
+the ride height where a real floor peaks: 336 N on the same floor. Two constants are fitted on one wind-tunnel body.
+Predictions for other bodies were committed before scoring: 1 of 3 held-out and 0 of 7 blind points within 30 %. A change
+made after that, with no constant altered, brings the body without side plates within 8 %; a small model car still reads
+3 to 7 times high. It is for comparing floors, and says so with every result (`benchmarks/underfloor_open`). Numbers from
+earlier versions are not comparable. `solve`, `solve_parametric` and `sweep` take `open_sides` in place of `discharge`.
+
 **The last ten parts short of three outside checks.** Lap time, the tyre formula, brake pressure, brake bias, stopping
 energy, PIV, pressure taps, wire voltage drop and the grip-limited launch are within limits committed before the runs. The
 underfloor model misses against three wind-tunnel bodies, 4 to 48 times too high, so it stays a tool for ranking only. No

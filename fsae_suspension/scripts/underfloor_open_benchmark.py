@@ -7,7 +7,9 @@
 bodies held out, and two blind tests. Registration, predictions and measured values: benchmarks/underfloor_open.
 
     python scripts/underfloor_open_benchmark.py             # score; exit 1 if any registered point misses
-    python scripts/underfloor_open_benchmark.py --predict   # write predictions.json
+    python scripts/underfloor_open_benchmark.py --after     # the model as it is now, changed after the test: not blind
+
+predictions.json was written by the model as registered and is not rewritten.
 """
 from __future__ import annotations
 
@@ -76,9 +78,10 @@ def score() -> dict:
 
 
 if __name__ == "__main__":
-    if "--predict" in sys.argv:
-        (BENCH / "predictions.json").write_text(json.dumps(predict(), indent=1) + "\n")
-        print((BENCH / "predictions.json").read_text())
+    if "--after" in sys.argv:
+        out = predict()
+        (BENCH / "after_change.json").write_text(json.dumps(out, indent=1) + "\n")
+        print(json.dumps(out, indent=1))
         sys.exit(0)
     res = score()
     (BENCH / "results.json").write_text(json.dumps(res, indent=1) + "\n")

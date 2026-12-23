@@ -118,9 +118,10 @@ Each subsystem with its maturity, what it has been benchmarked against, and what
   bluff bodies. Upload an STL, get a ride-height sweep. *Benchmarks:* a wing in ground effect failed twice, then came within 9 %
   of a wind tunnel above about h/c 0.3 once its section profile is given (added after the misses, so not blind); lift
   slope blind-tested against 52 wind-tunnel wings (20 hits, 17 partials, 15 misses; airfoil sections read
-  high). *Cannot:* the underfloor model ranks designs right (91 % of pairs against a measured diffuser body) but its
-  downforce is 4 to 48 times too high against three wind-tunnel bodies, so confirm the number with CFD or a tunnel. Neither model shows the loss of
-  downforce right at the ground. No whole-car comparison.
+  high). *Cannot:* the underfloor model (new, fitted on one wind-tunnel body) compares floors, but its downforce is not
+  to be quoted: tested on others it hit 1 of 3 held-out points and 0 of 7 blind ones, and after a fix it still reads 3 to 7
+  times high on a small model car ([result](fsae_suspension/benchmarks/underfloor_open/RESULTS.md)). Confirm it with CFD
+  or a tunnel. Neither model shows the loss of downforce right at the ground. No whole-car comparison.
 - **Brakes: partly benchmarked.** Bias, lock-up, hydraulic sizing, rotor thermal and fade. *Benchmarks:* torque and
   the rotor solver against published examples and Ansys; rotor cooling taken from one measured FSAE car (fitted to it, so not an independent test); a blind
   pin-vented disc, 16 of 16 points; rotor temperature against a railway dyno, one stop just misses. *Cannot:*

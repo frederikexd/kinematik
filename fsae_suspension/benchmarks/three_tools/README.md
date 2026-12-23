@@ -24,6 +24,8 @@ moves with pad friction, connectors add to a wire's drop, and launch grip is an 
 
 ## The underfloor misses
 
+This is the first floor model. These misses led to a new one ([underfloor_open](../underfloor_open/RESULTS.md)).
+
 Downforce coefficient, KinematiK against the wind tunnel. Limit 30 %.
 
 | Body | Measured | KinematiK |

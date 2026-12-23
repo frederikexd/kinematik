@@ -37,6 +37,98 @@ def _chan(xs, area, width, V, S, rho, cd):
                 diffuser_angle_deg=ang, attached=ang <= 7.0)
 
 
+def _cp_open(xs, gap, width, sides, eta=0.83, base=-0.25):
+    """The open-floor equations written out again: bisection on the throat Cp, plain loops."""
+    n, g, w = len(xs), [float(v) for v in gap], [float(v) for v in width]
+    t = max(i for i in range(n) if g[i] * w[i] == min(a * b for a, b in zip(g, w)))
+    if t < n - 1 and any(sides):
+        lift = 0.65 * w[t] / 2 * (g[-1] - g[t]) / (xs[-1] - xs[t]) - g[t]
+        if lift > 0:
+            g = [v + lift for v in g]
+    a = [p * q for p, q in zip(g, w)]
+    bend = t
+    if t < n - 1:
+        under = [g[t] + (g[-1] - g[t]) * (xs[i] - xs[t]) / (xs[-1] - xs[t]) - g[i] for i in range(t, n)]
+        if max(under) > 0.02 * abs(g[-1] - g[t]):
+            bend = t + under.index(max(under))
+
+    def side(k, c):
+        return (1 if c < 0 else -1) * 2 * 0.61 * g[k] * abs(c) ** 0.5 if sides[k] and k < bend else 0.0
+
+    def aft(ct):
+        cp, q = [ct], a[t] * (1 - ct) ** 0.5
+        for k in range(t + 1, n):
+            q = max(q + side(k - 1, cp[-1]) * (xs[k] - xs[k - 1]), 0.0)
+            cp.append(ct + eta * ((1 - ct) - (q / a[k]) ** 2))
+        return cp
+    lo, hi = -200.0, 0.99
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if aft(mid)[-1] < base else (lo, mid)
+    cp = [0.0] * t + aft(lo)
+    q = a[t] * (1 - lo) ** 0.5
+    for k in range(t - 1, -1, -1):
+        q = max(q - side(k, cp[k + 1]) * (xs[k + 1] - xs[k]), 0.0)
+        cp[k] = 1 - (q / a[k]) ** 2
+    return np.array(cp), -sum((cp[i] * w[i] + cp[i + 1] * w[i + 1]) / 2 * (xs[i + 1] - xs[i]) for i in range(n - 1))
+
+
+def _open(xs, area, width, V, S, rho, sides=True):
+    want = _chan(xs, area, width, V, S, rho, 0.75)
+    _, cla = _cp_open(xs, np.asarray(area) / width, width, [sides] * len(xs))
+    return {**want, "c_lift": -cla / S, "downforce_N": 0.5 * rho * V * V * cla}
+
+
+def _check_open(r, want):
+    for k, v in want.items():
+        assert getattr(r, k) == pytest.approx(v, rel=1e-8, abs=1e-9), k
+
+
+@pytest.mark.parametrize("sides", [[True] * 8, [False] * 8, [True, True, False, True, True, True, False, True]])
+@pytest.mark.parametrize("gap", [[0.09, 0.05, 0.04, 0.04, 0.05, 0.08, 0.12, 0.2], [0.02, 0.025, 0.03, 0.035, 0.04, 0.045, 0.09, 0.14],
+                                 [0.3, 0.2, 0.15, 0.1, 0.1, 0.14, 0.18, 0.22], [0.10, 0.09, 0.08, 0.07, 0.06, 0.05, 0.04, 0.03],
+                                 [0.05] * 8])
+def test_the_open_floor_physics(gap, sides):
+    xs = np.array([0.1, 0.3, 0.45, 0.7, 0.9, 1.05, 1.3, 1.6])
+    w = np.array([0.6, 0.7, 0.8, 0.8, 0.8, 0.8, 0.75, 0.7])
+    cp, cla = uf.solve_open_floor(xs, gap, w, sides)
+    want, want_cla = _cp_open(xs, gap, w, sides)
+    assert cp == pytest.approx(want, rel=1e-8, abs=1e-9) and cla == pytest.approx(want_cla, rel=1e-8, abs=1e-10)
+    assert cp[-1] == pytest.approx(-0.25, abs=1e-9)
+    cp, _ = uf.solve_open_floor(xs, gap, w, sides, recovery=0.7, base_cp=-0.1)
+    assert cp == pytest.approx(_cp_open(xs, gap, w, sides, 0.7, -0.1)[0], rel=1e-8, abs=1e-9)
+
+
+def test_the_open_floor_defaults_and_refusals():
+    assert (uf.DIFFUSER_RECOVERY, uf.BASE_CP, uf.SIDE_SLOT_CD, uf.PEAK_HEIGHT_RATIO) == (0.83, -0.25, 0.61, 0.65)
+    xs, gap, w = np.array([0.0, 0.5, 1.0]), [0.05, 0.04, 0.09], [1.0, 1.0, 1.0]
+    assert uf.solve_open_floor(xs, gap, w)[1] == uf.solve_open_floor(xs, gap, w, True)[1] != uf.solve_open_floor(xs, gap, w, False)[1]
+    for bad in ((xs, [0.05, 0.0, 0.09], w), (xs[:1], gap[:1], w[:1])):
+        with pytest.raises(ValueError) as e:
+            uf.solve_open_floor(*bad)
+        assert str(e.value) == "gap closes completely"
+    assert np.isfinite(uf.solve_open_floor(xs[:2], [0.04, 0.09], w[:2])[1])
+
+
+def test_the_diffuser_starts_at_the_bend():
+    xs = np.linspace(0.0, 1.0, 11)
+    straight, raked = 0.04 + 0.1 * xs, 0.04 + 0.05 * xs + 0.3 * np.clip(xs - 0.7, 0, None)
+    assert uf._diffuser_start(xs, straight, 0) == 0 and uf._diffuser_start(xs, raked, 0) == 7
+    assert uf._diffuser_start(xs, raked, 10) == 10 and uf._diffuser_start(xs, raked, 8) == 8
+    assert uf._diffuser_start(xs + 5.0, straight, 0) == 0 and uf._diffuser_start(xs + 5.0, raked, 2) == 7
+    slight = straight.copy(); slight[5] -= 0.0015                              # 1.5 % of the rise: still straight
+    assert uf._diffuser_start(xs, slight, 0) == 0
+    slight[5] -= 0.001
+    assert uf._diffuser_start(xs, slight, 0) == 5
+
+
+def _open_note(xt, ratio, ang):
+    warn = (" WARNING: past the 7° where a plane diffuser is normally taken to separate. The model assumes the flow stays attached, so "
+            "treat the number as an upper bound.") if ang > 7.0 else ""
+    return (f"open-floor model: throat at {xt:.0f}% of floor length, inlet/throat area ratio {ratio:.2f}, diffuser half-angle "
+            f"{ang:.1f}°.{warn} {uf.OPEN_FLOOR_TRUST}")
+
+
 def _check(r, want):
     for k, v in want.items():
         assert getattr(r, k) == pytest.approx(v, rel=1e-12, abs=1e-15), k
@@ -113,11 +205,21 @@ def test_the_parametric_duct(kw):
 def test_the_parametric_solve():
     r = uf.solve_parametric()
     xs, a, w = _duct()
-    _check(r, _chan(xs, a, w, 20.0, 1.24, 1.225, 0.75))
-    r = uf.solve_parametric(speed_ms=30.0, ref_area_m2=1.1, rho=1.1, discharge=0.6, throat_frac=0.6,
+    want = _open(xs, a, w, 20.0, 1.24, 1.225)
+    _check_open(r, want)
+    assert r.notes == _open_note(100 * want["throat_x_frac"], want["area_ratio"], want["diffuser_angle_deg"])
+    late = uf.solve_parametric(throat_frac=0.9, nx=400)
+    assert late.notes == _open_note(100 * late.throat_x_frac, late.area_ratio, late.diffuser_angle_deg)
+    xs, a, w = _duct(ride_height_mm=15.0)                                     # under the height of greatest downforce
+    _check_open(uf.solve_parametric(ride_height_mm=15.0), _open(xs, a, w, 20.0, 1.24, 1.225))
+    xs, a, w = [0.0, 0.5, 1.0, 1.05], [0.05, 0.04, 0.01, 0.06], [1.0] * 4         # a one-interval diffuser, too low
+    assert uf.solve_open_floor(xs, a, w)[1] == pytest.approx(_cp_open(xs, a, w, [True] * 4)[1], rel=1e-8)
+    steep = uf.solve_parametric(exit_rise_mm=250.0, throat_frac=0.7)
+    assert steep.notes == _open_note(100 * steep.throat_x_frac, steep.area_ratio, steep.diffuser_angle_deg)
+    r = uf.solve_parametric(speed_ms=30.0, ref_area_m2=1.1, rho=1.1, open_sides=False, throat_frac=0.6,
                             exit_rise_mm=60.0, nx=50)
     xs, a, w = _duct(throat_frac=0.6, exit_rise_mm=60.0, nx=50)
-    _check(r, _chan(xs, a, w, 30.0, 1.1, 1.1, 0.6))
+    _check_open(r, _open(xs, a, w, 30.0, 1.1, 1.1, False))
 
 
 # ------------------------------------------------------------------ the underside, binned
@@ -164,7 +266,7 @@ def _floor(path, nx=8, ny=5, z=lambda x: 0.0, L=1.0, W=0.5):
     return path
 
 
-def _expected(path, h_mm, V, S, rho=1.225, cd=0.75, nx=80, ny=40):
+def _expected(path, h_mm, V, S, rho=1.225, sides=True, nx=80, ny=40):
     m = trimesh.load(path, force="mesh")
     xs, ys, zl = uf._lower_surface(m, nx, ny)
     gap = zl - np.nanmin(zl) + h_mm / 1000
@@ -173,17 +275,17 @@ def _expected(path, h_mm, V, S, rho=1.225, cd=0.75, nx=80, ny=40):
     width = cov.sum(1) * dy
     area = np.where(cov, gap, 0.0).sum(1) * dy
     live = width > 1e-6
-    return _chan(xs[live], area[live], width[live], V, S, rho, cd)
+    return _open(xs[live], area[live], width[live], V, S, rho, sides)
 
 
 def test_the_mesh_solve(tmp_path):
     p = _floor(str(tmp_path / "f.stl"), nx=10, ny=4, z=lambda x: 0.04 * (x - 0.4) ** 2 + 0.01)
     r = uf.solve(p, 30.0, 25.0, 1.2, nx=12, ny=6)
-    _check(r, _expected(p, 30.0, 25.0, 1.2, nx=12, ny=6))
-    r = uf.solve(p, 20.0, 18.0, 1.0, rho=1.1, discharge=0.6, nx=20, ny=8)
-    _check(r, _expected(p, 20.0, 18.0, 1.0, rho=1.1, cd=0.6, nx=20, ny=8))
+    _check_open(r, _expected(p, 30.0, 25.0, 1.2, nx=12, ny=6))
+    r = uf.solve(p, 20.0, 18.0, 1.0, rho=1.1, open_sides=False, nx=20, ny=8)
+    _check_open(r, _expected(p, 20.0, 18.0, 1.0, rho=1.1, sides=False, nx=20, ny=8))
     r = uf.solve(p, 40.0, 20.0, 1.0)
-    _check(r, _expected(p, 40.0, 20.0, 1.0))
+    _check_open(r, _expected(p, 40.0, 20.0, 1.0))
 
 
 def test_a_scene_is_read_as_one_mesh(tmp_path):
@@ -232,8 +334,8 @@ def _row(px, vx, r, py=None, vy=None):
 
 def test_a_one_dimensional_sweep_against_its_median():
     vals = [20.0, 30.0, 40.0, 50.0, 60.0]
-    rows = uf.sweep("ride_height_mm", vals, speed_ms=25.0, ref_area_m2=1.1, discharge=0.7, exit_rise_mm=150.0)
-    rs = [uf.solve_parametric(speed_ms=25.0, ref_area_m2=1.1, discharge=0.7, exit_rise_mm=150.0,
+    rows = uf.sweep("ride_height_mm", vals, speed_ms=25.0, ref_area_m2=1.1, open_sides=False, exit_rise_mm=150.0)
+    rs = [uf.solve_parametric(speed_ms=25.0, ref_area_m2=1.1, open_sides=False, exit_rise_mm=150.0,
                               ride_height_mm=v) for v in vals]
     base = sorted(round(r.downforce_N, 1) for r in rs)[2]
     for row, v, r in zip(rows, vals, rs):
@@ -260,7 +362,6 @@ def test_a_two_dimensional_sweep_with_a_named_baseline_and_failures():
     base = min(miss, key=lambda r: abs(r["downforce_N"] - med))["downforce_N"]
     assert [r["vs_baseline_pct"] for r in miss] == [round(100 * (r["downforce_N"] - base) / base, 1) for r in miss]
     assert uf.sweep("ride_height_mm", [0.0], inlet_rise_mm=0.0) == []
-    assert uf.sweep("ride_height_mm", [30.0, 40.0], speed_ms=0.0) == []           # q = 0: every point fails
     still = uf.sweep("ride_height_mm", [30.0, 40.0], speed_ms=0.01)
     assert [r["downforce_N"] for r in still] == [0.0, 0.0] and [r["vs_baseline_pct"] for r in still] == [-100.0,
                                                                                                          -100.0]
