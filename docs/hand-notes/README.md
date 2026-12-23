@@ -23,7 +23,7 @@ parts of it myself, and I am responsible for all of it.
 
 So don't trust it. Check it:
 
-- **In ten minutes, by hand:** [one tie-rod force](../HAND_CHECK_LINK_LOADS.md), with a pencil and no software.
+- **By hand:** [one tie-rod force](../HAND_CHECK_LINK_LOADS.md), with a pencil and no software.
 - **Against outside references:** [every benchmark](../../BENCHMARK.md), with what it was compared to and how to
   re-run it.
 - **Against measurements:** [the blind tests](../../BLIND_TESTS.md), misses included.
@@ -39,6 +39,12 @@ you expected.
 
 "Never LLM" in the blueprints is a different rule: no LLM is integrated into KinematiK. Its answers are calculated, so
 they can still be wrong, but they can be traced and checked.
+
+## Why these checks run
+
+AI can write code that looks right and isn't, and so can I. It is my responsibility to make sure it is correct. That is
+why GitHub runs the same checks on KinematiK whoever or whatever wrote the change.
+
 | Check | Why: the mistake it guards against | How |
 |---|---|---|
 | [Tests](../../.github/workflows/tests.yml) | A change breaks something that worked | Runs the test suite on every push to main. The four core solvers must have every line and branch tested |
