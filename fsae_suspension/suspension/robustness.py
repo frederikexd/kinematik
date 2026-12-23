@@ -69,8 +69,8 @@ LINKS = {"upper_front_inner": "upper_outer", "upper_rear_inner": "upper_outer", 
 def _curves(hp, deltas=None, travel=25.0):
     """Static camber and toe (deg), bump-steer range (deg) and mean camber gain (deg/mm) over ±travel mm."""
     k = SuspensionKinematics(hp, pickup_deltas=deltas or {})
-    s0, sb, sr = k.solve_at_travel(0.0), k.solve_at_travel(travel), k.solve_at_travel(-travel)
-    toes = [k.solve_at_travel(t).toe for t in np.linspace(-travel, travel, 11)]  # pragma: no mutate (sampling: toe is monotonic over travel on any sane corner, so the ends decide)
+    s0, sb, sr = k.static, k.solve_at_wheel_travel(travel), k.solve_at_wheel_travel(-travel)
+    toes = [k.solve_at_wheel_travel(t).toe for t in np.linspace(-travel, travel, 11)]  # pragma: no mutate (sampling: toe is monotonic over travel on any sane corner, so the ends decide)
     return {"camber": float(s0.camber), "toe": float(s0.toe), "bump_steer": float(max(toes) - min(toes)),
             "camber_gain": float((sb.camber - sr.camber) / (2 * travel))}
 

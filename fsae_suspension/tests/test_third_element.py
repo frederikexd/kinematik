@@ -56,10 +56,10 @@ def test_the_rocker_angle_is_the_corners_own(kin, element):
     assert element.rocker_angle(0.0) == pytest.approx(0.0, abs=1e-9)
 
 
-def test_travel_is_the_wheel_centres_not_the_ball_joints(kin, element):
+def test_travel_is_the_wheel_centres_not_the_ball_joints(kin):
     static = kin.solve_at_travel(0.0).wheel_center[2]
     for travel in (-25.0, -3.0, 25.0):
-        state = element._state_at_wheel_travel(travel)
+        state = kin.solve_at_wheel_travel(travel)
         assert state.wheel_center[2] - static == pytest.approx(travel, abs=1e-8)
         assert abs(state.lower_outer[2] - kin.hp.lower_outer[2] - travel) > 0.01
 

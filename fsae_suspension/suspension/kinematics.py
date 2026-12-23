@@ -472,7 +472,8 @@ class SuspensionKinematics:
 
     def solve_at_travel(self, travel_mm: float, seed=None) -> CornerState:
         """
-        Solve the linkage at a given wheel travel. `seed` optionally provides a
+        Solve the linkage with the LOWER BALL JOINT `travel_mm` (mm) above static; for
+        the same travel at the wheel centre use `solve_at_wheel_travel`. `seed` optionally provides a
         warm-start vector [lo, uo, tro] from a nearby solved position — passing the
         previous step's solution keeps the solver on the correct configuration branch
         and prevents it from jumping to the mirror (flipped-linkage) solution at large
@@ -609,6 +610,21 @@ class SuspensionKinematics:
         return ic
 
     # ------------------------- sweep & metrics --------------------------- #
+    def solve_at_wheel_travel(self, travel_mm: float) -> CornerState:
+        """The corner with its WHEEL CENTRE travel_mm (mm, + bump) above static.
+
+        solve_at_travel moves the lower ball joint, and the wheel centre moves with it but not by the same amount:
+        about 0.6 % more on the default corner, 4 % on steeply angled arms. Use this one wherever a result is quoted
+        per mm of wheel travel or over a wheel-travel range."""
+        joint = float(travel_mm)
+        for _ in range(30):  # pragma: no mutate (iteration cap: it settles in under ten)
+            state = self.solve_at_travel(joint)
+            miss = travel_mm - float(state.wheel_center[2] - self.static.wheel_center[2])
+            if abs(miss) < 1e-9:  # pragma: no mutate (float threshold)
+                break
+            joint += miss
+        return state
+
     def sweep(self, travel_min=-30.0, travel_max=30.0, n=41):
         """
         Solve across a travel range. Marches outward from the static position in both

@@ -46,6 +46,8 @@ The kinematic state at any wheel travel is found by enforcing **rigid-link const
 | 8 | Tie-rod length to inner pickup | `‖tro − tri‖ = L_tie` |
 | 9 | Travel drive | `lo[z] = lo_static[z] + travel` |
 
+Travel here is the lower ball joint's. The wheel centre moves with it but not equally: about 0.6 % further on the default corner, 4 % on steeply angled arms. `solve_at_wheel_travel` corrects the ball-joint travel until the wheel centre has moved the travel asked for; results quoted per mm of wheel travel (motion ratio, third element, damper travel, camber gain in the robustness checks) are taken on wheel-centre travel.
+
 Solved by **Levenberg-Marquardt least squares** (`scipy.optimize.least_squares`, method `"lm"`, tolerances `xtol = ftol = 1e-12`). Accepted when `max|residual| < 0.1 mm`. `sweep` solves static first and marches outward in both directions, warm-starting each step from the previous pose so the solver stays on the correct configuration branch.
 
 Steering is a rack displacement of the tie-rod inner pickup along y (`pickup_deltas={"tie_rod_inner": (0, x, 0)}`), with the tie-rod length held.

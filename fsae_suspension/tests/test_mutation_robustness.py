@@ -7,6 +7,7 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+from scipy.optimize import brentq
 
 from suspension import loadpath as lp
 from suspension import robustness as rb
@@ -54,12 +55,22 @@ def test_the_neutral_share_and_what_restores_the_margin():
     assert o["front_bar_change_nm_deg"] == pytest.approx(s / (1 - s) * 380.0 - 500.0)
 
 
+def _at_wheel(k, travel):
+    """The corner with its wheel centre travel mm above static: the ball-joint travel found by bracketing, not by the
+    module's own correction loop."""
+    z0 = k.solve_at_travel(0.0).wheel_center[2]
+    if travel == 0:
+        return k.solve_at_travel(0.0)
+    joint = brentq(lambda j: k.solve_at_travel(j).wheel_center[2] - z0 - travel, travel - 5.0, travel + 5.0, xtol=1e-12)
+    return k.solve_at_travel(joint)
+
+
 def _curves(deltas=None, travel=25.0):
     k = SuspensionKinematics(HP, pickup_deltas=deltas or {})
-    toes = [k.solve_at_travel(t).toe for t in np.linspace(-travel, travel, 11)]
-    return {"camber": k.solve_at_travel(0.0).camber, "toe": k.solve_at_travel(0.0).toe,
+    toes = [_at_wheel(k, t).toe for t in np.linspace(-travel, travel, 11)]
+    return {"camber": _at_wheel(k, 0.0).camber, "toe": _at_wheel(k, 0.0).toe,
             "bump_steer": max(toes) - min(toes),
-            "camber_gain": (k.solve_at_travel(travel).camber - k.solve_at_travel(-travel).camber) / (2 * travel)}
+            "camber_gain": (_at_wheel(k, travel).camber - _at_wheel(k, -travel).camber) / (2 * travel)}
 
 
 def test_the_curves_and_the_clevis_sensitivity():
@@ -289,7 +300,7 @@ def test_overtravel_on_declared_metrics(monkeypatch):
 
 def test_the_curves_sample_eleven_points():
     k = SuspensionKinematics(HP)
-    toes = [k.solve_at_travel(t).toe for t in np.linspace(-20.0, 20.0, 11)]
+    toes = [_at_wheel(k, t).toe for t in np.linspace(-20.0, 20.0, 11)]
     assert rb._curves(HP, travel=20.0)["bump_steer"] == pytest.approx(max(toes) - min(toes), rel=1e-9)
     assert 0.3 < rb.balance_under_tire_change()["neutral_share"] < 0.8
 

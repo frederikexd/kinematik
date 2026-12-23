@@ -178,7 +178,8 @@ def test_actuation_summary_on_default_rocker():
     assert a["ok"]
     assert 0.2 < a["mr_static"] < 1.5
     assert a["damper_static_mm"] == pytest.approx(180.0, abs=0.5)
-    assert a["damper_travel_used_mm"] > 0
+    # over ±25 mm at the wheel centre; ±25 mm at the lower ball joint would give 27.170
+    assert a["damper_travel_used_mm"] == pytest.approx(27.013, abs=0.002)
     assert 0 < a["attachment_fraction"] <= 1.2
     assert a["ride_hz_static"] > 0
 

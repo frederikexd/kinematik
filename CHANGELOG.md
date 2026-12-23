@@ -8,6 +8,12 @@
 7.2 %, most on steeply angled arms. Found by a new benchmark against an OpenSees model of both corners, which missed on
 its first run (kept) and passes after the fix. The corner's own motion ratio was not affected.
 
+**The same mix-up in three reported numbers.** The damper travel in the actuation summary, and the bump-steer range and
+camber gain in the robustness checks, were taken over ball-joint travel and quoted as wheel travel: about 0.6 % high on
+the default corner, 4 % on steep arms. They now use `SuspensionKinematics.solve_at_wheel_travel`. The solver itself, the
+curves plotted against travel and the rocker search still step the lower ball joint, as PHYSICS.md section 1 states, so
+no benchmark, registered prediction or recorded design changes.
+
 **The integration ledger's mass and centre of gravity have an outside check.** They match the 2002 Texas A&M Formula SAE
 car in four published configurations, and 25 random cars weighed on OpenSees corner scales, level and tilted.
 

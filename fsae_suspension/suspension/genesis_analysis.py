@@ -630,7 +630,7 @@ def actuation_summary(hp: Hardpoints, travel_mm: float = 25.0, n: int = 11,
     s0 = kin.solve_at_travel(0.0)
     lengths, seed = [], 0.0
     for t in trv:
-        L, seed, ok = kin.spring_length_at(kin.solve_at_travel(float(t)),
+        L, seed, ok = kin.spring_length_at(kin.solve_at_wheel_travel(float(t)),
                                            seed=seed)
         lengths.append(L if ok else math.nan)
     lengths = np.asarray(lengths)
