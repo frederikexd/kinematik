@@ -136,6 +136,21 @@
    "scored_by": "author; the comparison checked by the team (Echo Newbery, University of Nottingham Racing)"
   },
   {
+   "id": "team_radiator_bench",
+   "title": "Radiator heat on a team's bench",
+   "domain": "Cooling",
+   "folder": "fsae_suspension/benchmarks/team_radiator_bench",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [],
+   "status": "waiting",
+   "verdict": "waiting for the team's measured heat",
+   "source": "a student motorcycle racing team's bench test",
+   "private_files": "team data and the full registration, held privately until the team agrees in writing",
+   "scored_by": "author"
+  },
+  {
    "id": "waikato_accel",
    "title": "Standing-start 75 m times, three gearings",
    "domain": "Vehicle dynamics",
