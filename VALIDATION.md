@@ -24,7 +24,7 @@ feature, is in [BENCHMARK.md](BENCHMARK.md).
 | Statics and load cases | Virtual work, global equilibrium, closed-form beams | Pass | §32.1, `tests/test_load_case_physics.py` |
 | Panel method | Sphere in potential flow | Cp minimum −1.248 against −1.250; mean error 0.009, largest 0.028 | `scripts/aero_closed_form.py` |
 | Vortex lattice | Tuck's (1993) lifting-surface values and an independent lattice, rectangular wings of aspect ratio 1 to 8 | Lift slope within 2.4 % of Tuck, within 0.1 % of the independent lattice (see [Aero](#aero)) | `scripts/vortex_lattice_benchmark.py`, `scripts/aero_closed_form.py` |
-| Vortex lattice, measured | Wind tunnel, five rectangular wings (ARC CP-916, 1967), predictions pushed before the results were read | 2 hits, 2 partials, 1 miss: +3.9 % and +3.0 % at aspect ratio 4.0 and 2.5, +13.8 % at 0.5 | `benchmarks/published_arc_cp916/predict.py` |
+| Vortex lattice, measured | Wind tunnel, 52 wings from five reports (ARC CP-916; NACA TN 1669, 1671, 2445 and 1270), predictions pushed before the results were read | 20 hits, 17 partials, 15 misses; airfoil sections read high, a median of 9.6 % on the 28 wings of TN 2445 | `benchmarks/published_arc_cp916/predict.py` and `benchmarks/published_naca_tn*/predict.py` |
 | Cooling loop, measured | University of Nottingham Racing's radiator-inlet coolant temperature over a logged track run, predictions registered before the logged temperatures were received | 2 misses: peak 28.8 °C predicted against 17.1 °C logged (+11.6 K), RMS 8.1 K, both against a 3 K limit. About half the assumed heat reached the coolant, and the radiator shed about 1.4 times its core-geometry rating | [case study](docs/case-studies/uon-cooling-blind-miss.md), `fsae_suspension/benchmarks/team_cooling_trace/REGISTRATION.md` |
 | Suspension kinematics, measured | 1:5 scale double-wishbone and MacPherson models, hand-measured (Chalmers 2017), predictions committed before the results were read; the MacPherson prediction was on GitHub first, the double-wishbone one reached GitHub in the same push as its result (listed apart, see BLIND_TESTS.md) | Static and jounce camber within 0.5° on both (4 hits); rebound 0.59° (partial) and 1.11° (miss) | `benchmarks/published_chalmers_scale/predict.py`, `benchmarks/published_chalmers_macpherson/predict.py` |
 | Code | About 6,900 tests, lint, CodeQL, dependency audit, bandit | Green on every push | badges in the README |
@@ -201,7 +201,8 @@ quote absolute downforce.
 aspect ratio 4.0 to 0.5, predicted from the report's wing geometry only and pushed before any result was read. The
 lift slope over-predicts, as registered: +3.9 % and +3.0 % at aspect ratio 4.0 and 2.5 (hits), +5.2 % and +8.3 % at
 1.4 and 1.0 (partials), +13.8 % at 0.5 (miss). The report's own lifting-surface method over-predicts as well
-([results](fsae_suspension/benchmarks/published_arc_cp916/RESULTS.md)).
+([results](fsae_suspension/benchmarks/published_arc_cp916/RESULTS.md)). Four NACA reports with 47 more wings were
+predicted the same way; over all 52 the count is 20 hits, 17 partials and 15 misses ([table](docs/EVIDENCE.md#blind-tests-against-measured-data)).
 
 ## Electrical: KiCad, SPICE and a field solver
 
@@ -243,8 +244,9 @@ registered first, factors from the other FSG year): skidpad 4.6 % (17 of 26 with
 
 ## Not validated yet
 
-- **No measured car.** Nothing has been correlated with an instrumented vehicle
-  or a K&C rig. The measured comparisons are parts of the problem: a hand-measured 1:5 scale suspension model,
+- **No measured car.** The suspension has not been compared with an instrumented vehicle
+  or a K&C rig, and the blind tests on whole cars (one logged coolant run, two cars' standing starts) all missed. The
+  other measured comparisons are parts of the problem: a hand-measured 1:5 scale suspension model,
   wind-tunnel wings, measured radiators, brake rotors, cells, packs and engines, and official event times (the ledger).
 - **Tyre data.** The default tyre is a synthetic Magic Formula set, not a TTC fit.
   Load your own coefficients for real numbers.
@@ -253,11 +255,13 @@ registered first, factors from the other FSG year): skidpad 4.6 % (17 of 26 with
 - **ARD lap time.** A load-transfer-balance study in ARD's lap simulator is
   pending.
 - **Vortex-lattice induced drag.** Span efficiency reads about 1.0 on a rectangular wing, above the roughly 0.95 expected.
-- **Most non-suspension modules** (brakes, accumulator, electronics, structures)
-  are checked against closed forms and their own tests, not against another tool.
+- **Brakes, accumulator, electronics and structures** are checked against other tools and published examples, but only
+  partly against measurements, and several of those missed ([BENCHMARK.md](BENCHMARK.md)). No built frame or bracket has
+  been measured.
 - **Powertrain, what is still open** (the checks themselves are in the summary above and in
   [docs/POWERTRAIN_VALIDATION.md](docs/POWERTRAIN_VALIDATION.md)): lap time against a real car; a Formula Student
-  engine's fuel map and ICE coolant heat, which have no open measured reference; pack and motor heat, over-predicted
+  engine's fuel map, which has no open measured reference; ICE coolant heat, which has one, missed by 34 % with the old
+  default; pack and motor heat, over-predicted
   by 3.5–14 % against Simscape; skidpad energy 5 % low (diagnosed: camber thrust, load transfer and rolling loss at
   the wheel's spin). The combustion torque curve is declared, not modelled.
 - **Wrong inputs that look right.** The entry checks miss a driver left out of the mass or an efficiency off by a
