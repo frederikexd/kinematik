@@ -112,8 +112,8 @@ Each subsystem with its maturity, what it has been benchmarked against, and what
   *Benchmarks:* Adams View, Simscape, Chrono and Lotus; load transfer against OpenSees, tyre forces against MFeval;
   camber blind-tested against a measured 1:5 scale model (static and jounce within 0.5°, rebound missed by up to 1.1°).
   *Cannot:* the kinematics and pickup loads assume rigid links; the Compliance tab adds link, joint and pickup
-  stiffness, checked against two independent solvers but not yet against a measured K&C test. No transients, and
-  absolute grip depends on the tire data you load. Whole-car results use a separate rear corner once you enter one.
+  stiffness, checked against two independent solvers but not yet against a measured K&C test. The step-steer response
+  is a linear model, not checked against a car, and absolute grip depends on the tire data you load. Whole-car results use a separate rear corner once you enter one.
 - **Aero: benchmarked for prevalidation.** Underfloor duct model, vortex lattice for wings, source-panel method for
   bluff bodies. Upload an STL, get a ride-height sweep. *Benchmarks:* a wing in ground effect failed twice, then came within 9 %
   of a wind tunnel above about h/c 0.3 once its section profile is given (added after the misses, so not blind); lift
@@ -128,8 +128,9 @@ Each subsystem with its maturity, what it has been benchmarked against, and what
   a curved-vane vented disc (Lotus Elise) read about half its measured cooling, and without the fit the FSAE car's rotor
   cooling missed on track, from 24 % low to 94 % high.
 - **Cooling: partly benchmarked.** Radiator rating, heat load and coolant temperature. *Benchmarks:* the exact crossflow
-  exchanger solution; radiator ratings against two measured radiators, a narrow miss (worst 11.4 %). Two teams'
-  radiators are predicted and registered, waiting for their measurements. *Cannot:* coolant temperature on track, blind,
+  exchanger solution; a fixed radiator rating narrowly missed on two measured radiators (worst 11.4 %, limit 10 %);
+  the rating scaled with air flow, added after that, was within 7.6 % on a third one held back for a blind check. Two
+  teams' radiators are predicted and registered, waiting for their measurements. *Cannot:* coolant temperature on track, blind,
   missed (28.8 °C predicted, 17.1 °C logged), so do not rely on it. A fixed rating reads too good at low air speed; use
   the flow-scaled one.
 - **Accumulator: partly benchmarked.** Cell sizing, pack topology, FSAE-EV rules checks, thermal model.
@@ -159,7 +160,8 @@ Each subsystem with its maturity, what it has been benchmarked against, and what
   see which other subsystems it moves. Bookkeeping only. *Benchmarks:* mass and centre of
   gravity against a published Formula SAE car and OpenSees; its pass/fail rules have no outside check.
 
-Most tabs export a DXF you can open in SolidWorks as a 2D sketch.
+Each subsystem except Integration can export a DXF, such as an upright plate, a rotor or a radiator core, that opens in
+SolidWorks as a 2D sketch.
 
 ## How far to trust each part
 
@@ -222,8 +224,8 @@ To re-run the benchmarks: [docs/EVIDENCE.md](docs/EVIDENCE.md#re-run-the-benchma
 
 ## Check a board offline
 
-This command checks declared loads and current-carrying paths. The solder-bridge inspection shortlist described above
-is a separate workflow in PCB Doctor's "Before first power-up" panel.
+This command checks declared loads and current-carrying paths. It does not look for solder bridges: for a shortlist of
+places to inspect, use PCB Doctor's "Before first power-up" panel in the app.
 
 No upload, no account: the check runs on your machine and writes a report another engineer can reproduce from the
 same two files (both are hashed in the report).
@@ -288,7 +290,7 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
 - Omar Mia (Suspension Lead), BCU Racing, shared the team's front suspension points and photos of a rocker mount that bulged the
   chassis at scrutineering, and his reading of the rocker shaped the rocker mount check
   ([case study](docs/case-studies/bcu-rocker-mount.md)).
-- Echo Newbery (Cooling Lead), University of Nottingham Racing, shared a logged run's power and speed trace and radiator details, held    the coolant temperatures back for a blind test, and checked the comparison
+- Echo Newbery (Cooling Lead), University of Nottingham Racing, shared a logged run's power and speed trace and radiator details, held the coolant temperatures back for a blind test, and checked the comparison
   ([case study](docs/case-studies/uon-cooling-blind-miss.md)).
 - Sam Burnell (Mechanical Lead), Manchester Stinger Motorsports (University of Manchester), shared the team's suspension geometry, setup
   and damper data for link-load predictions that were registered before the team's strain-gauge testing
@@ -296,7 +298,7 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
 - Anthony Patton (Brakes Lead), Knights Racing Formula SAE (University of Central Florida), shared the team's new
   rotor, pad and IR sensor details for a rotor temperature prediction registered before the team's session
   ([registration](fsae_suspension/benchmarks/team_brake_rotor/REGISTRATION.md)).
-- Ignacio Herrera Luna (Head of Powertrain), Cordoba Racing Team, shared the team's radiator and cooling design point, and his question   led to the radiator design check ([case study](docs/case-studies/cordoba-radiator-design-check.md)).
+- Ignacio Herrera Luna (Head of Powertrain), Cordoba Racing Team, shared the team's radiator and cooling design point, and his question led to the radiator design check ([case study](docs/case-studies/cordoba-radiator-design-check.md)).
 - Marcos Alberto di Moisé (co-founder of Arts & Métiers Racing Team, former Head of Vehicle Dynamics at Cheetah
   Racing FSAE, and Formula Student design judge) suggested ISO 7401-style step steer and sine sweep analysis with K&C
   inputs, and his review of the compliance model led to the braking-in-a-turn model with toe compliance at each wheel.
