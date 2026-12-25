@@ -151,6 +151,21 @@
    "scored_by": "author"
   },
   {
+   "id": "team_radiator_car",
+   "title": "Radiator heat on a team's car",
+   "domain": "Cooling",
+   "folder": "fsae_suspension/benchmarks/team_radiator_car",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [],
+   "status": "waiting",
+   "verdict": "waiting for the team's test",
+   "source": "a Canadian student team's car test",
+   "private_files": "team data and the full registration, held privately until the team agrees in writing",
+   "scored_by": "author"
+  },
+  {
    "id": "waikato_accel",
    "title": "Standing-start 75 m times, three gearings",
    "domain": "Vehicle dynamics",
