@@ -108,7 +108,7 @@ Integration tools, where every subsystem's numbers meet:
 | **Cooling** | Rough radiator sizing | Three measured radiators: a narrow miss on two, then a blind pass on the third | Coolant temperature on track, blind: 28.8 °C predicted, 17.1 °C logged |
 | **Accumulator** | Electrical behaviour | PyBaMM, liionpack, ngspice | Pack temperature reads 56 to 83 % low until calibrated; the current split between parallel cells missed |
 | **Chassis** | Early screening | OpenSees, Ansys, Shigley, AISC | No measured frame or bracket |
-| **Electrics** | Board checks, and PE3 ECU harness checks, before power-up | KiCad, Altium, SPICE; one team's harness | Trace current limits are optimistic (a blind miss); assembly faults are not visible to it |
+| **Electrics** | Board checks, and PE3 ECU/MoTec M1 harness checks, before power-up | KiCad, Altium, SPICE; one team's harness | Trace current limits are optimistic (a blind miss); assembly faults are not visible to it |
 | **Powertrain** | Energy, gearing, comparing setups | FASTSim, GT-SUITE; MathWorks, blind: 28 of 39 metrics | Launch times missed on two cars; no real lap time |
 | **Integration** | Seeing what a change moves | Mass and CG of a published car | Its pass/fail rules have no outside check |
 
