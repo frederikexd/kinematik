@@ -23,7 +23,8 @@ open source ([AGPL-3.0](#license))
 Rather send your files? **[Run a check with KinematiK](docs/RUN_A_CHECK.md)**: what to send for each check, what
 comes back, and how your files are handled.
 
-**Contents:** [What it found on real cars](#what-it-has-found-on-real-cars) · [In 30 seconds](#in-30-seconds) ·
+**Contents:** [What it found on real cars](#what-it-has-found-on-real-cars) ·
+[Predicted, waiting](#predicted-waiting-for-measurements) · [In 30 seconds](#in-30-seconds) ·
 [Screenshots](#screenshots) · [How it is tested](#how-it-is-tested) · [How far to trust each part](#how-far-to-trust-each-part) ·
 [Run it locally](#run-it-locally) · [Check a board offline](#check-a-board-offline) ·
 [Known limitations](#known-limitations) · [Acknowledgments](#acknowledgments) · [Contributing](#contributing) ·
@@ -45,11 +46,18 @@ comes back, and how your files are handled.
   target: probably not at the design point (about 23 to 24 kW), with the air flow through the core the largest
   uncertainty. A design check before the build, not a validation
   ([case study](docs/case-studies/cordoba-radiator-design-check.md)).
-- **Predicted, waiting for the team's measurements.** Link loads for Manchester Stinger Motorsports
-  ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)) and brake rotor temperatures for Knights
-  Racing Formula SAE, University of Central Florida
-  ([registration](fsae_suspension/benchmarks/team_brake_rotor/REGISTRATION.md)). Both were registered before the teams'
-  tests.
+
+## Predicted, waiting for measurements
+
+Registered on GitHub before the teams' results were seen. The comparison follows, hit or miss.
+
+- **Manchester Stinger Motorsports.** Suspension link loads, to compare with the team's strain-gauge test
+  ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)).
+- **Knights Racing Formula SAE (University of Central Florida).** Brake rotor temperatures over a session on its new
+  rotors ([registration](fsae_suspension/benchmarks/team_brake_rotor/REGISTRATION.md)).
+- **Two teams not named here.** The heat their radiators give off, one on a bench
+  ([registration](fsae_suspension/benchmarks/team_radiator_bench/REGISTRATION.md)) and one on the car
+  ([registration](fsae_suspension/benchmarks/team_radiator_car/REGISTRATION.md)).
 
 ## In 30 seconds
 
