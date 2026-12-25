@@ -1,8 +1,8 @@
 # Where to trust KinematiK
 
 Which numbers to use as they are, which only to compare options, and which to check another way first. Every row
-comes from a published test, misses included. The details are in [BENCHMARK.md](../BENCHMARK.md) and the README's
-blind-test table; when those change, this page changes with them.
+comes from a published test, misses included. The details are in [BENCHMARK.md](../BENCHMARK.md) and
+[BLIND_TESTS.md](../BLIND_TESTS.md); when those change, this page changes with them.
 
 Three kinds of evidence appear below:
 
