@@ -3,12 +3,12 @@
 My notebook pages for KinematiK, scanned as written, mistakes included.
 
 - [Blueprints](blueprints.pdf) (6 pages): 10 to 14 June 2026, with additions on 28 September 2026.
-- [Engineering notes](engineering-notes.pdf) (36 pages): started 1 June 2026 as short notes, and added to until
+- [Engineering notes](engineering-notes/README.md) (36 pages): started 1 June 2026 as short notes, and added to until
   December 2026 as I learned more. Later pages are not dated one by one.
 
 The later pages use a why/how format. It's how I test myself: do I know why I need this, and how I want to use it?
 
-Some lines are wrong or describe an older version of the code. For example, the underfloor equations on page 24 are
+Some lines are wrong or describe an older version of the code. For example, the underfloor equations on [page 24](engineering-notes/README.md#page-24) are
 from my first floor model. It read far too high against wind-tunnel data, so I replaced it
 ([results](../../fsae_suspension/benchmarks/underfloor_open/RESULTS.md)). The code and [EVIDENCE.md](../EVIDENCE.md)
 are the reference, not these notes.
