@@ -266,8 +266,8 @@ registered first, factors from the other FSG year): skidpad 4.6 % (17 of 26 with
 
 ## Peer review
 
-A manuscript describing the inverse synthesis is in preparation and is in the process of being
-peer reviewed. The software is archived at Zenodo,
+A manuscript describing the inverse synthesis is being prepared for journal submission. Industry
+engineers have given technical reviews of drafts; it has not been peer reviewed yet. The software is archived at Zenodo,
 [doi:10.5281/zenodo.23450788](https://doi.org/10.5281/zenodo.23450788).
 
 ## Independent feedback

@@ -86,8 +86,8 @@ Integration tools, where every subsystem's numbers meet:
   commit: 22 hits, 17 partials and 25 misses on a 1:5 scale suspension model, fifty-two wind-tunnel wings, a team's
   logged track run and two cars' logged acceleration runs. On a published spin-rig test of a pin-vented disc,
   registered with only its abstract seen, KinematiK's convection passed 16 of 16 points and a vented-disc model fitted
-  on another disc missed all 16. One team's strain-gauge test, another's rotor temperature session and a parked-rotor
-  cooling run are registered and waiting for their data
+  on another disc missed all 16. Five more are registered and waiting for their data: one
+  team's strain-gauge test, another's rotor temperature session, two teams' radiators and a parked-rotor cooling run
   ([table](docs/EVIDENCE.md#blind-tests-against-measured-data)).
 - **Against established solvers.** Suspension angles within 0.00003° of Adams View over ±25 mm of wheel travel, and link
   forces within 0.0009 N across three corners and four load cases, with pass limits written down before the runs.
@@ -125,7 +125,13 @@ Each subsystem with its maturity, what it has been benchmarked against, and what
 - **Brakes: partly benchmarked.** Bias, lock-up, hydraulic sizing, rotor thermal and fade. *Benchmarks:* torque and
   the rotor solver against published examples and Ansys; rotor cooling taken from one measured FSAE car (fitted to it, so not an independent test); a blind
   pin-vented disc, 16 of 16 points; rotor temperature against a railway dyno, one stop just misses. *Cannot:*
-  a curved-vane vented disc (Lotus Elise) read about half its measured cooling.
+  a curved-vane vented disc (Lotus Elise) read about half its measured cooling, and without the fit the FSAE car's rotor
+  cooling missed on track, from 24 % low to 94 % high.
+- **Cooling: partly benchmarked.** Radiator rating, heat load and coolant temperature. *Benchmarks:* the exact crossflow
+  exchanger solution; radiator ratings against two measured radiators, a narrow miss (worst 11.4 %). Two teams'
+  radiators are predicted and registered, waiting for their measurements. *Cannot:* coolant temperature on track, blind,
+  missed (28.8 °C predicted, 17.1 °C logged), so do not rely on it. A fixed rating reads too good at low air speed; use
+  the flow-scaled one.
 - **Accumulator: partly benchmarked.** Cell sizing, pack topology, FSAE-EV rules checks, thermal model.
   *Benchmarks:* pack electrics and thermal model against PyBaMM, liionpack and ngspice. *Cannot:* out of the box, pack
   temperature reads 56 to 83 % low against a measured air-cooled pack; calibrated to the cell it matched held-out
@@ -185,7 +191,7 @@ check first: [docs/WHERE_TO_TRUST_IT.md](docs/WHERE_TO_TRUST_IT.md).
 ## Blind tests
 
 Each prediction is committed and pushed to GitHub before the measurements are read, with its pass bands set in the
-same commit; the verdicts stand as registered, misses included. [BLIND_TESTS.md](BLIND_TESTS.md) lists all 22
+same commit; the verdicts stand as registered, misses included. [BLIND_TESTS.md](BLIND_TESTS.md) lists all 24
 registered tests, including those waiting for data, and `python fsae_suspension/scripts/verify_blind_tests.py` checks
 each against the git history on a full clone. How the next ones are chosen: [docs/TEST_SELECTION.md](docs/TEST_SELECTION.md).
 Every test so far was scored by the author. Every result, the misses and what they led to, and a check you can do by
@@ -263,8 +269,8 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
   against Shigley's and AISC's published solutions but not against FEA or a test, and a fully fixed root sees more
   stress than the hand value.
 - **Not peer reviewed yet.** The manuscript has had technical reviews from industry engineers, credited in its acknowledgments, and is being prepared for journal submission.
-- **One author.** That is why the published numbers have scripts that re-run them (472 of the 499 claims in the docs
-  are recomputed in CI; 27 need CAD files not in the repo), and why the checks run weekly in CI.
+- **One author.** That is why the published numbers have scripts that re-run them (472 of the 499 claims in the paper and
+  its supplement are recomputed in CI; 27 need CAD files not in the repo), and why the checks run weekly in CI.
 
 ## Acknowledgments
 
