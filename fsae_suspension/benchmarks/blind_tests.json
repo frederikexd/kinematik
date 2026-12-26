@@ -408,6 +408,21 @@
    "verdict": "waiting for run 2 (run 1 was wet and is logged unscored)",
    "source": "the author's own rotor",
    "scored_by": "author"
+  },
+  {
+   "id": "home_upright_rig",
+   "title": "Pull that holds a loaded upright, home rig",
+   "domain": "Suspension loads",
+   "folder": "fsae_suspension/benchmarks/home_upright_rig",
+   "registration": [
+    "REGISTRATION.md",
+    "registration.json"
+   ],
+   "results": [],
+   "status": "waiting",
+   "verdict": "waiting for the first registered run",
+   "source": "the author's own cardboard rig",
+   "scored_by": "author"
   }
  ]
 }

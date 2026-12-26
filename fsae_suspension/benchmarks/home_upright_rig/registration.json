@@ -1,0 +1,46 @@
+{
+ "registered_utc": "2026-12-26T10:24:00Z",
+ "applies_to": "the first run after this registration is pushed, with the string tied 98 mm above the pencil",
+ "scope": {
+  "what": "the pull in the string that holds the upright, as the luggage scale shows it",
+  "where": "the level string tied around the upright, between the upright and the scale",
+  "convention": "kg on the scale's display, 0.1 kg steps, positive in tension",
+  "condition": "at rest, one pack of 0.600 kg hanging at L",
+  "confirmed": "the author's own rig: no team to confirm with"
+ },
+ "inputs": {
+  "outboard_mm": 180,
+  "height_mm": 98,
+  "pencil_to_F_mm": 195,
+  "pencil_to_L_mm": 195,
+  "F_to_L_string_mm": 325,
+  "pack_kg": 0.6
+ },
+ "prediction_kg": 1.102,
+ "prediction_on_display_kg": 1.1,
+ "limits_on_display_kg": {
+  "hit": [
+   1.0,
+   1.2
+  ],
+  "partial": [
+   0.9,
+   1.3
+  ],
+  "miss": "anything else"
+ },
+ "procedure": [
+  "the scale is held or taped so it cannot move, with its string level and touching nothing between the scale and the upright",
+  "no other string runs from the upright to the scale or the table leg",
+  "the scale reads 0.0 with the empty rig on it",
+  "the pack goes on slowly and hangs free of the floor; the number is read once it is steady",
+  "three times: pack off, back to 0.0, pack on; the median counts",
+  "a photo from the side with the pack on, showing the string and the upright"
+ ],
+ "not_scorable": [
+  "the string is more than 5 degrees from level, or touches the table leg",
+  "the upright leans more than 3 degrees with the pack on, or touches the table leg",
+  "the cardboard folds before the number is steady",
+  "the pack on its own does not read 0.6 kg on the same scale"
+ ]
+}
