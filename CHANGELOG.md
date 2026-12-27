@@ -3,6 +3,8 @@
 
 ## Unreleased
 
+## 1.9.0 (2026-12-27)
+
 **New: full fan curves and open channels in the battery airflow.** The battery cooling panel now takes a fan's whole curve as
 points, in the units of the datasheet, instead of only its rated airflow and highest pressure. It also takes open channels beside
 or between the cell blocks: air goes around the cells through them, so the cells get less. With the panel's default pack and
