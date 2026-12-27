@@ -423,6 +423,21 @@
    "verdict": "waiting for the first registered run",
    "source": "the author's own cardboard rig",
    "scored_by": "author"
+  },
+  {
+   "id": "team_link_adams",
+   "title": "Front link forces against a team's Adams model",
+   "domain": "Suspension loads",
+   "folder": "fsae_suspension/benchmarks/team_link_adams",
+   "registration": [
+    "REGISTRATION.md"
+   ],
+   "results": [],
+   "status": "waiting",
+   "verdict": "waiting for the team's numbers; a calculation, not a measurement",
+   "source": "a team's Adams model",
+   "private_files": "team data and the full registration, held privately until the team agrees in writing",
+   "scored_by": "author"
   }
  ]
 }
