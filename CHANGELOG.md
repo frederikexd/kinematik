@@ -8,7 +8,9 @@ points, in the units of the datasheet, instead of only its rated airflow and hig
 or between the cell blocks: air goes around the cells through them, so the cells get less. With the panel's default pack and
 example fan, two 10 mm channels take the cells from 57 to 50 cfm. The fan's pressure is corrected for warm air, about
 1 cfm less in 35 °C air. Checked against an independent solution, not a measured pack
-([plan, addendum 6](docs/ACCUMULATOR_HARNESS_BENCHMARK_PLAN.md)).
+([plan, addendum 6](docs/ACCUMULATOR_HARNESS_BENCHMARK_PLAN.md)). A chart (`ui/pack_fan_chart.py`) shows where the fan's curve
+meets the pack's, with the channels open and closed off, and the airflow between and around the cells now stands in large
+numbers instead of a note. The hottest-cell temperature now says that it is before the wax takes any heat.
 
 **The battery cooling panel is easier to find and starts from a realistic current.** "PCM cooling buffer" in Tractive Safety is
 now "Battery cooling (air and wax)". It started at 300 A for three cells in parallel, which put the hottest cell near 450 °C

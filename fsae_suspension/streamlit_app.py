@@ -34499,15 +34499,26 @@ with tab_tractive:
                   if _from_fan and not _fan_ok:
                       raise ValueError("correct the fan curve above first")
                   if _from_fan:
-                      _flow = _pf.pack_airflow(_layout, _pf.PackFan(float(_fan_cfm), float(_fan_pa), points=_fan_pts,
-                                                                    count=int(_fan_n), air_c=float(_ambient)), bypass=_gap)
+                      _fan = _pf.PackFan(float(_fan_cfm), float(_fan_pa), points=_fan_pts, count=int(_fan_n),
+                                         air_c=float(_ambient))
+                      _flow = _pf.pack_airflow(_layout, _fan, bypass=_gap)
                       _total, _cfm, _share_c = _flow.cfm + _flow.bypass_cfm, _flow.cfm, _flow.share
                   else:
                       _total = _cfm
                       _cfm = _pf.cells_share_cfm(_total, _layout, _gap) if _gap else _cfm
+                  if _cfm > 0 and (_from_fan or _gap):
+                      _am = st.columns(2)
+                      _am[0].metric("Air between the cells", _graded(round(_cfm), "estimate", "cfm", digits=3),
+                                    help="The part that cools them.")
+                      if _gap:
+                          _am[1].metric("Air around them, through open channels",
+                                        _graded(round(_total) - round(_cfm), "estimate", "cfm", digits=3))
+                      if _from_fan:
+                          from ui import pack_fan_chart as _pfc
+                          _pfc.render(_layout, _fan, _gap)
                   if _from_fan and _cfm > 0:
                       st.caption("The cells get " + _graded(_cfm, "estimate", "cfm", digits=3, limited_by="fan curve")
-                                 + ", " + _graded(100.0 * _share_c, "estimate", "%", digits=2) + " of the fans' "
+                                 + ", " + _graded(round(100.0 * _share_c), "estimate", "%", digits=3) + " of the fans' "
                                  "free airflow. Worked out from tube-bank charts and "
                                  + ("the fan curve you entered. " if _fan_pts else "a straight line between the fan's "
                                     "two datasheet numbers. A real fan's curve bends away from that line, so use the full "
@@ -34515,7 +34526,7 @@ with tab_tractive:
                                  + "Filters, grilles and bends are not included, so expect less. Measured airflow is "
                                  "better.")
                   if _gap and _total > 0:
-                      st.caption("⚠ " + _graded(100.0 * (1.0 - _cfm / _total), "estimate", "%", digits=2,
+                      st.caption("⚠ " + _graded(round(100.0 * (1.0 - _cfm / _total)), "estimate", "%", digits=3,
                                                 limited_by="smooth channel")
                                  + " of the air goes through the open channels and does not pass the cells. Blocking "
                                  "them sends it between the cells.")
@@ -34534,11 +34545,12 @@ with tab_tractive:
                              + ", ".join(_defaults) + ".")
               _res = _band["result"]
               from suspension.provenance import graded as _graded
-              st.metric("Hottest cell, 3 laps (warm end: design to this)",
+              st.metric("Hottest cell after 3 laps, before the wax takes any heat (design to this)",
                         _graded(_band["peak_high_c"], "estimate", "°C", digits=3, limited_by="cooling correlation"),
                         help="Cooling from benchmarked correlations at 0.8x, the conservative end of their scatter. "
                              "Not validated against a measured pack: use it to compare layouts and as a "
-                             "pre-validation flag, not as a sign-off temperature.")
+                             "pre-validation flag, not as a sign-off temperature. The wax results below start from this "
+                             "run and show how long the wax holds the cells at its melting point instead.")
               st.caption("Nominal " + _graded(_band["peak_c"], "estimate", "°C", digits=3) + "; range for cooling "
                          "at 1.2x to 0.8x (the correlations' own scatter against measurements): "
                          + _graded(_band["peak_low_c"], "estimate", "°C", digits=3) + " to "
