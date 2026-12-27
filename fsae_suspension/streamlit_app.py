@@ -34257,10 +34257,10 @@ with tab_tractive:
         render_process_library("electrics", key_prefix="tractive_pl")
       except Exception:
         pass
-      st.header("⚡ Tractive-System Safety & PCM Cooling")
+      st.header("⚡ Tractive-System Safety & Battery Cooling")
       st.caption("The pre-tech gate: precharge/discharge, the shutdown chain "
-                 "(TSAL · BSPD · AMS · IMD · MSD), and the PCM wax buffer — checked "
-                 "against the season's rules, no SPICE required.")
+                 "(TSAL · BSPD · AMS · IMD · MSD), and battery cooling with air and wax — "
+                 "the safety checks use the season's rules, no SPICE required.")
 
       def _render_findings(findings):
           """Render typed Findings with the same severity vocabulary as the board."""
@@ -34288,7 +34288,7 @@ with tab_tractive:
 
       _t_pre, _t_shut, _t_pcm = st.tabs(
           ["🔌 Precharge / Discharge", "🛑 Shutdown chain · TSAL · BSPD",
-           "🧊 PCM cooling buffer"])
+           "🧊 Battery cooling (air and wax)"])
 
       # ---- PRECHARGE / DISCHARGE (slides 4 & 5) ----------------------------- #
       with _t_pre:
@@ -34398,10 +34398,9 @@ with tab_tractive:
 
       # ---- PCM COOLING BUFFER (slides 3 & 7) ------------------------------- #
       with _t_pcm:
-          st.markdown("**The 'liquid wax' buffer — how long it holds the cells, and "
-                      "how much you need.** Latent heat flattens the corner-exit "
-                      "spikes; this tells you when the wax runs out and the fan has "
-                      "to take over.")
+          st.markdown("**How hot the cells get with air through the pack or still air, and how long wax "
+                      "(PCM) holds them.** The wax takes up the corner-exit spikes; this tells you when it "
+                      "runs out and the air has to take over.")
           _wc = st.columns(4)
           _series = _wc[0].number_input("Series (s)", 1, 400, 140, key="pcm_s")
           _par = _wc[1].number_input("Parallel (p)", 1, 50, 3, key="pcm_p")
@@ -34413,8 +34412,10 @@ with tab_tractive:
           _lheat = unum(_wc2[1], "Latent heat (J/g)", 50.0, 400.0, 200.0, 'J/g', key="pcm_l")
           _stint = _wc2[2].number_input("Endurance stint (s)", 60.0, 3000.0, 1500.0,
                                         key="pcm_stint")
-          _peakA = _wc2[3].number_input("Pack current peak (A)", 10.0, 800.0, 300.0,
-                                        key="pcm_a")
+          _peakA = _wc2[3].number_input("Pack current peak (A)", 10.0, 800.0, 60.0,
+                                        key="pcm_a",
+                                        help="The load is a repeating pulse: it rests at 0.4 times this "
+                                             "value and rises to 1.4 times it at the top of each pulse.")
 
           _cool = st.radio(
               "Cooling air", ["Ducted fan: air pushed through the pack", "Still air: no fan"],

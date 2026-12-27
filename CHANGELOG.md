@@ -3,6 +3,11 @@
 
 ## Unreleased
 
+**The battery cooling panel is easier to find and starts from a realistic current.** "PCM cooling buffer" in Tractive Safety is
+now "Battery cooling (air and wax)". It started at 300 A for three cells in parallel, which put the hottest cell near 450 °C
+before anything was entered; it now starts at 60 A (57 °C with the other defaults). The current field also says what
+its pulse looks like. No calculation changed: the same inputs give the same results.
+
 **New: the airflow a battery pack really gets from its fan.** A fan's rated airflow is measured with nothing in front of it,
 and the duct mode pushed whatever it was given through the pack, so entering the rating made the cells read too cool. The
 battery cooling panel can now start from the fan's datasheet (rated airflow and highest static pressure) and works out what
