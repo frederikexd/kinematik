@@ -182,3 +182,17 @@ tighter pitch, must never raise the airflow.
 
 None of this is a measured pack or a measured fan. Disclosure: before writing this, the two worked examples in the
 docstring of `dP_Zukauskas` were seen; no KinematiK pressure drop existed to compare with them.
+
+### Results (2026-12-27)
+
+- **E1 missed.** Jakob's form is outside 30 % at 14 of the 60 points, by up to 73 %, each time with too much pressure. All
+  14 are in line: every flow at 27 mm pitch, and the lowest flow at 32 and 42 mm. Kept in `e1_round1_kinematik.json` and a test.
+- **E2 passes.** The model is now a table of Zukauskas' charts: within 1.7 % of `ht` at all 60 points (limit 2 %).
+  Between the stored points it is within 4 % up to 2 diameters pitch and 8 % above that, at 84 further points that were
+  not registered. By the rule above, this shows the table is right, not that the charts are.
+- **E3 passes.** The airflow matches scipy's root for all 12 banks, the residual is under 0.1 %, and more rows or a
+  tighter pitch never raise the airflow.
+
+Not in the registration: `ht` reads its in-line chart whenever the two pitches are equal, so the staggered banks were
+asked for with one pitch a millionth larger. The charts stop at 1.25 diameters (26.25 mm for a 21 mm can); below that the
+pressure is extrapolated, has no benchmark, and the app says so.

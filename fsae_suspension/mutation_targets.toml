@@ -422,6 +422,14 @@ tests = [
 deselect = []
 
 [[group]]
+name = "pack_fan"
+files = ["suspension/pack_fan.py"]
+tests = [
+    "tests/test_pack_fan.py",
+]
+deselect = []
+
+[[group]]
 name = "parallel_split"
 files = ["suspension/parallel_split.py"]
 tests = [

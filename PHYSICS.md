@@ -1493,6 +1493,14 @@ C_cell dT/dt = I_cell² R(T)  +  Σ_neighbours k_cc (T_n − T)  +  h(x,y) A (T_
 
 h varies with position from the declared fans, so moving a fan moves the answer. Uncalibrated until fitted.
 
+**Airflow from a fan's datasheet (`pack_fan.py`).** A fan's rating is measured with nothing in front of it. The airflow a pack gets is where the fan's pressure equals the pack's:
+
+```
+Δp_fan(Q) = N_rows f(Re, s/D) ½ρ v_gap²  +  K ½ρ v_face²,       v_gap = v_face · s / (s − D),   Re = v_gap D / ν
+```
+
+f is read from Zukauskas' tube-bank charts (pitch s from 1.25 to 2.5 diameters D, Re 300 to 40,000), in line or staggered. K = 1.5 is a sharp-edged inlet (0.5) plus the outlet's lost speed (1.0). Below 1.25 diameters f is raised by (1.25 D / s)², an extrapolation. With only a free airflow and a highest pressure, the fan's curve is a straight line between them.
+
 ### 26.2 Phase-Change Buffer (`pcm_cooling.py`)
 
 Effective heat capacity over a melt window around T_melt: `c_p,eff = c_p + L / ΔT_window`; the latent buffer per cell is `m_PCM · L`.

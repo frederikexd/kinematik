@@ -13,6 +13,8 @@
   a4   ngspice:   the per-cell pack thermal network (addendum 1)                    -> a4_ngspice_pack_network.json
   b1   ht:        per-row h of a ducted cell bank, three correlations (addendum 2)  -> b1_ht_tube_bank.json
   c1   ht:        still-air h of a cell, horizontal and vertical (addendum 3)      -> c1_ht_still_air.json
+  e1   ht:        pressure drop of a cell bank (addendum 5)                        -> e1_ht_pressure_drop.json
+  e2   ht:        the same charts between the points KinematiK stores (addendum 5)  -> e2_ht_between_points.json
 
 Nothing here imports KinematiK except a4, which takes the per-cell convection coefficients from KinematiK's airflow
 proxy as recorded inputs (the proxy is not under test there; the network solve is). Needs ngspice on PATH
@@ -289,6 +291,45 @@ def b1():
         "flows": out})
 
 
+E1 = {"d_m": 0.021, "length_m": 0.070, "cells_across": 4, "air_c": 30.0, "rows_along_flow": [6, 20],
+      "pitch_m": [0.027, 0.032, 0.042], "cfm": [5.0, 10.0, 20.0, 40.0, 80.0]}
+
+
+def e1():
+    import CoolProp
+    import ht
+    from CoolProp.CoolProp import PropsSI
+    from ht.conv_tube_bank import dP_Zukauskas
+    t_k, p_pa = E1["air_c"] + 273.15, 101325.0
+    rho, mu = (PropsSI(q, "T", t_k, "P", p_pa, "Air") for q in ("D", "V"))
+    d, points = E1["d_m"], []
+    for staggered in (False, True):
+        for n in E1["rows_along_flow"]:
+            for s_ in E1["pitch_m"]:
+                for cfm in E1["cfm"]:
+                    # the gap across the flow is the narrower one at these pitches, in line and staggered
+                    v = cfm * 0.000471947443 / (E1["cells_across"] * s_ * E1["length_m"]) * s_ / (s_ - d)
+                    re = rho * v * d / mu
+                    # ht reads the in-line chart whenever the two pitches are equal, so a staggered bank with equal
+                    # pitches is asked for with one of them a millionth larger
+                    dp = dP_Zukauskas(re, n, s_, s_ * (1.000001 if staggered else 1.0), d, rho, v)
+                    points.append({"staggered": staggered, "rows": n, "pitch_m": s_, "cfm": cfm, "re": re,
+                                   "v_max_m_s": v, "dp_pa": dp})
+    _write("e1_ht_pressure_drop.json", {
+        "tool": f"ht {ht.__version__} (dP_Zukauskas), CoolProp {CoolProp.__version__} (air)",
+        "inputs": {**E1, "air": {"rho": rho, "mu": mu}, "re_basis": "maximum velocity, D"}, "points": points})
+
+
+def e2():
+    import ht
+    from ht.conv_tube_bank import dP_Zukauskas
+    pts = [{"staggered": st, "re": re, "pitch_over_d": a,
+            "f": dP_Zukauskas(re, 1, a, a * (1.000001 if st else 1.0), 1.0, 2.0, 1.0)}      # rho V^2 / 2 = 1, one row
+           for st in (False, True) for re in (400.0, 850.0, 2700.0, 7000.0, 14000.0, 25000.0)
+           for a in (1.27, 1.35, 1.45, 1.67, 1.87, 2.12, 2.37)]
+    _write("e2_ht_between_points.json", {"tool": f"ht {ht.__version__} (dP_Zukauskas)", "points": pts})
+
+
 def c1():
     import CoolProp
     import ht
@@ -314,6 +355,6 @@ def c1():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("steps", nargs="*", default=["h1", "a1", "a2", "a3", "a4", "b1", "c1"])
+    ap.add_argument("steps", nargs="*", default=["h1", "a1", "a2", "a3", "a4", "b1", "c1", "e1", "e2"])
     for step in ap.parse_args().steps:
-        {"h1": h1, "a1": a1, "a2": a2, "a3": a3, "a4": a4, "b1": b1, "c1": c1}[step]()
+        {"h1": h1, "a1": a1, "a2": a2, "a3": a3, "a4": a4, "b1": b1, "c1": c1, "e1": e1, "e2": e2}[step]()

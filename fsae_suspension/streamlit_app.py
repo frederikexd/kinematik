@@ -34430,8 +34430,18 @@ with tab_tractive:
           _r_meas = _wc3[3].number_input("Measured DC resistance (mΩ, 0 = datasheet)", 0.0, 200.0, 0.0,
                                          key="pcm_rdc") / 1000.0
           _pitch = unum(_wc3[0], "Cell pitch (mm)", 10.0, 80.0, 27.0, 'mm', key="pcm_pitch")
-          _cfm = (_wc3[1].number_input("Duct airflow (cfm)", 1.0, 1000.0, 40.0, key="pcm_cfm")
-                  if _ducted else 0.0)
+          _from_fan = _ducted and st.radio(
+              "Airflow", ["Measured in the duct", "From the fan's datasheet"], horizontal=True, key="pcm_flow_src",
+              help="A fan's rated airflow is measured with nothing in front of it. The cells are in the way, so the "
+                   "pack gets less. Pick the datasheet option to work out how much less.").startswith("From")
+          _cfm = (_wc3[1].number_input("Duct airflow (cfm)", 1.0, 1000.0, 40.0, key="pcm_cfm",
+                                       help="The airflow through the pack, not the fan's rating.")
+                  if _ducted and not _from_fan else 0.0)
+          if _from_fan:
+              _fc = st.columns(4)
+              _fan_cfm = _fc[0].number_input("Fan rated airflow (cfm, each)", 1.0, 1000.0, 100.0, key="pcm_fan_cfm")
+              _fan_pa = unum(_fc[1], "Fan highest static pressure (Pa)", 1.0, 2000.0, 150.0, 'Pa', key="pcm_fan_pa")
+              _fan_n = _fc[2].number_input("Fans side by side", 1, 20, 1, key="pcm_fan_n")
           _r_link = st.number_input(
               "Resistance between neighbouring cells of a parallel group (mΩ, each busbar; 0 = stiff copper)",
               0.0, 20.0, 0.0, step=0.1, key="pcm_rlink",
@@ -34449,6 +34459,19 @@ with tab_tractive:
               _layout = pack_mod.PackLayout(rows=_rows, cols=_cols,
                                             series=int(_series), parallel=int(_par),
                                             cell=_cell, ambient_c=_ambient, r_interconnect_ohm=_r_link)
+              if _from_fan:
+                  from suspension import pack_fan as _pf
+                  from suspension.provenance import graded as _graded
+                  _flow = _pf.pack_airflow(_layout, _pf.PackFan(float(_fan_cfm), float(_fan_pa), count=int(_fan_n)))
+                  _cfm = _flow.cfm
+                  if _cfm > 0:
+                      st.caption("This pack gets " + _graded(_cfm, "estimate", "cfm", digits=3, limited_by="fan curve")
+                                 + ", " + _graded(100.0 * _flow.share, "estimate", "%", digits=2) + " of the fans' "
+                                 "rating. Worked out from tube-bank charts and a straight line between the fan's two "
+                                 "datasheet numbers. Many fans fall below that line, and filters, grilles and bends "
+                                 "are not included, so expect less. Measured airflow is better.")
+                  for _w in _flow.warnings:
+                      st.caption(f"⚠ {_w}")
               _t = np.linspace(0, 120, 800)
               _cur = 0.4 * _peakA + _peakA * np.clip(np.sin(2 * np.pi * _t / 8), 0, 1)
               _band = _pcm_cooling_band(_rows, _cols, int(_series), int(_par), float(_ambient),

@@ -226,7 +226,8 @@ class Fan:
     much air it moves (→ peak convection coefficient); `throw_mm` sets how far the
     draught reaches before it decays (cells beyond the throw sit in progressively
     deader air). These are the geometric knobs a team actually has: where the fan
-    bolts and how big it is.
+    bolts and how big it is. In duct mode the whole `cfm` is pushed through the pack, so give the airflow the pack
+    gets, not the fan's free-air rating: `pack_fan.pack_airflow` works that out from the fan's datasheet.
     """
     x_mm: float
     y_mm: float

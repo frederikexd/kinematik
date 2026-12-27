@@ -3,6 +3,14 @@
 
 ## Unreleased
 
+**New: the airflow a battery pack really gets from its fan.** A fan's rated airflow is measured with nothing in front of it,
+and the duct mode pushed whatever it was given through the pack, so entering the rating made the cells read too cool. The
+battery cooling panel can now start from the fan's datasheet (rated airflow and highest static pressure) and works out what
+gets through the cells: with the panel's default pack, 58 of a 100 cfm, 150 Pa fan's 100 cfm. **If you entered a fan's
+rating as the duct airflow, run it again.** Measured airflow stays the default and gives the same results as before. The
+pressure drop comes from published tube-bank charts, not a measured pack: a first version missed its registered limit and
+is kept in the tests ([plan, addendum 5](docs/ACCUMULATOR_HARNESS_BENCHMARK_PLAN.md)).
+
 **Fix: the fade test and the rotor optimiser gave the rotor too little heat.** The heat series took the pads' 10 % off, and
 the rotor model took it off again, so the rotor got 81 % of the friction heat at its corner instead of 90 % and a tenth
 went nowhere. Rotors and pads read too cool, the unsafe side: 586 °C instead of 639 °C at the rotor after ten stops from
