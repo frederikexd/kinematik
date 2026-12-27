@@ -196,3 +196,32 @@ docstring of `dP_Zukauskas` were seen; no KinematiK pressure drop existed to com
 Not in the registration: `ht` reads its in-line chart whenever the two pitches are equal, so the staggered banks were
 asked for with one pitch a millionth larger. The charts stop at 1.25 diameters (26.25 mm for a 21 mm can); below that the
 pressure is extrapolated, has no benchmark, and the app says so.
+
+## Addendum 6 (2026-12-27T20:53Z, registered before any reference below was generated)
+
+Two things are missing from addendum 5. A fan with only two datasheet numbers gets a straight line for its curve, and
+real fans often fall below it. And all of the air is sent between the cells, while in a real pack part of it takes any
+open channel beside or between the blocks, so the cells read too cool.
+
+Model: every path between the inlet and the outlet sees the same pressure, and the fan's curve is read at the sum of
+their airflows. An open channel is a smooth rectangular duct as long as the bank and as high as the cells: laminar
+friction for its aspect ratio (Shah and London) up to Re 2,300, Blasius above, and the same 1.5 inlet and outlet loss.
+
+### F1. How the air splits between the cells and open channels
+
+Reference: scipy's root finder on the same balance, with the channel's friction from an exact series solution of
+laminar flow in a rectangle and from `fluids` (Colebrook, smooth) in turbulent flow. The cells' pressure drop is
+addendum 5's and is not tested again here.
+
+Case: the 12 banks of E1, each with two channels 2, 5, 10 or 20 mm wide, and the 100 cfm, 150 Pa fan: 48 points.
+
+Limits: airflow between the cells within 3 %, airflow through the channels within 5 %, at every point. The parts must
+add up to what the fan delivers, no channel must give addendum 5's answer, and a wider channel must never give the
+cells more air.
+
+### F2. A full fan curve
+
+The airflow must match scipy's root on curves entered as points, within 0.1 %. Some fans' curves rise again before
+they fall, so the pack can meet them more than once. Then the lowest airflow is given, with a warning.
+
+None of this is a measured pack or a measured fan. The channel is smooth and does not cool the cells beside it.
