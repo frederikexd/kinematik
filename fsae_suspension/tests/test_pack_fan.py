@@ -1,6 +1,6 @@
 """The airflow a fan moves through a battery pack: the pressure drop against Zukauskas' charts (ht), the operating
 point against an independent root finder, and what must happen when a pack gets longer or tighter.
-Limits: docs/ACCUMULATOR_HARNESS_BENCHMARK_PLAN.md, addendum 5."""
+Open channels and full fan curves too. Limits: docs/ACCUMULATOR_HARNESS_BENCHMARK_PLAN.md, addenda 5 and 6."""
 import json
 import math
 from pathlib import Path
@@ -162,3 +162,162 @@ def test_the_thermal_model_gets_the_real_airflow_and_runs_warmer():
     pos = layout.positions_mm()
     rated = AirflowParams(duct_cfm=100.0).duct_h_field(pos)
     assert np.all(air.duct_h_field(pos) < 0.8 * rated)                        # the rating reads far too cool
+
+
+F1 = json.loads((REF / "f1_open_channels.json").read_text(encoding="utf-8"))
+HUMP = ((0.0, 100.0), (15.0, 20.0), (25.0, 120.0), (100.0, 0.0))                # stalls at 15 cfm and recovers
+
+
+def test_open_channels_split_the_air_as_an_independent_solution_does():
+    assert len(F1["points"]) == 48
+    for p in F1["points"]:
+        layout, air = _pack(4, p["rows"], p["pitch_m"] * 1000), AirflowParams(staggered=p["staggered"])
+        gap = pf.Bypass(p["channel_mm"], 2)
+        r = pf.pack_airflow(layout, FAN, air, bypass=gap)
+        assert r.cfm == pytest.approx(p["cells_cfm"], rel=0.03)                    # registered
+        assert r.bypass_cfm == pytest.approx(p["channels_cfm"], rel=0.05)          # registered
+        assert r.cfm == pytest.approx(p["cells_cfm"], rel=0.006)                   # what it reached
+        assert r.bypass_cfm == pytest.approx(p["channels_cfm"], rel=0.015)
+        total = r.cfm + r.bypass_cfm
+        assert FAN.pressure_pa(total) == pytest.approx(pf.pack_pressure_pa(r.cfm, layout, air), rel=1e-6)
+        assert pf.cells_share_cfm(total, layout, gap, air) == pytest.approx(r.cfm, rel=1e-6)
+        assert r.share == pytest.approx(r.cfm / 100.0)
+
+
+def test_no_channel_changes_nothing_and_wider_ones_never_help_the_cells():
+    layout = _pack(cols=20)
+    plain = pf.pack_airflow(layout, FAN)
+    assert plain.bypass_cfm == 0.0 and pf.Bypass(5.0).count == 1
+    for none in (pf.Bypass(0.0, 2), pf.Bypass(5.0, 0)):
+        assert pf.pack_airflow(layout, FAN, bypass=none) == plain
+    flows = [pf.pack_airflow(layout, FAN, bypass=pf.Bypass(w, 2)) for w in (0.5, 1, 2, 5, 10, 20, 50, 100)]
+    assert all(b.cfm < a.cfm and b.bypass_cfm > a.bypass_cfm for a, b in zip(flows, flows[1:]))
+    assert flows[0].cfm < plain.cfm
+    assert pf.bypass_cfm(50.0, layout, pf.Bypass(5.0, 3)) == pytest.approx(3 * pf.bypass_cfm(50.0, layout, pf.Bypass(5.0)))
+    assert pf.bypass_cfm(0.0, layout, pf.Bypass(5.0)) == pf.bypass_cfm(-1.0, layout, pf.Bypass(5.0)) == 0.0
+    assert pf.bypass_cfm(50.0, layout, None) == 0.0
+
+
+@pytest.mark.parametrize("pa, width", [(0.5, 2.0), (400.0, 90.0)])
+def test_channel_flow_by_hand(pa, width):
+    layout, w = _pack(cols=20), width / 1000.0
+    v = pf.bypass_cfm(pa, layout, pf.Bypass(width)) * 0.000471947443 / (w * 0.070)
+    dh = 2 * w * 0.070 / (w + 0.070)
+    re_ = v * dh / 1.6046e-5
+    f = pf.channel_friction(re_, min(w, 0.070) / max(w, 0.070))
+    assert (re_ < 2300.0) == (width == 2.0)
+    assert (1.5 + f * 20 * 0.027 / dh) * 0.5 * 1.1644 * v * v == pytest.approx(pa, rel=1e-6)
+    assert pf.bypass_cfm(pa, layout, pf.Bypass(width), duct_loss_k=9.0) < pf.bypass_cfm(pa, layout, pf.Bypass(width))
+    short = AirflowParams(cell_length_mm=35.0)
+    assert pf.bypass_cfm(pa, layout, pf.Bypass(width), short) < pf.bypass_cfm(pa, layout, pf.Bypass(width))
+
+
+def test_channel_friction_against_known_values():
+    # f Re (Darcy) from Shah and London's tables: parallel plates 96, 1:2 rectangle 62.19, square 56.91
+    for aspect, fre in ((0.0, 96.0), (0.5, 62.19), (1.0, 56.91)):
+        assert pf.channel_friction(1000.0, aspect) * 1000.0 == pytest.approx(fre, rel=0.001)
+    assert pf.channel_friction(10000.0, 0.5) == pytest.approx(0.0316)
+    assert pf.channel_friction(2200.0, 1.0) == pytest.approx(56.91 / 2200.0, rel=0.001)
+
+
+def test_measured_airflow_is_shared_with_the_channels():
+    layout, gap = _pack(cols=20), pf.Bypass(5.0, 2)
+    assert pf.cells_share_cfm(40.0, layout, None) == pytest.approx(40.0)
+    part = pf.cells_share_cfm(40.0, layout, gap)
+    assert part + pf.bypass_cfm(pf.pack_pressure_pa(part, layout), layout, gap) == pytest.approx(40.0)
+    assert 0.0 < part < 40.0 and pf.cells_share_cfm(-1.0, layout, gap) == pf.cells_share_cfm(0.0, layout, gap) == 0.0
+    assert pf.cells_share_cfm(40.0, _pack(pitch=21.0), gap) == 0.0
+    assert pf.cells_share_cfm(40.0, layout, gap, duct_loss_k=60.0) != pytest.approx(part, rel=0.01)
+    stag = AirflowParams(staggered=True)
+    assert pf.cells_share_cfm(40.0, layout, gap, stag) < part
+
+
+@pytest.mark.parametrize("points", [((0.0, 150.0), (20.0, 70.0), (40.0, 50.0), (60.0, 40.0), (80.0, 25.0), (100.0, 0.0)),
+                                    ((0.0, 300.0), (30.0, 250.0), (60.0, 120.0), (90.0, 0.0))])
+def test_full_curves_match_an_independent_root_finder(points):
+    q, p = np.array(points).T
+    for cols in (2, 6, 20):
+        for gap in (None, pf.Bypass(5.0, 2)):
+            layout = _pack(cols=cols)
+            r = pf.pack_airflow(layout, pf.PackFan(1.0, 1.0, points=points), bypass=gap)
+
+            def spare(x, a=layout, g=gap):
+                dp = pf.pack_pressure_pa(x, a)
+                return np.interp(x + pf.bypass_cfm(dp, a, g), q, p) - dp
+
+            assert r.cfm == pytest.approx(brentq(spare, 1e-9, q[-1], xtol=1e-12), rel=1e-3)        # registered 0.1 %
+            assert r.warnings == []
+
+
+def test_a_curve_met_more_than_once_gives_the_lowest_airflow_and_says_so():
+    layout = _pack(cols=6)
+    r = pf.pack_airflow(layout, pf.PackFan(1.0, 1.0, points=HUMP))
+    roots = []
+    q, p = np.array(HUMP).T
+    grid = np.linspace(0.01, 100.0, 5000)
+    gap = np.interp(grid, q, p) - [pf.pack_pressure_pa(x, layout) for x in grid]
+    for a, b, ga, gb in zip(grid, grid[1:], gap, gap[1:]):
+        if ga > 0 >= gb:
+            roots.append(0.5 * (a + b))
+    assert len(roots) > 1                                                   # or the case tests nothing
+    assert r.cfm == pytest.approx(roots[0], abs=0.02)
+    assert r.warnings == [f"The fan's curve meets this pack at {len(roots)} airflows, so the fan can surge between them. "
+                          "This is the lowest. Pick a fan that meets the pack only once."]
+    once = pf.pack_airflow(_pack(cols=2, pitch=42.0), pf.PackFan(1.0, 1.0, points=HUMP))      # an easy pack: past the hump
+    assert once.warnings == [] and once.cfm > 40.0
+
+
+def test_a_curve_that_stops_early_says_so():
+    short = pf.pack_airflow(_pack(cols=1, pitch=42.0), pf.PackFan(1.0, 1.0, points=((0.0, 150.0), (10.0, 140.0))))
+    assert short.warnings == ["The fan's curve stops before the pack does: the airflow is held at its last point. Add "
+                              "the points up to zero pressure."]
+
+
+def test_curves_are_read_from_text_in_datasheet_units():
+    want = ((0.0, 150.0), (50.0, 40.0), (100.0, 0.0))
+    for text in ("0 150\n50 40\n100 0", "100,0\n0,150\n\n50,40\n", "0;150\n50;\t40\n100 ; 0", "0, 150\n50, 40\n100, 0"):
+        assert pf.parse_curve(text) == want
+    (q0, p0), (q1, p1) = pf.parse_curve("1,5 0,8\n3 0", "m³/min", "inH₂O")
+    assert (q0, q1) == (pytest.approx(52.972, rel=1e-4), pytest.approx(105.944, rel=1e-4))
+    assert (p0, p1) == (pytest.approx(199.27, rel=1e-4), 0.0)
+    assert pf.parse_curve("60 10\n120 0", "m³/h", "mmH₂O")[0] == (pytest.approx(35.3147, rel=1e-5), pytest.approx(98.0665))
+
+
+@pytest.mark.parametrize("text, message", [
+    ("0 150\n\nabc", "Line 3 needs two numbers, airflow then pressure: 'abc'"),
+    ("0 150\n1 2 3", "Line 2 needs two numbers, airflow then pressure: '1 2 3'"),
+    ("0 150\n5", "Line 2 needs two numbers, airflow then pressure: '5'"),
+    ("0 150\n-5 20", "Line 2 has a negative or infinite number: '-5 20'"),
+    ("0 150\n5 -20", "Line 2 has a negative or infinite number: '5 -20'"),
+    ("inf 150\n5 20", "Line 1 has a negative or infinite number: 'inf 150'"),
+    ("0 inf\n5 20", "Line 1 has a negative or infinite number: '0 inf'"),
+    ("5 150\n5 20", "Two points have the same airflow."),
+    ("0 150", "A curve needs at least two points."), ("", "A curve needs at least two points.")])
+def test_a_wrong_curve_says_which_line(text, message):
+    with pytest.raises(ValueError) as e:
+        pf.parse_curve(text)
+    assert str(e.value) == message
+
+
+def test_channels_reach_the_thermal_model():
+    layout, gap = _pack(20, 21), pf.Bypass(10.0, 2)
+    air = pf.airflow_from_fan(layout, FAN, bypass=gap)
+    assert air.duct_cfm == pf.pack_airflow(layout, FAN, bypass=gap).cfm < pf.airflow_from_fan(layout, FAN).duct_cfm
+    filtered = pf.pack_airflow(layout, FAN, duct_loss_k=60.0, bypass=gap)
+    assert filtered.bypass_cfm == pf.bypass_cfm(filtered.pressure_pa, layout, gap, duct_loss_k=60.0)
+    assert FAN.pressure_pa(filtered.cfm + filtered.bypass_cfm) == pytest.approx(filtered.pressure_pa)
+    assert pf.airflow_from_fan(layout, FAN, None, 60.0, gap).duct_cfm == filtered.cfm
+
+
+def test_warm_air_takes_pressure_from_the_fan():
+    warm = pf.PackFan(100.0, 150.0, air_c=35.0)
+    assert FAN.air_c == 20.0
+    assert warm.pressure_pa(0.0) == pytest.approx(150.0 * 293.15 / 308.15) and warm.curve()[0].tolist() == [0.0, 100.0]
+    assert 0.97 < pf.pack_airflow(_pack(), warm).cfm / pf.pack_airflow(_pack(), FAN).cfm < 0.99
+
+
+def test_short_cells_make_the_channels_shorter_too():
+    layout, gap, short = _pack(cols=20), pf.Bypass(10.0, 2), AirflowParams(cell_length_mm=35.0)
+    r = pf.pack_airflow(layout, FAN, short, bypass=gap)
+    assert r.bypass_cfm == pf.bypass_cfm(r.pressure_pa, layout, gap, short)
+    assert FAN.pressure_pa(r.cfm + r.bypass_cfm) == pytest.approx(r.pressure_pa, rel=1e-6)

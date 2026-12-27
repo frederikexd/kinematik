@@ -1,0 +1,475 @@
+{
+ "tool": "scipy 1.18.1 (brentq), fluids 1.3.1 (Colebrook), ht 1.2.0 (dP_Zukauskas), CoolProp 8.1.0 (air)",
+ "inputs": {
+  "channel_width_mm": [
+   2.0,
+   5.0,
+   10.0,
+   20.0
+  ],
+  "channels": 2,
+  "free_cfm": 100.0,
+  "stall_pa": 150.0,
+  "loss_k": 1.5,
+  "bank": {
+   "d_m": 0.021,
+   "length_m": 0.07,
+   "cells_across": 4,
+   "air_c": 30.0,
+   "rows_along_flow": [
+    6,
+    20
+   ],
+   "pitch_m": [
+    0.027,
+    0.032,
+    0.042
+   ],
+   "cfm": [
+    5.0,
+    10.0,
+    20.0,
+    40.0,
+    80.0
+   ]
+  },
+  "air": {
+   "rho": 1.1647336321988606,
+   "mu": 1.868879035748998e-05
+  }
+ },
+ "points": [
+  {
+   "staggered": false,
+   "rows": 6,
+   "pitch_m": 0.027,
+   "channel_mm": 2.0,
+   "cells_cfm": 28.883651579330316,
+   "channels_cfm": 3.9621880942451937,
+   "dp_pa": 100.73124048966244
+  },
+  {
+   "staggered": false,
+   "rows": 6,
+   "pitch_m": 0.027,
+   "channel_mm": 5.0,
+   "cells_cfm": 27.221502632186525,
+   "channels_cfm": 12.590642393006378,
+   "dp_pa": 90.28178246212565
+  },
+  {
+   "staggered": false,
+   "rows": 6,
+   "pitch_m": 0.027,
+   "channel_mm": 10.0,
+   "cells_cfm": 24.65444531960831,
+   "channels_cfm": 25.188599431593065,
+   "dp_pa": 75.23543287319768
+  },
+  {
+   "staggered": false,
+   "rows": 6,
+   "pitch_m": 0.027,
+   "channel_mm": 20.0,
+   "cells_cfm": 20.39420025282473,
+   "channels_cfm": 44.174006040737346,
+   "dp_pa": 53.147690559553034
+  },
+  {
+   "staggered": false,
+   "rows": 6,
+   "pitch_m": 0.032,
+   "channel_mm": 2.0,
+   "cells_cfm": 49.56039150213006,
+   "channels_cfm": 2.807874678544159,
+   "dp_pa": 71.44760072898866
+  },
+  {
+   "staggered": false,
+   "rows": 6,
+   "pitch_m": 0.032,
+   "channel_mm": 5.0,
+   "cells_cfm": 46.91274409934862,
+   "channels_cfm": 10.23051930561618,
+   "dp_pa": 64.28510489250354
+  },
+  {
+   "staggered": false,
+   "rows": 6,
+   "pitch_m": 0.032,
+   "channel_mm": 10.0,
+   "cells_cfm": 42.919927825457236,
+   "channels_cfm": 20.96035352352032,
+   "dp_pa": 54.17957797652957
+  },
+  {
+   "staggered": false,
+   "rows": 6,
+   "pitch_m": 0.032,
+   "channel_mm": 20.0,
+   "cells_cfm": 36.2913894125174,
+   "channels_cfm": 37.55867205471472,
+   "dp_pa": 39.224907799151865
+  },
+  {
+   "staggered": false,
+   "rows": 6,
+   "pitch_m": 0.042,
+   "channel_mm": 2.0,
+   "cells_cfm": 74.27920836229858,
+   "channels_cfm": 1.328217348546661,
+   "dp_pa": 36.58886143372225
+  },
+  {
+   "staggered": false,
+   "rows": 6,
+   "pitch_m": 0.042,
+   "channel_mm": 5.0,
+   "cells_cfm": 70.95538709060556,
+   "channels_cfm": 6.8084501855911785,
+   "dp_pa": 33.35424408568793
+  },
+  {
+   "staggered": false,
+   "rows": 6,
+   "pitch_m": 0.042,
+   "channel_mm": 10.0,
+   "cells_cfm": 66.07239077768995,
+   "channels_cfm": 14.673433758140515,
+   "dp_pa": 28.881263196219766
+  },
+  {
+   "staggered": false,
+   "rows": 6,
+   "pitch_m": 0.042,
+   "channel_mm": 20.0,
+   "cells_cfm": 57.76058066015574,
+   "channels_cfm": 27.539285853220704,
+   "dp_pa": 22.05020022992565
+  },
+  {
+   "staggered": false,
+   "rows": 20,
+   "pitch_m": 0.027,
+   "channel_mm": 2.0,
+   "cells_cfm": 16.78644873054843,
+   "channels_cfm": 2.124958354027198,
+   "dp_pa": 121.63288937313658
+  },
+  {
+   "staggered": false,
+   "rows": 20,
+   "pitch_m": 0.027,
+   "channel_mm": 5.0,
+   "cells_cfm": 15.926385008522583,
+   "channels_cfm": 10.488914580011594,
+   "dp_pa": 110.37705061709423
+  },
+  {
+   "staggered": false,
+   "rows": 20,
+   "pitch_m": 0.027,
+   "channel_mm": 10.0,
+   "cells_cfm": 14.491873691055943,
+   "channels_cfm": 23.722768657808647,
+   "dp_pa": 92.67803647670306
+  },
+  {
+   "staggered": false,
+   "rows": 20,
+   "pitch_m": 0.027,
+   "channel_mm": 20.0,
+   "cells_cfm": 11.997556304487539,
+   "channels_cfm": 44.53959649118468,
+   "dp_pa": 65.19427080649136
+  },
+  {
+   "staggered": false,
+   "rows": 20,
+   "pitch_m": 0.032,
+   "channel_mm": 2.0,
+   "cells_cfm": 32.44802356616917,
+   "channels_cfm": 1.5157157171400817,
+   "dp_pa": 99.05439107503621
+  },
+  {
+   "staggered": false,
+   "rows": 20,
+   "pitch_m": 0.032,
+   "channel_mm": 5.0,
+   "cells_cfm": 30.967365811577967,
+   "channels_cfm": 8.84909856186127,
+   "dp_pa": 90.27530343988886
+  },
+  {
+   "staggered": false,
+   "rows": 20,
+   "pitch_m": 0.032,
+   "channel_mm": 10.0,
+   "cells_cfm": 28.478228608982537,
+   "channels_cfm": 20.608700206519117,
+   "dp_pa": 76.36960677660413
+  },
+  {
+   "staggered": false,
+   "rows": 20,
+   "pitch_m": 0.032,
+   "channel_mm": 20.0,
+   "cells_cfm": 24.01023626399769,
+   "channels_cfm": 39.661855016695945,
+   "dp_pa": 54.49186307895943
+  },
+  {
+   "staggered": false,
+   "rows": 20,
+   "pitch_m": 0.042,
+   "channel_mm": 2.0,
+   "cells_cfm": 57.67316915826756,
+   "channels_cfm": 0.7539697657192058,
+   "dp_pa": 62.35929161401821
+  },
+  {
+   "staggered": false,
+   "rows": 20,
+   "pitch_m": 0.042,
+   "channel_mm": 5.0,
+   "cells_cfm": 55.422066270567285,
+   "channels_cfm": 6.186371156978325,
+   "dp_pa": 57.58734385868095
+  },
+  {
+   "staggered": false,
+   "rows": 20,
+   "pitch_m": 0.042,
+   "channel_mm": 10.0,
+   "cells_cfm": 51.5442990440237,
+   "channels_cfm": 15.248217684925082,
+   "dp_pa": 49.81122490657664
+  },
+  {
+   "staggered": false,
+   "rows": 20,
+   "pitch_m": 0.042,
+   "channel_mm": 20.0,
+   "cells_cfm": 44.41851543055889,
+   "channels_cfm": 30.949775119140874,
+   "dp_pa": 36.947564175450296
+  },
+  {
+   "staggered": true,
+   "rows": 6,
+   "pitch_m": 0.027,
+   "channel_mm": 2.0,
+   "cells_cfm": 26.93302715759769,
+   "channels_cfm": 4.04136841762844,
+   "dp_pa": 103.53840663716089
+  },
+  {
+   "staggered": true,
+   "rows": 6,
+   "pitch_m": 0.027,
+   "channel_mm": 5.0,
+   "cells_cfm": 25.349968231213115,
+   "channels_cfm": 12.774026267624915,
+   "dp_pa": 92.81400825174295
+  },
+  {
+   "staggered": true,
+   "rows": 6,
+   "pitch_m": 0.027,
+   "channel_mm": 10.0,
+   "cells_cfm": 22.90387261944085,
+   "channels_cfm": 25.544235273424064,
+   "dp_pa": 77.32783816069926
+  },
+  {
+   "staggered": true,
+   "rows": 6,
+   "pitch_m": 0.027,
+   "channel_mm": 20.0,
+   "cells_cfm": 18.85200169381228,
+   "channels_cfm": 44.767946472881995,
+   "dp_pa": 54.57007774995859
+  },
+  {
+   "staggered": true,
+   "rows": 6,
+   "pitch_m": 0.032,
+   "channel_mm": 2.0,
+   "cells_cfm": 45.990793709753504,
+   "channels_cfm": 2.963973633697397,
+   "dp_pa": 76.56784898482364
+  },
+  {
+   "staggered": true,
+   "rows": 6,
+   "pitch_m": 0.032,
+   "channel_mm": 5.0,
+   "cells_cfm": 43.43007549830983,
+   "channels_cfm": 10.614229073574107,
+   "dp_pa": 68.93354314206718
+  },
+  {
+   "staggered": true,
+   "rows": 6,
+   "pitch_m": 0.032,
+   "channel_mm": 10.0,
+   "cells_cfm": 39.546857173319374,
+   "channels_cfm": 21.724671106228925,
+   "dp_pa": 58.09270758067334
+  },
+  {
+   "staggered": true,
+   "rows": 6,
+   "pitch_m": 0.032,
+   "channel_mm": 20.0,
+   "cells_cfm": 33.09129970729661,
+   "channels_cfm": 38.893733086912405,
+   "dp_pa": 42.022450808686465
+  },
+  {
+   "staggered": true,
+   "rows": 6,
+   "pitch_m": 0.042,
+   "channel_mm": 2.0,
+   "cells_cfm": 67.45962248213392,
+   "channels_cfm": 1.6371650552672412,
+   "dp_pa": 46.35481869385612
+  },
+  {
+   "staggered": true,
+   "rows": 6,
+   "pitch_m": 0.042,
+   "channel_mm": 5.0,
+   "cells_cfm": 64.11088807520075,
+   "channels_cfm": 7.728727854162917,
+   "dp_pa": 42.240576105948094
+  },
+  {
+   "staggered": true,
+   "rows": 6,
+   "pitch_m": 0.042,
+   "channel_mm": 10.0,
+   "cells_cfm": 59.149627201860895,
+   "channels_cfm": 16.555117793194555,
+   "dp_pa": 36.44288250741683
+  },
+  {
+   "staggered": true,
+   "rows": 6,
+   "pitch_m": 0.042,
+   "channel_mm": 20.0,
+   "cells_cfm": 50.86584123443247,
+   "channels_cfm": 30.81197279039069,
+   "dp_pa": 27.483278962765233
+  },
+  {
+   "staggered": true,
+   "rows": 20,
+   "pitch_m": 0.027,
+   "channel_mm": 2.0,
+   "cells_cfm": 15.340328376726132,
+   "channels_cfm": 2.158800115076085,
+   "dp_pa": 123.75130726229656
+  },
+  {
+   "staggered": true,
+   "rows": 20,
+   "pitch_m": 0.027,
+   "channel_mm": 5.0,
+   "cells_cfm": 14.542557580540945,
+   "channels_cfm": 10.58895005737784,
+   "dp_pa": 112.3027385428933
+  },
+  {
+   "staggered": true,
+   "rows": 20,
+   "pitch_m": 0.027,
+   "channel_mm": 10.0,
+   "cells_cfm": 13.220724551284942,
+   "channels_cfm": 23.936379852178057,
+   "dp_pa": 94.26434339480551
+  },
+  {
+   "staggered": true,
+   "rows": 20,
+   "pitch_m": 0.027,
+   "channel_mm": 20.0,
+   "cells_cfm": 10.890985668446149,
+   "channels_cfm": 44.92134709506977,
+   "dp_pa": 66.28150085472596
+  },
+  {
+   "staggered": true,
+   "rows": 20,
+   "pitch_m": 0.032,
+   "channel_mm": 2.0,
+   "cells_cfm": 28.841351991814022,
+   "channels_cfm": 1.5921251970371482,
+   "dp_pa": 104.34978421675011
+  },
+  {
+   "staggered": true,
+   "rows": 20,
+   "pitch_m": 0.032,
+   "channel_mm": 5.0,
+   "cells_cfm": 27.43008267031554,
+   "channels_cfm": 9.112862136110532,
+   "dp_pa": 95.1855827903186
+  },
+  {
+   "staggered": true,
+   "rows": 20,
+   "pitch_m": 0.032,
+   "channel_mm": 10.0,
+   "cells_cfm": 25.070832960516288,
+   "channels_cfm": 21.206656465902533,
+   "dp_pa": 80.58376586037107
+  },
+  {
+   "staggered": true,
+   "rows": 20,
+   "pitch_m": 0.032,
+   "channel_mm": 20.0,
+   "cells_cfm": 20.924074452112425,
+   "channels_cfm": 40.76872607773917,
+   "dp_pa": 57.46079920522258
+  },
+  {
+   "staggered": true,
+   "rows": 20,
+   "pitch_m": 0.042,
+   "channel_mm": 2.0,
+   "cells_cfm": 48.49287719128173,
+   "channels_cfm": 0.9132128582479304,
+   "dp_pa": 75.89086492559768
+  },
+  {
+   "staggered": true,
+   "rows": 20,
+   "pitch_m": 0.042,
+   "channel_mm": 5.0,
+   "cells_cfm": 46.47702465064017,
+   "channels_cfm": 6.903473341281206,
+   "dp_pa": 69.92925301206886
+  },
+  {
+   "staggered": true,
+   "rows": 20,
+   "pitch_m": 0.042,
+   "channel_mm": 10.0,
+   "cells_cfm": 43.01924979464208,
+   "channels_cfm": 16.88417493446188,
+   "dp_pa": 60.14486290641899
+  },
+  {
+   "staggered": true,
+   "rows": 20,
+   "pitch_m": 0.042,
+   "channel_mm": 20.0,
+   "cells_cfm": 36.64499873039696,
+   "channels_cfm": 33.95772572701714,
+   "dp_pa": 44.09591331387886
+  }
+ ]
+}

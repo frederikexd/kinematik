@@ -15,10 +15,11 @@
   c1   ht:        still-air h of a cell, horizontal and vertical (addendum 3)      -> c1_ht_still_air.json
   e1   ht:        pressure drop of a cell bank (addendum 5)                        -> e1_ht_pressure_drop.json
   e2   ht:        the same charts between the points KinematiK stores (addendum 5)  -> e2_ht_between_points.json
+  f1   scipy:     how a fan's air splits between the cells and open channels (add. 6) -> f1_open_channels.json
 
 Nothing here imports KinematiK except a4, which takes the per-cell convection coefficients from KinematiK's airflow
 proxy as recorded inputs (the proxy is not under test there; the network solve is). Needs ngspice on PATH
-and `pip install pybamm liionpack ht CoolProp`. tests/test_accumulator_harness_benchmark.py checks KinematiK against the JSON.
+and `pip install pybamm liionpack ht fluids CoolProp`. tests/test_accumulator_harness_benchmark.py checks KinematiK against the JSON.
 """
 import argparse
 import json
@@ -330,6 +331,63 @@ def e2():
     _write("e2_ht_between_points.json", {"tool": f"ht {ht.__version__} (dP_Zukauskas)", "points": pts})
 
 
+F1 = {"channel_width_mm": [2.0, 5.0, 10.0, 20.0], "channels": 2, "free_cfm": 100.0, "stall_pa": 150.0, "loss_k": 1.5}
+
+
+def f1():
+    import CoolProp
+    import fluids
+    import ht
+    import scipy
+    from CoolProp.CoolProp import PropsSI
+    from ht.conv_tube_bank import dP_Zukauskas
+    from scipy.optimize import brentq
+    t_k, cfm_si = E1["air_c"] + 273.15, 0.000471947443
+    rho, mu = (PropsSI(q, "T", t_k, "P", 101325.0, "Air") for q in ("D", "V"))
+    d, high, points = E1["d_m"], E1["length_m"], []
+
+    def friction(re, aspect):
+        if re > 2040.0:
+            return fluids.friction_factor(re, eD=0.0)
+        # fully developed laminar flow in a rectangle, exact series (Darcy)
+        tail = sum(math.tanh(n * math.pi / (2 * aspect)) / n ** 5 for n in range(1, 200, 2))
+        return 96.0 / ((1 + aspect) ** 2 * (1 - 192 * aspect / math.pi ** 5 * tail)) / re
+
+    for staggered in (False, True):
+        for n in E1["rows_along_flow"]:
+            for s_ in E1["pitch_m"]:
+                face = E1["cells_across"] * s_ * high
+
+                def cells_pa(q, n=n, s_=s_, face=face, st=staggered):
+                    v = q * cfm_si / face
+                    v_max = v * s_ / (s_ - d)
+                    bank = dP_Zukauskas(rho * v_max * d / mu, n, s_, s_ * (1.000001 if st else 1.0), d, rho, v_max)
+                    return bank + F1["loss_k"] * 0.5 * rho * v * v
+
+                for w_mm in F1["channel_width_mm"]:
+                    w = w_mm / 1000.0
+                    dh, aspect, long = 2 * w * high / (w + high), min(w, high) / max(w, high), n * s_
+
+                    def channel_pa(v, dh=dh, aspect=aspect, long=long):
+                        return (F1["loss_k"] + friction(rho * v * dh / mu, aspect) * long / dh) * 0.5 * rho * v * v
+
+                    def channels_cfm(pa, w=w, channel_pa=channel_pa):
+                        v = brentq(lambda v: channel_pa(v) - pa, 1e-9, 200.0, xtol=1e-12)
+                        return F1["channels"] * v * w * high / cfm_si
+
+                    def spare(q, cells_pa=cells_pa, channels_cfm=channels_cfm):
+                        pa = cells_pa(q)
+                        return F1["stall_pa"] * (1 - (q + channels_cfm(pa)) / F1["free_cfm"]) - pa
+
+                    q = brentq(spare, 0.05, F1["free_cfm"], xtol=1e-10)
+                    points.append({"staggered": staggered, "rows": n, "pitch_m": s_, "channel_mm": w_mm,
+                                   "cells_cfm": q, "channels_cfm": channels_cfm(cells_pa(q)), "dp_pa": cells_pa(q)})
+    _write("f1_open_channels.json", {
+        "tool": f"scipy {scipy.__version__} (brentq), fluids {fluids.__version__} (Colebrook), ht {ht.__version__} "
+                f"(dP_Zukauskas), CoolProp {CoolProp.__version__} (air)",
+        "inputs": {**F1, "bank": E1, "air": {"rho": rho, "mu": mu}}, "points": points})
+
+
 def c1():
     import CoolProp
     import ht
@@ -355,6 +413,6 @@ def c1():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("steps", nargs="*", default=["h1", "a1", "a2", "a3", "a4", "b1", "c1", "e1", "e2"])
+    ap.add_argument("steps", nargs="*", default=["h1", "a1", "a2", "a3", "a4", "b1", "c1", "e1", "e2", "f1"])
     for step in ap.parse_args().steps:
-        {"h1": h1, "a1": a1, "a2": a2, "a3": a3, "a4": a4, "b1": b1, "c1": c1, "e1": e1, "e2": e2}[step]()
+        {"h1": h1, "a1": a1, "a2": a2, "a3": a3, "a4": a4, "b1": b1, "c1": c1, "e1": e1, "e2": e2, "f1": f1}[step]()

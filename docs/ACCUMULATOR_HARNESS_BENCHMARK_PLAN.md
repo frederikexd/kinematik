@@ -225,3 +225,15 @@ The airflow must match scipy's root on curves entered as points, within 0.1 %. S
 they fall, so the pack can meet them more than once. Then the lowest airflow is given, with a warning.
 
 None of this is a measured pack or a measured fan. The channel is smooth and does not cool the cells beside it.
+
+### Results (2026-12-27)
+
+- **F1 passes.** At all 48 points the airflow between the cells is within 0.5 % of the reference (limit 3 %) and the
+  airflow through the channels within 1.3 % (limit 5 %). The parts add up, no channel gives addendum 5's answer, and a
+  wider channel never gives the cells more air.
+- **F2 passes.** The airflow matches scipy's root on two entered curves, with and without channels. A curve that meets
+  the pack more than once gives the lowest airflow and a warning.
+
+Not in the registration: the fan's pressures are now scaled with the density of the air it moves, since datasheet
+curves are for 20 °C. In 35 °C air that takes about 1 cfm from the app's default pack. A channel lined with cells is
+rougher than the smooth one here, so it would carry somewhat less air than this gives.

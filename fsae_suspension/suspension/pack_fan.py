@@ -16,17 +16,22 @@ so giving it the rating makes the cells read too cool. This module finds the air
   2. the pressure the fan can give at each airflow (its curve),
   3. the airflow where the two are equal.
 
+Open channels beside or between the cell blocks (`Bypass`) are an easier way through than the gaps between the cells.
+Every path sees the same pressure, so a channel can take most of the air, and only what is left cools the cells.
+
 Use the result as `AirflowParams.duct_cfm`, or call `airflow_from_fan`. If you have measured the airflow in the duct,
 use that instead: it beats any of this.
 
 Honest scope: correlations and a datasheet curve, not a measured pack. Grilles, filters, bends and busbars in the
-airstream add pressure that is not here unless `duct_loss_k` includes it, so the real airflow is lower. Benchmark:
-docs/ACCUMULATOR_HARNESS_BENCHMARK_PLAN.md, addendum 5.
+airstream add pressure that is not here unless `duct_loss_k` includes it, so the real airflow is lower. A fan's curve
+is printed for air at 20 °C: warm air is thinner and gets less pressure, so set `PackFan.air_c`. Benchmark:
+docs/ACCUMULATOR_HARNESS_BENCHMARK_PLAN.md, addenda 5 and 6.
 """
 
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass, field, replace
 
 import numpy as np
@@ -38,6 +43,12 @@ AIR_RHO_KG_M3 = 1.1644                 # air at 30 °C, 1 atm (CoolProp), kg/m³
 DUCT_LOSS_K = 1.5                      # sharp-edged inlet (0.5) + the outlet's lost speed (1.0), on the face speed
 RE_CHARTED = (300.0, 40000.0)          # gap-speed Reynolds range of the friction table
 PITCH_CHARTED = 1.25                   # tightest pitch over diameter on Zukauskas' charts (unitless)
+FAN_AIR_C = 20.0                       # air temperature a fan's datasheet curve is for (1.2 kg/m³), °C
+RE_LAMINAR = 2300.0                    # an open channel's flow is taken as laminar up to this Reynolds number
+
+#: What one unit on a fan's datasheet is in cfm and in Pa.
+CFM_PER = {"cfm": 1.0, "m³/min": 1.0 / 60.0 / CFM_TO_M3S, "m³/h": 1.0 / 3600.0 / CFM_TO_M3S}
+PA_PER = {"Pa": 1.0, "inH₂O": 249.089, "mmH₂O": 9.80665}
 
 
 #: Zukauskas' friction factor for a square-pitched bank (1972 charts, as digitized in the open-source `ht` library,
@@ -93,17 +104,20 @@ def bank_friction(re: float, pitch_over_d: float, staggered: bool = False) -> fl
 class PackFan:
     """A fan from its datasheet: `free_cfm` with nothing in front of it, `stall_pa` with the outlet blocked. With only
     those two, the curve between them is a straight line. `points` ((cfm, Pa), ...) from the datasheet's curve is
-    better: many axial fans dip below that line. `count` identical fans side by side."""
+    better: a real fan's curve bends away from that line. `count` identical fans side by side. `air_c` is the
+    temperature (°C) of the air the fan moves: the curve's pressures, printed for 20 °C air, drop with its density."""
     free_cfm: float
     stall_pa: float
     points: tuple[tuple[float, float], ...] = ()
     count: int = 1
     name: str = "fan"
+    air_c: float = 20.0
 
     def curve(self) -> tuple[np.ndarray, np.ndarray]:
         """(airflow in cfm, static pressure in Pa), rising airflow, all `count` fans together."""
         pts = sorted(self.points) if self.points else [(0.0, self.stall_pa), (self.free_cfm, 0.0)]
-        return np.array([p[0] for p in pts]) * self.count, np.array([p[1] for p in pts])
+        thin = (FAN_AIR_C + 273.15) / (self.air_c + 273.15)
+        return np.array([p[0] for p in pts]) * self.count, np.array([p[1] for p in pts]) * thin
 
     def pressure_pa(self, cfm: float) -> float:
         """Static pressure (Pa) the fans give together at an airflow in cfm; 0 past the end of the curve."""
@@ -111,15 +125,49 @@ class PackFan:
         return float(np.interp(cfm, q, p, right=0.0))
 
 
+def parse_curve(text: str, flow_unit: str = "cfm", pressure_unit: str = "Pa") -> tuple[tuple[float, float], ...]:
+    """`PackFan.points` from a datasheet's curve typed as one "airflow pressure" pair per line, in the units given
+    (`CFM_PER`, `PA_PER`). The two numbers are split by a space, tab, semicolon or comma; "1,5 300" and "1,5; 300"
+    are read with decimal commas. Raises ValueError saying which line is wrong."""
+    pts = []
+    for i, line in enumerate(text.splitlines(), 1):
+        if not line.strip():
+            continue
+        parts = [p for p in re.split(r"[;\s]+", line.strip()) if p]
+        if len(parts) == 1:
+            parts = parts[0].split(",")
+        try:
+            q, p = (float(x.replace(",", ".")) for x in parts)
+        except ValueError:
+            raise ValueError(f"Line {i} needs two numbers, airflow then pressure: {line.strip()!r}") from None
+        if not (0.0 <= q < math.inf and 0.0 <= p < math.inf):
+            raise ValueError(f"Line {i} has a negative or infinite number: {line.strip()!r}")
+        pts.append((q * CFM_PER[flow_unit], p * PA_PER[pressure_unit]))
+    if len({q for q, _ in pts}) < len(pts):
+        raise ValueError("Two points have the same airflow.")
+    if len(pts) < 2:
+        raise ValueError("A curve needs at least two points.")
+    return tuple(sorted(pts))
+
+
+@dataclass
+class Bypass:
+    """`count` equal open channels the air can take instead of the gaps between the cells, `width_mm` wide each, as
+    high as the cells and as long as the bank. Leave out the half gap that every outer cell has to its wall."""
+    width_mm: float
+    count: int = 1
+
+
 @dataclass
 class PackAirflow:
     """The airflow a fan moves through a pack, and what it was worked out from."""
-    cfm: float                          # airflow through the pack, cfm
+    cfm: float                          # airflow between the cells, cfm: the part that cools them
     share: float                        # that airflow over the fan's free airflow (unitless)
     pressure_pa: float                  # pressure across the pack and case at that airflow, Pa
     gap_speed_ms: float                 # speed between the cells, m/s
     re: float                           # Reynolds number on that speed and the cell diameter
     warnings: list[str] = field(default_factory=list)
+    bypass_cfm: float = 0.0             # airflow through the open channels, cfm
 
 
 def _geometry(layout: PackLayout, air: AirflowParams) -> tuple[float, float, float]:
@@ -158,36 +206,102 @@ def pack_pressure_pa(cfm: float, layout: PackLayout, airflow: AirflowParams | No
     return bank_pressure_pa(cfm, layout, air) + duct_loss_k * 0.5 * AIR_RHO_KG_M3 * v_face * v_face
 
 
-def pack_airflow(layout: PackLayout, fan: PackFan, airflow: AirflowParams | None = None,
-                 duct_loss_k: float = DUCT_LOSS_K) -> PackAirflow:
-    """The airflow (cfm) where the fan's pressure equals the pack's. Bisection: the pack's pressure only rises with
-    airflow, so the highest airflow the fan can still push is the crossing."""
+def channel_friction(re_: float, aspect: float) -> float:
+    """Darcy friction factor (unitless) of a smooth rectangular channel, Re on the hydraulic diameter, `aspect` short
+    side over long side: Shah and London's fit for laminar flow, Blasius for turbulent."""
+    if re_ > RE_LAMINAR:  # pragma: no mutate (the edge itself)
+        return 0.316 * re_ ** -0.25
+    a = aspect
+    return 96.0 * (1 - 1.3553 * a + 1.9467 * a ** 2 - 1.7012 * a ** 3 + 0.9564 * a ** 4 - 0.2537 * a ** 5) / re_
+
+
+def bypass_cfm(pressure_pa: float, layout: PackLayout, bypass: Bypass | None, airflow: AirflowParams | None = None,
+               duct_loss_k: float = DUCT_LOSS_K) -> float:
+    """Airflow (cfm) through the open channels with a pressure (Pa) across the pack; 0 without channels."""
     air = airflow or AirflowParams()
-    free = float(fan.curve()[0][-1])
+    if bypass is None or bypass.width_mm <= 0 or bypass.count <= 0 or pressure_pa <= 0:  # pragma: no mutate (each edge gives zero either way)
+        return 0.0
+    w, h = bypass.width_mm * 1e-3, air.cell_length_mm * 1e-3
+    dh, aspect, length = 2 * w * h / (w + h), min(w, h) / max(w, h), layout.cols * layout.cell.pitch_mm * 1e-3
+
+    def pressure(v: float) -> float:
+        return (duct_loss_k + channel_friction(v * dh / air.air_nu_m2_s, aspect) * length / dh) * 0.5 * AIR_RHO_KG_M3 * v * v
+
+    lo, hi = 0.0, 1.0  # pragma: no mutate (as above)
+    while pressure(hi) < pressure_pa:  # pragma: no mutate (any speed above the answer will do)
+        hi *= 2.0  # pragma: no mutate (as above)
+    for _ in range(50):  # pragma: no mutate (bisection count)
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if pressure(mid) < pressure_pa else (lo, mid)  # pragma: no mutate (a tie is the root)
+    return lo * w * h * bypass.count / CFM_TO_M3S
+
+
+def _total_cfm(cfm: float, layout: PackLayout, air: AirflowParams, duct_loss_k: float, bypass: Bypass | None) -> float:
+    """Everything the fan has to deliver (cfm) for `cfm` to go between the cells."""
+    return cfm + bypass_cfm(pack_pressure_pa(cfm, layout, air, duct_loss_k), layout, bypass, air, duct_loss_k)
+
+
+def cells_share_cfm(total_cfm: float, layout: PackLayout, bypass: Bypass | None, airflow: AirflowParams | None = None,
+                    duct_loss_k: float = DUCT_LOSS_K) -> float:
+    """The part (cfm) of a measured total airflow that goes between the cells; the rest takes the open channels."""
+    air = airflow or AirflowParams()
+    if layout.cell.pitch_mm <= air.cell_diameter_mm:
+        return 0.0
+    lo, hi = 0.0, max(float(total_cfm), 0.0)
+    for _ in range(60):  # pragma: no mutate (bisection count)
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if _total_cfm(mid, layout, air, duct_loss_k, bypass) < total_cfm else (lo, mid)  # pragma: no mutate (a tie is the root)
+    return hi
+
+
+def pack_airflow(layout: PackLayout, fan: PackFan, airflow: AirflowParams | None = None,
+                 duct_loss_k: float = DUCT_LOSS_K, bypass: Bypass | None = None) -> PackAirflow:
+    """The airflow (cfm) where the fan's pressure equals the pack's, with any open channels taking their part. The
+    pack's pressure only rises with airflow, so a fan whose pressure only falls meets it once: bisection. A curve that
+    rises again somewhere can meet it more than once: then the lowest airflow is given, with a warning."""
+    air = airflow or AirflowParams()
+    q_fan, p_fan = fan.curve()
+    free = float(q_fan[-1])
     if layout.cell.pitch_mm <= air.cell_diameter_mm:
         return PackAirflow(0.0, 0.0, fan.pressure_pa(0.0), 0.0, 0.0,
                            ["The cells touch, so no air passes between them: treated as still air."])
-    lo, hi = 0.0, free
+
+    def spare(cfm: float) -> float:
+        """Fan pressure left over (Pa) with this airflow between the cells."""
+        return (fan.pressure_pa(_total_cfm(cfm, layout, air, duct_loss_k, bypass))
+                - pack_pressure_pa(cfm, layout, air, duct_loss_k))
+
+    lo, hi, warn = 0.0, free, []
+    if np.any(np.diff(p_fan) > 0):  # pragma: no mutate (a flat stretch is met once too, so scanning it changes nothing)
+        grid = np.linspace(0.0, cells_share_cfm(free, layout, bypass, air, duct_loss_k), 401)  # pragma: no mutate (scan steps)
+        can = [spare(q) > 0 for q in grid]  # pragma: no mutate (a tie is the root)
+        stops = [k for k, (a, b) in enumerate(zip(can, can[1:])) if a and not b]
+        if stops:
+            lo, hi = float(grid[stops[0]]), float(grid[stops[0] + 1])  # pragma: no mutate (a wider bracket finds the same root here)
+        if len(stops) > 1:
+            warn.append(f"The fan's curve meets this pack at {len(stops)} airflows, so the fan can surge between them. "
+                        "This is the lowest. Pick a fan that meets the pack only once.")
     for _ in range(60):  # pragma: no mutate (bisection count)
         mid = 0.5 * (lo + hi)
-        if fan.pressure_pa(mid) > pack_pressure_pa(mid, layout, air, duct_loss_k):  # pragma: no mutate (a tie is the root)
-            lo = mid
-        else:
-            hi = mid
+        lo, hi = (mid, hi) if spare(mid) > 0 else (lo, mid)  # pragma: no mutate (a tie is the root)
     v = _gap_speed(lo, layout, air)
-    re = v * air.cell_diameter_mm * 1e-3 / air.air_nu_m2_s
-    warn = []
-    if re < RE_CHARTED[0] or re > RE_CHARTED[1]:  # pragma: no mutate (the edge itself; both sides are tested)
-        warn.append(f"Reynolds number {re:.0f} between the cells is outside the {RE_CHARTED[0]:.0f} to "
+    re_ = v * air.cell_diameter_mm * 1e-3 / air.air_nu_m2_s
+    dp = pack_pressure_pa(lo, layout, air, duct_loss_k)
+    if p_fan[-1] > 1.01 * dp > 0:  # pragma: no mutate (any small margin)
+        warn.append("The fan's curve stops before the pack does: the airflow is held at its last point. Add the points "
+                    "up to zero pressure.")
+    if re_ < RE_CHARTED[0] or re_ > RE_CHARTED[1]:  # pragma: no mutate (the edge itself; both sides are tested)
+        warn.append(f"Reynolds number {re_:.0f} between the cells is outside the {RE_CHARTED[0]:.0f} to "
                     f"{RE_CHARTED[1]:.0f} of the pressure-drop charts: the airflow here is an extrapolation.")
     if layout.cell.pitch_mm < PITCH_CHARTED * air.cell_diameter_mm:
         warn.append(f"Cell pitch {layout.cell.pitch_mm:g} mm is under {PITCH_CHARTED:g} x the {air.cell_diameter_mm:g} "
                     "mm can: the pressure-drop charts stop there, so the airflow here is an extrapolation. Measure it.")
-    return PackAirflow(lo, lo / free if free > 0 else 0.0, pack_pressure_pa(lo, layout, air, duct_loss_k), v, re, warn)
+    return PackAirflow(lo, lo / free if free > 0 else 0.0, dp, v, re_, warn,
+                       bypass_cfm(dp, layout, bypass, air, duct_loss_k))
 
 
 def airflow_from_fan(layout: PackLayout, fan: PackFan, airflow: AirflowParams | None = None,
-                     duct_loss_k: float = DUCT_LOSS_K) -> AirflowParams:
-    """The pack thermal model's airflow settings with `duct_cfm` (cfm) set to what the fan moves through this pack."""
+                     duct_loss_k: float = DUCT_LOSS_K, bypass: Bypass | None = None) -> AirflowParams:
+    """The pack thermal model's airflow settings with `duct_cfm` (cfm) set to what the fan moves between the cells."""
     air = airflow or AirflowParams()
-    return replace(air, mode="duct", duct_cfm=pack_airflow(layout, fan, air, duct_loss_k).cfm)
+    return replace(air, mode="duct", duct_cfm=pack_airflow(layout, fan, air, duct_loss_k, bypass).cfm)

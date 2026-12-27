@@ -34436,13 +34436,45 @@ with tab_tractive:
               help="A fan's rated airflow is measured with nothing in front of it. The cells are in the way, so the "
                    "pack gets less. Pick the datasheet option to work out how much less.").startswith("From")
           _cfm = (_wc3[1].number_input("Duct airflow (cfm)", 1.0, 1000.0, 40.0, key="pcm_cfm",
-                                       help="The airflow through the pack, not the fan's rating.")
+                                       help="The airflow through the whole pack, not the fan's rating.")
                   if _ducted and not _from_fan else 0.0)
+          _fan_cfm, _fan_pa, _fan_n, _fan_pts, _fan_ok = 100.0, 150.0, 1, (), True
           if _from_fan:
+              from suspension import pack_fan as _pf
+              _full = st.radio(
+                  "Fan data", ["Rated airflow and highest pressure", "Full fan curve (better)"], horizontal=True,
+                  key="pcm_fan_data",
+                  help="Most fan datasheets have a curve of pressure against airflow. Read 5 to 10 points off it. With "
+                       "only the two numbers, a straight line is drawn between them, and real curves bend away "
+                       "from it.").startswith("Full")
               _fc = st.columns(4)
-              _fan_cfm = _fc[0].number_input("Fan rated airflow (cfm, each)", 1.0, 1000.0, 100.0, key="pcm_fan_cfm")
-              _fan_pa = unum(_fc[1], "Fan highest static pressure (Pa)", 1.0, 2000.0, 150.0, 'Pa', key="pcm_fan_pa")
-              _fan_n = _fc[2].number_input("Fans side by side", 1, 20, 1, key="pcm_fan_n")
+              if _full:
+                  _fan_n = _fc[0].number_input("Fans side by side", 1, 20, 1, key="pcm_fan_n")
+                  _qu = _fc[1].selectbox("Airflow in", list(_pf.CFM_PER), key="pcm_fan_qu")
+                  _pu = _fc[2].selectbox("Pressure in", list(_pf.PA_PER), key="pcm_fan_pu")
+                  _txt = st.text_area(
+                      "Curve of one fan: airflow and static pressure, one point per line, up to zero pressure",
+                      "0 150\n20 120\n40 90\n60 60\n80 30\n100 0", height=160, key="pcm_fan_curve",
+                      help="The example is a straight line, not a real fan. Replace it with your fan's points.")
+                  try:
+                      _fan_pts = _pf.parse_curve(_txt, _qu, _pu)
+                  except ValueError as _bad:
+                      _fan_ok = False
+                      st.error(f"Fan curve: {_bad}")
+              else:
+                  _fan_cfm = _fc[0].number_input("Fan rated airflow (cfm, each)", 1.0, 1000.0, 100.0, key="pcm_fan_cfm")
+                  _fan_pa = unum(_fc[1], "Fan highest static pressure (Pa)", 1.0, 2000.0, 150.0, 'Pa', key="pcm_fan_pa")
+                  _fan_n = _fc[2].number_input("Fans side by side", 1, 20, 1, key="pcm_fan_n")
+          _ch_n, _ch_w = 0, 0.0
+          if _ducted:
+              _oc = st.columns(4)
+              _ch_n = _oc[0].number_input(
+                  "Open channels in the pack", 0, 20, 0, key="pcm_ch_n",
+                  help="Empty channels along the airflow, beside or between the cell blocks. Air takes them instead of "
+                       "the gaps between the cells, so the cells get less. Leave out the half gap every outer cell "
+                       "has to its wall.")
+              if _ch_n:
+                  _ch_w = unum(_oc[1], "Width of each channel (mm)", 0.5, 200.0, 5.0, 'mm', key="pcm_ch_w")
           _r_link = st.number_input(
               "Resistance between neighbouring cells of a parallel group (mΩ, each busbar; 0 = stiff copper)",
               0.0, 20.0, 0.0, step=0.1, key="pcm_rlink",
@@ -34460,18 +34492,34 @@ with tab_tractive:
               _layout = pack_mod.PackLayout(rows=_rows, cols=_cols,
                                             series=int(_series), parallel=int(_par),
                                             cell=_cell, ambient_c=_ambient, r_interconnect_ohm=_r_link)
-              if _from_fan:
+              if _ducted:
                   from suspension import pack_fan as _pf
                   from suspension.provenance import graded as _graded
-                  _flow = _pf.pack_airflow(_layout, _pf.PackFan(float(_fan_cfm), float(_fan_pa), count=int(_fan_n)))
-                  _cfm = _flow.cfm
-                  if _cfm > 0:
-                      st.caption("This pack gets " + _graded(_cfm, "estimate", "cfm", digits=3, limited_by="fan curve")
-                                 + ", " + _graded(100.0 * _flow.share, "estimate", "%", digits=2) + " of the fans' "
-                                 "rating. Worked out from tube-bank charts and a straight line between the fan's two "
-                                 "datasheet numbers. Many fans fall below that line, and filters, grilles and bends "
-                                 "are not included, so expect less. Measured airflow is better.")
-                  for _w in _flow.warnings:
+                  _gap = _pf.Bypass(float(_ch_w), int(_ch_n)) if _ch_n else None
+                  if _from_fan and not _fan_ok:
+                      raise ValueError("correct the fan curve above first")
+                  if _from_fan:
+                      _flow = _pf.pack_airflow(_layout, _pf.PackFan(float(_fan_cfm), float(_fan_pa), points=_fan_pts,
+                                                                    count=int(_fan_n), air_c=float(_ambient)), bypass=_gap)
+                      _total, _cfm, _share_c = _flow.cfm + _flow.bypass_cfm, _flow.cfm, _flow.share
+                  else:
+                      _total = _cfm
+                      _cfm = _pf.cells_share_cfm(_total, _layout, _gap) if _gap else _cfm
+                  if _from_fan and _cfm > 0:
+                      st.caption("The cells get " + _graded(_cfm, "estimate", "cfm", digits=3, limited_by="fan curve")
+                                 + ", " + _graded(100.0 * _share_c, "estimate", "%", digits=2) + " of the fans' "
+                                 "free airflow. Worked out from tube-bank charts and "
+                                 + ("the fan curve you entered. " if _fan_pts else "a straight line between the fan's "
+                                    "two datasheet numbers. A real fan's curve bends away from that line, so use the full "
+                                    "curve if you have it. ")
+                                 + "Filters, grilles and bends are not included, so expect less. Measured airflow is "
+                                 "better.")
+                  if _gap and _total > 0:
+                      st.caption("⚠ " + _graded(100.0 * (1.0 - _cfm / _total), "estimate", "%", digits=2,
+                                                limited_by="smooth channel")
+                                 + " of the air goes through the open channels and does not pass the cells. Blocking "
+                                 "them sends it between the cells.")
+                  for _w in (_flow.warnings if _from_fan else []):
                       st.caption(f"⚠ {_w}")
               _t = np.linspace(0, 120, 800)
               _cur = 0.4 * _peakA + _peakA * np.clip(np.sin(2 * np.pi * _t / 8), 0, 1)

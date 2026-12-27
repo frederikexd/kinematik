@@ -3,6 +3,13 @@
 
 ## Unreleased
 
+**New: full fan curves and open channels in the battery airflow.** The battery cooling panel now takes a fan's whole curve as
+points, in the units of the datasheet, instead of only its rated airflow and highest pressure. It also takes open channels beside
+or between the cell blocks: air goes around the cells through them, so the cells get less. With the panel's default pack and
+example fan, two 10 mm channels take the cells from 57 to 50 cfm. The fan's pressure is corrected for warm air, about
+1 cfm less in 35 °C air. Checked against an independent solution, not a measured pack
+([plan, addendum 6](docs/ACCUMULATOR_HARNESS_BENCHMARK_PLAN.md)).
+
 **The battery cooling panel is easier to find and starts from a realistic current.** "PCM cooling buffer" in Tractive Safety is
 now "Battery cooling (air and wax)". It started at 300 A for three cells in parallel, which put the hottest cell near 450 °C
 before anything was entered; it now starts at 60 A (57 °C with the other defaults). The current field also says what
@@ -11,7 +18,7 @@ its pulse looks like. No calculation changed: the same inputs give the same resu
 **New: the airflow a battery pack really gets from its fan.** A fan's rated airflow is measured with nothing in front of it,
 and the duct mode pushed whatever it was given through the pack, so entering the rating made the cells read too cool. The
 battery cooling panel can now start from the fan's datasheet (rated airflow and highest static pressure) and works out what
-gets through the cells: with the panel's default pack, 58 of a 100 cfm, 150 Pa fan's 100 cfm. **If you entered a fan's
+gets through the cells: with the panel's default pack, 57 of a 100 cfm, 150 Pa fan's 100 cfm. **If you entered a fan's
 rating as the duct airflow, run it again.** Measured airflow stays the default and gives the same results as before. The
 pressure drop comes from published tube-bank charts, not a measured pack: a first version missed its registered limit and
 is kept in the tests ([plan, addendum 5](docs/ACCUMULATOR_HARNESS_BENCHMARK_PLAN.md)).

@@ -1499,7 +1499,15 @@ h varies with position from the declared fans, so moving a fan moves the answer.
 Δp_fan(Q) = N_rows f(Re, s/D) ½ρ v_gap²  +  K ½ρ v_face²,       v_gap = v_face · s / (s − D),   Re = v_gap D / ν
 ```
 
-f is read from Zukauskas' tube-bank charts (pitch s from 1.25 to 2.5 diameters D, Re 300 to 40,000), in line or staggered. K = 1.5 is a sharp-edged inlet (0.5) plus the outlet's lost speed (1.0). Below 1.25 diameters f is raised by (1.25 D / s)², an extrapolation. With only a free airflow and a highest pressure, the fan's curve is a straight line between them.
+f is read from Zukauskas' tube-bank charts (pitch s from 1.25 to 2.5 diameters D, Re 300 to 40,000), in line or staggered. K = 1.5 is a sharp-edged inlet (0.5) plus the outlet's lost speed (1.0). Below 1.25 diameters f is raised by (1.25 D / s)², an extrapolation. With only a free airflow and a highest pressure, the fan's curve is a straight line between them; a full curve entered as points replaces it. Its pressures are scaled by the density of the air, 293 K over the inlet temperature in kelvin.
+
+**Open channels.** Air also takes any empty channel beside or between the cell blocks. Every path sees the same pressure, and the fan delivers their sum:
+
+```
+Q = Q_cells + Q_channels,       Δp_fan(Q) = Δp_cells(Q_cells) = (K + f L/D_h) ½ρ v_channel²
+```
+
+A channel is a smooth rectangular duct as long as the bank: Shah and London's laminar f up to Re 2,300, Blasius' 0.316 Re^-0.25 above. Only Q_cells cools the cells.
 
 ### 26.2 Phase-Change Buffer (`pcm_cooling.py`)
 
