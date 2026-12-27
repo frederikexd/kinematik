@@ -149,3 +149,36 @@ cooling coefficient can be set without fitting. KinematiK's still-air cell model
 cell's measured current and HPPC resistance from the chamber's ambient thermocouple, is the least-cooled case and
 should be conservative. Check: model peak rise not below the measured peak rise minus 1 K, for every cell. A failure
 would mean the model under-predicts heating even with the least cooling it offers.
+
+## Addendum 5 (2026-12-27T01:42Z, registered before any pressure-drop reference was generated)
+
+The duct mode takes the airflow as an input and pushes all of it through the pack, however long or tight the pack is.
+A fan's rated airflow is measured with nothing in front of it, so entering the rating makes the cells read too cool.
+New `suspension/pack_fan.py`: the pressure drop of the cell bank, and the airflow where the fan's curve meets it.
+
+### E1. Pressure drop of a cell bank (ht)
+
+Model: Jakob's friction factor for flow across tube banks (Holman, Heat Transfer, chapter 6), in line and staggered,
+on the speed in the gaps. Reference: `ht`'s `dP_Zukauskas` (Zukauskas' 1972 charts, a different correlation), air
+properties from CoolProp at 30 °C.
+
+Case: B1's bank (D = 21 mm, 70 mm long, 4 across), 6 and 20 rows along the flow, 27, 32 and 42 mm pitch both ways, in
+line and staggered, at 5, 10, 20, 40 and 80 cfm: 60 points. The lowest flows are outside the range Jakob's fit is
+stated for (about 5,000 to 40,000 on the gap speed) and are scored all the same, because small fans run there.
+
+Limit: every point within 30 % of the reference. The charts are read by eye, so agreement closer than that means little.
+
+### E2. Zukauskas' charts as the model, if E1 misses
+
+If Jakob's form misses, the model becomes Zukauskas' charts themselves (the points digitized in `ht`, MIT). Then `ht`
+is an implementation check, limit 2 %, and the miss is kept in the tests. Agreement with the same charts is not
+evidence that they are right.
+
+### E3. The operating point
+
+The airflow must sit where the fan's pressure equals the pack's: residual under 0.1 % of the fan's highest pressure,
+against an independent root finder (scipy) for each of the E1 banks with a 100 cfm, 150 Pa fan. More rows, or a
+tighter pitch, must never raise the airflow.
+
+None of this is a measured pack or a measured fan. Disclosure: before writing this, the two worked examples in the
+docstring of `dP_Zukauskas` were seen; no KinematiK pressure drop existed to compare with them.
