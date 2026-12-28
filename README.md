@@ -205,6 +205,7 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
   rotor, pad and IR sensor details for a rotor temperature prediction registered before the team's session
   ([registration](fsae_suspension/benchmarks/team_brake_rotor/REGISTRATION.md)).
 - Ignacio Herrera Luna (Head of Powertrain), Cordoba Racing Team, shared the team's radiator and cooling design point, and his question led to the radiator design check ([case study](docs/case-studies/cordoba-radiator-design-check.md)).
+- Mason Kramer (Thermal Systems Lead), Purdue Electric Racing, explained how his team models an air-cooled battery, including the full fan curve and air that bypasses the cells, which helped shape KinematiK's battery airflow model.
 - Marcos Alberto di Moisé (co-founder of Arts & Métiers Racing Team, former Head of Vehicle Dynamics at Cheetah
   Racing FSAE, and Formula Student design judge) suggested ISO 7401-style step steer and sine sweep analysis with K&C
   inputs, and his review of the compliance model led to the braking-in-a-turn model with toe compliance at each wheel.
