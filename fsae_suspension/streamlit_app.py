@@ -22821,6 +22821,10 @@ with tab_accum:
             default_base="Aluminium 6061", ledger_subsys="electrics",
             context_label=f"the accumulator container mount "
                           f"(~{_acc_mass:.0f} kg pack at {_acc_g:.0f} g)")
+
+    # ---- MODULE STRUCTURE AT 40 g (F.10.3) ------------------------------- #
+    from ui import module_crush as _mcrush
+    _mcrush.render(cells_kg_per_module=float(_pack_mass) / max(int(_n_segments), 1))
   except Exception as _eac:
     st.error(f"Could not build the accumulator workspace: {_eac}")
 

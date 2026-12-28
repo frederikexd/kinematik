@@ -1493,6 +1493,22 @@ C_cell dT/dt = I_cell² R(T)  +  Σ_neighbours k_cc (T_n − T)  +  h(x,y) A (T_
 
 h varies with position from the declared fans, so moving a fan moves the answer. Uncalibrated until fitted.
 
+**A module's structure at 40 g (`module_crush.py`).** The structure of a battery module, without cells and container, carries
+F = N m a at the end of its columns: m the mass of one module, N the modules in a row in that direction, and a = 40 g lengthwise
+and sideways and 20 g up and down (Formula SAE Rules 2027, F.10.3). Each separate area that runs the whole length L is one of n
+columns, all counted as the smallest, and each carries
+
+```
+Euler,   σ_E < σ_y/2:   P = A σ_E,                       σ_E = π² E I_min / (A (K L)²)
+Johnson, σ_E ≥ σ_y/2:   P = A σ_y (1 − σ_y / (4 σ_E))
+```
+
+with E and the yield strength σ_y at 60 °C. The factor is n P / F. With K = 0.5, both ends held rigidly, this is the column math
+of the 2027 SES, which passes at 1. Areas may be left out, so the strongest choice is used. The cautious factor takes K = 1, ends
+free to rotate, and in a box σ_y is at most the stress at which its widest wall buckles, 4 π² E / (12 (1 − ν²)) (t/b)², ν = 0.3.
+Loose plates buckle about their thickness, I = b t³/12, so length and rotating ends count far more than area. No
+joints, holes or attachments, and not compared with a measured module.
+
 **Airflow from a fan's datasheet (`pack_fan.py`).** A fan's rating is measured with nothing in front of it. The airflow a pack gets is where the fan's pressure equals the pack's:
 
 ```

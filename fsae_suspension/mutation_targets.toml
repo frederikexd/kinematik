@@ -430,6 +430,14 @@ tests = [
 deselect = []
 
 [[group]]
+name = "module_crush"
+files = ["suspension/module_crush.py"]
+tests = [
+    "tests/test_module_crush.py",
+]
+deselect = []
+
+[[group]]
 name = "parallel_split"
 files = ["suspension/parallel_split.py"]
 tests = [

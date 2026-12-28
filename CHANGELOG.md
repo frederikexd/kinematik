@@ -3,6 +3,16 @@
 
 ## Unreleased
 
+**New: does a battery module's own structure hold at 40 g?** Formula SAE Rules 2027, F.10.3, ask that a module's structure,
+without its cells and without the container, keeps the cells from being crushed at 40 g lengthwise and sideways and 20 g up and
+down. The Accumulator view now has a panel for it (`suspension/module_crush.py`): enter the module's mass, its material, how the
+modules stand in the pack, and the plates or box that run the module's whole length. It gives the load, what the structure
+carries, whether it is crushed or buckles, and how long it may be. The loads and strengths are those of the 2027 SES's own column
+math: the same in 12 cases filled into the SES (steel tube, v1.2). The SES counts both ends of a plate as held rigidly, so a
+second, cautious factor shows what happens if they can rotate, down to a quarter of it. In the panel's example, two loose 6 mm FR4
+plates of 300 mm pass at 2.3 and drop to 0.58. It has not been compared with a measured module, it does not replace the SES,
+and joints, attachments and the container are not covered.
+
 ## 1.9.0 (2026-12-27)
 
 **New: full fan curves and open channels in the battery airflow.** The battery cooling panel now takes a fan's whole curve as
