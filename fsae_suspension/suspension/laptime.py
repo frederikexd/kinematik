@@ -993,7 +993,7 @@ def event_points_estimate(your_time: float, best_time: float,
                           event: str = "autocross") -> float:
     """
     Formula SAE points for a time (s) against the best time (s), so a time delta reads as what it's worth on the
-    scoresheet: `lapsim.event_points`, the rules' formula. In autocross, 1% behind the best costs 3.8 points. Returns 0.0 on bad input; never raises.
+    scoresheet: `lapsim.event_points`, the formula of the chosen competition. In autocross at Formula SAE, 1% behind the best costs 3.8 points. Returns 0.0 on bad input; never raises.
     """
     try:
         if not (best_time > 0 and math.isfinite(best_time)):

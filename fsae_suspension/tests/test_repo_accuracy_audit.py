@@ -382,6 +382,7 @@ _UNITS_ALLOW_PREFIX = (
     "suspension/analytics", "suspension/report", "suspension/myth",
     "suspension/express", "suspension/adapter", "suspension/interfaces",
     "suspension/visitor_id", "suspension/preview", "suspension/private_mode",
+    "suspension/rulebook",                    # a table of rulebooks and which one is chosen
 )
 
 

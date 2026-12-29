@@ -96,6 +96,7 @@ from collections.abc import Sequence
 
 import numpy as np
 
+from . import rulebook as _rulebook
 from .interfaces import Finding, Severity
 
 
@@ -154,6 +155,11 @@ class Rules:
 
     def as_dict(self):
         return asdict(self)
+
+
+def default_rules() -> Rules:
+    """The limits of the chosen competition: Formula Student wants 95 % precharge, Formula SAE 90 %."""
+    return Rules(precharge_fraction=_rulebook.current().precharge_fraction)
 
 
 # --------------------------------------------------------------------------- #
@@ -338,7 +344,7 @@ def check_precharge(pc: PrechargeCircuit, rules: Rules | None = None) -> list:
     Gate the precharge/discharge design against the rules. Emits typed Findings,
     each naming the electrics subsystem so it has an owner in the board.
     """
-    rules = rules or Rules()
+    rules = rules or default_rules()
     out: list[Finding] = []
     subs = ["electrics", "battery-pack"]
     est = " (on ESTIMATE values)" if pc.is_estimate else ""
@@ -590,7 +596,7 @@ class TSAL:
 
 
 def check_tsal(tsal: TSAL, rules: Rules | None = None) -> list:
-    rules = rules or Rules()
+    rules = rules or default_rules()
     out: list[Finding] = []
     subs = ["electrics", "tractive"]
     if not (rules.tsal_flash_hz_min <= tsal.flash_hz <= rules.tsal_flash_hz_max):
@@ -627,7 +633,7 @@ def check_tssi(flash_hz: float, *, green_steady_without_fault: bool, green_off_o
     is on: steady green and no red without a fault; on a BMS or IMD fault green goes off and red flashes at
     `flash_hz` (Hz), on for `duty_pct` = 50% of the time. It reports faults, not voltage: Formula Student's light (`check_tsal`)
     flashes red whenever high voltage is present, which would read as a fault here."""
-    rules = rules or Rules()
+    rules = rules or default_rules()
     subs = ["electrics", "tractive"]
     lo, hi = rules.tssi_flash_hz_min, rules.tssi_flash_hz_max
     rows = (
@@ -660,7 +666,7 @@ class BSPD:
 
 
 def check_bspd(bspd: BSPD, rules: Rules | None = None) -> list:
-    rules = rules or Rules()
+    rules = rules or default_rules()
     out: list[Finding] = []
     subs = ["electrics", "tractive"]
     if bspd.reaction_time_s > rules.bspd_reaction_max_s:
@@ -721,7 +727,7 @@ def check_tractive_system(precharge: PrechargeCircuit | None = None,
     on the same typed surface the integration board renders. Anything not yet
     declared is simply skipped (it shows up elsewhere as MISSING), never faked.
     """
-    rules = rules or Rules()
+    rules = rules or default_rules()
     findings: list[Finding] = []
     warns: list[str] = []
     if precharge is not None:

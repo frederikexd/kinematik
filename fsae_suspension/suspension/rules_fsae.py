@@ -55,15 +55,17 @@ Pure Python + NumPy. Self-test: python3 -m suspension.rules_fsae
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field as _dcfield
+from dataclasses import dataclass, field as _dcfield, replace
 from collections.abc import Sequence
 
 import numpy as np
+from . import rulebook as _rulebook
 from ._num import vec as _vec
 
 
 __all__ = ["RULESET", "Ruleset", "Rule", "Finding", "RULES",
-           "check_declared", "check_measured", "check_vehicle", "banner", "rules_by_section"]
+           "check_declared", "check_measured", "check_vehicle", "banner", "rules_by_section",
+           "RULES_FS", "RULES_FSUK", "ruleset", "active_rules", "rule_id"]
 
 
 # =========================================================================== #
@@ -93,17 +95,26 @@ RULESET = Ruleset(
 )
 
 
+def ruleset() -> Ruleset:
+    """The rulebook of the chosen competition (suspension/rulebook.py): `RULESET`, or Formula Student's."""
+    b = _rulebook.current()
+    if b.key == "fsae":  # pragma: no mutate (RULESET says the same)
+        return RULESET
+    return Ruleset(b.title, b.version.removeprefix("version "), b.published, True, b.note)
+
+
 def banner() -> list[str]:
     """The label that must appear on every artifact carrying a rules verdict.
 
     Not optional and not configurable. A rules check whose version can be
     turned off is a rules check that will eventually be quoted without it.
     """
+    rules = ruleset()
     return [
-        f"> **{RULESET.title}** · version {RULESET.revision}, "
-        f"{RULESET.published}.",
+        f"> **{rules.title}** · version {rules.revision}, "
+        f"{rules.published}.",
         ">",
-        f"> {RULESET.note}",
+        f"> {rules.note}",
         ">",
         "> Check every finding against the current rules for your "
         "competition year before acting on it, and read the actual rule text "
@@ -124,6 +135,7 @@ class Rule:
     limit: float | None = None
     unit: str = ""
     checkable: bool = False     # can this be checked from numbers we hold?
+    key: str = ""               # in another rulebook: the RULES entry that asks the same
 
 
 RULES: tuple[Rule, ...] = (
@@ -252,18 +264,111 @@ RULES: tuple[Rule, ...] = (
          "labelling and isolation requirements.", 60.0, "V DC", True),
 )
 
-_BY_ID: dict[str, Rule] = {r.rid: r for r in RULES}
+
+# --------------------------------------------------------------------------- #
+#  The same questions in the Formula Student rulebook
+# --------------------------------------------------------------------------- #
+def _same(key: str, rid: str, **changes) -> Rule:
+    """The Formula Student rule that asks what `key` asks in RULES, under its own number."""
+    base = next(r for r in RULES if r.rid == key)  # pragma: no mutate (runs once, while the module loads)
+    return replace(base, rid=rid, section=rid.split(".")[0], key=key, **changes)  # pragma: no mutate (as above)
+
+
+#: Formula Student Rules 2027, version 1.1. `key` names the Formula SAE rule with the same question, which is how the
+#: checks below find it. Not in this rulebook: a speed below which regeneration is banned, a violation after a fixed
+#: dwell time, a time penalty per violation, and the plausibility check of brake against accelerator pedal.
+RULES_FS: tuple[Rule, ...] = (
+    _same("V.1.2", "T 2.9.1"),
+    _same("V.1.3.2", "T 2.9.2"),
+    _same("V.3.1.1", "T 2.5.1"),
+    _same("V.3.2.5", "T 2.8.4"),
+    _same("IN.11.2.2", "IN 7.1.3", requirement="All wheels must stay on the table at this tilt, with the tallest "
+          "driver and all fluids in it."),
+    _same("EV.3.3.1", "EV 2.2.1", requirement="Power at the outlet of the battery container must stay at or below "
+          "the limit."),
+    Rule("EV 2.2.2", "EV 2", "Maximum current", "Current at the outlet of the battery container must stay at or below "
+         "the limit.", 500.0, "A", True, key="current"),
+    _same("EV.3.3.2", "EV 4.1.1"),
+    _same("EV.3.4.1b", "D 10.4.1", title="What counts as a violation", requirement="A power, current or voltage "
+          "excursion counts once its moving average over this window exceeds the limit."),
+    Rule("D 10.4.2", "D 10", "Penalty for a violation", "Each violation disqualifies the team's fastest valid run of "
+         "the discipline.", None, "", False, key="penalty"),
+    _same("EV.3.2.4", "EV 4.6.4", title="Data logger in the path", requirement="All current that supplies the tractive "
+          "system must flow through the event's data logger."),
+    _same("EV.3.1.1", "EV 2.2.4", requirement="Wheels must not be spun in reverse."),
+    _same("EV.4.2", "EV 2.1.4", requirement="Motors must connect to the battery through a motor controller."),
+    _same("EV.4.3.6", "EV 5.3.5", requirement="Each battery container's lid must show the vehicle number, the "
+          "university's name and the electrical system officer's phone number.", limit=20.0, unit="mm letter height"),
+    _same("EV.5.1.1a", "EV 5.3.4", title="Section voltage", requirement="Each section of the battery, between the "
+          "container's walls, must stay at or below the limit."),
+    _same("EV.5.1.1b", "EV 5.3.4", title="Section energy", requirement="Each section's energy must stay at or below the "
+          "limit, computed as maximum voltage times nominal cell capacity."),
+    _same("EV.5.1.1c", "EV 5.3.4", title="Section mass", requirement="Each section's mass must stay at or below the limit."),
+    _same("EV.5.4.1", "EV 5.4.1", requirement="Every battery container needs at least one fuse and two or more normally "
+          "open isolation relays that open both poles."),
+    _same("EV.5.4.5", "EV 6.1.5", requirement="Opening the isolation relays may be delayed after a shutdown for no "
+          "longer than this."),
+    _same("EV.5.5.1b", "EV 4.8.1", title="HVD height", requirement="The high voltage disconnect must sit above this "
+          "height from the ground."),
+    _same("EV.5.5.1d", "EV 4.8.2", title="HVD operation time", requirement="A trained person must be able to remove the "
+          "high voltage disconnect within this time, without tools or removing bodywork."),
+    _same("EV.5.6.1a", "EV 5.7.1", limit=95.0),
+    _same("EV.5.6.5", "EV 5.7.2"),
+    Rule("EV 6.1.5", "EV 6", "Discharge time", "After the shutdown circuit opens, the tractive system must drop below "
+         "60 V DC within this time.", 5.0, "s maximum", True, key="discharge"),
+    _same("EV.8.5.2", "EV 5.8.4"),
+    _same("EV.8.6.3", "EV 6.3.3"),
+    _same("EV.8.7.2", "T 11.6.1", requirement="The brake system plausibility device must open the shutdown circuit "
+          "when hard braking coincides with this power to the motors, for longer than the dwell."),
+    _same("EV.8.7.2b", "T 11.6.2"),
+    _same("EV.8.1.4", "EV 6.1.7", title="Shutdown circuit fails open", requirement="Every part of the shutdown circuit "
+          "must open it when it loses power or is disconnected."),
+)
+
+#: Formula Student UK: the same rules, with what the UK 2027 supplement, version 1.0, replaces or adds. Its definition of
+#: a violation (D9.4.1) names power and voltage, not current.
+RULES_FSUK: tuple[Rule, ...] = tuple(
+    replace(r, rid="D9.4.1", requirement="A power or voltage excursion counts once its moving average over this window "
+            "exceeds the limit.") if r.key == "EV.3.4.1b" else
+    replace(r, rid="D9.4.2") if r.key == "penalty" else
+    replace(r, rid="EV4.8.2", requirement=r.requirement.replace("A trained", "An untrained")) if r.key == "EV.5.5.1d" else r
+    for r in RULES_FS) + (
+    _same("EV.4.7.1", "EV6.3.11", requirement="With the mechanical brakes on, motor torque must go to zero when the "
+          "accelerator asks for more than this share, or for more than 5 kW, for longer than 0.5 s."),
+    _same("EV.4.7.2", "EV6.3.12"),
+)
+
+_BOOK_RULES: dict[str, tuple[Rule, ...]] = {"fsae": RULES, "fs": RULES_FS, "fsuk": RULES_FSUK}
+_BY_KEY: dict[str, dict[str, Rule]] = {b: {r.key or r.rid: r for r in rows} for b, rows in _BOOK_RULES.items()}
+_BY_ID: dict[str, Rule] = {r.rid: r for rows in (RULES_FSUK, RULES_FS, RULES) for r in rows}
+
+
+def active_rules() -> tuple[Rule, ...]:
+    """The rules of the chosen competition (suspension/rulebook.py)."""
+    return _BOOK_RULES[_rulebook.current().key]
+
+
+def _rule(key: str) -> Rule | None:
+    """The chosen competition's rule for a question, or None if its rulebook doesn't ask it."""
+    return _BY_KEY[_rulebook.current().key].get(key)
+
+
+def rule_id(key: str) -> str:
+    """The number of that rule in the chosen rulebook; the Formula SAE number if it has none."""
+    r = _rule(key)
+    return r.rid if r else key
 
 
 def rules_by_section() -> dict[str, list[Rule]]:
     out: dict[str, list[Rule]] = {}
-    for r in RULES:
+    for r in active_rules():
         out.setdefault(r.section, []).append(r)
     return out
 
 
 def limit(rid: str) -> float | None:
-    r = _BY_ID.get(rid)
+    """The number in a rule, in the rule's unit; `rid` is the Formula SAE number of the question."""
+    r = _rule(rid)
     return r.limit if r else None
 
 
@@ -292,8 +397,8 @@ def _cmp(rid: str, value: float | None, *, at_most: bool = True,
     broken a rule and is not safe either: the limit is enforced on a meter
     that is not yours, calibrated on a day that is not today.
     """
-    r = _BY_ID[rid]
-    lim = r.limit
+    r = _rule(rid)
+    rid, lim = r.rid, r.limit
     if value is None or lim is None or not np.isfinite(value):
         return Finding(rid, "unknown",
                        f"{r.title}: nothing to check it against — "
@@ -358,7 +463,7 @@ def check_declared(params: dict[str, float]) -> list[Finding]:
     if pack_kwh is not None and np.isfinite(pack_kwh):
         n_min = int(np.ceil(float(pack_kwh) * 3.6 / limit("EV.5.1.1b")))
         out.append(Finding(
-            "EV.5.1.1b", "watch" if n_min > 1 else "ok",
+            rule_id("EV.5.1.1b"), "watch" if n_min > 1 else "ok",
             f"Module count: a {pack_kwh:g} kWh pack "
             f"({pack_kwh * 3.6:.2f} MJ) must be divided into at least "
             f"**{n_min} modules** to keep each one under the "
@@ -442,39 +547,45 @@ class MeasuredResult:
         default_factory=list)
     regen_events: list[tuple[float, float, str]] = _dcfield(
         default_factory=list)
+    current_events: list[tuple[float, float, str]] = _dcfield(
+        default_factory=list)
     peak_kw: float = math.nan
     peak_v: float = math.nan
+    peak_a: float = math.nan
+    per_violation_s: float | None = 60.0     # None: it costs the fastest run instead of time
     sample_rate_hz: float = math.nan
     rate_adequate: bool = False
 
     @property
     def n_violations(self) -> int:
-        return len(self.power_events) + len(self.voltage_events)
+        return len(self.power_events) + len(self.voltage_events) + len(self.current_events)
 
     @property
     def endurance_penalty_s(self) -> float:
-        return self.n_violations * (limit("EV.3.5.2") or 60.0)
+        """Seconds added to endurance; NaN when a violation costs the run instead (Formula Student)."""
+        return self.n_violations * (math.nan if self.per_violation_s is None else self.per_violation_s)
 
 
 def check_measured(t: Sequence[float], pack_v: Sequence[float],
                    pack_i: Sequence[float],
                    speed_ms: Sequence[float] | None = None
                    ) -> MeasuredResult:
-    """Score a log the way EV.3.4.1 defines a violation.
+    """Score a log the way the chosen rulebook defines a violation.
 
-    Two independent tests, both of which count: a continuous excursion of at
-    least the dwell time, and a moving average over the averaging window that
-    crosses the limit. Overlapping detections are merged so one excursion is
-    not counted twice.
+    Formula SAE (EV.3.4.1) has two independent tests, both of which count: a
+    continuous excursion of at least the dwell time, and a moving average over
+    the averaging window that crosses the limit. Overlapping detections are
+    merged so one excursion is not counted twice. Formula Student has only the
+    moving average (D 10.4.1), and it also counts current above 500 A.
     """
-    res = MeasuredResult()
+    res = MeasuredResult(per_violation_s=limit("EV.3.5.2"))
     t = _vec(t)
     v = _vec(pack_v)
     i = _vec(pack_i)
     good = np.isfinite(np.vstack([t, v, i])).all(axis=0)
     t, v, i = t[good], v[good], i[good]
     if t.size < 8:
-        res.findings.append(Finding("EV.3.4.1", "unknown",
+        res.findings.append(Finding(rule_id("EV.3.4.1" if limit("EV.3.4.1") else "EV.3.4.1b"), "unknown",
                                     "Too few usable samples to score."))
         return res
 
@@ -482,13 +593,13 @@ def check_measured(t: Sequence[float], pack_v: Sequence[float],
     dt = dt[dt > 0]
     med = float(np.median(dt)) if dt.size else math.nan  # pragma: no mutate (an empty median is NaN either way)
     res.sample_rate_hz = 1.0 / med     # med is positive or NaN
-    dwell = limit("EV.3.4.1")          # both are in RULES: no fallback needed
-    window = limit("EV.3.4.1b")
+    dwell = limit("EV.3.4.1")          # Formula Student has none
+    window = limit("EV.3.4.1b")        # in every rulebook
     #  A 10 Hz log cannot resolve a 100 ms dwell. Saying so is the finding;
     #  scoring it anyway and reporting zero violations would be worse than
     #  saying nothing.
     res.rate_adequate = bool(np.isfinite(res.sample_rate_hz)
-                             and res.sample_rate_hz >= 2.0 / dwell)
+                             and res.sample_rate_hz >= 2.0 / (dwell or window))
 
     kw = v * i / 1000.0
     res.peak_kw = float(np.nanmax(kw))
@@ -497,8 +608,14 @@ def check_measured(t: Sequence[float], pack_v: Sequence[float],
     v_lim = limit("EV.3.3.2")
     win_n = max(1, int(round(window / med))) if med > 0 else 1  # pragma: no mutate (med is positive or NaN, never 0)
 
-    for series, lim, sink in ((kw, p_lim, res.power_events), (v, v_lim, res.voltage_events)):
-        cont = _runs_over(series > lim, t, dwell)
+    checks = [(kw, p_lim, res.power_events), (v, v_lim, res.voltage_events)]
+    a_lim = limit("current")
+    if a_lim is not None:
+        res.peak_a = float(np.nanmax(i))
+        if "current" in _rule("EV.3.4.1b").requirement:
+            checks.append((i, a_lim, res.current_events))
+    for series, lim, sink in checks:
+        cont = _runs_over(series > lim, t, dwell) if dwell else []
         avg = _runs_over(_moving_average(series, win_n) > lim, t, 0.0)
         merged: list[tuple[float, float, str]] = [
             (a, b, f"continuous > {dwell*1000:.0f} ms") for a, b in cont]  # pragma: no mutate (1000 vs 1001 rounds the same)
@@ -510,7 +627,11 @@ def check_measured(t: Sequence[float], pack_v: Sequence[float],
 
     res.findings.append(_cmp("EV.3.3.1", res.peak_kw))
     res.findings.append(_cmp("EV.3.3.2", res.peak_v))
+    if a_lim is not None:
+        res.findings.append(_cmp("current", res.peak_a))
 
+    if limit("EV.3.3.3") is None:
+        return res                     # no rule on regeneration at low speed
     if speed_ms is not None:
         s = _vec(speed_ms)[good] if _vec(
             speed_ms).size == good.size else _vec(speed_ms)
@@ -542,7 +663,8 @@ def check_measured(t: Sequence[float], pack_v: Sequence[float],
 def coverage() -> tuple[int, int]:
     """(checkable rules encoded, total rules encoded). Both are a fraction of
     the real rulebook, which is the point of printing them."""
-    return sum(1 for r in RULES if r.checkable), len(RULES)
+    rows = active_rules()
+    return sum(1 for r in rows if r.checkable), len(rows)
 
 
 def _selftest() -> int:  # pragma: no mutate block (a self-test, not the feature)

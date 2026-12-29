@@ -50,7 +50,7 @@ def test_the_pack_mounts():
     assert mc.pack_attachment(60.0, corners=True) == (8, pytest.approx(60.0 * 40.0 * 9.81 / 4))
     for kg, n in ((5.0, 4), (19.9, 4), (20.0, 6), (29.9, 6), (30.0, 8), (39.9, 8), (40.0, 10), (90.0, 10)):
         assert mc.pack_attachment(kg, corners=False) == (n, 15000.0)
-    with pytest.raises(ValueError, match="^the pack's mass must be positive$"):
+    with pytest.raises(ValueError, match="^the pack's mass and the number of attachments must be positive$"):
         mc.pack_attachment(0.0, corners=True)
 
 

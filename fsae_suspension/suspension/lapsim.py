@@ -76,6 +76,7 @@ import math
 from dataclasses import dataclass, field
 
 import numpy as np
+from . import rulebook as _rulebook
 from ._num import vec as _vec
 
 from .dynamics import VehicleDynamics
@@ -665,36 +666,25 @@ def simulate_events(veh: VehicleDynamics, params: LapSimParams | None = None,
 # --------------------------------------------------------------------------- #
 #  FSAE points models (so a lap-time delta becomes a POINTS delta)
 # --------------------------------------------------------------------------- #
-#: Scoring of the timed events (Formula SAE Rules 2027, D.9.4, D.10.4, D.11.4, D.12.13): points for speed, points every
-#: finisher keeps, slowest scoring time over the best, and the power on the time ratio. Endurance's 25 are for its laps.
-_SCORING = {"accel": (95.5, 4.5, 1.50, 1), "skid": (71.5, 3.5, 1.25, 2), "auto": (118.5, 6.5, 1.45, 1),
-            "endur": (250.0, 25.0, 1.45, 1)}
-
-
 def event_points(event: str, your_time: float,
                  best_time: float | None = None,
                  max_time: float | None = None) -> float:
     """
-    Formula SAE points for a timed dynamic event, from your time and the best time (s): the rules' own formula,
+    Points for a timed dynamic event, from your time and the best time (s), by the formula of the chosen competition's
+    rulebook (suspension/rulebook.py). Formula SAE, and Formula Student UK with other points:
 
         points = P ((Tmax / T)^n - 1) / ((Tmax / Tmin)^n - 1) + P0
 
-    with n = 2 for skidpad and 1 for the others, and P0 for any time beyond Tmax. Endurance assumes every lap is
-    completed. Without a best time you are taken as the best. `max_time` (s) replaces the rules' multiple of the best.
-    An unknown event scores as autocross. Returns 0.0 on bad input; never raises.
+    with n = 2 for skidpad and 1 for the others. Formula Student: points = P ((Tmax - T) / (Tmax - Tmin))^2 + P0.
+    P0 is for any time beyond Tmax. Endurance assumes every lap is completed. Without a best time you are taken as the
+    best. `max_time` (s) replaces the rules' multiple of the best. An unknown event scores as autocross. Returns 0.0 on
+    bad input; never raises.
     """
     try:
         if not np.isfinite(your_time) or your_time <= 0:
             return 0.0
-        speed, kept, slowest, n = _SCORING["auto"]
-        for name, row in _SCORING.items():
-            if event.lower().startswith(name):
-                speed, kept, slowest, n = row
-        tmin = best_time or your_time
-        tmax = max_time or slowest * tmin
-        if tmax <= tmin:
-            return speed + kept
-        frac = ((tmax / your_time) ** n - 1.0) / ((tmax / tmin) ** n - 1.0)
-        return float(speed * min(max(frac, 0.0), 1.0) + kept)
+        scoring = _rulebook.current().scoring
+        row = next((r for name, r in scoring.items() if event.lower().startswith(name)), scoring["auto"])
+        return row.points(your_time, best_time or your_time, max_time)
     except Exception:
         return 0.0

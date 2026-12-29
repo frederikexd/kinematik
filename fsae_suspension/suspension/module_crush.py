@@ -27,7 +27,7 @@ buckles at down to a quarter of that load. The SES does not look at thin walls b
 cautious factor is given next to it: ends free to rotate, and thin box walls checked.
 
 Honest scope: a hand calculation, compared with the SES itself and an independent solver, not with a measured module. It
-does not replace the SES. `pack_attachment` gives the load on the pack's own mounts (F.10.5). Not covered: joints and the bond lines that make plates one section, the module's
+does not replace the SES. `pack_attachment` gives the load on the pack's own mounts. Not covered: joints and the bond lines that make plates one section, the module's
 attachments (F.10.3.2), bending, holes (leave them out of the area first), and the container.
 """
 
@@ -36,6 +36,8 @@ from __future__ import annotations
 import math
 from collections.abc import Sequence
 from dataclasses import dataclass
+
+from . import rulebook as _rulebook
 
 G_MS2 = 9.81
 #: Acceleration the module's structure must withstand in each direction, g (F.10.3.1).
@@ -83,11 +85,18 @@ PACK_ATTACHMENT_N = 15000.0
 CORNER_ATTACHMENTS = 8        # fewest when there is one at every corner of the modules (F.10.5.6)
 
 
-def pack_attachment(pack_kg: float, corners: bool) -> tuple[int, float]:
+FS_ATTACHMENTS = 2            # fewest in the Formula Student rules (EV 5.5.9)
+
+
+def pack_attachment(pack_kg: float, corners: bool, attachments: int = 4) -> tuple[int, float]:
     """How many attachments a battery pack of `pack_kg` (kg, container included) needs to the chassis, and the load each
-    must withstand in any direction (N), by one of the two methods of F.10.5.5: at the `corners` of the modules, a
-    quarter of the pack's mass at 40 g each; or load based, 15 kN each, with more of them the heavier the pack."""
-    _positive("the pack's mass", pack_kg)
+    must withstand (N), by the chosen competition's rules. Formula SAE, in any direction, by one of the two methods of
+    F.10.5.5: at the `corners` of the modules, a quarter of the pack's mass at 40 g each; or load based, 15 kN each,
+    with more of them the heavier the pack. Formula Student (EV 5.5.8, T 3.3.1): the whole pack at 40 g lengthwise or
+    sideways, here shared evenly by the `attachments` it has; `corners` changes nothing."""
+    _positive("the pack's mass and the number of attachments", pack_kg, attachments)
+    if _rulebook.current().key != "fsae":
+        return FS_ATTACHMENTS, pack_kg * RULE_G["longitudinal"] * G_MS2 / attachments
     if corners:
         return CORNER_ATTACHMENTS, pack_kg * RULE_G["longitudinal"] * G_MS2 / 4.0
     return next(n for limit, n in PACK_ATTACHMENTS if pack_kg < limit), PACK_ATTACHMENT_N

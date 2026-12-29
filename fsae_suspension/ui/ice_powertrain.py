@@ -33,6 +33,7 @@ def render():
     from suspension import Hardpoints, SuspensionKinematics, VehicleDynamics, VehicleParams
     from suspension.provenance import graded
     from suspension import ice_powertrain as ice
+    from suspension import rulebook as _rulebook
     from suspension import laptime as lt
     from suspension import tiremodel as tm
 
@@ -186,9 +187,10 @@ def render():
             m2.metric("Fuel per lap", gv(fr.fuel_l * 1000, "mL", 3, fuel_based=True))
             m3.metric("Endurance fuel (22 km)", gv(end.fuel_l, "L", 3, fuel_based=True))
             m4.metric("Endurance CO2", gv(end.co2_kg, "kg", 3, fuel_based=True))
-            st.caption(f"{gv(end.l_per_100km, 'L/100 km', 3, fuel_based=True)} against the "
-                       f"{ice.FUEL_LIMIT_L_PER_100KM} L/100 km "
-                       "combustion limit of the Formula SAE Rules 2027 (D.13.4.5). The "
+            book = _rulebook.current()
+            cap = ("; no limit in the " if book.fuel_limit_l_per_100km is None else
+                   f" against the {book.fuel_limit_l_per_100km:g} L/100 km combustion limit of the ")
+            st.caption(f"{gv(end.l_per_100km, 'L/100 km', 3, fuel_based=True)}{cap}{book.ref('fuel')}. The "
                        "efficiency score needs the field's best values, so it is not computed.")
             st.line_chart(pd.DataFrame({"speed (km/h)": np.asarray(lap.lap.v) * 3.6, "gear": lap.gear_trace},
                                        index=lap.lap.s), x_label="distance (m)")

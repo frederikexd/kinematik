@@ -73,6 +73,7 @@ from dataclasses import dataclass, field as _dcfield, asdict
 from collections.abc import Callable, Iterable, Sequence
 
 import numpy as np
+from . import rulebook as _rulebook
 from ._num import vec as _vec
 
 
@@ -1930,7 +1931,15 @@ def run_express(text: str,
                 budget_s: float | None = None,
                 progress: Callable[[str], None] | None = None
                 ) -> ExpressRun:
-    """Parse → sniff → plan → run. Never raises; failures become artifacts."""
+    """Parse → sniff → plan → run. Never raises; failures become artifacts. A competition named in `text` decides the
+    rules the checks follow (suspension/rulebook.py); without one it is the choice made in the app."""
+    with _rulebook.using(_rulebook.from_text(text)):
+        return _run_express(text, files, hardpoints=hardpoints, budget_s=budget_s, progress=progress)
+
+
+def _run_express(text: str, files: Iterable[tuple[str, bytes]] | None, *, hardpoints: object | None,
+                 budget_s: float | None, progress: Callable[[str], None] | None) -> ExpressRun:
+    """`run_express` under the rulebook it has set."""
     t0 = time.time()
     say = progress or (lambda _s: None)
 

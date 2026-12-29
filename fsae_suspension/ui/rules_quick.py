@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
+from suspension import rulebook as _rulebook
 from suspension import rules_fsae as _rf
 
 MARK = {"ok": "✅", "watch": "🟡", "violation": "❌", "unknown": "⚪"}
@@ -25,7 +26,7 @@ def render(vp: Mapping[str, float] | None = None, key: str = "_rq") -> None:
     """Draw the panel. `vp` holds the car's wheelbase, track_front, track_rear and cg_height (mm)."""
     import streamlit as st
     vp = vp or {}
-    with st.expander("📏 Basic rules check for the whole car (Formula SAE 2027)"):
+    with st.expander(f"📏 Basic rules check for the whole car ({_rulebook.current().competition})"):
         c = st.columns(4)
         front = c[0].number_input("Wheel travel, front (mm)", 0.0, 200.0, None, 1.0, key=key + "_tf",
                                   help="Usable travel up and down together, with the driver in.")
@@ -37,6 +38,6 @@ def render(vp: Mapping[str, float] | None = None, key: str = "_rq") -> None:
         st.dataframe(rows({"wheelbase_mm": vp.get("wheelbase"), "track_front_mm": vp.get("track_front"),
                            "track_rear_mm": vp.get("track_rear"), "travel_front_mm": front, "travel_rear_mm": rear,
                            "steering_play_deg": play, "cg_height_mm": cg}), width="stretch", hide_index=True)
-        st.caption(f"{_rf.RULESET.label()}. Wheelbase, track and the first CG height come from the car in KinematiK. The tilt angle is that of a "
+        st.caption(f"{_rulebook.current().label()}. Wheelbase, track and the first CG height come from the car in KinematiK. The tilt angle is that of a "
                    "rigid car: springs and tires let a real one roll a little earlier. This checks five numbers, not the "
                    "whole rulebook.")

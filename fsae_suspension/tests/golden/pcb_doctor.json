@@ -26206,54 +26206,54 @@ true
 },
 "fuzz": {
 "boards": [
-"533fdbf3af5c70c72e4010afd21f9d4677d4966e4ff602c9b9d2d5bd0d5e1b05",
-"e228993c6fe48aeb764e0a8daada418de70841905e66f9c2a2f8507474757af5",
-"7cf7bf5f7bc8070804265d27cdda8f39b7c4688c8183d7e771de9f7fe884d230",
-"f9a5c24f6cc009d3f790fcc9acd9e21871460c418b6105532ac8b8b6fe7bad86",
-"d2051dad1357c48597de35418d35d4b038a3df84e08476699208d82fba11b49f",
-"f956f78d2cef692e65b2d13c918a0ad03490086085d04473bd46b9ae98dbaeb5",
-"0e6cbf25a77f837030a116041fa08fa6bf3ee545cc86c29ad30c2d0a2c62890d",
-"534bb84f0fdb298e0d370af6aa4176e1f3672eedca3a297c26362755fad85305",
-"22001d66970a1c979885396fe23dc68950f631a3f2ec426cc1514f179898c945",
-"9322b4ad8cd8b6738a5874802ef22a4ba7edae410df021ef3cbbc982ee20b5c5",
-"7bd0a9aa1aea7688433782a3ba7f7780e36a1254ca089a0df627b7e7fbf7ae44",
-"a67182ba7483f3340d9eb46d0d17bd3ab984f43d72c6e55290d5065f4cf3b657",
-"f0a18fb3d8f6d870dff84ffbd3164d3d91b75b0952e0ea1a6530a5916e3d45fd",
-"fbc1fd1459830c13d9e104080d381f0c0ec66d1d6fa80e6b31e9a69357e6c278",
-"5ba85c9efb368ef8326d468f9df09fd30ffced7038ec8dcf746e8b5e52a3bdf3",
-"a3ec757a2a32ab56cdce99cec2be1761a03b653fdb8391794b87c92ea0fe6c94",
-"78490d7343af588b127a6357fe6e51d0cbc0440ce25f6eace74583fb2eadc4db",
-"a8bca72b4ac69510a0cf2d603f21fa3cb613755f21ef1bb13332c99be47333c8",
-"68c7e77d1015f8c461b29207df10ab9c47e739d46ceee18670a4d11fa4c677a0",
-"c098258b92a9d126cdef8c1c45ebd399976329c19d38dd6ac7111fe245b716e7",
-"d561ec6949d9009e7b58b31a5b36acb68650dd86643e6fd8cb761feb86e77e9c",
-"4866ca84829e43e6bbf882e7e34d1d0bda7ebd6f9a340e08e4f18f88175b041c",
-"dff2d8080050709553c2510b6d23687fd9a22ed7b17fa3a041714e55838ab4f6",
-"ba3351f23994547751b2f2e8ef7a8f88779259738594ef7142b1f1fca723c9f9",
-"55a4ca36f5d12ba381d5bab7e0711c85c70548eeafaf7130bd67100bad85e069",
-"be3a7d9bcfd4d6524878f5997bac02c7c57b6d6bbad061c7a156bf3d7d4cdf04",
-"b5860a67e3d106c3f8658b308be0c480eaa1e79c43afa7189fc9bcbb1d843e85",
-"446c23f545fceea4e1162654a883da26197e0a0add08a950f11aed2158d8c4f9",
-"196b800d73ce579dce4ad85fb822363c5df1dd1b56a3fe171b54824f119d2a2a",
-"600443edd2b5bc8830b0695677d6e1d64c903e0d33190d5eae831c65d0685598",
-"3cd2577f354c20617934c807d58d1ccb5dbd78193e8b5cf33a2963d52974e838",
-"e6b454711f57abc9dda23bc0fb2d54becc5b78c096f5e1833c92436f3626329f",
-"526333e48db1668cc37f04f8681c20746e6982e91a7de210d94fafc69cb82b36",
+"47723369eaadb366b2ced48256d9cd5efd759046b4b0d3e8fe54a92af7a1298d",
+"873cacc0a3d13a28ac0cfe2ff7b33a6dfcb68f134409b10de41a1210151d864c",
+"9787110d2243b35451e726ace25abd310e1fc031b363a2318d0c970b51ac2de5",
+"fedf2cf9a53933036d79686e7d55d3300080667e00f9c322d57177fae6e7bf9a",
+"69be93560016bf25d205f3ad8092076ad1548c8b195642610dbb49ee9f60f048",
+"67245a73987d503f92578c852f8db0aacadc2e6dad065ef73b6455a4a3eb140b",
+"f8bc16164e8951e880566e7100cde87d9a33ede4567f67bc248af3d67184e265",
+"9d624523172d71022fe48505e7e909830617233245cdf9b1ee59bbdf6e4e3243",
+"a3fd024aa8a4616b8e09cfacbb6a6c5ae667ce0f0ccb9b5da34eafc8abf0b71d",
+"3c9dc960e7ccb43a9e3c95aa4f3a583bd795e4f4dd17e3d9f97e381f2b6b05fc",
+"e87736a31a9aa6f0fabf8d5bfbc57403889a24e31d9f785f846614ce9af5674f",
+"5e2539ed7c67e35f8d46943c566d9c18b3efb024d1410af1522fdc01427a7c33",
+"6795df46f6d89df2d99764692576fb186d2dad8aa90c3fafd19788fad90a0510",
+"d295b142e0448020698381b95dd50e0105384de7f42c3a1e6e6c88e5fd9dac94",
+"aa0162f308e50162f937ec7011c8598085c5222ce5e7ae52288662c44265e448",
+"9a174f857d7549f68ede6f64e5202ea703c8ebe7c577e79c3e65907eb00acf48",
+"f8d0127c0edbf7a9d3b5850d1a5d17c7b0da0184d83f324596ef93da2d92997b",
+"fce158dc858a8b7d67810f3098eefe53c59bd67cbdf0a3056b5fc9bbaafe3644",
+"fabdf02a0e00e9d789b978ab686e89b944da3300e82aaeacfa5e744bf2cef0de",
+"983aa3ee27a888265b9add4b2a1823d051379e5263fc361c29106d7a0a1974a8",
+"9487ca4b4dab14eb7df8c49e5154f1a7a37d7a256af861857446f38ac4521dff",
+"f2f3c45e871bba34da13c48034bfd56cfb92ffbed4dece5241112ddfcd272e84",
+"771ec8600ba632ad5b3e06f410ee3311206537234dad101943fb54d517bcea2c",
+"130d288a03b424a3c66f651d2cde6fc3bdc2ad3b804ba2c8354bd14c424eee44",
+"c408882ed51466789dbd264d9e29c9d6e1f28f5bb58ba2c13e628022ae8a2604",
+"bbcaadfbd89983ccfebd1105abcfc020a825f23d06bb43a5533b20c14144e8b2",
+"c6df633b828e7a3b1deea3bd23ebd5462e47abfc3b41122fe2fc99119af9df96",
+"de076c269b6b9537c12b99ccbe058f2851dcf80112e51adbaa09f8e7370e463b",
+"7a79ed66aa7dcfe85e56904ab91a86fb6e3084efff82f4a31a0f951a4020a46b",
+"09a077a8e93c355666509911d0db293b51e20f90197ae7c3e8757ccdbe323428",
+"3f3029257a9506674a1d1385a6e706572dd39f165c6a523492bbdc1e91822de5",
+"341011739464fc25c9f080ddcb276b6efa9c63a636231cf64689d5a74b4c4670",
+"61defa5431856b940289fa3e01e958f43da4e1b6c4edfd9de1eaefbe4285283c",
 "cd528c0ccc94c218380be8f9c429bc021e30320db51eedde929cc3caaeb90899",
-"31c54e38c69680f4f19225066ec67e2c3be6ea035938e02dfe40305e74ea9dcc",
-"666539db1ed7e5a70ed0c29e153af471ce3b3ce897d9a96172563eeec6cea6fe",
-"b426f46de1619e3fbcc977ef455f3abbb94233b1446e99197f8899795bf59a42",
-"1639ec5c30d4bf63a50f5d3211367be7f546a4445883aba30ebbd656c4b107ed",
-"2619004207ffdc15d39a83a59fa6165e266270d8c6758aecbc75796964bd0e4b",
-"49dbbed3ac97f3d1f74d69c34f0e14e308dd35adad37892289b06ca0fe0b0f91",
-"e4dfc8231d89bbbe651cfd868025b3a160e897ca6560bbad9aa4133e09556332",
-"af9d497c584c85e27b1c8bf940acc0ab5d584c804ff18d15bd31da6b59c54133",
-"3598be2249074e68dee0aefde13a1fe2ce942886b30d5b01e7393c2c8bf90b9b",
-"dbb5c3afc348351de2dd8caea8b849d2d16e98e163a27a50a20f48606146986a",
-"0468877b42d851b4cb357afbae0b4de992e2077cf19475128e873ea0e0617965",
-"e30fcff685c9484bed2a397e0f967afb314825004ff617f7f36f8afd51e54e11",
-"9da182c0d2b658fb94489e374c15310b569aa49154a7ed75daade1539efd6854",
-"2def5e913dd405a6f96b53137b8c464db50ffab0c38d59ae98beeb8b09802081"
+"166a66b19f2f066101ce958c757c95eab844fb09f365517250c9a1920b61ccda",
+"8b413b6b78a277ea23c9f5f3353c6d269d5bbd01caf6a4ede767d9695f99ccb4",
+"e9d9f63181def265e2a8ce76420751b89ca2bf3883a39124102ac89958d099cf",
+"4ecbf92616cf0dab0230e2bbc0d5a5af1d7ac1783ad60c0c4f12f27d2988e43e",
+"49bdb9c971e70f69b0960fa266656ff27e5dd1c89e0e89f2eda84a07963aa1c9",
+"41783eb1449ae42f7d6cdf039f7925de2ab78ac8277f2f4e320e0d68ebaf4366",
+"0675a3583456949b8b689085cbd89ebdb80019c80013ab6268d80af674721a3f",
+"271ea4149bc155feae96faba736da0c3bed7bc4407f80fd660e623db66be8dc6",
+"b86e4a8126745e9bfc62decbda36051782bbb22e08561fdea5affaf21a4113af",
+"a616f87686d5aed37198bb50ac1ab9ecef8ed3b3aa802d7806b0e13ff4d417ca",
+"bdd2f9067fe852c5f1dbc7e74af6e214b318b9683e8682c90454981737e57708",
+"3bb22eadd98708a9592da6f8171c253838d0dccab5669efed1dea49168a7e7c8",
+"4a690181800ce09232d5e7c92d9cb11290530013692374ea92df3ef4d0fa4e51",
+"e1be376debe9f901ae1861200f62fb719a6abe463a73d2449ca5db2ee17b7721"
 ],
 "first": {
 "pairs": [
@@ -27033,7 +27033,7 @@ true
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 2.67 mm of 'SIG' seen from above (B.Cu and F.Cu). Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'SIG' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 2.67 mm of 'SIG' seen from above (B.Cu and F.Cu). The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'SIG' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -30425,7 +30425,7 @@ false
 [
 "HV to low voltage spacing — HV605",
 "fail",
-"'HV605' (60.5 V) comes within 0.50 mm of 'OTHA' on F.Cu. Formula SAE wants at least 5 mm between the tractive system and low voltage on a bare board, or 1 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'OTHA' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board."
+"'HV605' (60.5 V) comes within 0.50 mm of 'OTHA' on F.Cu. The rules want at least 5 mm between the tractive system and low voltage on a bare board, or 1 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'OTHA' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board."
 ],
 [
 "component — F1",
@@ -31372,7 +31372,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -31810,7 +31810,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -32116,7 +32116,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -32264,7 +32264,7 @@ null,
 "",
 "## Findings (why it fails in real life)",
 "- **FAIL — fusing margin — FAN_PWR**: 'FAN_PWR' bottleneck fuses (physically melts, Onderdonk 10 s) at 0.9 A — under the required 2× safety factor on 2 A (4.0 A). A stalled fan or a short below the fuse rating opens this trace like a fuse wire, and the 'random component failure' the team chases later is actually vaporised copper. FIX covered by the ampacity width above; verify the upstream fuse trips below 0.9 A.",
-"- **FAIL — HV to low voltage spacing — HV_INV_SENSE**: 'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"- **FAIL — HV to low voltage spacing — HV_INV_SENSE**: 'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "- **WARNING — trace ampacity — FAN_PWR**: Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 2 A (demo board — declared with the demo (edit me)) it runs ≈92 °C (rise 52 °C over 40 °C ambient) — eating into the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥1.63 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥0.82 mm).",
 "- **WARNING — IR drop — FAN_PWR**: 'FAN_PWR' drops 0.30 V at 2 A over its real routed mesh (up to 149 mΩ, J1.1→U1.1) — 59% of the brown-out margin gone in copper before any connector or harness drop is counted.",
 "- **WARNING — diff pair skew — CAN**: Pair 'CAN': H routed 65.0 mm, L routed 69.7 mm — 4.7 mm skew (7%). The pair's noise immunity is common-mode rejection; unequal lengths convert inverter noise to differential error and CAN starts dropping frames under load only. FIX: length-match to within 2 mm (serpentine the short side).",
@@ -32507,7 +32507,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -33142,7 +33142,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -33675,7 +33675,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -33999,7 +33999,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -34632,7 +34632,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -34816,7 +34816,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -35349,7 +35349,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -35409,7 +35409,7 @@ null,
 "- **FAIL — fusing margin — FAN_PWR**: 'FAN_PWR' bottleneck fuses (physically melts, Onderdonk 10 s) at 0.9 A — under the required 1.5× safety factor on 20 A (30.0 A). A stalled fan or a short below the fuse rating opens this trace like a fuse wire, and the 'random component failure' the team chases later is actually vaporised copper. FIX covered by the ampacity width above; verify the upstream fuse trips below 0.9 A.",
 "- **FAIL — via bottleneck — FAN_PWR**: 'FAN_PWR' crosses layers on 2 via(s) (⌀0.3 mm drill ≈ 0.9 A each at ΔT 10 °C) but carries 20 A. The wide trace is fine — the barrel is the choke point; it overheats, the solder joint fatigues, and the board dies weeks later with no visible damage. FIX: stitch the transition with ≥23 vias (add 21 more) or use a ⌀0.6 mm drill.",
 "- **FAIL — IR drop / brown-out — FAN_PWR**: Nodal analysis of the routed copper on 'FAN_PWR' gives 132 mΩ between J1.1 and U1.1, taken as up to 161 mΩ with the model's margin and copper up to 10 % thin from the fab. At 20 A that drops 3.22 V — the 5 V rail arrives at 1.78 V, below the 4.58 V brown-out (11 V on 12 V, the board's brown-out fraction, applied to this 5 V net). On track this is the ECU resetting exactly when the fans and brake light fire together — invisible on the bench at idle current. FIX: apply the width fixes below, add a pour, or feed U1.1 directly from the rail.",
-"- **FAIL — HV to low voltage spacing — HV_INV_SENSE**: 'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"- **FAIL — HV to low voltage spacing — HV_INV_SENSE**: 'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "- **FAIL — component — F1**: Fuse F1 is marked 5 A but its net carries 20 A — it blows in normal operation, the exact 'component failed even though the design was fine' report. FIX: fit ≥25 A (25% headroom) and re-check the trace fusing margin above.",
 "- **WARNING — diff pair skew — CAN**: Pair 'CAN': H routed 65.0 mm, L routed 69.7 mm — 4.7 mm skew (7%). The pair's noise immunity is common-mode rejection; unequal lengths convert inverter noise to differential error and CAN starts dropping frames under load only. FIX: length-match to within 2 mm (serpentine the short side).",
 "- **WARNING — HV coupling — CAN**: Pair 'CAN' runs 0.80 mm from HV net 'HV_INV_SENSE' on F.Cu (≈1 mm exposed). The coupled voltage needs a field solver — not computed, not invented — but at this gap the screening budget is blown. FIX: reroute ≥2 mm away or drop a grounded guard trace between them.",
@@ -35641,7 +35641,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -36079,7 +36079,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -36385,7 +36385,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -36537,7 +36537,7 @@ null,
 "",
 "## Findings (why it fails in real life)",
 "- **FAIL — fusing margin — FAN_PWR**: 'FAN_PWR' bottleneck fuses (physically melts, Onderdonk 10 s) at 0.9 A — under the required 2× safety factor on 2 A (4.0 A). A stalled fan or a short below the fuse rating opens this trace like a fuse wire, and the 'random component failure' the team chases later is actually vaporised copper. FIX covered by the ampacity width above; verify the upstream fuse trips below 0.9 A.",
-"- **FAIL — HV to low voltage spacing — HV_INV_SENSE**: 'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"- **FAIL — HV to low voltage spacing — HV_INV_SENSE**: 'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "- **WARNING — trace ampacity — FAN_PWR**: Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 2 A (demo board — declared with the demo (edit me)) it runs ≈92 °C (rise 52 °C over 40 °C ambient) — eating into the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥1.63 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥0.82 mm).",
 "- **WARNING — IR drop — FAN_PWR**: 'FAN_PWR' drops 0.30 V at 2 A over its real routed mesh (up to 149 mΩ, J1.1→U1.1) — 59% of the brown-out margin gone in copper before any connector or harness drop is counted.",
 "- **WARNING — diff pair skew — CAN**: Pair 'CAN': H routed 65.0 mm, L routed 69.7 mm — 4.7 mm skew (7%). The pair's noise immunity is common-mode rejection; unequal lengths convert inverter noise to differential error and CAN starts dropping frames under load only. FIX: length-match to within 2 mm (serpentine the short side).",
@@ -36778,7 +36778,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -37413,7 +37413,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -37946,7 +37946,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -38270,7 +38270,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -38803,7 +38803,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -38987,7 +38987,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -39520,7 +39520,7 @@ null,
 {
 "check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -39584,7 +39584,7 @@ null,
 "- **FAIL — fusing margin — FAN_PWR**: 'FAN_PWR' bottleneck fuses (physically melts, Onderdonk 10 s) at 0.9 A — under the required 1.5× safety factor on 20 A (30.0 A). A stalled fan or a short below the fuse rating opens this trace like a fuse wire, and the 'random component failure' the team chases later is actually vaporised copper. FIX covered by the ampacity width above; verify the upstream fuse trips below 0.9 A.",
 "- **FAIL — via bottleneck — FAN_PWR**: 'FAN_PWR' crosses layers on 2 via(s) (⌀0.299999 mm drill ≈ 0.9 A each at ΔT 10 °C) but carries 20 A. The wide trace is fine — the barrel is the choke point; it overheats, the solder joint fatigues, and the board dies weeks later with no visible damage. FIX: stitch the transition with ≥23 vias (add 21 more) or use a ⌀0.6 mm drill.",
 "- **FAIL — IR drop / brown-out — FAN_PWR**: Nodal analysis of the routed copper on 'FAN_PWR' gives 132 mΩ between J1.1 and U1.1, taken as up to 161 mΩ with the model's margin and copper up to 10 % thin from the fab. At 20 A that drops 3.22 V — the 5 V rail arrives at 1.78 V, below the 4.58 V brown-out (11 V on 12 V, the board's brown-out fraction, applied to this 5 V net). On track this is the ECU resetting exactly when the fans and brake light fire together — invisible on the bench at idle current. FIX: apply the width fixes below, add a pour, or feed U1.1 directly from the rail.",
-"- **FAIL — HV to low voltage spacing — HV_INV_SENSE**: 'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"- **FAIL — HV to low voltage spacing — HV_INV_SENSE**: 'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. The rules want at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Formula SAE Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "- **FAIL — component — F1**: Fuse F1 is marked 5 A but its net carries 20 A — it blows in normal operation, the exact 'component failed even though the design was fine' report. FIX: fit ≥25 A (25% headroom) and re-check the trace fusing margin above.",
 "- **WARNING — diff pair skew — CAN**: Pair 'CAN': H routed 65.0 mm, L routed 69.7 mm — 4.7 mm skew (7%). The pair's noise immunity is common-mode rejection; unequal lengths convert inverter noise to differential error and CAN starts dropping frames under load only. FIX: length-match to within 2 mm (serpentine the short side).",
 "- **WARNING — HV coupling — CAN**: Pair 'CAN' runs 0.80 mm from HV net 'HV_INV_SENSE' on F.Cu (≈1 mm exposed). The coupled voltage needs a field solver — not computed, not invented — but at this gap the screening budget is blown. FIX: reroute ≥2 mm away or drop a grounded guard trace between them.",

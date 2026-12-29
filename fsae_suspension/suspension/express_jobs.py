@@ -37,6 +37,7 @@ import math
 from dataclasses import dataclass
 
 import numpy as np
+from . import rulebook as _rulebook
 from ._num import vec as _vec
 
 from .express import (JOBS, Artifact, Ctx, Job, register_job, _csv_bytes,
@@ -365,10 +366,8 @@ def _rulebook_footer() -> str:
     """One line, generated from the loaded ruleset rather than written by
     hand, so it cannot drift out of date the way a hardcoded year does."""
     from . import rules_fsae as rf
-    status = ("a **DRAFT for public comment**, not valid for any competition"
-              if not rf.RULESET.binding else "the published ruleset")
     return (f"**Nothing here substitutes for the rulebook.** This toolkit "
-            f"currently carries {rf.RULESET.label()}, which is {status}. "
+            f"used {rf.ruleset().label()}. "
             f"Rule numbers and thresholds move year to year — check these "
             f"loads against your season's actual text before you cut tube, "
             f"and see `rules/declared_check.md` for what the encoded subset "
@@ -1617,7 +1616,7 @@ def _job_rules_declared(ctx: Ctx) -> list[Artifact]:
     lines = rf.banner() + [
         "",
         f"Checked **{len(findings)} numbers** against "
-        f"**{rf.RULESET.label()}**.",
+        f"**{rf.ruleset().label()}**.",
         "",
         "| | rule | finding |",
         "|---|---|---|",
@@ -1677,14 +1676,20 @@ def _job_rules_measured(ctx: Ctx) -> list[Artifact]:
     i = db.series["pack_i"][ok]
     spd = db.series["speed"][ok] if "speed" in db.series else None
     res = rf.check_measured(t, v, i, speed_ms=spd)
+    timed = res.per_violation_s is not None        # Formula SAE adds seconds; Formula Student takes the fastest run
+    dwell = rf.limit("EV.3.4.1")
+    counts = rf.rule_id("EV.3.4.1" if dwell else "EV.3.4.1b")
+    window_ms = f"{rf.limit('EV.3.4.1b')*1000:.0f} ms"
+    shortest = f"{dwell*1000:.0f} ms dwell" if dwell else f"{window_ms} moving average"
 
     if res.n_violations:
         ctx.flag(
-            subsystem="Rules compliance", item="EV.3.3.1 / EV.3.4.1 power limit",
+            subsystem="Rules compliance", item=f"{rf.rule_id('EV.3.3.1')} / {counts} power limit",
             mode="Power limit exceeded in a logged run",
-            effect=f"{res.endurance_penalty_s:.0f} s of Endurance penalty "
-                   f"under EV.3.5.2; best-run disqualification in the dynamic "
-                   f"events under EV.3.5.1",
+            effect=(f"{res.endurance_penalty_s:.0f} s of Endurance penalty "
+                    f"under EV.3.5.2; best-run disqualification in the dynamic "
+                    f"events under EV.3.5.1" if timed else
+                    f"The fastest valid run of the discipline is disqualified, once per violation ({rf.rule_id('penalty')})"),
             cause=f"{res.n_violations} excursion(s) past "
                   f"{rf.limit('EV.3.3.1'):g} kW",
             severity=7, status="violation", evidence="measured",
@@ -1697,37 +1702,38 @@ def _job_rules_measured(ctx: Ctx) -> list[Artifact]:
             effect="A clean result that means nothing; a violation found at "
                    "the event instead of in the workshop",
             cause=f"{res.sample_rate_hz:.0f} Hz against a "
-                  f"{(rf.limit('EV.3.4.1') or 0.1)*1000:.0f} ms dwell",
+                  f"{shortest}",
             severity=5, status="violation", evidence="measured",
             action="Log pack voltage and current at 100 Hz or better.")
     icon = {"violation": "🔴", "watch": "🟠", "ok": "🟢", "unknown": "⚪"}
     ev_rows = [("power", a, b, k) for a, b, k in res.power_events]
     ev_rows += [("voltage", a, b, k) for a, b, k in res.voltage_events]
+    ev_rows += [("current", a, b, k) for a, b, k in res.current_events]
     ev_rows += [("regen", a, b, k) for a, b, k in res.regen_events]
     ev_rows.sort(key=lambda r: r[1])
 
     lines = rf.banner() + [
         "",
         f"Log scored at **{_fnum(res.sample_rate_hz)} Hz** using the "
-        f"violation definition in `EV.3.4.1`: an excursion counts once it "
-        f"persists continuously for "
-        f"{(rf.limit('EV.3.4.1') or 0.1)*1000:.0f} ms, **or** once a "
-        f"{(rf.limit('EV.3.4.1b') or 0.5)*1000:.0f} ms moving average crosses "
-        "the limit. Overlapping detections are merged so one excursion is "
-        "counted once.",
+        + (f"violation definition in `EV.3.4.1`: an excursion counts once it "
+           f"persists continuously for {dwell*1000:.0f} ms, **or** once a "
+           f"{window_ms} moving average crosses "
+           "the limit. Overlapping detections are merged so one excursion is "
+           "counted once." if dwell else
+           f"violation definition in `{counts}`: an excursion counts once its "
+           f"{window_ms} moving average crosses the limit."),
         "",
         "| quantity | measured | limit |", "|---|---|---|",
         f"| peak power | **{_fnum(res.peak_kw)} kW** | "
         f"{rf.limit('EV.3.3.1'):g} kW |",
         f"| peak pack voltage | **{_fnum(res.peak_v)} V** | "
         f"{rf.limit('EV.3.3.2'):g} V |",
-        "",
-    ]
+    ] + ([f"| peak current | **{_fnum(res.peak_a)} A** | {rf.limit('current'):g} A |"] if rf.limit("current") else []) + [""]
     if not res.rate_adequate:
         lines += [
             f"🔴 **This log cannot resolve the rule.** At "
             f"{_fnum(res.sample_rate_hz)} Hz there are too few samples inside "
-            f"a {(rf.limit('EV.3.4.1') or 0.1)*1000:.0f} ms dwell to say "
+            f"a {shortest} to say "
             "whether an excursion lasted long enough to count. A clean result "
             "below is the logger being blind, not the car being legal — log "
             "pack voltage and current at 100 Hz or better before trusting "
@@ -1739,13 +1745,15 @@ def _job_rules_measured(ctx: Ctx) -> list[Artifact]:
         lines += [
             f"## 🔴 {res.n_violations} "
             f"violation{'s' if res.n_violations != 1 else ''} — "
-            f"**{res.endurance_penalty_s:.0f} s** of Endurance penalty",
+            + (f"**{res.endurance_penalty_s:.0f} s** of Endurance penalty" if timed else "**the run is lost**"),
             "",
-            f"At `EV.3.5.2`'s {rf.limit('EV.3.5.2'):g} s per violation, this "
-            f"run would have added **{res.endurance_penalty_s:.0f} seconds** "
-            "to your Endurance time. In the Acceleration, Skidpad and "
-            "Autocross events the accounting is harsher: `EV.3.5.1` "
-            "disqualifies your best run for each run containing a violation.",
+            (f"At `EV.3.5.2`'s {rf.limit('EV.3.5.2'):g} s per violation, this "
+             f"run would have added **{res.endurance_penalty_s:.0f} seconds** "
+             "to your Endurance time. In the Acceleration, Skidpad and "
+             "Autocross events the accounting is harsher: `EV.3.5.1` "
+             "disqualifies your best run for each run containing a violation." if timed else
+             f"`{rf.rule_id('penalty')}` disqualifies the fastest valid run of the discipline for each violation. "
+             "Endurance has one run, so a single violation there costs all its points."),
             "",
             "| kind | from (s) | to (s) | caught by |",
             "|---|---|---|---|",
@@ -1771,9 +1779,9 @@ def _job_rules_measured(ctx: Ctx) -> list[Artifact]:
         "",
         "*The event's Energy Meter is the instrument of record, not your "
         "logger. Sensor placement, calibration and filtering all differ, so "
-        "treat a narrow pass here as a fail: `EV.3.4.3` makes tampering with "
+        "treat a narrow pass here as a fail" + (": `EV.3.4.3` makes tampering with "
         "that meter a disqualification, and arguing with it afterwards has "
-        "never worked for anybody.*",
+        "never worked for anybody.*" if timed else ".*"),
     ]
     csvb = _csv_bytes(["kind", "t_start_s", "t_end_s", "caught_by"], ev_rows)
     return [Artifact("rules/measured_check.md",
@@ -1939,7 +1947,7 @@ def _job_cooling_loop(ctx: Ctx) -> list[Artifact]:
               f"{spec.radiator_ua_w_per_k:g} W/K installed",
         severity=7, status="ok" if r.ok else "violation", evidence="modelled",
         action="Size the radiator to the required UA before the bodywork is "
-               "drawn. The rules allow plain water only (T.5.4).")
+               "drawn. The rules allow plain water only, with no additives.")
     lines = [
         f"**{'✅' if r.ok else '⚠️'}** Loop at {p_kw:g} kW shaft power.",
         "",
@@ -1962,8 +1970,8 @@ def _job_cooling_loop(ctx: Ctx) -> list[Artifact]:
         f"Same load and flow on {cl.COOLANTS[other].name.lower()}: **{alt.delta_t_k:.1f} K** "
         f"instead of {r.delta_t_k:.1f} K, and "
         f"{alt.required_ua_w_per_k:.0f} W/K of radiator instead of "
-        f"{r.required_ua_w_per_k:.0f}. Formula SAE allows plain water with no additives, "
-        "or oil on an EV (Rules 2027, T.5.4), so no glycol in the car.",
+        f"{r.required_ua_w_per_k:.0f}. The rules allow plain water with no additives, "
+        f"or oil on an EV ({_rulebook.current().ref('coolant')}), so no glycol in the car.",
         "",
         "*Lumped steady-state: one heat source, one radiator, a constant UA "
         "and no air-side model. It sizes the radiator and it does not "
@@ -2228,7 +2236,10 @@ def _job_tractive_safety(ctx: Ctx) -> list[Artifact]:
     findings = list(ts.check_precharge(pc))
     chain = ts.ShutdownChain()
     findings += list(ts.check_shutdown_chain(chain))
-    findings += list(ts.check_tsal(ts.TSAL(flash_hz=3.0, safe_threshold_v=60.0)))
+    if _rulebook.current().status_light == "TSSI":
+        findings += list(ts.check_tssi(3.0, green_steady_without_fault=True, green_off_on_fault=True))
+    else:
+        findings += list(ts.check_tsal(ts.TSAL(flash_hz=3.0, safe_threshold_v=60.0)))
     findings += list(ts.check_bspd(ts.BSPD(brake_threshold=0.6,
                                            power_threshold_w=5000.0,
                                            reaction_time_s=0.4)))

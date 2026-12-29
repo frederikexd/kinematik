@@ -3,6 +3,28 @@
 
 ## Unreleased
 
+**New: choose your competition.** The sidebar now asks for it: Formula SAE, Formula Student (Germany) or Formula Student UK. The
+checks and points follow that 2027 rulebook, and results name it (`suspension/rulebook.py`). Formula SAE stays the default, so
+nothing changes until you choose. The choice is saved with your project, and Express follows the competition you name in your
+request. What differs from Formula SAE:
+
+| | Formula Student (Germany) | Formula Student UK |
+|---|---|---|
+| Belt mounts | 13 kN for shoulder and lap, 6.5 kN for anti-submarine | the same |
+| Frame tubes | no smallest diameter; 119 mm² instead of 114 mm² for size B; full impact structure around high-voltage parts | the same |
+| Battery mounts | the whole pack at 40 g, shared by its attachments, at least two | the same |
+| Precharge | 95 % instead of 90 % | the same |
+| Current from the battery | at most 500 A | at most 500 A |
+| A power violation | only over a 500 ms average; it costs the fastest run | the same, for power and voltage |
+| Status light | TSAL: red flashes while high voltage is on | the same |
+| Wing push | 200 N on 225 cm² with at most 10 mm; 50 N anywhere with at most 25 mm | the same, a lower force may be used |
+| Points for acceleration, skidpad, autocross, endurance | 50, 50, 100, 250, on the squared gap | 70 (plus 5 in the run-off), 75, 100, 250 |
+| Fuel | no limit | 26 L/100 km |
+
+Taken from the Formula Student Rules 2027, version 1.1, and the UK 2027 Supplementary Rules, version 1.0. Other events (the Czech
+Republic, Austria, Australasia, Japan...) build on one of these and add their own rules, which KinematiK does not know. Points for
+driving without a driver are not included, and the module structure check at 40 g still follows Formula SAE's spreadsheet only.
+
 **Checked against the final Formula SAE Rules 2027 (version 1.0) and the 2027 SES. Some results change, so run these again if you
 used them:**
 

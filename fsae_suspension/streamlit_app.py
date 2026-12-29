@@ -1599,7 +1599,7 @@ def _cached_parse_board(text: str, filename: str = ""):
 # canonical JSON of that dict: geometry edits recompute, every other widget
 # interaction anywhere in the app is a cache hit and re-renders UI only.
 @st.cache_data(show_spinner=False, ttl=600, max_entries=8)
-def _cached_frame_audit(frame_json: str):
+def _cached_frame_audit(frame_json: str, rules: str = "fsae"):
     _g = tf_mod.FrameGraph.from_dict(json.loads(frame_json))
     return {"quads": _g.untriangulated_quads(),
             "landings": _g.midspan_landings(),
@@ -2704,6 +2704,7 @@ def build_project_bundle(hp=None) -> dict:
         "topology": st.session_state.get("topology", "double_wishbone"),
         "topo_hardpoints": st.session_state.get("topo_hp", {}),
         "vehicle": st.session_state.get("vp"),
+        "rulebook": st.session_state.get("rulebook"),
         "ledger": st.session_state.get("ledger"),
         "integration_document": st.session_state.get(
             "_kinematik_integration_document"),
@@ -2745,6 +2746,8 @@ def apply_project_bundle(data: dict, include_shared_ledger: bool = True) -> None
         st.session_state["_pending_topology"] = data["topology"]
     if "vehicle" in data:
         st.session_state.vp = _vehicle_with_defaults(data["vehicle"])
+    if data.get("rulebook"):
+        st.session_state.rulebook = data["rulebook"]
     if isinstance(data.get("integration_document"), dict):
         # The comprehensive committed-feature document travels with the
         # project so a loaded backup carries the same combined deliverable.
@@ -4435,6 +4438,18 @@ with st.sidebar:
              "input units change.")
     st.session_state.unit_system = _unit_sys
     _US = (_unit_sys == "us")
+    # The rules every check follows. suspension/rulebook.py reads this choice; other events build on one of these.
+    from suspension import rulebook as _rulebook
+    # The callback stores the choice before the run starts, so a rerun halfway through a page can't lose it.
+    st.session_state.rulebook_pick = _rulebook.get(st.session_state.get("rulebook")).key
+    st.selectbox(
+        "Competition", list(_rulebook.BOOKS), key="rulebook_pick",
+        on_change=lambda: st.session_state.update(rulebook=st.session_state.rulebook_pick),
+        format_func=lambda k: _rulebook.BOOKS[k].competition,
+        help="The rules that the checks and points follow. Most other events build on one of these and add their own "
+             "rules in a handbook: for the Czech Republic, Austria or the Netherlands pick Germany, for Australasia or "
+             "Japan pick Formula SAE, and check the handbook yourself.")
+    st.caption(_rulebook.current().label())
     # Per-quantity unit labels for input widgets (track the active system).
     _U_LEN = units_mod.label("mm")
     _U_MASS = units_mod.label("kg")
@@ -21147,11 +21162,7 @@ with tab_aero:
                 f'color:#a8b4bf;">{_pd["why"]}</p></div>',
                 unsafe_allow_html=True)
         st.caption(
-            "Rules note: inspectors may push on an aero device at any point and in any "
-            "direction. If it moves a lot, they may push with about 200 N: it should "
-            "not bend more than 25 mm, and less than 5 mm may stay (Formula SAE Rules "
-            "2027, IN.6.2). Formula Student has its own numbers: check the rulebook of "
-            "your event before freezing the design.")
+            _rulebook.current().wing_push + " Check the rulebook of your event before freezing the design.")
 
         # ---------------- front-end stack-up (nose vs IA) ------------------ #
         # The recurring nose question ("does the nose cone go in front of the
@@ -21282,7 +21293,7 @@ with tab_aero:
         _per_v = _el_down / _m_n
         _per_d = _el_drag / _m_n
         _per_res = float(np.hypot(_per_v, _per_d))
-        # rulebook push-test: about 200 N at any point, so one mount can get all of it
+        # rulebook push-test: 200 N at any point (Formula Student: on a 15 x 15 cm patch), so one mount can get all of it
         _per_rule = 200.0
         _per_gov = max(_per_res, _per_rule)
         _gov_src = ("aero load @ speed" if _per_res >= _per_rule
@@ -21377,8 +21388,7 @@ with tab_aero:
                 f"{_m_n} mounts → {_per_res:.0f} N per mount "
                 f"({_per_gov*_m_fos:.0f} N with FOS {_m_fos:g}).\n"
                 f"• Governing case: {_gov_src}.\n"
-                f"• Rules check: about 200 N at any point and direction, at most 25 mm "
-                f"of bending and less than 5 mm left (FSAE 2027, IN.6.2).\n"
+                f"• Rules check ({_rulebook.current().title}): {_rulebook.current().wing_push_short}.\n"
                 + ("• Nose stack-up: nose-cone skin (cover) over the honeycomb "
                    "impact attenuator → anti-intrusion plate → front bulkhead. "
                    "Wing brackets route around the IA to the bulkhead; nothing "
@@ -22700,6 +22710,14 @@ with tab_accum:
         f"Tractive power ≤ 80 kW — deliverable {uval(_max_power_kw, 'kW')} at peak current.",
         f"Deliverable power {uval(_max_power_kw, 'kW')} exceeds the 80 kW cap; "
         f"the BMS/inverter must limit current."))
+    if _rulebook.current().max_current_a and _pack_v_max > 0:
+        _i_lim = _rulebook.current().max_current_a
+        _i_pack = _peak_pack_a
+        _checks.append((
+            _i_pack <= _i_lim + 1e-6,
+            f"Pack current {round(_i_pack)} A ≤ {_i_lim:g} A ({_rulebook.current().cite['current']}).",
+            f"Pack current {round(_i_pack)} A exceeds the {_i_lim:g} A limit ({_rulebook.current().cite['current']}): "
+            f"raise the voltage or limit the current."))
     # cell current within rating
     _checks.append((
         _per_cell_a <= _cmax_a + 1e-6,
@@ -22804,22 +22822,31 @@ with tab_accum:
                                                    dir() else 8.0))
         except Exception:
             _acc_mass = 8.0
-        # Formula SAE Rules 2027, F.10.5: 40 g on a quarter of the pack at each corner, or 15 kN on each attachment.
+        # Formula SAE, F.10.5: 40 g on a quarter of the pack at each corner, or 15 kN on each attachment.
+        # Formula Student, EV 5.5.8: 40 g on the whole pack, shared by its attachments.
         from suspension import module_crush as _mcr
         _mc4 = st.columns(4)
         _acc_kg = unum(_mc4[0], "Whole pack with container (kg)", 1.0, 200.0, round(_acc_mass * 1.4, 1), "kg", step=0.5,
                        key="accum_pack_total", help="Starts at the cells plus 40 % for the housing. Use your own number.")
-        _acc_corner = _mc4[1].radio("How the pack is attached", ["At the corners", "Load based"],
-                                    key="accum_mount_method",
-                                    help="At the corners: at least eight, within 50 mm of the corners of the modules. "
-                                         "Load based: fewer or more by weight, but each carries 15 kN.") == "At the corners"
-        _acc_nmin, _acc_load = _mcr.pack_attachment(_acc_kg, _acc_corner)
+        if _rulebook.current().key == "fsae":
+            _acc_corner = _mc4[1].radio("How the pack is attached", ["At the corners", "Load based"],
+                                        key="accum_mount_method",
+                                        help="At the corners: at least eight, within 50 mm of the corners of the modules. "
+                                             "Load based: fewer or more by weight, but each carries 15 kN.") == "At the corners"
+            _acc_nmin, _acc_load = _mcr.pack_attachment(_acc_kg, _acc_corner)
+            _acc_any = "in any direction"
+        else:
+            _acc_n = int(_mc4[1].number_input("Number of attachments", _mcr.FS_ATTACHMENTS, 40, 4, 1, key="accum_mount_n",
+                                              help="At least two. The load is shared evenly here; a mount closer to the "
+                                                   "center of mass takes more."))
+            _acc_nmin, _acc_load = _mcr.pack_attachment(_acc_kg, False, _acc_n)
+            _acc_any = "lengthwise and sideways, and half of it up and down"
         _acc_nbolt = _mc4[2].number_input("Bolts per attachment", 1, 6, 1, 1, key="accum_bolt_per",
                                           help="Bolts closer together than 50 mm count as one attachment.")
         _mc4[3].markdown(metric(f"{_acc_nmin} attachments or more, each", f"{round(_acc_load)}", "N"),
                          unsafe_allow_html=True)
-        st.markdown('<p class="hint">Formula SAE Rules 2027, F.10.5: every attachment, with its bracket, insert and '
-                    'bolt, must withstand this load in any direction. The bolt check below looks at tension only.</p>',
+        st.markdown(f'<p class="hint">{_rulebook.current().ref("pack")}: every attachment, with its bracket, insert and '
+                    f'bolt, must withstand this load {_acc_any}. The bolt check below looks at tension only.</p>',
                     unsafe_allow_html=True)
         _acc_extN = _acc_load / _acc_nbolt
         _render_mount_bolt_check(
@@ -26428,7 +26455,7 @@ def render_pcb_doctor():
         'segment, Onderdonk fusing, the <b>via that chokes a wide trace</b>, '
         'true IR-drop → ECU brown-out by <b>nodal analysis of the actual routed '
         'copper mesh</b>, copper opens the rats-nest missed, the '
-        '<b>spacing Formula SAE wants between high and low voltage</b> (EV.7.5.7), differential-pair skew, HV nets coupling into '
+        '<b>spacing the rules want between high and low voltage</b>, differential-pair skew, HV nets coupling into '
         'signal pairs, and <b>component-level derating</b> (the electrolytic on '
         'hot copper, the fuse rated under its own net). Every finding says why '
         'the board fails <i>on the car</i> even though it simulated fine, names '
@@ -26728,7 +26755,7 @@ def render_pcb_doctor():
     _knobs = (float(board_ctx.rail_nominal_v), float(board_ctx.ecu_brownout_v),
               float(board_ctx.ambient_c), float(board_ctx.max_trace_temp_c),
               float(board_ctx.fuse_safety_factor), bool(_big))
-    _fp = _pcb_fingerprint(pboard, assign, _knobs)
+    _fp = _pcb_fingerprint(pboard, assign, (*_knobs, _rulebook.current().key))
     with st.spinner("Solving the large pours: this can take many minutes…" if _big
                     else "Diagnosing the routed copper…"):
         rep = _cached_diagnose(pboard, _fp, assign, _knobs)
@@ -28655,7 +28682,7 @@ with tab6:
       'run the Size comparison sourcing trade with real Δmass/Δcost, and size '
       'every subteam\'s <b>panel &amp; attachment</b> brief (seat &amp; '
       'harness, floor, firewall, aero panels). ' +
-      _html.escape(tf_mod.RULES_DISCLAIMER) + '</p>', unsafe_allow_html=True)
+      _html.escape(tf_mod.rules_disclaimer()) + '</p>', unsafe_allow_html=True)
 
   def _tf_frame():
       d = st.session_state.get("tf_frame")
@@ -28700,7 +28727,7 @@ with tab6:
           # Cached across reruns on the frame geometry itself — widget churn
           # elsewhere in the app never re-walks the graph.
           _audit = _cached_frame_audit(
-              json.dumps(st.session_state["tf_frame"], sort_keys=True))
+              json.dumps(st.session_state["tf_frame"], sort_keys=True), _rulebook.current().key)
           _quads, _lands, _tris = (_audit["quads"], _audit["landings"],
                                    _audit["tris"])
 
@@ -28946,11 +28973,12 @@ with tab6:
                                  "", "good" if _eq["passes"] else "bad"),
                           unsafe_allow_html=True)
           st.markdown(
-              f'<p class="hint">Size {_eq["size"]}, all four must hold (F.3.4.1): '
+              f'<p class="hint">Size {_eq["size"]}, all must hold ({_rulebook.current().ref("tubes")}): '
               + ", ".join(f'{_n} {"ok" if _eq[_ok] else "<b>TOO SMALL</b>"} (at least {_eq[_lim]:g} {_un})'
                           for _n, _ok, _lim, _un in (
                               ("moment of inertia", "I_ok", "I_min_mm4", "mm⁴"), ("area", "area_ok", "area_min_mm2", "mm²"),
-                              ("diameter", "od_ok", "od_min_mm", "mm"), ("wall", "wall_ok", "wall_floor_mm", "mm")))
+                              ("diameter", "od_ok", "od_min_mm", "mm"), ("wall", "wall_ok", "wall_floor_mm", "mm"))
+                          if _eq[_lim])
               + f'. Next to your Size {_eq["size"]} tube: stiffness ×{_eq["EI_ratio"]:.2f}, '
               f'mass {_eq["mass_per_m_delta_kg"]:+.3f} kg/m. Pre-validation screen '
               f'— the rulebook text decides.</p>', unsafe_allow_html=True)
@@ -29020,8 +29048,8 @@ with tab6:
       _h_m = unum(_hc[0], "Driver + gear (kg)", 40.0, 150.0, 77.0, 'kg', step=1.0, key="tf_h_m")
       _h_g = _hc[1].number_input("Frontal decel (g)", 5.0, 40.0, 20.0, 1.0,
                                  key="tf_h_g",
-                                 help="Screening judgement figure. The rules "
-                                      "ask for 15 kN per mount whatever it gives.")
+                                 help="Screening judgement figure. The rules set "
+                                      "their own minimum per mount, whatever it gives.")
       _h_sa = _hc[2].number_input("Shoulder belt angle (°)", 0.0, 45.0, 10.0,
                                   1.0, key="tf_h_sa")
       _h_la = _hc[3].number_input("Lap belt angle (°)", 30.0, 80.0, 55.0, 1.0,
@@ -34293,8 +34321,8 @@ with tab_tractive:
                                         60.0, key="tr_safe_v")
           _disc_t = _rc[1].number_input("Discharge time limit (s)", 0.1, 60.0,
                                         5.0, key="tr_disc_t")
-          _pre_frac = _rc[2].number_input("Precharge fraction", 0.5, 0.99,
-                                          0.90, key="tr_pre_frac")
+          _pre_frac = _rc[2].number_input("Precharge fraction", 0.5, 0.99, _rulebook.current().precharge_fraction,
+                                          key=f"tr_pre_frac_{_rulebook.current().key}")
           _pre_t = _rc[3].number_input("Precharge time limit (s)", 0.1, 30.0,
                                        5.0, key="tr_pre_t")
           _rules = tract_mod.Rules(safe_voltage_v=_safe_v, discharge_time_s=_disc_t,
@@ -34396,10 +34424,9 @@ with tab_tractive:
           _tc = st.columns(2)
           with _tc[0]:
               st.markdown("**Tractive system light**")
-              _fsae_light = st.radio("Competition", ["Formula SAE (TSSI)", "Formula Student (TSAL)"],
-                                     key="tsal_series", horizontal=True,
-                                     help="They are different lights. Formula SAE's flashes red on a fault; Formula "
-                                          "Student's flashes red whenever high voltage is on.") == "Formula SAE (TSSI)"
+              _fsae_light = _rulebook.current().status_light == "TSSI"
+              st.caption("Formula SAE's TSSI: red flashes on a fault." if _fsae_light else
+                         "Formula Student's TSAL: red flashes whenever high voltage is on.")
               _flash = st.number_input("Flash rate (Hz)", 0.1, 20.0, 3.0,
                                        key="tsal_hz")
               if _fsae_light:

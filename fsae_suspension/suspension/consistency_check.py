@@ -45,7 +45,7 @@ _EVIDENCE = (
     ("copper short", "geometric: copper of two nets overlapping on one layer"),
     ("copper open", "geometric: a net's copper not connected end to end"),
     ("via bottleneck", "analytical: via barrel current density"),
-    ("HV", "rule: Formula SAE spacing to low voltage (EV.7.5.7), IPC-2221 clearance between high-voltage nets"),
+    ("HV", "rule: the rulebook's spacing to low voltage, IPC-2221 clearance between high-voltage nets"),
     ("diff pair", "rule: matched width and length"),
     ("current not declared", "input gap: no declared current for this net"),
     ("declared load", "input gap: the loads file and the board disagree"),

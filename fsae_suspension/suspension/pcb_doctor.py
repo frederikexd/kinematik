@@ -53,7 +53,7 @@ PCB Doctor does four things, all analytic, all dependency-free beyond numpy:
          not a guessed length,
        * copper opens — pads on the same net not joined by any trace/via
          (the rats-nest line everyone missed; the board is dead on arrival),
-       * HV spacing: to low voltage by the Formula SAE table (EV.7.5.7),
+       * HV spacing: to low voltage by the rulebook's table (EV.7.5.7),
          between HV nets by IPC-2221 table B4 — the "worked on the
          bench, arced at 400 V in the rain" failure,
        * differential-pair skew & width asymmetry (CAN_H/CAN_L),
@@ -103,6 +103,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from . import rulebook as _rulebook
 from .interfaces import Finding, Severity
 from .electronics import (OZ_TO_UM, RHO_CU_20C, ALPHA_CU, Trace, IPC_K, ipc2152_baseline_area_mil2,
                           min_parallel_distance_mm, parallel_run_length_mm)
@@ -1911,7 +1912,8 @@ def clearance_required_mm(voltage_v: float) -> float:
 
 
 #: Spacing between the tractive system and the low-voltage system on one board, by voltage up to (V): clearance through
-#: air, creepage over a bare board, creepage under conformal coating, mm (Formula SAE Rules 2027, EV.7.5.7).
+#: air, creepage over a bare board, creepage under conformal coating, mm (Formula SAE Rules 2027, EV.7.5.7; the same
+#: table in the Formula Student Rules 2027, EV 4.3.6).
 _TS_LV_SPACING = [(50.0, 1.0, 4.0, 1.0), (150.0, 1.0, 5.0, 1.0), (300.0, 1.5, 10.0, 2.0), (600.0, 3.0, 20.0, 4.0)]
 
 
@@ -2431,9 +2433,9 @@ def _diagnose_3(st):
                     severity=Severity.FAIL if gap < coated else Severity.WARN,  # pragma: no mutate (as above)
                     subsystems=["electrics", "powertrain"],
                     message=(f"'{board.net_name(hv)}' ({v:g} V) comes within {max(gap, 0):.2f} mm of "
-                             f"'{board.net_name(s.net)}' {where}. Formula SAE wants at least {bare:g} mm between the "
+                             f"'{board.net_name(s.net)}' {where}. The rules want at least {bare:g} mm between the "
                              f"tractive system and low voltage on a bare board, or {coated:g} mm under conformal "
-                             f"coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does "
+                             f"coating ({_rulebook.current().ref('board')}), between traces on different layers too. It does "
                              f"not apply if '{board.net_name(s.net)}' belongs to the tractive system. "
                              f"FIX: keep the two in separate, marked areas of the board"
                              + (", or coat it and show that at inspection." if gap >= coated else "."))))

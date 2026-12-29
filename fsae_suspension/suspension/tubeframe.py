@@ -71,6 +71,7 @@ import math
 from dataclasses import dataclass, field, asdict
 
 import numpy as np
+from . import rulebook as _rulebook
 from ._num import vec as _vec
 
 
@@ -81,27 +82,23 @@ STEEL_RHO_KG_M3 = 7850.0          # 4130 / mild steel — close enough for both
 STEEL_E_MPA = 205000.0
 MM_PER_FT = 304.8
 
-# The four minimums a steel tube of each size must ALL meet (Formula SAE Rules 2027 v1.0, F.3.4.1): area moment of
-# inertia (mm⁴), cross-sectional area (mm²), outside diameter (mm), wall (mm). Size D's rule says 35.0 mm and names
-# 1.375 in (34.93 mm) as an example, so that one is let through.
-SIZE_MINIMUMS: dict[str, tuple[float, float, float, float]] = {
-    "A": (11320.0, 173.0, 25.0, 2.0),
-    "B": (8509.0, 114.0, 25.0, 1.2),
-    "C": (6695.0, 91.0, 25.0, 1.2),
-    "D": (18015.0, 126.0, 34.9, 1.2),
-}
+# The four minimums a steel tube of each size must ALL meet at Formula SAE (F.3.4.1): area moment of inertia (mm⁴),
+# cross-sectional area (mm²), outside diameter (mm), wall (mm). `size_check` follows the chosen competition's.
+SIZE_MINIMUMS: dict[str, tuple[float, float, float, float]] = _rulebook.BOOKS["fsae"].tube_sizes
 _ROUND = 0.5              # the rule prints whole mm⁴ and mm²: its own example tubes land within half a unit
 _SLACK_MM = 1e-9          # float tolerance on diameter and wall, mm
-
-# Load each harness attachment must carry before it fails, N (F.7.9.1, T.2.4.3): one belt, and two belts on one point
-# or a lap and an anti-submarine mount less than 125 mm apart.
-HARNESS_MIN_N = 15000.0
-HARNESS_SHARED_MIN_N = 30000.0
 
 RULES_YEAR_TRANSCRIBED = "Formula SAE 2027 v1.0 (F.3.2.1, F.3.4.1)"
 RULES_DISCLAIMER = (
     f"Size classes transcribed from the {RULES_YEAR_TRANSCRIBED} rulebook. Verify against the "
     "rulebook year you compete under.")
+
+
+def rules_disclaimer() -> str:
+    """Which rulebook the size classes come from, for the chosen competition."""
+    b = _rulebook.current()
+    return RULES_DISCLAIMER if b.key == "fsae" else (
+        f"Size classes from the {b.label()} ({b.cite['tubes']}). Check your event's own handbook too.")
 
 
 # --------------------------------------------------------------------------- #
@@ -228,11 +225,17 @@ MEMBER_CLASS_LABELS: dict[str, str] = {
 _HOOP_CLASSES = {"main_hoop", "front_hoop"}
 
 
+def member_size(member_class: str) -> str:
+    """Smallest size class for a member, by the chosen competition's rules. An unknown class is held to size C."""
+    own = _rulebook.current().tube_class_size
+    return own.get(member_class) or MEMBER_CLASS_MIN_SIZE.get(member_class, "C")
+
+
 def size_check(spec: TubeSpec, member_class: str) -> dict:
-    """`spec` against the four minimums F.3.4.1 sets for the member class's size: I (mm⁴), area (mm²), outside
-    diameter and wall (mm). All four must hold. An unknown class is held to size C."""
-    key = MEMBER_CLASS_MIN_SIZE.get(member_class, "C")
-    i_min, a_min, od_min, wall_min = SIZE_MINIMUMS[key]
+    """`spec` against the minimums the chosen competition's rules set for the member class's size: I (mm⁴), area (mm²),
+    outside diameter and wall (mm). All must hold; Formula Student sets no diameter, which shows as 0."""
+    key = member_size(member_class)
+    i_min, a_min, od_min, wall_min = _rulebook.current().tube_sizes[key]
     out = {
         "size": key, "I_min_mm4": i_min, "area_min_mm2": a_min, "od_min_mm": od_min, "wall_floor_mm": wall_min,
         "I_ok": spec.I_mm4 >= i_min - _ROUND, "area_ok": spec.area_mm2 >= a_min - _ROUND,  # pragma: no mutate (no tube sits exactly on the slack)
@@ -243,14 +246,14 @@ def size_check(spec: TubeSpec, member_class: str) -> dict:
 
 
 def size_meets_minimum(spec: TubeSpec, member_class: str) -> bool:
-    """True if `spec` meets all four minimums of the member class's size (F.3.4.1)."""
+    """True if `spec` meets all the minimums of the member class's size (`size_check`)."""
     return size_check(spec, member_class)["passes"]
 
 
 def equivalency_check(candidate: TubeSpec, member_class: str,
                       table: dict[str, TubeSpec] | None = None) -> dict:
-    """Screen a round steel tube for a member class: the four minimums of F.3.4.1, and how it compares with the
-    tube the team would otherwise buy.
+    """Screen a round steel tube for a member class: the rulebook's minimums (`size_check`), and how it compares with
+    the tube the team would otherwise buy.
 
     The rule asks for a minimum moment of inertia (mm⁴), cross-sectional area (mm²), outside diameter and wall (mm),
     and a tube must meet all four: a large thin tube can be stiff enough and still have too little area. The stiffness (E·I), strength
@@ -270,7 +273,7 @@ def equivalency_check(candidate: TubeSpec, member_class: str,
         "EI_ratio": ei_ratio,
         "bending_strength_ratio": s_ratio,
         "mass_per_m_delta_kg": candidate.mass_per_m_kg - base.mass_per_m_kg,
-        "note": RULES_DISCLAIMER,
+        "note": rules_disclaimer(),
         **chk,
     }
 
@@ -567,8 +570,8 @@ class FrameGraph:
                 cls = edge_class.get(frozenset((ring[i], ring[i + 1])))
                 if cls:
                     classes.append(cls)
-            strict = min(classes, key=lambda c: MEMBER_CLASS_MIN_SIZE[c])   # a bay's four edges are tubes, so never empty
-            spec_key = MEMBER_CLASS_MIN_SIZE[strict]
+            strict = min(classes, key=member_size)   # a bay's four edges are tubes, so never empty
+            spec_key = member_size(strict)
             spec = self.size_table.get(spec_key, default_size_table()[spec_key])
 
             findings.append({
@@ -741,7 +744,7 @@ class FrameGraph:
             changed.append(row)
             if not size_meets_minimum(to_spec, t.member_class):
                 illegal.append({**row, "member_class": t.member_class,
-                                "min_size": MEMBER_CLASS_MIN_SIZE[t.member_class]})
+                                "min_size": member_size(t.member_class)})
         return {
             "from": from_key, "to": to_key,
             "n_tubes": len(changed), "length_mm": d_len,
@@ -751,7 +754,7 @@ class FrameGraph:
             "eliminates_spec": True,      # every tube on from_key is re-specced, so the spec always leaves the BOM
             "note": ("One fewer tube spec to source is itself a procurement "
                      "win — one supplier line, one stock, no seamless-1.2 mm "
-                     "hunt. " + RULES_DISCLAIMER),
+                     "hunt. " + rules_disclaimer()),
         }
 
     def apply_consolidation(self, from_key: str, to_key: str) -> int:
@@ -903,7 +906,7 @@ FASTENER_OPTIONS: list[dict] = [
              "the bolt. Tooled removal — not quick-release."},
     {"name": "M6 8.8 bolt + welded nutplate",
      "shear_N": 7400.0, "tension_N": 6000.0, "quick_release": False,
-     "note": "The seat-grade option; nutplate welds to the tube. Too small for a belt (15 kN)."},
+     "note": "The seat-grade option; nutplate welds to the tube. Too small for a belt."},
     {"name": "Rubber-buffered pin + lanyard (aero)",
      "shear_N": 600.0, "tension_N": 300.0, "quick_release": True,
      "note": "Trailing-edge/secondary retention only — never primary."},
@@ -1049,10 +1052,11 @@ def harness_attachment_loads(driver_mass_kg: float = 77.0,
     deceleration for FSAE-scale frontal cases, 77 kg is a mid-percentile
     driver + gear, torso fraction 0.6.
 
-    The rules set a floor that is usually far higher: every attachment must
-    carry 15 kN, or 30 kN where two belts share one point (Formula SAE Rules
-    2027, F.7.9.1 and T.2.4.3). `design_N` is the larger of that and the
-    belt tension, and it is what goes into `bracket_ready`.
+    The rules set a floor that is usually far higher: at Formula SAE every
+    attachment must carry 15 kN, or 30 kN where two belts share one point
+    (F.7.9.1, T.2.4.3); Formula Student asks 13 kN, and 6.5 kN for the
+    anti-submarine belts (T 4.5.3). `design_N` is the larger of that and
+    the belt tension, and it is what goes into `bracket_ready`.
 
     Output includes `bracket_ready`: per-point loads shaped for the Brakes
     tab's bolt & bracket FoS screen (`suspension.bracket_fos.Bracket.P_N`).
@@ -1080,9 +1084,10 @@ def harness_attachment_loads(driver_mass_kg: float = 77.0,
                        "belt_tension_N": T_antisub,
                        "mounts_to": "harness-attachment class structure"})
 
+    book = _rulebook.current()
     for p in points:
-        p["rule_min_N"] = HARNESS_MIN_N
-        p["design_N"] = max(p["belt_tension_N"], HARNESS_MIN_N)
+        p["rule_min_N"] = book.belt_antisub_n if p["point"].startswith("Anti") else book.belt_n
+        p["design_N"] = max(p["belt_tension_N"], p["rule_min_N"])
 
     return {
         "decel_g": decel_g, "driver_mass_kg": driver_mass_kg,
@@ -1090,11 +1095,7 @@ def harness_attachment_loads(driver_mass_kg: float = 77.0,
         "points": points,
         "bracket_ready": [{"name": p["point"], "P_N": float(round(p["design_N"])), "load_is_shear": False}
             for p in points],
-        "note": (f"Every attachment must carry at least {HARNESS_MIN_N / 1000:.0f} kN before it fails, and "  # pragma: no mutate (1000 vs 1001 rounds the same)
-                 f"{HARNESS_SHARED_MIN_N / 1000:.0f} kN where two belts share one point or a lap and an anti-submarine "  # pragma: no mutate (as above)
-                 "mount are less than 125 mm apart (Formula SAE Rules 2027, F.7.9.1 and T.2.4.3). A lap or shoulder "
-                 "belt's bolt is at least 10 mm, or the belt maker's size if that is smaller (T.2.5.8, T.2.6.4). The belt "
-                 "tension is a screening estimate; size the tab for the larger of the two."),
+        "note": book.belt_note,
     }
 
 

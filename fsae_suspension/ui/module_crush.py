@@ -11,6 +11,7 @@ not a measured module; the panel says so."""
 from __future__ import annotations
 
 from suspension import module_crush as _mc
+from suspension import rulebook as _rulebook
 from suspension.provenance import graded
 
 PLATES, BOX, OWN = "Separate flat plates", "Plates joined into a box", "I know the area and I"
@@ -64,6 +65,10 @@ def render(cells_kg_per_module: float = 0.0, key: str = "_mcr") -> None:
     """Draw the panel. `cells_kg_per_module` (kg) is shown next to the mass, 0 to leave it out."""
     import streamlit as st
     with st.expander("🧱 Module structure at 40 g (are the cells protected from crushing?)"):
+        if _rulebook.current().key != "fsae":
+            st.info("This follows Formula SAE's rule and spreadsheet. The Formula Student rules ask for the same 40, 40 "
+                    "and 20 g on the battery container, its mounts and every cell's mounting (T 3.3.1, EV 5.5.8), and you "
+                    "show that in your own way.")
         st.caption("Formula SAE Rules 2027, F.10.3: a module's own structure, without the cells and the container, must "
                    "keep the cells from being crushed. Only a cross section that runs the whole length counts. This gives "
                    "the same column math as the 2027 SES, before you fill it in. It does not replace the SES and has "

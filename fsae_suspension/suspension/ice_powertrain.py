@@ -50,6 +50,7 @@ from dataclasses import dataclass, field, replace
 
 import numpy as np
 from . import plausibility
+from . import rulebook as _rulebook
 from ._num import vec as _vec
 
 from .throttle_dynamics import compressible_mass_flow
@@ -81,7 +82,7 @@ FUELS: dict[str, Fuel] = {
                 "density, LHV, AFR: typical published values for E85; CO2 factor and restrictor: FSAE rules"),
 }
 CO2_KG_PER_KWH_EV = 0.65
-FUEL_LIMIT_L_PER_100KM = 26.0          # Formula SAE Rules 2027, D.13.4.5: no efficiency points above it
+FUEL_LIMIT_L_PER_100KM = 26.0          # Formula SAE Rules 2027, D.13.4.5: no efficiency points above it (suspension/rulebook.py)
 ENDURANCE_KM = 22.0
 
 
@@ -862,7 +863,8 @@ def endurance_fuel(per_lap: FuelResult, distance_km: float = ENDURANCE_KM, tank_
     fl = per_lap.fuel_l * laps
     margin = None if tank_l is None else tank_l - fl * (1 + reserve_frac)
     l100 = fl / distance_km * 100
-    within = l100 <= FUEL_LIMIT_L_PER_100KM  # pragma: no mutate
+    limit = _rulebook.current().fuel_limit_l_per_100km       # Formula Student (Germany) has none
+    within = limit is None or l100 <= limit  # pragma: no mutate
     return EnduranceFuel(laps, fl, fl * fuel(fuel_key).co2_kg_per_l, l100, tank_l, margin, within)
 
 
@@ -944,10 +946,11 @@ def feasibility_gate(eng: EngineMap, gb: Gearbox, per_lap: FuelResult, *, fuel_k
         out.append(Finding("fuel tank", "PASS" if end.tank_margin_l >= 0 else "FAIL",
                            f"{end.fuel_l:.2f} L for {ENDURANCE_KM:.0f} km plus 10% reserve against {tank_l:.2f} L "
                            f"(margin {end.tank_margin_l:+.2f} L)"))
+    book = _rulebook.current()
+    against = (f"no limit ({book.ref('fuel')})" if book.fuel_limit_l_per_100km is None else
+               f"{book.fuel_limit_l_per_100km:.0f} L/100 km ({book.ref('fuel')})")
     out.append(Finding("fuel limit", "PASS" if end.within_fuel_limit else "WARN",
-                       f"{end.l_per_100km:.1f} L/100 km against {FUEL_LIMIT_L_PER_100KM:.0f} L/100 km (Formula "
-                       "SAE Rules 2027, D.13.4.5); CO2 "
-                       f"{end.co2_kg:.2f} kg"))
+                       f"{end.l_per_100km:.1f} L/100 km against {against}; CO2 {end.co2_kg:.2f} kg"))
     peak_lph = per_lap.peak_fuel_g_s * 3.6 / f.density_kg_l
     if fuel_pump_lph is None:
         out.append(Finding("fuel pump", "MISSING", f"peak demand {peak_lph:.1f} L/h; declare the pump's flow at "
