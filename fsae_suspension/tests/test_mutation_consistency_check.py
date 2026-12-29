@@ -136,5 +136,12 @@ def _unversion(x, v=None):
     return x
 
 
+def test_a_trace_on_a_board_without_a_plane_is_judged_by_the_bare_board_limit():
+    """25 A on the demo board's 10 mm trace: past the 105 C ceiling, because no copper plane spreads the heat."""
+    hit = next(f for f in C.run_check(BOARD, "demo.kicad_pcb", LOADS, "loads.csv").findings
+               if f.check == "trace ampacity — STATOR_PWR")
+    assert hit.severity == "fail" and hit.detail["run_temp_c"] > 105.0 and hit.detail["required_width_mm"] > 10.0
+
+
 def test_every_load_and_board_check(tmp_path):
     check_lazy("consistency_check", ((k, _unversion(plain(v))) for k, v in _cases(tmp_path)))

@@ -182,6 +182,28 @@ def test_the_network_against_euler_written_here():
     assert r.synthesized is True and r.provenance.startswith("SYNTHESIZED: per-cell temperatures")
     assert r.temp_grid_c().shape == (2, 3) and r.peak_grid_c()[k // 3, k % 3] == pytest.approx(peak[k])
     assert 0 < np.isnan(tw).sum() < 6 or np.isnan(tw).sum() == 0
+    assert r.cooling_w_per_k == pytest.approx(air.h_field(SMALL.positions_mm(), FANS) * SMALL.cell.surface_area_m2,
+                                              rel=1e-12)
+
+
+def test_a_cell_exactly_at_its_limit_and_one_volt_per_kelvin():
+    still = pt.CellParams(temp_warn_c=30.0, temp_limit_c=30.0)
+    r = pt.PackThermalModel(pt.PackLayout(rows=1, cols=2, cell=still), airflow=PROXY).simulate([0.0, 4.0], [0.0, 0.0])
+    assert r.final_temp_c.tolist() == [30.0, 30.0]                              # nothing heats it, so it stays put
+    assert r.time_to_limit_s.tolist() == [4.0, 4.0] and r.time_to_warn_s.tolist() == [4.0, 4.0]
+
+    def rise(dudt):
+        lay = pt.PackLayout(rows=1, cols=1, parallel=1, cell=pt.CellParams(enable_entropic=True, dudt_v_per_k=dudt))
+        return pt.PackThermalModel(lay, airflow=PROXY).simulate([0.0, 0.01], [0.0, 1.0]).final_temp_c[0] - 30.0
+    assert rise(1.0) - rise(0.0) == pytest.approx(303.15 * 0.01 / 70.0, rel=1e-3)
+
+
+def test_a_trickle_of_duct_air_still_warns_about_tight_cells():
+    tight = pt.PackLayout(rows=2, cols=2, cell=pt.CellParams(pitch_mm=22.0))
+    for cfm, warned in ((0.0, False), (0.5, True)):
+        air = pt.AirflowParams(mode="duct", duct_cfm=cfm)
+        r = pt.PackThermalModel(tight, airflow=air).simulate([0.0, 1.0], [0.0, 0.0])
+        assert any("tube-bank correlation behind the duct mode" in w for w in r.warnings) is warned
 
 
 def test_repeated_laps_defaults_and_entropic_heat():
