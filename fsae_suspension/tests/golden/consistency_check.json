@@ -73,7 +73,7 @@
   "geometric: copper of two nets overlapping on one layer",
   "geometric: a net's copper not connected end to end",
   "analytical: via barrel current density",
-  "rule: IPC-2221 clearance by voltage",
+  "rule: Formula SAE spacing to low voltage (EV.7.5.7), IPC-2221 clearance between high-voltage nets",
   "rule: matched width and length",
   "input gap: no declared current for this net",
   "input gap: the loads file and the board disagree",
@@ -1552,7 +1552,7 @@
    ],
    [
     "HV",
-    "rule: IPC-2221 clearance by voltage"
+    "rule: Formula SAE spacing to low voltage (EV.7.5.7), IPC-2221 clearance between high-voltage nets"
    ],
    [
     "diff pair",

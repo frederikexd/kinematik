@@ -61,9 +61,9 @@ marks it quoted). Then the meeting's exact what-if, **"re-spec every Size C
 into Size B"**, answers with Δmass / Δcost tube-by-tube and a one-click Apply.
 Upward merges are always rules-clean; a downward merge lists every tube that
 would fall below its member-class minimum. The equivalency screen checks any
-alternative OD × wall the way the rulebook frames it: E·I and bending strength
-must not decrease, wall must not fall below the absolute floor (2.0 mm hoops /
-harness, 1.2 mm elsewhere).
+alternative OD × wall against the four minimums of the member's size (F.3.4.1):
+moment of inertia, cross-sectional area, outside diameter and wall must all
+hold. A large thin tube can be stiff enough and still have too little area.
 
 ## 3 · Panel & attachment planner
 
@@ -76,14 +76,15 @@ points need to be" in millimetres. Every shortlisted fastener family
 (quarter-turn Dzus, Camloc, rivnut, welded nutplate…) is screened against the
 per-fastener load with its quick-release flag, so "quick-release floor /
 firewall" is a verdict, not a debate. Harness attachment loads resolve per
-point at a chosen deceleration and belt geometry, shaped to drop straight into
+point at a chosen deceleration and belt geometry, next to the 15 kN the rules
+ask of every mount (F.7.9.1); the larger of the two goes into
 the Brakes tab's bolt & bracket FoS screen; the seat-mount check answers
 "removable AND strong enough" for a chosen mount count and fastener.
 
 ## Honesty rules
 
-- Size classes are transcribed from the FSAE 2024-25 baseline — verify against
-  the year you compete under (the meeting itself flags 2027 changes).
+- Size classes are transcribed from the Formula SAE Rules 2027, version 1.0
+  (F.3.2.1 and F.3.4.1) — verify against the year you compete under.
 - Fastener capacities and g-cases are labelled judgement screening figures;
   confirm with vendor data and the rulebook before manufacture.
 - Pre-validation only: this finds the missing diagonal and sizes the tab.

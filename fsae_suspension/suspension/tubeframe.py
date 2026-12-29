@@ -31,8 +31,8 @@ Three chassis-meeting pain points, three computable answers:
         merge C into B and the whole car gets ΔM kg heavier and Δ$ cheaper
         (or dearer), tube by tube.  An equivalency helper screens any
         alternative OD×wall against the rules baseline the way the rulebook
-        frames it — bending stiffness (E·I) and bending strength must not
-        decrease, wall must not fall below the absolute floor.
+        frames it — moment of inertia, area, outside diameter and wall must
+        all meet the minimum of its size.
 
     PANELS & ATTACHMENTS
         The subteam to-dos — seat & harness mounting, quick-release chassis
@@ -48,7 +48,7 @@ Three chassis-meeting pain points, three computable answers:
         the existing bolt & bracket FoS screen.
 
 HONESTY RULES (same as everywhere else in KinematiK)
-    · Rules-minimum tables encode the classic FSAE steel-tube size classes and
+    · Rules-minimum tables encode the FSAE steel-tube size classes and
       are labelled with the year they were transcribed from.  ALWAYS verify
       against the rulebook year you will compete under — rules move, and the
       meeting itself says 2027 moves them again.
@@ -81,12 +81,24 @@ STEEL_RHO_KG_M3 = 7850.0          # 4130 / mild steel — close enough for both
 STEEL_E_MPA = 205000.0
 MM_PER_FT = 304.8
 
-# Absolute wall-thickness floors for steel alternative tubing (FSAE F.3.4-style):
-# hoops & harness attachment may never go below 2.0 mm, everything else 1.2 mm.
-MIN_WALL_HOOP_MM = 2.0
-MIN_WALL_OTHER_MM = 1.2
+# The four minimums a steel tube of each size must ALL meet (Formula SAE Rules 2027 v1.0, F.3.4.1): area moment of
+# inertia (mm⁴), cross-sectional area (mm²), outside diameter (mm), wall (mm). Size D's rule says 35.0 mm and names
+# 1.375 in (34.93 mm) as an example, so that one is let through.
+SIZE_MINIMUMS: dict[str, tuple[float, float, float, float]] = {
+    "A": (11320.0, 173.0, 25.0, 2.0),
+    "B": (8509.0, 114.0, 25.0, 1.2),
+    "C": (6695.0, 91.0, 25.0, 1.2),
+    "D": (18015.0, 126.0, 34.9, 1.2),
+}
+_ROUND = 0.5              # the rule prints whole mm⁴ and mm²: its own example tubes land within half a unit
+_SLACK_MM = 1e-9          # float tolerance on diameter and wall, mm
 
-RULES_YEAR_TRANSCRIBED = "FSAE 2024-25 (F.3.2 baseline classes)"
+# Load each harness attachment must carry before it fails, N (F.7.9.1, T.2.4.3): one belt, and two belts on one point
+# or a lap and an anti-submarine mount less than 125 mm apart.
+HARNESS_MIN_N = 15000.0
+HARNESS_SHARED_MIN_N = 30000.0
+
+RULES_YEAR_TRANSCRIBED = "Formula SAE 2027 v1.0 (F.3.2.1, F.3.4.1)"
 RULES_DISCLAIMER = (
     f"Size classes transcribed from the {RULES_YEAR_TRANSCRIBED} rulebook. Verify against the "
     "rulebook year you compete under.")
@@ -153,11 +165,12 @@ class TubeSpec:
 
 
 def default_size_table() -> dict[str, TubeSpec]:
-    """The team's three size classes, priced from the 06/29 meeting.
+    """The four size classes; A to C are priced from the 06/29 meeting.
 
     A = 25.4 × 2.4  (hoops / shoulder-harness bar class)
     B = 25.4 × 1.65 (side impact / bulkhead / bracing / harness class)
     C = 25.4 × 1.2  (bulkhead support / bracing support class)
+    D = 35 × 1.2    (a bent upper side impact member)
 
     Meeting note verbatim: "When 1.2 mm tubing is offered, it is close to
     $10/ft" and it must be SEAMLESS, which is what makes it scarce.  A and B
@@ -171,22 +184,25 @@ def default_size_table() -> dict[str, TubeSpec]:
                       sourcing_risk="seamless 1.2 mm wall is hard to source "
                                     "(most suppliers stock welded, not "
                                     "drawn-over-mandrel seamless)"),
+        "D": TubeSpec("D", 35.0, 1.20, cost_per_ft_usd=10.00),
     }
 
 
-# Member class -> minimum size-class key. Transcribed from the classic FSAE
-# steel-tube table; ALWAYS re-verify against the competition-year rulebook.
+# Member class -> minimum size-class key (F.3.2.1); ALWAYS re-verify against the
+# competition-year rulebook.
 MEMBER_CLASS_MIN_SIZE: dict[str, str] = {
     "main_hoop":                 "A",
     "front_hoop":                "A",
     "shoulder_harness_bar":      "A",
     "side_impact":               "B",
+    "bent_upper_side_impact":    "D",
     "front_bulkhead":            "B",
     "roll_hoop_bracing":         "B",
     "harness_attachment":        "B",
     "accumulator_protection":    "B",   # EV
     "front_bulkhead_support":    "C",
     "main_hoop_bracing_support": "C",
+    "shoulder_harness_bracing":  "C",
     "ts_component_protection":   "C",   # EV
     "non_structural":            "C",   # bodywork tabs etc. — no rules floor,
                                         # C used as the practical minimum stock
@@ -197,12 +213,14 @@ MEMBER_CLASS_LABELS: dict[str, str] = {
     "front_hoop":                "Front hoop",
     "shoulder_harness_bar":      "Shoulder harness bar",
     "side_impact":               "Side impact structure",
+    "bent_upper_side_impact":    "Bent upper side impact member",
     "front_bulkhead":            "Front bulkhead",
     "roll_hoop_bracing":         "Roll hoop bracing",
     "harness_attachment":        "Harness attachment (non-shoulder)",
     "accumulator_protection":    "Accumulator protection (EV)",
     "front_bulkhead_support":    "Front bulkhead support",
     "main_hoop_bracing_support": "Main hoop bracing support",
+    "shoulder_harness_bracing":  "Shoulder harness bar bracing",
     "ts_component_protection":   "TS component protection (EV)",
     "non_structural":            "Non-structural / bodywork",
 }
@@ -210,59 +228,50 @@ MEMBER_CLASS_LABELS: dict[str, str] = {
 _HOOP_CLASSES = {"main_hoop", "front_hoop"}
 
 
-def size_meets_minimum(spec: TubeSpec, member_class: str,
-                       table: dict[str, TubeSpec] | None = None) -> bool:
-    """True if `spec` is at or above the member class's minimum size class.
+def size_check(spec: TubeSpec, member_class: str) -> dict:
+    """`spec` against the four minimums F.3.4.1 sets for the member class's size: I (mm⁴), area (mm²), outside
+    diameter and wall (mm). All four must hold. An unknown class is held to size C."""
+    key = MEMBER_CLASS_MIN_SIZE.get(member_class, "C")
+    i_min, a_min, od_min, wall_min = SIZE_MINIMUMS[key]
+    out = {
+        "size": key, "I_min_mm4": i_min, "area_min_mm2": a_min, "od_min_mm": od_min, "wall_floor_mm": wall_min,
+        "I_ok": spec.I_mm4 >= i_min - _ROUND, "area_ok": spec.area_mm2 >= a_min - _ROUND,  # pragma: no mutate (no tube sits exactly on the slack)
+        "od_ok": spec.od_mm >= od_min - _SLACK_MM, "wall_ok": spec.wall_mm >= wall_min - _SLACK_MM,  # pragma: no mutate (as above)
+    }
+    out["passes"] = out["I_ok"] and out["area_ok"] and out["od_ok"] and out["wall_ok"]
+    return out
 
-    Same-OD comparison: wall must not be thinner than the class minimum and OD
-    must not be smaller.  Different-OD alternatives go through
-    `equivalency_check` instead — this is the fast path for the A/B/C family.
-    """
-    table = table or default_size_table()
-    min_key = MEMBER_CLASS_MIN_SIZE.get(member_class, "C")
-    ref = table.get(min_key) or default_size_table()[min_key]
-    return spec.wall_mm >= ref.wall_mm - 1e-9 and spec.od_mm >= ref.od_mm - 1e-9  # pragma: no mutate (float tolerance: the comparisons differ only at the 1e-9 slack itself)
+
+def size_meets_minimum(spec: TubeSpec, member_class: str) -> bool:
+    """True if `spec` meets all four minimums of the member class's size (F.3.4.1)."""
+    return size_check(spec, member_class)["passes"]
 
 
 def equivalency_check(candidate: TubeSpec, member_class: str,
                       table: dict[str, TubeSpec] | None = None) -> dict:
-    """Screen an alternative OD × wall against the rules baseline for a class.
+    """Screen a round steel tube for a member class: the four minimums of F.3.4.1, and how it compares with the
+    tube the team would otherwise buy.
 
-    Rulebook framing (alternative steel tubing): the candidate must have
-    bending stiffness E·I and bending strength NOT LESS than the specified
-    baseline, and wall thickness not below the absolute floor (2.0 mm for
-    hoops / harness attachment, 1.2 mm elsewhere).  Bending strength is
-    compared as section modulus S (same steel both sides, so yield cancels).
+    The rule asks for a minimum moment of inertia (mm⁴), cross-sectional area (mm²), outside diameter and wall (mm),
+    and a tube must meet all four: a large thin tube can be stiff enough and still have too little area. The stiffness (E·I), strength
+    (section modulus) and mass against the team's own size-class tube are for comparison and do not decide.
 
-    Pre-validation screen only — a rules-officer question ends at the actual
-    rulebook text, not here.
+    Pre-validation screen only — a rules-officer question ends at the actual rulebook text, not here.
     """
     table = table or default_size_table()
-    min_key = MEMBER_CLASS_MIN_SIZE.get(member_class, "C")
-    base = table.get(min_key) or default_size_table()[min_key]
-
-    floor = (MIN_WALL_HOOP_MM
-             if (member_class in _HOOP_CLASSES
-                 or member_class in ("shoulder_harness_bar",
-                                     "harness_attachment"))
-             else MIN_WALL_OTHER_MM)
-
+    chk = size_check(candidate, member_class)
+    base = table.get(chk["size"]) or default_size_table()[chk["size"]]
     ei_ratio = candidate.EI_Nmm2 / base.EI_Nmm2 if base.EI_Nmm2 else math.inf  # pragma: no mutate (a catalog tube always has stiffness)
     s_ratio = candidate.S_mm3 / base.S_mm3 if base.S_mm3 else math.inf  # pragma: no mutate (a catalog tube always has a section modulus)
-    wall_ok = candidate.wall_mm >= floor - 1e-9  # pragma: no mutate (float tolerance: the comparisons differ only at the 1e-9 slack itself)
-    passes = ei_ratio >= 1.0 - 1e-9 and s_ratio >= 1.0 - 1e-9 and wall_ok  # pragma: no mutate (float tolerance: the comparisons differ only at the 1e-9 slack itself)
-
     return {
         "member_class": member_class,
         "baseline": base.as_dict(),
         "candidate": candidate.as_dict(),
         "EI_ratio": ei_ratio,
         "bending_strength_ratio": s_ratio,
-        "wall_floor_mm": floor,
-        "wall_ok": wall_ok,
         "mass_per_m_delta_kg": candidate.mass_per_m_kg - base.mass_per_m_kg,
-        "passes": passes,
         "note": RULES_DISCLAIMER,
+        **chk,
     }
 
 
@@ -730,7 +739,7 @@ class FrameGraph:
             row = {"tube": t.name, "length_mm": round(L, 1),
                    "d_mass_kg": round(dm, 3), "d_cost_usd": round(dc, 2)}
             changed.append(row)
-            if not size_meets_minimum(to_spec, t.member_class, self.size_table):
+            if not size_meets_minimum(to_spec, t.member_class):
                 illegal.append({**row, "member_class": t.member_class,
                                 "min_size": MEMBER_CLASS_MIN_SIZE[t.member_class]})
         return {
@@ -775,8 +784,7 @@ class FrameGraph:
                 "mass_kg": round(spec.mass_kg(L), 3),
                 "cost_usd": round(spec.cost_usd(L), 2),
                 "euler_Pcr_kN": round(self.euler_buckling_kN(t), 1),
-                "meets_min": size_meets_minimum(spec, t.member_class,
-                                                self.size_table),
+                "meets_min": size_meets_minimum(spec, t.member_class),
             })
         return rows
 
@@ -895,7 +903,7 @@ FASTENER_OPTIONS: list[dict] = [
              "the bolt. Tooled removal — not quick-release."},
     {"name": "M6 8.8 bolt + welded nutplate",
      "shear_N": 7400.0, "tension_N": 6000.0, "quick_release": False,
-     "note": "The harness/seat-grade option; nutplate welds to the tube."},
+     "note": "The seat-grade option; nutplate welds to the tube. Too small for a belt (15 kN)."},
     {"name": "Rubber-buffered pin + lanyard (aero)",
      "shear_N": 600.0, "tension_N": 300.0, "quick_release": True,
      "note": "Trailing-edge/secondary retention only — never primary."},
@@ -1028,7 +1036,7 @@ def harness_attachment_loads(driver_mass_kg: float = 77.0,
                              lap_angle_deg: float = 55.0,
                              n_shoulder: int = 2, n_lap: int = 2,
                              n_antisub: int = 2) -> dict:
-    """Per-attachment-point belt loads at a frontal deceleration.
+    """Per-attachment-point belt loads at a frontal deceleration, and the load the rules ask for.
 
     The screening statics the seat & harness subteam needs before CAD: at
     `decel_g` the driver's inertial force m·g·decel splits between the
@@ -1039,10 +1047,12 @@ def harness_attachment_loads(driver_mass_kg: float = 77.0,
 
     Numbers to treat as judgement and verify: 20 g is a common screening
     deceleration for FSAE-scale frontal cases, 77 kg is a mid-percentile
-    driver + gear, torso fraction 0.6.  The rulebook governs WHERE these
-    mount (shoulder straps to the shoulder-harness-bar class tube; lap and
-    antisub to harness-attachment class structure) — this function sizes the
-    tab, the rulebook sites it.
+    driver + gear, torso fraction 0.6.
+
+    The rules set a floor that is usually far higher: every attachment must
+    carry 15 kN, or 30 kN where two belts share one point (Formula SAE Rules
+    2027, F.7.9.1 and T.2.4.3). `design_N` is the larger of that and the
+    belt tension, and it is what goes into `bracket_ready`.
 
     Output includes `bracket_ready`: per-point loads shaped for the Brakes
     tab's bolt & bracket FoS screen (`suspension.bracket_fos.Bracket.P_N`).
@@ -1070,16 +1080,21 @@ def harness_attachment_loads(driver_mass_kg: float = 77.0,
                        "belt_tension_N": T_antisub,
                        "mounts_to": "harness-attachment class structure"})
 
+    for p in points:
+        p["rule_min_N"] = HARNESS_MIN_N
+        p["design_N"] = max(p["belt_tension_N"], HARNESS_MIN_N)
+
     return {
         "decel_g": decel_g, "driver_mass_kg": driver_mass_kg,
         "F_total_N": F_total,
         "points": points,
-        "bracket_ready": [{"name": p["point"], "P_N": float(round(p["belt_tension_N"])), "load_is_shear": False}
+        "bracket_ready": [{"name": p["point"], "P_N": float(round(p["design_N"])), "load_is_shear": False}
             for p in points],
-        "note": ("Screening statics with judgement inputs — the rulebook "
-                 "sites the mounts and may require attachment-strength "
-                 "proof; run each tab through the bolt & bracket FoS screen "
-                 "with these P_N values, then confirm per the rulebook."),
+        "note": (f"Every attachment must carry at least {HARNESS_MIN_N / 1000:.0f} kN before it fails, and "  # pragma: no mutate (1000 vs 1001 rounds the same)
+                 f"{HARNESS_SHARED_MIN_N / 1000:.0f} kN where two belts share one point or a lap and an anti-submarine "  # pragma: no mutate (as above)
+                 "mount are less than 125 mm apart (Formula SAE Rules 2027, F.7.9.1 and T.2.4.3). A lap or shoulder "
+                 "belt's bolt is at least 10 mm, or the belt maker's size if that is smaller (T.2.5.8, T.2.6.4). The belt "
+                 "tension is a screening estimate; size the tab for the larger of the two."),
     }
 
 

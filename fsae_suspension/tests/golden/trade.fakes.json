@@ -26,9 +26,9 @@
     {
      "acquisition_usd": 500.0,
      "actionable": true,
-     "delta_points_median": 31.77777777777778,
-     "delta_points_p05": 31.77777777777778,
-     "delta_points_p95": 31.77777777777778,
+     "delta_points_median": 37.736111111111114,
+     "delta_points_p05": 37.736111111111114,
+     "delta_points_p95": 37.736111111111114,
      "fab_hours": 0.0,
      "label": "b",
      "nominal": {
@@ -46,10 +46,10 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 15.734265734265733
+     "usd_per_point": 13.249907986750092
     }
    ],
-   "text": "SEPARABLE FROM THE BASELINE. 'b' beats 'base' by +31.8 points (90% band +31.8 … +31.8); the sign holds across the whole swept band at $16 per point."
+   "text": "SEPARABLE FROM THE BASELINE. 'b' beats 'base' by +37.7 points (90% band +37.7 … +37.7); the sign holds across the whole swept band at $13 per point."
   },
   [
    [
@@ -176,7 +176,7 @@
  ],
  "compare.default_unc": [
   602,
-  24.86956521739132
+  30.506666666666696
  ],
  "compare.defaults": [
   {
@@ -205,9 +205,9 @@
     {
      "acquisition_usd": 500.0,
      "actionable": true,
-     "delta_points_median": 31.77777777777778,
-     "delta_points_p05": 31.77777777777778,
-     "delta_points_p95": 31.77777777777778,
+     "delta_points_median": 37.736111111111114,
+     "delta_points_p05": 37.736111111111114,
+     "delta_points_p95": 37.736111111111114,
      "fab_hours": 0.0,
      "label": "b",
      "nominal": {
@@ -225,10 +225,10 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 15.734265734265733
+     "usd_per_point": 13.249907986750092
     }
    ],
-   "text": "SEPARABLE FROM THE BASELINE. 'b' beats 'base' by +31.8 points (90% band +31.8 … +31.8); the sign holds across the whole swept band at $16 per point."
+   "text": "SEPARABLE FROM THE BASELINE. 'b' beats 'base' by +37.7 points (90% band +37.7 … +37.7); the sign holds across the whole swept band at $13 per point."
   },
   [
    [
@@ -380,9 +380,9 @@
     {
      "acquisition_usd": 900.0,
      "actionable": true,
-     "delta_points_median": 24.86956521739132,
-     "delta_points_p05": 24.86956521739132,
-     "delta_points_p95": 24.86956521739132,
+     "delta_points_median": 30.506666666666696,
+     "delta_points_p05": 30.506666666666696,
+     "delta_points_p95": 30.506666666666696,
      "fab_hours": 4.0,
      "label": "a",
      "nominal": {
@@ -400,10 +400,10 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 36.188811188811165
+     "usd_per_point": 29.501748251748225
     }
    ],
-   "text": "SEPARABLE FROM THE BASELINE. 'a' beats 'base' by +24.9 points (90% band +24.9 … +24.9); the sign holds across the whole swept band at $36 per point, plus 4 team-hours of fabrication."
+   "text": "SEPARABLE FROM THE BASELINE. 'a' beats 'base' by +30.5 points (90% band +30.5 … +30.5); the sign holds across the whole swept band at $30 per point, plus 4 team-hours of fabrication."
   },
   [
    [
@@ -922,9 +922,9 @@
    "decidable": true,
    "pairwise": {
     "a|b": {
-     "median": -6.217391304347807,
-     "p05": -6.217391304347807,
-     "p95": -6.217391304347807,
+     "median": -6.931420241565995,
+     "p05": -6.931420241565995,
+     "p95": -6.931420241565995,
      "separable": true,
      "sign_stable": true
     }
@@ -949,9 +949,9 @@
     {
      "acquisition_usd": 900.0,
      "actionable": true,
-     "delta_points_median": -24.86956521739132,
-     "delta_points_p05": -24.86956521739132,
-     "delta_points_p95": -24.86956521739132,
+     "delta_points_median": -30.506666666666696,
+     "delta_points_p05": -30.506666666666696,
+     "delta_points_p95": -30.506666666666696,
      "fab_hours": 4.0,
      "label": "a",
      "nominal": {
@@ -974,9 +974,9 @@
     {
      "acquisition_usd": 500.0,
      "actionable": true,
-     "delta_points_median": -18.652173913043512,
-     "delta_points_p05": -18.652173913043512,
-     "delta_points_p95": -18.652173913043512,
+     "delta_points_median": -23.5752464251007,
+     "delta_points_p05": -23.5752464251007,
+     "delta_points_p95": -23.5752464251007,
      "fab_hours": 0.0,
      "label": "b",
      "nominal": {
@@ -997,7 +997,7 @@
      "usd_per_point": null
     }
    ],
-   "text": "SEPARABLE, AND NEGATIVE. Every separable option is WORSE than 'base'; 'a' loses -24.9 points. Do not buy on lap time."
+   "text": "SEPARABLE, AND NEGATIVE. Every separable option is WORSE than 'base'; 'a' loses -30.5 points. Do not buy on lap time."
   },
   [
    [
@@ -1190,9 +1190,9 @@
    "decidable": true,
    "pairwise": {
     "a|b": {
-     "median": -25.21497584541065,
-     "p05": -31.77777777777778,
-     "p95": -18.65217391304352,
+     "median": -29.940575549519682,
+     "p05": -37.736111111111114,
+     "p95": -22.14503998792825,
      "separable": true,
      "sign_stable": true
     }
@@ -1212,14 +1212,14 @@
      "mass effect (exact — the part's mass enters the vehicle model)"
     ]
    },
-   "resolution": 12.572946859903325,
+   "resolution": 16.903030795520635,
    "results": [
     {
      "acquisition_usd": 900.0,
      "actionable": true,
-     "delta_points_median": -25.145893719806786,
-     "delta_points_p05": -25.422222222222253,
-     "delta_points_p95": -24.86956521739132,
+     "delta_points_median": -29.85068683049781,
+     "delta_points_p05": -30.506666666666696,
+     "delta_points_p95": -29.194706994328925,
      "fab_hours": 4.0,
      "label": "a",
      "nominal": {
@@ -1242,9 +1242,9 @@
     {
      "acquisition_usd": 500.0,
      "actionable": false,
-     "delta_points_median": 0.06908212560386318,
-     "delta_points_p05": -6.2173913043477995,
-     "delta_points_p95": 6.355555555555526,
+     "delta_points_median": 0.08988871902187157,
+     "delta_points_p05": -8.361626678738446,
+     "delta_points_p95": 8.54140411678219,
      "fab_hours": 0.0,
      "label": "b",
      "nominal": {
@@ -1265,7 +1265,7 @@
      "usd_per_point": null
     }
    ],
-   "text": "SEPARABLE, AND NEGATIVE. Every separable option is WORSE than 'base'; 'a' loses -25.1 points. Do not buy on lap time."
+   "text": "SEPARABLE, AND NEGATIVE. Every separable option is WORSE than 'base'; 'a' loses -29.9 points. Do not buy on lap time."
   },
   [
    [
@@ -1472,14 +1472,14 @@
      "mass effect (exact — the part's mass enters the vehicle model)"
     ]
    },
-   "resolution": 11.556734693877516,
+   "resolution": 15.577311504122264,
    "results": [
     {
      "acquisition_usd": 900.0,
      "actionable": false,
-     "delta_points_median": 0.058367346938773323,
-     "delta_points_p05": -5.719999999999985,
-     "delta_points_p95": 5.836734693877531,
+     "delta_points_median": 0.07634424793882033,
+     "delta_points_p05": -7.712311504122312,
+     "delta_points_p95": 7.864999999999952,
      "fab_hours": 4.0,
      "label": "a",
      "nominal": {
@@ -1633,9 +1633,9 @@
    "decidable": true,
    "pairwise": {
     "a|b": {
-     "median": -6.355555555555526,
-     "p05": -6.355555555555526,
-     "p95": -6.355555555555526,
+     "median": -8.54140411678219,
+     "p05": -8.54140411678219,
+     "p95": -8.54140411678219,
      "separable": true,
      "sign_stable": true
     }
@@ -1660,9 +1660,9 @@
     {
      "acquisition_usd": 900.0,
      "actionable": true,
-     "delta_points_median": 25.422222222222253,
-     "delta_points_p05": 25.422222222222253,
-     "delta_points_p95": 25.422222222222253,
+     "delta_points_median": 29.194706994328925,
+     "delta_points_p05": 29.194706994328925,
+     "delta_points_p95": 29.194706994328925,
      "fab_hours": 4.0,
      "label": "a",
      "nominal": {
@@ -1680,14 +1680,14 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 35.40209790209786
+     "usd_per_point": 30.827505827505824
     },
     {
      "acquisition_usd": 500.0,
      "actionable": true,
-     "delta_points_median": 31.77777777777778,
-     "delta_points_p05": 31.77777777777778,
-     "delta_points_p95": 31.77777777777778,
+     "delta_points_median": 37.736111111111114,
+     "delta_points_p05": 37.736111111111114,
+     "delta_points_p95": 37.736111111111114,
      "fab_hours": 0.0,
      "label": "b",
      "nominal": {
@@ -1705,10 +1705,10 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 15.734265734265733
+     "usd_per_point": 13.249907986750092
     }
    ],
-   "text": "SEPARABLE FROM THE BASELINE. 'b' beats 'base' by +31.8 points (90% band +31.8 … +31.8); the sign holds across the whole swept band at $16 per point."
+   "text": "SEPARABLE FROM THE BASELINE. 'b' beats 'base' by +37.7 points (90% band +37.7 … +37.7); the sign holds across the whole swept band at $13 per point."
   },
   [
    [
@@ -1793,9 +1793,9 @@
    "decidable": true,
    "pairwise": {
     "a|b": {
-     "median": -6.355555555555526,
-     "p05": -6.355555555555526,
-     "p95": -6.355555555555526,
+     "median": -8.54140411678219,
+     "p05": -8.54140411678219,
+     "p95": -8.54140411678219,
      "separable": true,
      "sign_stable": true
     }
@@ -1820,9 +1820,9 @@
     {
      "acquisition_usd": 900.0,
      "actionable": true,
-     "delta_points_median": 25.422222222222253,
-     "delta_points_p05": 25.422222222222253,
-     "delta_points_p95": 25.422222222222253,
+     "delta_points_median": 29.194706994328925,
+     "delta_points_p05": 29.194706994328925,
+     "delta_points_p95": 29.194706994328925,
      "fab_hours": 4.0,
      "label": "a",
      "nominal": {
@@ -1840,14 +1840,14 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 35.40209790209786
+     "usd_per_point": 30.827505827505824
     },
     {
      "acquisition_usd": 500.0,
      "actionable": true,
-     "delta_points_median": 31.77777777777778,
-     "delta_points_p05": 31.77777777777778,
-     "delta_points_p95": 31.77777777777778,
+     "delta_points_median": 37.736111111111114,
+     "delta_points_p05": 37.736111111111114,
+     "delta_points_p95": 37.736111111111114,
      "fab_hours": 0.0,
      "label": "b",
      "nominal": {
@@ -1865,10 +1865,10 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 15.734265734265733
+     "usd_per_point": 13.249907986750092
     }
    ],
-   "text": "SEPARABLE FROM THE BASELINE. 'b' beats 'base' by +31.8 points (90% band +31.8 … +31.8); the sign holds across the whole swept band at $16 per point."
+   "text": "SEPARABLE FROM THE BASELINE. 'b' beats 'base' by +37.7 points (90% band +37.7 … +37.7); the sign holds across the whole swept band at $13 per point."
   },
   [
    [
@@ -2080,9 +2080,9 @@
     {
      "acquisition_usd": 900.0,
      "actionable": true,
-     "delta_points_median": 0.02860286028601422,
-     "delta_points_p05": 0.02860286028601422,
-     "delta_points_p95": 0.02860286028601422,
+     "delta_points_median": 0.03972023611108,
+     "delta_points_p05": 0.03972023611108,
+     "delta_points_p95": 0.03972023611108,
      "fab_hours": 4.0,
      "label": "a",
      "nominal": {
@@ -2100,10 +2100,10 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 31465.38461540044
+     "usd_per_point": 22658.47558113946
     }
    ],
-   "text": "SEPARABLE FROM THE BASELINE. 'a' beats 'base' by +0.0 points (90% band +0.0 … +0.0); the sign holds across the whole swept band at $31,465 per point, plus 4 team-hours of fabrication."
+   "text": "SEPARABLE FROM THE BASELINE. 'a' beats 'base' by +0.0 points (90% band +0.0 … +0.0); the sign holds across the whole swept band at $22,658 per point, plus 4 team-hours of fabrication."
   },
   [
    [
@@ -2236,9 +2236,9 @@
    "decidable": true,
    "pairwise": {
     "a|b": {
-     "median": -0.0027150180368309407,
-     "p05": -1.248908296943199,
-     "p95": 1.2434782608695372,
+     "median": -0.003721992351721326,
+     "p05": -1.7232986767485698,
+     "p95": 1.7158546920451272,
      "separable": false,
      "sign_stable": false
     }
@@ -2258,14 +2258,14 @@
      "mass effect (exact — the part's mass enters the vehicle model)"
     ]
    },
-   "resolution": 2.6009872792860875,
+   "resolution": 3.1744546920450887,
    "results": [
     {
      "acquisition_usd": 900.0,
      "actionable": true,
-     "delta_points_median": 24.923865578127995,
-     "delta_points_p05": 24.86956521739132,
-     "delta_points_p95": 24.97816593886467,
+     "delta_points_median": 30.374317328292392,
+     "delta_points_p05": 30.241967989918088,
+     "delta_points_p95": 30.506666666666696,
      "fab_hours": 4.0,
      "label": "a",
      "nominal": {
@@ -2283,14 +2283,14 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 36.1099684629096
+     "usd_per_point": 29.63029556426238
     },
     {
      "acquisition_usd": 500.0,
      "actionable": true,
-     "delta_points_median": 24.926580596164825,
-     "delta_points_p05": 23.62608695652178,
-     "delta_points_p95": 26.22707423580787,
+     "delta_points_median": 30.378039320644113,
+     "delta_points_p05": 28.79081197462157,
+     "delta_points_p95": 31.965266666666658,
      "fab_hours": 0.0,
      "label": "b",
      "nominal": {
@@ -2308,10 +2308,10 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 20.058908524217294
+     "usd_per_point": 16.45925843740064
     }
    ],
-   "text": "SEPARABLE FROM THE BASELINE. 'b' beats 'base' by +24.9 points (90% band +23.6 … +26.2); the sign holds across the whole swept band at $20 per point.\n\nBUT IT IS NOT SEPARABLE FROM: a. Paired across every draw, the points difference between them changes sign, so this model cannot say the winner is actually the better part."
+   "text": "SEPARABLE FROM THE BASELINE. 'b' beats 'base' by +30.4 points (90% band +28.8 … +32.0); the sign holds across the whole swept band at $16 per point.\n\nBUT IT IS NOT SEPARABLE FROM: a. Paired across every draw, the points difference between them changes sign, so this model cannot say the winner is actually the better part."
   },
   [
    [
@@ -2504,9 +2504,9 @@
    "decidable": true,
    "pairwise": {
     "a|b": {
-     "median": 0.6217391304348325,
-     "p05": 0.6217391304348325,
-     "p95": 0.6217391304348325,
+     "median": 0.8607188622928845,
+     "p05": 0.8607188622928845,
+     "p95": 0.8607188622928845,
      "separable": false,
      "sign_stable": true
     },
@@ -2525,16 +2525,16 @@
      "sign_stable": false
     },
     "b|c": {
-     "median": -0.6217391304348325,
-     "p05": -0.6217391304348325,
-     "p95": -0.6217391304348325,
+     "median": -0.8607188622928845,
+     "p05": -0.8607188622928845,
+     "p95": -0.8607188622928845,
      "separable": false,
      "sign_stable": true
     },
     "b|d": {
-     "median": -0.6217391304348325,
-     "p05": -0.6217391304348325,
-     "p95": -0.6217391304348325,
+     "median": -0.8607188622928845,
+     "p05": -0.8607188622928845,
+     "p95": -0.8607188622928845,
      "separable": false,
      "sign_stable": true
     },
@@ -2566,9 +2566,9 @@
     {
      "acquisition_usd": 900.0,
      "actionable": true,
-     "delta_points_median": 24.86956521739132,
-     "delta_points_p05": 24.86956521739132,
-     "delta_points_p95": 24.86956521739132,
+     "delta_points_median": 30.506666666666696,
+     "delta_points_p05": 30.506666666666696,
+     "delta_points_p95": 30.506666666666696,
      "fab_hours": 4.0,
      "label": "a",
      "nominal": {
@@ -2586,14 +2586,14 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 36.188811188811165
+     "usd_per_point": 29.501748251748225
     },
     {
      "acquisition_usd": 500.0,
      "actionable": true,
-     "delta_points_median": 24.247826086956486,
-     "delta_points_p05": 24.247826086956486,
-     "delta_points_p95": 24.247826086956486,
+     "delta_points_median": 29.64594780437381,
+     "delta_points_p05": 29.64594780437381,
+     "delta_points_p95": 29.64594780437381,
      "fab_hours": 0.0,
      "label": "b",
      "nominal": {
@@ -2611,14 +2611,14 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 20.62040523578988
+     "usd_per_point": 16.865711405126085
     },
     {
      "acquisition_usd": null,
      "actionable": true,
-     "delta_points_median": 24.86956521739132,
-     "delta_points_p05": 24.86956521739132,
-     "delta_points_p95": 24.86956521739132,
+     "delta_points_median": 30.506666666666696,
+     "delta_points_p05": 30.506666666666696,
+     "delta_points_p95": 30.506666666666696,
      "fab_hours": 0.0,
      "label": "c",
      "nominal": {
@@ -2641,9 +2641,9 @@
     {
      "acquisition_usd": 2000.0,
      "actionable": true,
-     "delta_points_median": 24.86956521739132,
-     "delta_points_p05": 24.86956521739132,
-     "delta_points_p95": 24.86956521739132,
+     "delta_points_median": 30.506666666666696,
+     "delta_points_p05": 30.506666666666696,
+     "delta_points_p95": 30.506666666666696,
      "fab_hours": 0.0,
      "label": "d",
      "nominal": {
@@ -2661,10 +2661,10 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 80.41958041958037
+     "usd_per_point": 65.5594405594405
     }
    ],
-   "text": "SEPARABLE FROM THE BASELINE. 'a' beats 'base' by +24.9 points (90% band +24.9 … +24.9); the sign holds across the whole swept band at $36 per point, plus 4 team-hours of fabrication.\n\nBUT IT IS NOT SEPARABLE FROM: b; c; d. Paired across every draw, the points difference between them changes sign, so this model cannot say the winner is actually the better part. Cheaper and equally indistinguishable: b ($500, 0 h). On points alone there is no case for the more expensive one — the case has to be made on what the model is not simulating."
+   "text": "SEPARABLE FROM THE BASELINE. 'a' beats 'base' by +30.5 points (90% band +30.5 … +30.5); the sign holds across the whole swept band at $30 per point, plus 4 team-hours of fabrication.\n\nBUT IT IS NOT SEPARABLE FROM: b; c; d. Paired across every draw, the points difference between them changes sign, so this model cannot say the winner is actually the better part. Cheaper and equally indistinguishable: b ($500, 0 h). On points alone there is no case for the more expensive one — the case has to be made on what the model is not simulating."
   },
   [
    [
@@ -2977,9 +2977,9 @@
    "decidable": true,
    "pairwise": {
     "a|b": {
-     "median": 0.6217391304348325,
-     "p05": 0.6217391304348325,
-     "p95": 0.6217391304348325,
+     "median": 0.8607188622928845,
+     "p05": 0.8607188622928845,
+     "p95": 0.8607188622928845,
      "separable": false,
      "sign_stable": true
     },
@@ -3012,30 +3012,30 @@
      "sign_stable": false
     },
     "b|c": {
-     "median": -0.6217391304348325,
-     "p05": -0.6217391304348325,
-     "p95": -0.6217391304348325,
+     "median": -0.8607188622928845,
+     "p05": -0.8607188622928845,
+     "p95": -0.8607188622928845,
      "separable": false,
      "sign_stable": true
     },
     "b|d": {
-     "median": -0.6217391304348325,
-     "p05": -0.6217391304348325,
-     "p95": -0.6217391304348325,
+     "median": -0.8607188622928845,
+     "p05": -0.8607188622928845,
+     "p95": -0.8607188622928845,
      "separable": false,
      "sign_stable": true
     },
     "b|e": {
-     "median": -0.6217391304348325,
-     "p05": -0.6217391304348325,
-     "p95": -0.6217391304348325,
+     "median": -0.8607188622928845,
+     "p05": -0.8607188622928845,
+     "p95": -0.8607188622928845,
      "separable": false,
      "sign_stable": true
     },
     "b|f": {
-     "median": -0.6217391304348325,
-     "p05": -0.6217391304348325,
-     "p95": -0.6217391304348325,
+     "median": -0.8607188622928845,
+     "p05": -0.8607188622928845,
+     "p95": -0.8607188622928845,
      "separable": false,
      "sign_stable": true
     },
@@ -3102,9 +3102,9 @@
     {
      "acquisition_usd": 900.0,
      "actionable": true,
-     "delta_points_median": 24.86956521739132,
-     "delta_points_p05": 24.86956521739132,
-     "delta_points_p95": 24.86956521739132,
+     "delta_points_median": 30.506666666666696,
+     "delta_points_p05": 30.506666666666696,
+     "delta_points_p95": 30.506666666666696,
      "fab_hours": 4.0,
      "label": "a",
      "nominal": {
@@ -3122,14 +3122,14 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 36.188811188811165
+     "usd_per_point": 29.501748251748225
     },
     {
      "acquisition_usd": 500.0,
      "actionable": true,
-     "delta_points_median": 24.247826086956486,
-     "delta_points_p05": 24.247826086956486,
-     "delta_points_p95": 24.247826086956486,
+     "delta_points_median": 29.64594780437381,
+     "delta_points_p05": 29.64594780437381,
+     "delta_points_p95": 29.64594780437381,
      "fab_hours": 0.0,
      "label": "b",
      "nominal": {
@@ -3147,14 +3147,14 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 20.62040523578988
+     "usd_per_point": 16.865711405126085
     },
     {
      "acquisition_usd": null,
      "actionable": true,
-     "delta_points_median": 24.86956521739132,
-     "delta_points_p05": 24.86956521739132,
-     "delta_points_p95": 24.86956521739132,
+     "delta_points_median": 30.506666666666696,
+     "delta_points_p05": 30.506666666666696,
+     "delta_points_p95": 30.506666666666696,
      "fab_hours": 0.0,
      "label": "c",
      "nominal": {
@@ -3177,9 +3177,9 @@
     {
      "acquisition_usd": 2000.0,
      "actionable": true,
-     "delta_points_median": 24.86956521739132,
-     "delta_points_p05": 24.86956521739132,
-     "delta_points_p95": 24.86956521739132,
+     "delta_points_median": 30.506666666666696,
+     "delta_points_p05": 30.506666666666696,
+     "delta_points_p95": 30.506666666666696,
      "fab_hours": 0.0,
      "label": "d",
      "nominal": {
@@ -3197,14 +3197,14 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 80.41958041958037
+     "usd_per_point": 65.5594405594405
     },
     {
      "acquisition_usd": 900.0,
      "actionable": true,
-     "delta_points_median": 24.86956521739132,
-     "delta_points_p05": 24.86956521739132,
-     "delta_points_p95": 24.86956521739132,
+     "delta_points_median": 30.506666666666696,
+     "delta_points_p05": 30.506666666666696,
+     "delta_points_p95": 30.506666666666696,
      "fab_hours": 0.0,
      "label": "e",
      "nominal": {
@@ -3222,14 +3222,14 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 36.188811188811165
+     "usd_per_point": 29.501748251748225
     },
     {
      "acquisition_usd": 400.0,
      "actionable": true,
-     "delta_points_median": 24.86956521739132,
-     "delta_points_p05": 24.86956521739132,
-     "delta_points_p95": 24.86956521739132,
+     "delta_points_median": 30.506666666666696,
+     "delta_points_p05": 30.506666666666696,
+     "delta_points_p95": 30.506666666666696,
      "fab_hours": 0.0,
      "label": "f",
      "nominal": {
@@ -3247,10 +3247,10 @@
       "shared"
      ],
      "sign_stable": true,
-     "usd_per_point": 16.083916083916076
+     "usd_per_point": 13.1118881118881
     }
    ],
-   "text": "SEPARABLE FROM THE BASELINE. 'a' beats 'base' by +24.9 points (90% band +24.9 … +24.9); the sign holds across the whole swept band at $36 per point, plus 4 team-hours of fabrication.\n\nBUT IT IS NOT SEPARABLE FROM: b; c; d; e; f. Paired across every draw, the points difference between them changes sign, so this model cannot say the winner is actually the better part. Cheaper and equally indistinguishable: b ($500, 0 h); f ($400, 0 h). On points alone there is no case for the more expensive one — the case has to be made on what the model is not simulating."
+   "text": "SEPARABLE FROM THE BASELINE. 'a' beats 'base' by +30.5 points (90% band +30.5 … +30.5); the sign holds across the whole swept band at $30 per point, plus 4 team-hours of fabrication.\n\nBUT IT IS NOT SEPARABLE FROM: b; c; d; e; f. Paired across every draw, the points difference between them changes sign, so this model cannot say the winner is actually the better part. Cheaper and equally indistinguishable: b ($500, 0 h); f ($400, 0 h). On points alone there is no case for the more expensive one — the case has to be made on what the model is not simulating."
   },
   [
    [
@@ -4022,8 +4022,8 @@
   "accel": 0.0,
   "autocross": 6.5,
   "endurance": 0.0,
-  "skidpad": 69.16326530612247,
-  "total": 75.66326530612247,
+  "skidpad": 67.13500000000005,
+  "total": 73.63500000000005,
   "x": 0.0
  },
  "score.noref": {

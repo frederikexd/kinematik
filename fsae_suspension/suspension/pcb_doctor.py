@@ -53,7 +53,8 @@ PCB Doctor does four things, all analytic, all dependency-free beyond numpy:
          not a guessed length,
        * copper opens — pads on the same net not joined by any trace/via
          (the rats-nest line everyone missed; the board is dead on arrival),
-       * HV creepage/clearance vs IPC-2221 table B4 — the "worked on the
+       * HV spacing: to low voltage by the Formula SAE table (EV.7.5.7),
+         between HV nets by IPC-2221 table B4 — the "worked on the
          bench, arced at 400 V in the rain" failure,
        * differential-pair skew & width asymmetry (CAN_H/CAN_L),
        * HV aggressor running parallel to a signal pair (coupled noise),
@@ -1688,6 +1689,8 @@ _NET_HINTS = [
     (r"ecu|vcu|lv|5v|3v3|12v|main|rail|pwr|vcc", "electrics"),
 ]
 _HV_NAME = re.compile(r"hv|inv|ts[_+-]|batt|accu|400|motor", re.I)
+#: A net named like this belongs to the tractive system even at a low voltage (HV−, a TS− return, the DC link).
+_TS_NAME = re.compile(r"hv|(?:^|[^a-z])ts(?:[^a-z]|$)|accu|dc_?link", re.I)
 _SIGNAL_NAME = re.compile(
     r"can|lin[_-]|spi|i2c|uart|usb|tx|rx|sda|scl|clk|sense|sig|adc|pwm|gpio|en[_-]|cs[_-]", re.I)
 _SKIP_NAME = re.compile(r"^(gnd|agnd|dgnd|pgnd|earth|chassis)|unconnected|no_?connect|n\$?c$", re.I)
@@ -1905,6 +1908,22 @@ def clearance_required_mm(voltage_v: float) -> float:
         if voltage_v <= vmax:
             return c
     return 2.5 + 0.005 * (voltage_v - 500.0)
+
+
+#: Spacing between the tractive system and the low-voltage system on one board, by voltage up to (V): clearance through
+#: air, creepage over a bare board, creepage under conformal coating, mm (Formula SAE Rules 2027, EV.7.5.7).
+_TS_LV_SPACING = [(50.0, 1.0, 4.0, 1.0), (150.0, 1.0, 5.0, 1.0), (300.0, 1.5, 10.0, 2.0), (600.0, 3.0, 20.0, 4.0)]
+
+
+def ts_lv_spacing_mm(voltage_v: float) -> tuple[float, float]:
+    """The spacing (mm) the rules want between a tractive-system net at this voltage (V) and any low-voltage net on the
+    same board: (bare board, under conformal coating). Two traces are apart over the surface, so creepage decides on a
+    bare board; under coating it is the larger of the coated creepage and the clearance. It counts between layers too.
+    Above 600 V the last row is used: the rules allow no more than that."""
+    for vmax, clearance, bare, coated in _TS_LV_SPACING:
+        if voltage_v <= vmax:
+            break
+    return bare, max(coated, clearance)
 
 
 def _within_wider(seg, segs, samples: int = 24) -> bool:  # pragma: no mutate (every caller keeps the 24 samples)
@@ -2374,7 +2393,7 @@ def _diagnose_2(st):
         if rise > 20.0:  # pragma: no mutate (the 'hot' threshold for the part checks, not pinned by any board here)
             hot_nets[nid] = (t_run, bn)
 
-    # ---------- HV clearance (IPC-2221 B4) — the wet-track arc ------------------ #
+    # ---------- HV spacing (EV.7.5.7 and IPC-2221 B4) — the wet-track arc -------- #
     st.hot_nets, = hot_nets,
 
 
@@ -2387,17 +2406,37 @@ def _diagnose_3(st):
         v = board.net_voltage_v[hv]
         req = clearance_required_mm(v)
         hv_segs = board.segments_of(hv)[:seg_cap]
-        worst = None
+        worst = worst_lv = None
         for s in board.segments[:seg_cap]:
             if s.net == hv or s.net not in board.nets:
                 continue
+            low = s.net not in hv_ids and not _TS_NAME.search(board.net_name(s.net))
             for h in hv_segs:
-                if h.layer != s.layer:
+                if h.layer != s.layer and not low:
                     continue
                 d = _seg_seg_dist_2d(h.start, h.end, s.start, s.end)
                 gap = d - (h.width_mm + s.width_mm) / 2.0
-                if worst is None or gap < worst[0]:
+                if low:
+                    if worst_lv is None or gap < worst_lv[0]:
+                        worst_lv = (gap, s, h)
+                elif worst is None or gap < worst[0]:
                     worst = (gap, s, h)
+        if worst_lv:
+            gap, s, h = worst_lv
+            bare, coated = ts_lv_spacing_mm(v)
+            if gap < bare:  # pragma: no mutate (no gap lands exactly on the table's figure)
+                where = f"on {s.layer}" if s.layer == h.layer else f"seen from above ({h.layer} and {s.layer})"
+                F.append(Finding(
+                    check=f"HV to low voltage spacing — {board.net_name(hv)}",
+                    severity=Severity.FAIL if gap < coated else Severity.WARN,  # pragma: no mutate (as above)
+                    subsystems=["electrics", "powertrain"],
+                    message=(f"'{board.net_name(hv)}' ({v:g} V) comes within {max(gap, 0):.2f} mm of "
+                             f"'{board.net_name(s.net)}' {where}. Formula SAE wants at least {bare:g} mm between the "
+                             f"tractive system and low voltage on a bare board, or {coated:g} mm under conformal "
+                             f"coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does "
+                             f"not apply if '{board.net_name(s.net)}' belongs to the tractive system. "
+                             f"FIX: keep the two in separate, marked areas of the board"
+                             + (", or coat it and show that at inspection." if gap >= coated else "."))))
         if worst and worst[0] < req:  # pragma: no mutate (no gap lands exactly on the IPC figure)
             gap, s, h = worst
             sev = Severity.FAIL if gap < req * 0.6 else Severity.WARN  # pragma: no mutate (no gap lands exactly on 0.6 of the IPC figure)
@@ -2647,7 +2686,10 @@ def copper_conflict(board: PcbBoard, nid: int, a0, a1, half_width_mm: float, lay
     def _need(other_net):
         v = max(abs(volts.get(nid, 0.0)), abs(volts.get(other_net, 0.0)))  # pragma: no mutate (an undeclared net is low voltage: any default under 60 V reads the same)
         lv = max(min_clear_mm, rules.get(nid, 0.0), rules.get(other_net, 0.0))
-        return max(lv, clearance_required_mm(v)) if v > 60.0 else lv
+        if v <= 60.0:
+            return lv
+        other_low = any(abs(volts.get(n, 0.0)) <= 60.0 and not _TS_NAME.search(board.net_name(n)) for n in (nid, other_net))
+        return max(lv, ts_lv_spacing_mm(v)[1] if other_low else clearance_required_mm(v))
 
     for i, o in enumerate(board.segments):
         if i == skip_segment or o.net == nid or o.layer != layer:
@@ -2714,7 +2756,7 @@ def widening_conflict(board: PcbBoard, seg_index: int, new_width_mm: float,
     """The first piece of another net's copper on the same layer that a segment widened to `new_width_mm` (mm)
     would come closer to than it may, as (net name, gap mm, clearance needed mm), or None when the widening is
     clear. The clearance needed is the larger of `min_clear_mm` and either net's net-class clearance in the file,
-    or IPC-2221 B4 when either net is declared above 60 V. Checks tracks, pads (as their bounding circle,
+    or, when either net is declared above 60 V, what `copper_conflict` asks for. Checks tracks, pads (as their bounding circle,
     conservatively), vias and other nets' pours."""
     sg = board.segments[seg_index]
     return copper_conflict(board, sg.net, sg.start, sg.end, new_width_mm / 2.0, sg.layer, min_clear_mm)

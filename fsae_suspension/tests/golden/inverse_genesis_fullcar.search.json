@@ -8,7 +8,7 @@
  "gear.c1": [
   3.593111629,
   "100s4p · 2 motors (axle split) · drive 3.59:1",
-  515.58382,
+  513.38106,
   {
    "elapsed_s": 0.0,
    "n_evaluated": 3,
@@ -42,7 +42,7 @@
  "gear.c2": [
   4.206888371,
   "100s4p · 2 motors (axle split) · drive 4.21:1",
-  515.58382,
+  513.38106,
   {
    "elapsed_s": 0.0,
    "n_evaluated": 3,
@@ -189,7 +189,7 @@
  "gear.high": [
   5.11045118,
   "100s4p · 2 motors (axle split) · drive 5.11:1",
-  574.387552,
+  574.426789,
   {
    "elapsed_s": 0.0,
    "n_evaluated": 7,
@@ -247,7 +247,7 @@
  "gear.low": [
   2.834441854,
   "100s4p · 2 motors (axle split) · drive 2.83:1",
-  511.143771,
+  509.202655,
   {
    "elapsed_s": 0.0,
    "n_evaluated": 5,
@@ -293,7 +293,7 @@
  "gear.mid": [
   3.895962694,
   "100s4p · 2 motors (axle split) · drive 3.90:1",
-  515.58637,
+  513.38346,
   {
    "elapsed_s": 0.0,
    "n_evaluated": 10,
@@ -415,7 +415,7 @@
  "gear.zero": [
   3.213776741,
   "100s4p · 2 motors (axle split) · drive 3.21:1",
-  511.884921,
+  509.900168,
   {
    "elapsed_s": 0.0,
    "n_evaluated": 3,
@@ -471,40 +471,40 @@
   [
    {
     "accel": 0.0,
-    "autocross": 117.49727668845318,
-    "endurance": 274.1590354090355,
-    "skidpad": 54.12878787878787
+    "autocross": 117.51307189542487,
+    "endurance": 274.19524919524923,
+    "skidpad": 40.530303030303074
    },
-   445.7850999762765
+   432.2386241209772
   ]
  ],
  "score.declared": [
   [
    {
-    "accel": 61.73611111111113,
-    "autocross": 117.34722222222224,
+    "accel": 64.1875,
+    "autocross": 117.36333333333334,
     "endurance": 0.0,
     "skidpad": 0.0
    },
-   179.08333333333337
+   181.55083333333334
   ],
   [
    {
-    "accel": 37.386363636363626,
-    "autocross": 102.9246794871795,
+    "accel": 41.39772727272726,
+    "autocross": 102.97115384615385,
     "endurance": 0.0,
     "skidpad": 0.0
    },
-   140.31104312354313
+   144.36888111888112
   ],
   [
    {
-    "accel": 68.60398860398863,
-    "autocross": 109.99455337690631,
+    "accel": 70.61538461538464,
+    "autocross": 110.02614379084967,
     "endurance": 0.0,
     "skidpad": 0.0
    },
-   178.59854198089494
+   180.64152840623433
   ],
   [
    {},
@@ -522,41 +522,41 @@
  ],
  "score.edge": [
   {
-   "accel": 5.0,
+   "accel": 4.5,
    "autocross": 125.0,
    "endurance": 275.0,
    "skidpad": 0.0
   },
-  405.0
+  404.5
  ],
  "score.none": null,
  "score.relative": [
   [
    {
     "accel": 0.0,
-    "autocross": 117.34722222222224,
-    "endurance": 198.4722222222222,
+    "autocross": 117.36333333333334,
+    "endurance": 201.76767676767673,
     "skidpad": 75.0
    },
-   390.81944444444446
+   394.1310101010101
   ],
   [
    {
     "accel": 0.0,
-    "autocross": 102.9246794871795,
+    "autocross": 102.97115384615385,
     "endurance": 0.0,
-    "skidpad": 66.1698717948718
+    "skidpad": 60.01602564102562
    },
-   169.0945512820513
+   162.98717948717947
   ],
   [
    {
     "accel": 0.0,
-    "autocross": 109.99455337690631,
+    "autocross": 110.02614379084967,
     "endurance": 0.0,
     "skidpad": 0.0
    },
-   109.99455337690631
+   110.02614379084967
   ],
   [
    {},
@@ -574,7 +574,7 @@
  ],
  "synth.absolute_calibrated": [
   true,
-  "Full-vehicle synthesis converged. Winner: 96s4p · 2 motors (axle split) · drive 3.59:1, scoring 487 absolute points and finishing the season (energy margin +0.50 kWh, peak cell 52 °C).",
+  "Full-vehicle synthesis converged. Winner: 96s4p · 2 motors (axle split) · drive 3.59:1, scoring 490 absolute points and finishing the season (energy margin +0.50 kWh, peak cell 52 °C).",
   [],
   false,
   true,
@@ -931,14 +931,14 @@
     "overheat_lap": null,
     "peak_lat_g": "NaN",
     "points": {
-     "accel": 99.43390382532965,
-     "autocross": 124.29237978166206,
-     "endurance": 273.4432355196565,
+     "accel": 99.4701709668285,
+     "autocross": 124.29386950843751,
+     "endurance": 273.5102732245517,
      "skidpad": 75.0
     },
     "skidpad_s": 5.0,
     "thermal_peak": 52.5,
-    "total_points": 572.1695191266482,
+    "total_points": 572.2743136998178,
     "tv_yaw_note": "",
     "verdict": "FEASIBLE",
     "warnings": []
@@ -974,14 +974,14 @@
     "overheat_lap": null,
     "peak_lat_g": "NaN",
     "points": {
-     "accel": 99.29270678382692,
-     "autocross": 124.11588347978365,
-     "endurance": 273.054943655524,
+     "accel": 99.33801976119699,
+     "autocross": 124.11774477772094,
+     "endurance": 273.1387020627024,
      "skidpad": 75.0
     },
     "skidpad_s": 5.0,
     "thermal_peak": 52.5,
-    "total_points": 571.4635339191345,
+    "total_points": 571.5944666016203,
     "tv_yaw_note": "",
     "verdict": "FEASIBLE",
     "warnings": []
@@ -1017,14 +1017,14 @@
     "overheat_lap": null,
     "peak_lat_g": "NaN",
     "points": {
-     "accel": 98.7292211964545,
-     "autocross": 123.41152649556807,
-     "endurance": 271.5053582902498,
+     "accel": 98.81063406717163,
+     "autocross": 123.41487065031424,
+     "endurance": 271.6558452538275,
      "skidpad": 75.0
     },
     "skidpad_s": 5.0,
     "thermal_peak": 52.5,
-    "total_points": 568.6461059822724,
+    "total_points": 568.8813499713134,
     "tv_yaw_note": "",
     "verdict": "FEASIBLE",
     "warnings": []
@@ -1037,31 +1037,31 @@
    ],
    [
     "104s4p · 2 motors (axle split) · drive 3.21:1",
-    572.1695191266482
+    572.2743136998178
    ],
    [
     "96s5p · 2 motors (axle split) · drive 3.21:1",
-    571.4635339191345
+    571.5944666016203
    ],
    [
     "104s5p · 2 motors (axle split) · drive 3.21:1",
-    568.6461059822724
+    568.8813499713134
    ],
    [
     "96s4p · 1 motor + diff · drive 3.21:1",
-    507.2451799103589
+    509.7537068247485
    ],
    [
     "104s4p · 1 motor + diff · drive 3.21:1",
-    504.6595407081644
+    507.2637972772269
    ],
    [
     "96s5p · 1 motor + diff · drive 3.21:1",
-    504.01455851513686
+    506.64269464270706
    ],
    [
     "104s5p · 1 motor + diff · drive 3.21:1",
-    501.440317512293
+    504.16376129223715
    ]
   ],
   [],
@@ -1629,14 +1629,14 @@
    "overheat_lap": null,
    "peak_lat_g": "NaN",
    "points": {
-    "accel": 99.43390382532965,
-    "autocross": 124.29237978166206,
-    "endurance": 273.4432355196565,
+    "accel": 99.4701709668285,
+    "autocross": 124.29386950843751,
+    "endurance": 273.5102732245517,
     "skidpad": 75.0
    },
    "skidpad_s": 5.0,
    "thermal_peak": 52.5,
-   "total_points": 572.1695191266482,
+   "total_points": 572.2743136998178,
    "tv_yaw_note": "",
    "verdict": "FEASIBLE",
    "warnings": []
@@ -1673,14 +1673,14 @@
     "overheat_lap": null,
     "peak_lat_g": "NaN",
     "points": {
-     "accel": 99.43390382532965,
-     "autocross": 124.29237978166206,
-     "endurance": 273.4432355196565,
+     "accel": 99.4701709668285,
+     "autocross": 124.29386950843751,
+     "endurance": 273.5102732245517,
      "skidpad": 75.0
     },
     "skidpad_s": 5.0,
     "thermal_peak": 52.5,
-    "total_points": 572.1695191266482,
+    "total_points": 572.2743136998178,
     "tv_yaw_note": "",
     "verdict": "FEASIBLE",
     "warnings": []
@@ -1716,14 +1716,14 @@
     "overheat_lap": null,
     "peak_lat_g": "NaN",
     "points": {
-     "accel": 99.29270678382692,
-     "autocross": 124.11588347978365,
-     "endurance": 273.054943655524,
+     "accel": 99.33801976119699,
+     "autocross": 124.11774477772094,
+     "endurance": 273.1387020627024,
      "skidpad": 75.0
     },
     "skidpad_s": 5.0,
     "thermal_peak": 52.5,
-    "total_points": 571.4635339191345,
+    "total_points": 571.5944666016203,
     "tv_yaw_note": "",
     "verdict": "FEASIBLE",
     "warnings": []
@@ -1777,31 +1777,31 @@
   [
    [
     "104s4p · 2 motors (axle split) · drive 3.21:1",
-    572.1695191266482
+    572.2743136998178
    ],
    [
     "96s5p · 2 motors (axle split) · drive 3.21:1",
-    571.4635339191345
+    571.5944666016203
    ],
    [
     "104s5p · 2 motors (axle split) · drive 3.21:1",
-    568.6461059822724
+    568.8813499713134
    ],
    [
     "96s4p · 1 motor + diff · drive 3.21:1",
-    507.2451799103589
+    509.7537068247485
    ],
    [
     "104s4p · 1 motor + diff · drive 3.21:1",
-    504.6595407081644
+    507.2637972772269
    ],
    [
     "96s5p · 1 motor + diff · drive 3.21:1",
-    504.01455851513686
+    506.64269464270706
    ],
    [
     "104s5p · 1 motor + diff · drive 3.21:1",
-    501.440317512293
+    504.16376129223715
    ],
    [
     "96s4p · 2 motors (axle split) · drive 3.21:1",
@@ -2221,14 +2221,14 @@
     "overheat_lap": null,
     "peak_lat_g": "NaN",
     "points": {
-     "accel": 99.43390382532965,
-     "autocross": 124.29237978166206,
+     "accel": 99.4701709668285,
+     "autocross": 124.29386950843751,
      "endurance": 0.0,
      "skidpad": 75.0
     },
     "skidpad_s": 5.0,
     "thermal_peak": 52.5,
-    "total_points": 298.72628360699173,
+    "total_points": 298.76404047526603,
     "tv_yaw_note": "",
     "verdict": "ENERGY_SHORT",
     "warnings": []
@@ -2237,27 +2237,27 @@
   [
    [
     "96s5p · 2 motors (axle split) · drive 3.21:1",
-    571.4635339191345
+    571.5944666016203
    ],
    [
     "104s5p · 2 motors (axle split) · drive 3.21:1",
-    568.6461059822724
+    568.8813499713134
    ],
    [
     "96s4p · 1 motor + diff · drive 3.21:1",
-    507.2451799103589
+    509.7537068247485
    ],
    [
     "104s4p · 1 motor + diff · drive 3.21:1",
-    504.6595407081644
+    507.2637972772269
    ],
    [
     "96s5p · 1 motor + diff · drive 3.21:1",
-    504.01455851513686
+    506.64269464270706
    ],
    [
     "104s5p · 1 motor + diff · drive 3.21:1",
-    501.440317512293
+    504.16376129223715
    ],
    [
     "96s4p · 2 motors (axle split) · drive 3.21:1",
@@ -2265,7 +2265,7 @@
    ],
    [
     "104s4p · 2 motors (axle split) · drive 3.21:1",
-    298.72628360699173
+    298.76404047526603
    ]
   ],
   [],
@@ -2549,31 +2549,31 @@
    ],
    [
     "104s4p · 2 motors (axle split) · drive 3.21:1",
-    572.1695191266482
+    572.2743136998178
    ],
    [
     "96s5p · 2 motors (axle split) · drive 3.21:1",
-    571.4635339191345
+    571.5944666016203
    ],
    [
     "104s5p · 2 motors (axle split) · drive 3.21:1",
-    568.6461059822724
+    568.8813499713134
    ],
    [
     "96s4p · 1 motor + diff · drive 3.21:1",
-    507.2451799103589
+    509.7537068247485
    ],
    [
     "104s4p · 1 motor + diff · drive 3.21:1",
-    504.6595407081644
+    507.2637972772269
    ],
    [
     "96s5p · 1 motor + diff · drive 3.21:1",
-    504.01455851513686
+    506.64269464270706
    ],
    [
     "104s5p · 1 motor + diff · drive 3.21:1",
-    501.440317512293
+    504.16376129223715
    ]
   ],
   [],
@@ -2875,14 +2875,14 @@
     "overheat_lap": null,
     "peak_lat_g": "NaN",
     "points": {
-     "accel": 99.43390382532965,
-     "autocross": 124.29237978166206,
-     "endurance": 273.4432355196565,
+     "accel": 99.4701709668285,
+     "autocross": 124.29386950843751,
+     "endurance": 273.5102732245517,
      "skidpad": 75.0
     },
     "skidpad_s": 5.0,
     "thermal_peak": 52.5,
-    "total_points": 572.1695191266482,
+    "total_points": 572.2743136998178,
     "tv_yaw_note": "",
     "verdict": "FEASIBLE",
     "warnings": []
@@ -2895,31 +2895,31 @@
    ],
    [
     "104s4p · 2 motors (axle split) · drive 3.21:1",
-    572.1695191266482
+    572.2743136998178
    ],
    [
     "96s5p · 2 motors (axle split) · drive 3.21:1",
-    571.4635339191345
+    571.5944666016203
    ],
    [
     "104s5p · 2 motors (axle split) · drive 3.21:1",
-    568.6461059822724
+    568.8813499713134
    ],
    [
     "96s4p · 1 motor + diff · drive 3.21:1",
-    513.0715977113431
+    515.3644097017035
    ],
    [
     "96s5p · 1 motor + diff · drive 3.21:1",
-    513.0715977113431
+    515.3644097017035
    ],
    [
     "104s4p · 1 motor + diff · drive 3.21:1",
-    504.6595407081644
+    507.2637972772269
    ],
    [
     "104s5p · 1 motor + diff · drive 3.21:1",
-    501.440317512293
+    504.16376129223715
    ]
   ],
   [],

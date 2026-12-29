@@ -761,9 +761,9 @@ def signal_chain_findings(s: SensorSpec) -> list[Finding]:
 # ===================================================================== #
 #  4.  DELTA-T UNCERTAINTY  (why a pair of cheap temp sensors fails)
 # ===================================================================== #
-#: 50/50 water-ethylene-glycol at ~60 degC, the usual FSAE coolant.
-COOLANT_RHO = 1030.0        # kg/m^3
-COOLANT_CP = 3400.0         # J/(kg*K)
+#: Plain water at ~60 degC: Formula SAE allows no additives (Rules 2027, T.5.4).
+COOLANT_RHO = 983.0         # kg/m^3
+COOLANT_CP = 4185.0         # J/(kg*K)
 
 
 @dataclass

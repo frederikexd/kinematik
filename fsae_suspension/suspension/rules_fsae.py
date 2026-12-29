@@ -6,7 +6,7 @@
 #  suspension/rules_fsae.py — the ruleset, with its provenance attached
 # ============================================================================
 """
-The FSAE electric-vehicle limits, as data, with a loud label on the tin.
+The FSAE limits a car can be checked against, as data, with a loud label on the tin.
 
 WHY THIS MODULE IS SHAPED THE WAY IT IS
 
@@ -14,12 +14,10 @@ A rulebook encoded into an engineering tool is a liability unless three things
 travel with every number it emits:
 
   1. WHICH DOCUMENT it came from, by title and revision.
-  2. WHETHER THAT DOCUMENT IS BINDING. The ruleset loaded here is the **2027
-     DRAFT circulated for public comment**. Its own cover page says it is not
-     valid for competition and may or may not be adopted in whole or in part.
-     A tool that quietly checked a car against a draft — and passed it — would
-     be manufacturing false confidence about the one thing a team cannot
-     afford to be wrong about.
+  2. WHETHER THAT DOCUMENT IS BINDING. The ruleset loaded here is the
+     published 2027 rulebook, version 1.0. Rules still move: a later version,
+     an event's own rules, or another series (Formula Student has its own)
+     can say something else, so every report names the version it used.
   3. WHAT THE CHECK COULD NOT SEE. Most of a rulebook is not a number. It is
      "must be operable by an untrained person in ten seconds" and "must be
      visible from all angles". Those cannot be checked from a CSV, and a
@@ -27,15 +25,17 @@ travel with every number it emits:
      health. So every check run here is counted against the rules that were
      NOT checked, and that ratio is printed.
 
-So: `RULESET.binding` is False, every renderer refuses to drop the draft
-banner, and `check_*` returns findings that name their rule by id.
+So: every renderer prints the banner with the version, and `check_*` returns
+findings that name their rule by id.
 
 WHAT IS ACTUALLY CHECKABLE
 
 Two kinds:
 
   DECLARED — the numbers a member typed. Pack energy, module mass, system
-  voltage, motor power. Cheap, and catches the design-stage mistakes.
+  voltage, motor power, and for the whole car (`check_vehicle`) wheelbase,
+  track, wheel travel, steering play and rollover. Cheap, and catches the
+  design-stage mistakes.
 
   MEASURED — the numbers in their own log. This is the one worth having: the
   power and voltage limits are not "don't exceed 80 kW", they are "don't
@@ -63,7 +63,7 @@ from ._num import vec as _vec
 
 
 __all__ = ["RULESET", "Ruleset", "Rule", "Finding", "RULES",
-           "check_declared", "check_measured", "banner", "rules_by_section"]
+           "check_declared", "check_measured", "check_vehicle", "banner", "rules_by_section"]
 
 
 # =========================================================================== #
@@ -83,32 +83,29 @@ class Ruleset:
 
 
 RULESET = Ruleset(
-    title="Formula SAE Rules 2027 — DRAFT for Public Comment",
-    revision="0.0",
-    published="21 July 2026",
-    binding=False,
-    note=("This revision is circulated for comment. Its own cover page states "
-          "it is not valid for any competition and may or may not be adopted, "
-          "in whole or in part. Every check below is therefore provisional: "
-          "it tells you where your car stands against a proposal, not against "
-          "the rules you will be inspected under."),
-    comment_url="https://sae.qualtrics.com/jfe/form/SV_cwLNBpNuY2vxAH4",
+    title="Formula SAE Rules 2027",
+    revision="1.0",
+    published="1 September 2026",
+    binding=True,
+    note=("Checked against the published rulebook, version 1.0. A later "
+          "version, your event's own rules, or another series such as "
+          "Formula Student can differ."),
 )
 
 
 def banner() -> list[str]:
     """The label that must appear on every artifact carrying a rules verdict.
 
-    Not optional and not configurable. A rules check whose draft status can be
+    Not optional and not configurable. A rules check whose version can be
     turned off is a rules check that will eventually be quoted without it.
     """
     return [
-        f"> ⚠️ **{RULESET.title}** · revision {RULESET.revision}, "
+        f"> **{RULESET.title}** · version {RULESET.revision}, "
         f"{RULESET.published}.",
         ">",
         f"> {RULESET.note}",
         ">",
-        "> Check every finding against the final published rules for your "
+        "> Check every finding against the current rules for your "
         "competition year before acting on it, and read the actual rule text "
         "— what follows is a paraphrase written to be checkable, not to be "
         "authoritative.",
@@ -130,6 +127,22 @@ class Rule:
 
 
 RULES: tuple[Rule, ...] = (
+    # ---- V.1, V.3, IN.11 The whole car ------------------------------------ #
+    Rule("V.1.2", "V.1", "Wheelbase",
+         "The wheelbase must be at least this long.", 1525.0, "mm", True),
+    Rule("V.1.3.2", "V.1", "Track ratio",
+         "The smaller track must be at least this share of the larger one.",
+         75.0, "%", True),
+    Rule("V.3.1.1", "V.3", "Wheel travel",
+         "Front and rear need at least this much usable wheel travel, with a "
+         "driver seated.", 50.0, "mm", True),
+    Rule("V.3.2.5", "V.3", "Steering free play",
+         "Total free play at the steering wheel must stay below this.",
+         7.0, "deg", True),
+    Rule("IN.11.2.2", "IN.11", "Rollover on the tilt table",
+         "The car must not roll at this tilt, with the tallest driver and all "
+         "fluids in it.", 60.0, "deg", True),
+
     # ---- EV.3 Electrical Limitations ------------------------------------- #
     Rule("EV.3.3.1", "EV.3", "Maximum power",
          "Power measured by the event Energy Meter must stay at or below the "
@@ -214,6 +227,9 @@ RULES: tuple[Rule, ...] = (
          "The precharge relay must be a mechanical type.", None, "", False),
 
     # ---- EV.8 Shutdown system --------------------------------------------- #
+    Rule("EV.8.5.2", "EV.8", "Cell temperature",
+         "Every cell must stay below this, or below its datasheet maximum if "
+         "that is lower.", 60.0, "°C", True),
     Rule("EV.8.6.3", "EV.8", "IMD response value",
          "The insulation monitoring device's response value must be set at or "
          "above this, relative to the maximum tractive-system voltage.",
@@ -228,7 +244,7 @@ RULES: tuple[Rule, ...] = (
          "shutdown circuit opens.", 0.5, "s", True),
     Rule("EV.8.1.4", "EV.8", "Shutdown branches normally open",
          "The BMS, IMD and BSPD branches of the shutdown circuit must be "
-         "normally open and mutually independent.", None, "", False),
+         "normally open.", None, "", False),
 
     # ---- T.9 Electrical (shared) ------------------------------------------ #
     Rule("T.9.1.1", "T.9", "High voltage threshold",
@@ -349,6 +365,44 @@ def check_declared(params: dict[str, float]) -> list[Finding]:
             f"{limit('EV.5.1.1b'):g} MJ limit — before any voltage or mass "
             f"limit is considered, which may force more.",
             float(pack_kwh) * 3.6, limit("EV.5.1.1b"), "MJ"))
+    return out
+
+
+def _floor(x: float) -> float:
+    """Down to one decimal, so that a value just under a minimum never prints as if it met it."""
+    return math.floor(x * 10.0) / 10.0
+
+
+def check_vehicle(params: dict[str, float]) -> list[Finding]:
+    """The whole car against V.1, V.3 and the tilt test: `wheelbase_mm`,
+    `track_front_mm`, `track_rear_mm`, `travel_front_mm` and `travel_rear_mm`
+    (total usable, mm), `steering_play_deg`, `cg_height_mm` with the driver in.
+    Absent values become `unknown`, never `ok`.
+
+    The rollover angle is that of a rigid car: atan(half the track / CG
+    height), at the narrower axle. Soft springs and tires let a real car lean
+    out and roll earlier, so a small margin is no margin.
+    """
+    def _get(k: str) -> float | None:
+        v = params.get(k)
+        return float(v) if v is not None and np.isfinite(v) and v > 0 else None  # pragma: no mutate (nothing on a car is 1 mm)
+
+    def _at_least(rid: str, value: float | None, what: str) -> Finding:
+        return _cmp(rid, value, at_most=False, what=what)  # pragma: no mutate (None reads as False)
+
+    out = [_at_least("V.1.2", _get("wheelbase_mm"), "no wheelbase stated")]
+    tf, tr, cg = _get("track_front_mm"), _get("track_rear_mm"), _get("cg_height_mm")
+    both = tf is not None and tr is not None
+    out.append(_at_least("V.1.3.2", _floor(100.0 * min(tf, tr) / max(tf, tr)) if both else None,
+                        "front and rear track are both needed"))
+    travel = [v for v in (_get("travel_front_mm"), _get("travel_rear_mm")) if v is not None]
+    out.append(_at_least("V.3.1.1", min(travel) if len(travel) == 2 else None,
+                        "front and rear wheel travel are both needed"))
+    play = params.get("steering_play_deg")
+    out.append(_cmp("V.3.2.5", play, what="no steering free play stated"))
+    roll = math.degrees(math.atan(min(tf, tr) / 2.0 / cg)) if both and cg is not None else None
+    out.append(_at_least("IN.11.2.2", None if roll is None else _floor(roll),
+                        "both tracks and the CG height with driver are needed"))
     return out
 
 
@@ -502,8 +556,8 @@ def _selftest() -> int:  # pragma: no mutate block (a self-test, not the feature
             fails += 1
 
     print("· provenance")
-    chk("ruleset is not binding", RULESET.binding is False)
-    chk("banner names the draft", any("DRAFT" in b for b in banner()))
+    chk("ruleset is the published one", RULESET.binding is True)
+    chk("banner names the version", any("version 1.0" in b for b in banner()))
 
     print("· declared")
     f = {x.rid: x for x in check_declared({"power_kw": 95.0})}

@@ -392,11 +392,13 @@ def test_the_standard_tracks_and_events(monkeypatch):
 
 def test_the_event_points():
     assert ls.event_points("accel", 4.0, 4.0) == 100.0
-    assert ls.event_points("Acceleration", 5.0, 4.0) == pytest.approx(4.5 + 95.5 * (6.0 - 5.0) / 2.0)
-    assert ls.event_points("skidpad", 5.5, 5.0) == pytest.approx(3.5 + 71.5 * (6.25 - 5.5) / 1.25)
-    assert ls.event_points("endurance", 60.0, 50.0) == pytest.approx(6.5 + 118.5 * (72.5 - 60.0) / 22.5)
+    assert ls.event_points("Acceleration", 5.0, 4.0) == pytest.approx(4.5 + 95.5 * (6.0 / 5.0 - 1) / 0.5)
+    assert ls.event_points("skidpad", 5.5, 5.0) == pytest.approx(3.5 + 71.5 * ((6.25 / 5.5) ** 2 - 1) / 0.5625)
+    assert ls.event_points("endurance", 60.0, 50.0) == pytest.approx(25 + 250 * (72.5 / 60.0 - 1) / 0.45)
+    assert ls.event_points("endurance", 90.0, 50.0) == 25.0 and ls.event_points("endurance", 50.0, 50.0) == 275.0
+    assert ls.event_points("autocross", 60.0, 50.0) == pytest.approx(6.5 + 118.5 * (72.5 / 60.0 - 1) / 0.45)
     assert ls.event_points("autocross", 80.0, 50.0) == 6.5 and ls.event_points("autocross", 40.0, 50.0) == 125.0
-    assert ls.event_points("autocross", 55.0, 50.0, max_time=70.0) == pytest.approx(6.5 + 118.5 * 15.0 / 20.0)
+    assert ls.event_points("autocross", 55.0, 50.0, max_time=70.0) == pytest.approx(6.5 + 118.5 * (70.0 / 55.0 - 1) / 0.4)
     assert ls.event_points("skid", 5.0) == 75.0 and ls.event_points("accel", 4.2) == 100.0
     assert ls.event_points("autocross", 60.0, 50.0, max_time=50.0) == 125.0
     assert ls.event_points("autocross", 60.0, 50.0, max_time=40.0) == 125.0

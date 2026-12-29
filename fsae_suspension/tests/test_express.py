@@ -808,15 +808,15 @@ def test_morph_targets_the_worst_corner_of_the_four():
 # =========================================================================== #
 #  11 · The ruleset — and its provenance
 # =========================================================================== #
-def test_the_ruleset_declares_itself_non_binding():
+def test_the_ruleset_is_the_published_one():
     from suspension import rules_fsae as rf
-    assert rf.RULESET.binding is False
-    assert "DRAFT" in rf.RULESET.title
+    assert rf.RULESET.binding is True
+    assert "DRAFT" not in rf.RULESET.title and rf.RULESET.revision == "1.0"
 
 
-def test_every_rules_artifact_carries_the_draft_banner():
-    """A rules verdict that can be quoted without its draft status is a
-    liability. The banner is not optional and not configurable."""
+def test_every_rules_artifact_carries_the_banner():
+    """A rules verdict that can be quoted without the version it was checked
+    against is a liability. The banner is not optional and not configurable."""
     run = ex.run_express("are we legal? 80 kW, 400 V system voltage",
                          [("run.csv", _ev_log())])
     arts = [a for a in run.artifacts if a.path.startswith("rules/")
@@ -824,8 +824,8 @@ def test_every_rules_artifact_carries_the_draft_banner():
     assert arts
     for a in arts:
         body = a.data.decode()
-        assert "DRAFT" in body
-        assert "not valid for any competition" in body
+        assert "Formula SAE Rules 2027" in body and "version 1.0" in body
+        assert "Check every finding against the current rules" in body
 
 
 def _ev_log(n=3000, spike_s=0.4, spike_kw=86.0, blip_kw=90.0):

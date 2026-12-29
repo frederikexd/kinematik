@@ -616,7 +616,7 @@
 "declined": [],
 "grounding": "asserted",
 "sources": [
-"FSAE Rules T.8 / EV.4 (throttle actuation & return)"
+"Formula SAE Rules 2027, IC.3.3 (throttle actuation and return)"
 ],
 "as_dict": {
 "verdict": "myth",
@@ -1821,7 +1821,7 @@
 "declined": [],
 "grounding": "asserted",
 "sources": [
-"FSAE Rules T.8 / EV.4 (throttle actuation & return)"
+"Formula SAE Rules 2027, IC.3.3 (throttle actuation and return)"
 ],
 "as_dict": {
 "verdict": "myth",
@@ -3024,7 +3024,7 @@
 "declined": [],
 "grounding": "asserted",
 "sources": [
-"FSAE Rules T.8 / EV.4 (throttle actuation & return)"
+"Formula SAE Rules 2027, IC.3.3 (throttle actuation and return)"
 ],
 "as_dict": {
 "verdict": "myth",
@@ -4227,7 +4227,7 @@
 "declined": [],
 "grounding": "asserted",
 "sources": [
-"FSAE Rules T.8 / EV.4 (throttle actuation & return)"
+"Formula SAE Rules 2027, IC.3.3 (throttle actuation and return)"
 ],
 "as_dict": {
 "verdict": "myth",
@@ -5432,7 +5432,7 @@
 "declined": [],
 "grounding": "asserted",
 "sources": [
-"FSAE Rules T.8 / EV.4 (throttle actuation & return)"
+"Formula SAE Rules 2027, IC.3.3 (throttle actuation and return)"
 ],
 "as_dict": {
 "verdict": "myth",
@@ -6631,7 +6631,7 @@
 "declined": [],
 "grounding": "asserted",
 "sources": [
-"FSAE Rules T.8 / EV.4 (throttle actuation & return)"
+"Formula SAE Rules 2027, IC.3.3 (throttle actuation and return)"
 ],
 "as_dict": {
 "verdict": "myth",

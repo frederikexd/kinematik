@@ -22,14 +22,14 @@
     "mass effect (exact — the part's mass enters the vehicle model)"
    ]
   },
-  "resolution": 32.19512808750524,
+  "resolution": 33.0866494927504,
   "results": [
    {
     "acquisition_usd": 900.0,
     "actionable": true,
-    "delta_points_median": 54.5515860135379,
-    "delta_points_p05": 48.13590863351463,
-    "delta_points_p95": 80.33103672101987,
+    "delta_points_median": 69.16091805863121,
+    "delta_points_p05": 61.58297558134194,
+    "delta_points_p95": 94.66962507409234,
     "fab_hours": 6.0,
     "label": "lsd",
     "nominal": {
@@ -49,10 +49,10 @@
     },
     "notes": [],
     "sign_stable": true,
-    "usd_per_point": 16.498145439376405
+    "usd_per_point": 13.013129745285111
    }
   ],
-  "text": "SEPARABLE FROM THE BASELINE. 'lsd' beats 'open' by +54.6 points (90% band +48.1 … +80.3); the sign holds across the whole swept band at $16 per point, plus 6 team-hours of fabrication."
+  "text": "SEPARABLE FROM THE BASELINE. 'lsd' beats 'open' by +69.2 points (90% band +61.6 … +94.7); the sign holds across the whole swept band at $13 per point, plus 6 team-hours of fabrication."
  },
  "compare.floor": {
   "baseline": "open",
@@ -75,14 +75,14 @@
     "mass effect (exact — the part's mass enters the vehicle model)"
    ]
   },
-  "resolution": 51.988767982734146,
+  "resolution": 53.05667216590321,
   "results": [
    {
     "acquisition_usd": 900.0,
     "actionable": false,
-    "delta_points_median": 56.361296859690725,
-    "delta_points_p05": 39.15074266484967,
-    "delta_points_p95": 91.13951064758382,
+    "delta_points_median": 70.7110781245434,
+    "delta_points_p05": 51.48036333461026,
+    "delta_points_p95": 104.53703550051347,
     "fab_hours": 6.0,
     "label": "lsd",
     "nominal": {
@@ -128,14 +128,14 @@
     "mass effect (exact — the part's mass enters the vehicle model)"
    ]
   },
-  "resolution": 51.988767982734146,
+  "resolution": 53.05667216590321,
   "results": [
    {
     "acquisition_usd": null,
     "actionable": true,
-    "delta_points_median": 56.361296859690725,
-    "delta_points_p05": 39.15074266484967,
-    "delta_points_p95": 91.13951064758382,
+    "delta_points_median": 70.7110781245434,
+    "delta_points_p05": 51.48036333461026,
+    "delta_points_p95": 104.53703550051347,
     "fab_hours": 0.0,
     "label": "free",
     "nominal": {
@@ -158,7 +158,7 @@
     "usd_per_point": null
    }
   ],
-  "text": "SEPARABLE FROM THE BASELINE. 'free' beats 'open' by +56.4 points (90% band +39.2 … +91.1); the sign holds across the whole swept band."
+  "text": "SEPARABLE FROM THE BASELINE. 'free' beats 'open' by +70.7 points (90% band +51.5 … +104.5); the sign holds across the whole swept band."
  },
  "compare.negative": {
   "baseline": "open",
@@ -181,14 +181,14 @@
     "mass effect (exact — the part's mass enters the vehicle model)"
    ]
   },
-  "resolution": 4.212522920645414,
+  "resolution": 5.880621334356487,
   "results": [
    {
     "acquisition_usd": 400.0,
     "actionable": true,
-    "delta_points_median": -9.506908114336625,
-    "delta_points_p05": -11.399140411534608,
-    "delta_points_p95": -7.186617490889194,
+    "delta_points_median": -13.238383940222377,
+    "delta_points_p05": -15.764459966217611,
+    "delta_points_p95": -9.883838631861124,
     "fab_hours": 0.0,
     "label": "heavy",
     "nominal": {
@@ -211,7 +211,7 @@
     "usd_per_point": null
    }
   ],
-  "text": "SEPARABLE, AND NEGATIVE. Every separable option is WORSE than 'open'; 'heavy' loses -9.5 points. Do not buy on lap time."
+  "text": "SEPARABLE, AND NEGATIVE. Every separable option is WORSE than 'open'; 'heavy' loses -13.2 points. Do not buy on lap time."
  },
  "compare.spool": {
   "baseline": "open",
@@ -220,9 +220,9 @@
   "decidable": true,
   "pairwise": {
    "spool|lsd": {
-    "median": 0.42244529690754007,
-    "p05": 0.39932277068666056,
-    "p95": 0.43165226134137813,
+    "median": 0.6008333100554637,
+    "p05": 0.5666789695812667,
+    "p95": 0.6183748750370797,
     "separable": false,
     "sign_stable": true
    }
@@ -242,14 +242,14 @@
     "mass effect (exact — the part's mass enters the vehicle model)"
    ]
   },
-  "resolution": 52.0099211488061,
+  "resolution": 53.03505424734452,
   "results": [
    {
     "acquisition_usd": 150.0,
     "actionable": true,
-    "delta_points_median": 56.811950652077655,
-    "delta_points_p05": 39.601871958839936,
-    "delta_points_p95": 91.58081387880063,
+    "delta_points_median": 71.27862925827634,
+    "delta_points_p05": 52.07075921676757,
+    "delta_points_p95": 105.05637005874715,
     "fab_hours": 0.0,
     "label": "spool",
     "nominal": {
@@ -269,14 +269,14 @@
     },
     "notes": [],
     "sign_stable": true,
-    "usd_per_point": 2.6402895566571147
+    "usd_per_point": 2.104417573133719
    },
    {
     "acquisition_usd": 900.0,
     "actionable": true,
-    "delta_points_median": 56.389505355170115,
-    "delta_points_p05": 39.170894828403206,
-    "delta_points_p95": 91.1808159772093,
+    "delta_points_median": 70.67538262907141,
+    "delta_points_p05": 51.453751923690874,
+    "delta_points_p95": 104.48880617103539,
     "fab_hours": 6.0,
     "label": "lsd",
     "nominal": {
@@ -296,10 +296,10 @@
     },
     "notes": [],
     "sign_stable": true,
-    "usd_per_point": 15.960416647234924
+    "usd_per_point": 12.7342784222833
    }
   ],
-  "text": "SEPARABLE FROM THE BASELINE. 'spool' beats 'open' by +56.8 points (90% band +39.6 … +91.6); the sign holds across the whole swept band at $3 per point.\n\nBUT IT IS NOT SEPARABLE FROM: lsd. Paired across every draw, the points difference between them changes sign, so this model cannot say the winner is actually the better part."
+  "text": "SEPARABLE FROM THE BASELINE. 'spool' beats 'open' by +71.3 points (90% band +52.1 … +105.1); the sign holds across the whole swept band at $2 per point.\n\nBUT IT IS NOT SEPARABLE FROM: lsd. Paired across every draw, the points difference between them changes sign, so this model cannot say the winner is actually the better part."
  },
  "compare.tie": {
   "baseline": "open",
@@ -397,14 +397,14 @@
     "mass effect (exact — the part's mass enters the vehicle model)"
    ]
   },
-  "resolution": 51.988767982734146,
+  "resolution": 53.05667216590321,
   "results": [
    {
     "acquisition_usd": 900.0,
     "actionable": true,
-    "delta_points_median": 56.361296859690725,
-    "delta_points_p05": 39.15074266484967,
-    "delta_points_p95": 91.13951064758382,
+    "delta_points_median": 70.7110781245434,
+    "delta_points_p05": 51.48036333461026,
+    "delta_points_p95": 104.53703550051347,
     "fab_hours": 6.0,
     "label": "lsd",
     "nominal": {
@@ -424,14 +424,14 @@
     },
     "notes": [],
     "sign_stable": true,
-    "usd_per_point": 15.968404741298187
+    "usd_per_point": 12.727850060705201
    },
    {
     "acquisition_usd": 600.0,
     "actionable": true,
-    "delta_points_median": 56.361296859690725,
-    "delta_points_p05": 39.15074266484967,
-    "delta_points_p95": 91.13951064758382,
+    "delta_points_median": 70.7110781245434,
+    "delta_points_p05": 51.48036333461026,
+    "delta_points_p95": 104.53703550051347,
     "fab_hours": 0.0,
     "label": "lsd2",
     "nominal": {
@@ -451,14 +451,14 @@
     },
     "notes": [],
     "sign_stable": true,
-    "usd_per_point": 10.645603160865457
+    "usd_per_point": 8.485233373803467
    },
    {
     "acquisition_usd": 1500.0,
     "actionable": true,
-    "delta_points_median": 56.361296859690725,
-    "delta_points_p05": 39.15074266484967,
-    "delta_points_p95": 91.13951064758382,
+    "delta_points_median": 70.7110781245434,
+    "delta_points_p05": 51.48036333461026,
+    "delta_points_p95": 104.53703550051347,
     "fab_hours": 0.0,
     "label": "lsd3",
     "nominal": {
@@ -478,10 +478,10 @@
     },
     "notes": [],
     "sign_stable": true,
-    "usd_per_point": 26.614007902163646
+    "usd_per_point": 21.21308343450867
    }
   ],
-  "text": "SEPARABLE FROM THE BASELINE. 'lsd' beats 'open' by +56.4 points (90% band +39.2 … +91.1); the sign holds across the whole swept band at $16 per point, plus 6 team-hours of fabrication.\n\nBUT IT IS NOT SEPARABLE FROM: lsd2; lsd3. Paired across every draw, the points difference between them changes sign, so this model cannot say the winner is actually the better part. Cheaper and equally indistinguishable: lsd2 ($600, 0 h). On points alone there is no case for the more expensive one — the case has to be made on what the model is not simulating."
+  "text": "SEPARABLE FROM THE BASELINE. 'lsd' beats 'open' by +70.7 points (90% band +51.5 … +104.5); the sign holds across the whole swept band at $13 per point, plus 6 team-hours of fabrication.\n\nBUT IT IS NOT SEPARABLE FROM: lsd2; lsd3. Paired across every draw, the points difference between them changes sign, so this model cannot say the winner is actually the better part. Cheaper and equally indistinguishable: lsd2 ($600, 0 h). On points alone there is no case for the more expensive one — the case has to be made on what the model is not simulating."
  },
  "compare.winner": {
   "baseline": "open",
@@ -504,14 +504,14 @@
     "mass effect (exact — the part's mass enters the vehicle model)"
    ]
   },
-  "resolution": 51.988767982734146,
+  "resolution": 53.05667216590321,
   "results": [
    {
     "acquisition_usd": 900.0,
     "actionable": true,
-    "delta_points_median": 56.361296859690725,
-    "delta_points_p05": 39.15074266484967,
-    "delta_points_p95": 91.13951064758382,
+    "delta_points_median": 70.7110781245434,
+    "delta_points_p05": 51.48036333461026,
+    "delta_points_p95": 104.53703550051347,
     "fab_hours": 6.0,
     "label": "lsd",
     "nominal": {
@@ -531,10 +531,10 @@
     },
     "notes": [],
     "sign_stable": true,
-    "usd_per_point": 15.968404741298187
+    "usd_per_point": 12.727850060705201
    }
   ],
-  "text": "SEPARABLE FROM THE BASELINE. 'lsd' beats 'open' by +56.4 points (90% band +39.2 … +91.1); the sign holds across the whole swept band at $16 per point, plus 6 team-hours of fabrication."
+  "text": "SEPARABLE FROM THE BASELINE. 'lsd' beats 'open' by +70.7 points (90% band +51.5 … +104.5); the sign holds across the whole swept band at $13 per point, plus 6 team-hours of fabrication."
  },
  "cost": [
   50.0,
@@ -773,10 +773,10 @@
  ],
  "score": [
   {
-   "a": 95.74074074074073,
+   "a": 86.81666666666666,
    "b": 0.0,
    "c": 0.0,
-   "total": 95.74074074074073
+   "total": 86.81666666666666
   },
   {
    "a": 125.0,

@@ -4425,7 +4425,7 @@ null
 "A throttle position sensor is NOT a return spring and cannot count as one of the two required return devices. A sensor measures position; it provides no closing torque — worse, some sensor bodies add a detent/drag torque that FIGHTS the return (that's the sensor_detent term in ReturnResistance). The redundancy rule exists so the throttle still closes with any single spring failed; only a device that produces closing torque on its own satisfies it. Fit two real springs and run check_return_redundancy with each one removed.",
 "asserted",
 [
-"FSAE Rules T.8 / EV.4 (throttle actuation & return)"
+"Formula SAE Rules 2027, IC.3.3 (throttle actuation and return)"
 ],
 "sensor provides zero closing torque; may add detent drag"
 ],

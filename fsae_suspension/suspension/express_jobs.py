@@ -387,11 +387,13 @@ def _job_chassis_rules(ctx: Ctx) -> list[Artifact]:
         f"deceleration → total restraint load "
         f"**{_fnum(harness.get('F_total_N'))} N**.",
         "",
-        "| point | count | belt tension (N) | mounts to |",
-        "|---|---|---|---|",
+        "| point | count | belt tension (N) | size it for (N) | mounts to |",
+        "|---|---|---|---|---|",
     ] + [f"| {p.get('point','')} | {p.get('n','')} | "
-         f"{_fnum(p.get('belt_tension_N'))} | {p.get('mounts_to','')} |"
+         f"{_fnum(p.get('belt_tension_N'))} | {_fnum(p.get('design_N'))} | {p.get('mounts_to','')} |"
          for p in pts] + [
+        "",
+        harness.get("note", ""),
         "",
         "### Seat mounting",
         "",
@@ -411,9 +413,9 @@ def _job_chassis_rules(ctx: Ctx) -> list[Artifact]:
         _rulebook_footer(),
     ])
     rows = [(p.get("point", ""), p.get("n", ""),
-             p.get("belt_tension_N", math.nan), p.get("mounts_to", ""))
+             p.get("belt_tension_N", math.nan), p.get("design_N", math.nan), p.get("mounts_to", ""))
             for p in pts]
-    csvb = _csv_bytes(["point", "count", "belt_tension_N", "mounts_to"], rows)
+    csvb = _csv_bytes(["point", "count", "belt_tension_N", "design_N", "mounts_to"], rows)
     return [Artifact("frames/harness_and_seat.md", md, "md"),
             Artifact("frames/harness_loads.csv", csvb, "csv")]
 
@@ -1916,14 +1918,15 @@ def _job_cooling_loop(ctx: Ctx) -> list[Artifact]:
     p_kw = float(ctx.ask.param("power_kw", 60.0))
     q_w, q_notes = cl.heat_load_w(p_kw * 1000.0)
     low = (ctx.ask.text or "").lower()
-    ck = "water" if "water" in low and "glycol" not in low else "eg50"
+    ck = "eg50" if "glycol" in low else "water"
     spec = cl.LoopSpec(heat_w=q_w, coolant_key=ck,
                        flow_lpm=float(ctx.ask.param("flow_lpm", 12.0)),
                        cap_pressure_bar=float(ctx.ask.param("cap_bar", 1.1)),
                        radiator_ua_w_per_k=float(ctx.ask.param("rad_ua",
                                                                120.0)))
     r = cl.size_loop(spec)
-    water = cl.size_loop(cl.LoopSpec(heat_w=q_w, coolant_key="water",
+    other = "eg50" if ck == "water" else "water"
+    alt = cl.size_loop(cl.LoopSpec(heat_w=q_w, coolant_key=other,
                                      flow_lpm=spec.flow_lpm,
                                      radiator_ua_w_per_k=
                                      spec.radiator_ua_w_per_k))
@@ -1936,7 +1939,7 @@ def _job_cooling_loop(ctx: Ctx) -> list[Artifact]:
               f"{spec.radiator_ua_w_per_k:g} W/K installed",
         severity=7, status="ok" if r.ok else "violation", evidence="modelled",
         action="Size the radiator to the required UA before the bodywork is "
-               "drawn, and consider water over glycol.")
+               "drawn. The rules allow plain water only (T.5.4).")
     lines = [
         f"**{'✅' if r.ok else '⚠️'}** Loop at {p_kw:g} kW shaft power.",
         "",
@@ -1954,14 +1957,13 @@ def _job_cooling_loop(ctx: Ctx) -> list[Artifact]:
         "",
     ] + [f"- {n}" for n in r.notes] + [
         "",
-        f"### Coolant choice is worth {r.delta_t_k/max(water.delta_t_k,1e-9):.2f}× "
-        f"on ΔT",
+        f"### Coolant: {cl.COOLANTS[ck].name.lower()}",
         "",
-        f"Same load and flow on distilled water: **{water.delta_t_k:.1f} K** "
+        f"Same load and flow on {cl.COOLANTS[other].name.lower()}: **{alt.delta_t_k:.1f} K** "
         f"instead of {r.delta_t_k:.1f} K, and "
-        f"{water.required_ua_w_per_k:.0f} W/K of radiator instead of "
-        f"{r.required_ua_w_per_k:.0f}. Glycol buys freeze protection you do "
-        "not need in July and costs radiator area you do.",
+        f"{alt.required_ua_w_per_k:.0f} W/K of radiator instead of "
+        f"{r.required_ua_w_per_k:.0f}. Formula SAE allows plain water with no additives, "
+        "or oil on an EV (Rules 2027, T.5.4), so no glycol in the car.",
         "",
         "*Lumped steady-state: one heat source, one radiator, a constant UA "
         "and no air-side model. It sizes the radiator and it does not "
@@ -1998,7 +2000,7 @@ def _job_cooling_rig(ctx: Ctx) -> list[Artifact]:
     q_w, _n = cl.heat_load_w(p_kw * 1000.0)
     flow = float(ctx.ask.param("flow_lpm", 12.0))
     low = (ctx.ask.text or "").lower()
-    ck = "water" if "water" in low and "glycol" not in low else "eg50"
+    ck = "eg50" if "glycol" in low else "water"
     target = 0.10
 
     combos = [(ts, fm) for ts in ("type_k", "pt100_b", "pt100_a",

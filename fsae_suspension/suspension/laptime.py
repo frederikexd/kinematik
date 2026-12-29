@@ -51,6 +51,7 @@ import numpy as np
 from ._num import finite as _finite, finite_scalar as _finite_scalar, vec as _vec
 
 from .dynamics import VehicleDynamics
+from .lapsim import event_points
 
 
 # --------------------------------------------------------------------------- #
@@ -503,7 +504,7 @@ def acceleration_time(veh: VehicleDynamics, pt: Powertrain | None = None,
     Time for a standing-start straight-line acceleration over `distance_m`.
 
     `staged_m` (m): the car starts this far behind the start line and the clock starts when it crosses it.
-    Formula SAE stages the car 0.30 m behind the line and starts timing at the line (FSAE Rules 2024, D.9.2.3), so
+    Formula SAE stages the car 0.30 m behind the line and starts timing at the line (FSAE Rules 2027, D.9.2.3), so
     an official 75 m time includes that short roll. 0 (the default) times the run from rest. The traces `s` and
     `v` run from rest either way.
 
@@ -991,21 +992,12 @@ def compare_line_vs_centerline(veh, x, y, track_width_m: float = 3.0,
 def event_points_estimate(your_time: float, best_time: float,
                           event: str = "autocross") -> float:
     """
-    FSAE-style points estimate so a time delta reads as what it's worth on the
-    scoresheet. Uses the standard dynamic-event shape: points scale between a
-    floor at the max allowed time (~145% of best) and the max at the best time.
-    Returns a points estimate (0..~max) — indicative, for prioritisation only.
+    Formula SAE points for a time (s) against the best time (s), so a time delta reads as what it's worth on the
+    scoresheet: `lapsim.event_points`, the rules' formula. In autocross, 1% behind the best costs 3.8 points. Returns 0.0 on bad input; never raises.
     """
     try:
-        maxpts = {"skidpad": 75.0, "autocross": 125.0,
-                  "endurance": 275.0}.get(event, 100.0)
-        minpts = 0.05 * maxpts
-        if your_time <= 0 or best_time <= 0 or not math.isfinite(your_time):  # pragma: no mutate (0 divides into the except)
+        if not (best_time > 0 and math.isfinite(best_time)):
             return 0.0
-        t_max = 1.45 * best_time
-        if your_time >= t_max:  # pragma: no mutate (frac is 0 at t_max)
-            return minpts
-        frac = (t_max / your_time - 1.0) / (t_max / best_time - 1.0)
-        return float(minpts + (maxpts - minpts) * max(0.0, min(frac, 1.0)))
+        return event_points(event, your_time, best_time=best_time)
     except Exception:
         return 0.0

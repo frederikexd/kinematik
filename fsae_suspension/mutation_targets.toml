@@ -407,6 +407,7 @@ files = ["suspension/tractive_system.py"]
 tests = [
     "tests/test_tractive_and_pcm.py",
     "tests/test_mutation_tractive_system.py",
+    "tests/test_rules_2027.py",
 ]
 deselect = []
 
@@ -434,6 +435,7 @@ name = "module_crush"
 files = ["suspension/module_crush.py"]
 tests = [
     "tests/test_module_crush.py",
+    "tests/test_rules_2027.py",
 ]
 deselect = []
 
@@ -730,6 +732,7 @@ name = "rules_fsae"
 files = ["suspension/rules_fsae.py"]
 tests = [
     "tests/test_mutation_rules_fsae.py",
+    "tests/test_rules_2027.py",
 ]
 deselect = []
 
@@ -792,6 +795,7 @@ name = "tubeframe"
 files = ["suspension/tubeframe.py"]
 tests = [
     "tests/test_mutation_tubeframe.py",
+    "tests/test_rules_2027.py",
     "tests/test_tubeframe.py",
 ]
 deselect = []
@@ -1170,6 +1174,7 @@ deselect = []
 # files = ["suspension/pcb_doctor.py"]
 # tests = [
 #     "tests/test_mutation_pcb_doctor.py",
+#     "tests/test_rules_2027.py",
 #     "tests/test_pcb_doctor.py",
 # ]
 # deselect = []

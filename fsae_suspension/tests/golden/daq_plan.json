@@ -20164,21 +20164,21 @@
    {
     "check": "heat-rejection",
     "detail": {
-     "heat_kw": 0.5836666666666667,
-     "sigma_kw": 3.301763693692947
+     "heat_kw": 0.6856425,
+     "sigma_kw": 3.878634231900971
     },
-    "message": "Implied heat rejection 0.6 +/-3.3 kW (566%) at 20 L/min. That uncertainty is the honest width of the radiator-sizing input.",
+    "message": "Implied heat rejection 0.7 +/-3.9 kW (566%) at 20 L/min. That uncertainty is the honest width of the radiator-sizing input.",
     "severity": "info",
     "subsystems": [
      "cooling"
     ]
    }
   ],
-  "heat_kw": 0.5836666666666667,
+  "heat_kw": 0.6856425,
   "heat_relative_error": 5.65693379844594,
   "relative_error": 5.656854249492381,
   "sigma_delta_t_k": 2.8284271247461903,
-  "sigma_heat_kw": 3.301763693692947
+  "sigma_heat_kw": 3.878634231900971
  },
  "dt.0.5.20.0.True": {
   "delta_t_k": 0.5,
@@ -20199,21 +20199,21 @@
    {
     "check": "heat-rejection",
     "detail": {
-     "heat_kw": 0.5836666666666667,
-     "sigma_kw": 0.8256150166121955
+     "heat_kw": 0.6856425,
+     "sigma_kw": 0.9698630680083277
     },
-    "message": "Implied heat rejection 0.6 +/-0.8 kW (141%) at 20 L/min. That uncertainty is the honest width of the radiator-sizing input.",
+    "message": "Implied heat rejection 0.7 +/-1.0 kW (141%) at 20 L/min. That uncertainty is the honest width of the radiator-sizing input.",
     "severity": "info",
     "subsystems": [
      "cooling"
     ]
    }
   ],
-  "heat_kw": 0.5836666666666667,
+  "heat_kw": 0.6856425,
   "heat_relative_error": 1.4145317246354006,
   "relative_error": 1.4142135623730951,
   "sigma_delta_t_k": 0.7071067811865476,
-  "sigma_heat_kw": 0.8256150166121955
+  "sigma_heat_kw": 0.9698630680083277
  },
  "dt.0.5.None.False": {
   "delta_t_k": 0.5,
@@ -20280,21 +20280,21 @@
    {
     "check": "heat-rejection",
     "detail": {
-     "heat_kw": 2.3346666666666667,
-     "sigma_kw": 3.302460066448782
+     "heat_kw": 2.74257,
+     "sigma_kw": 3.8794522720333107
     },
-    "message": "Implied heat rejection 2.3 +/-3.3 kW (141%) at 20 L/min. That uncertainty is the honest width of the radiator-sizing input.",
+    "message": "Implied heat rejection 2.7 +/-3.9 kW (141%) at 20 L/min. That uncertainty is the honest width of the radiator-sizing input.",
     "severity": "info",
     "subsystems": [
      "cooling"
     ]
    }
   ],
-  "heat_kw": 2.3346666666666667,
+  "heat_kw": 2.74257,
   "heat_relative_error": 1.4145317246354006,
   "relative_error": 1.4142135623730951,
   "sigma_delta_t_k": 2.8284271247461903,
-  "sigma_heat_kw": 3.302460066448782
+  "sigma_heat_kw": 3.8794522720333107
  },
  "dt.2.0.20.0.True": {
   "delta_t_k": 2.0,
@@ -20315,21 +20315,21 @@
    {
     "check": "heat-rejection",
     "detail": {
-     "heat_kw": 2.3346666666666667,
-     "sigma_kw": 0.8283955318297871
+     "heat_kw": 2.74257,
+     "sigma_kw": 0.973129383379677
     },
-    "message": "Implied heat rejection 2.3 +/-0.8 kW (35%) at 20 L/min. That uncertainty is the honest width of the radiator-sizing input.",
+    "message": "Implied heat rejection 2.7 +/-1.0 kW (35%) at 20 L/min. That uncertainty is the honest width of the radiator-sizing input.",
     "severity": "info",
     "subsystems": [
      "cooling"
     ]
    }
   ],
-  "heat_kw": 2.3346666666666667,
+  "heat_kw": 2.74257,
   "heat_relative_error": 0.3548238999842035,
   "relative_error": 0.3535533905932738,
   "sigma_delta_t_k": 0.7071067811865476,
-  "sigma_heat_kw": 0.8283955318297871
+  "sigma_heat_kw": 0.973129383379677
  },
  "dt.2.0.None.False": {
   "delta_t_k": 2.0,
@@ -20396,21 +20396,21 @@
    {
     "check": "heat-rejection",
     "detail": {
-     "heat_kw": 9.338666666666667,
-     "sigma_kw": 3.3135821273191484
+     "heat_kw": 10.97028,
+     "sigma_kw": 3.892517533518708
     },
-    "message": "Implied heat rejection 9.3 +/-3.3 kW (35%) at 20 L/min. That uncertainty is the honest width of the radiator-sizing input.",
+    "message": "Implied heat rejection 11.0 +/-3.9 kW (35%) at 20 L/min. That uncertainty is the honest width of the radiator-sizing input.",
     "severity": "info",
     "subsystems": [
      "cooling"
     ]
    }
   ],
-  "heat_kw": 9.338666666666667,
+  "heat_kw": 10.97028,
   "heat_relative_error": 0.3548238999842035,
   "relative_error": 0.3535533905932738,
   "sigma_delta_t_k": 2.8284271247461903,
-  "sigma_heat_kw": 3.3135821273191484
+  "sigma_heat_kw": 3.892517533518708
  },
  "dt.8.0.20.0.True": {
   "delta_t_k": 8.0,
@@ -20429,21 +20429,21 @@
    {
     "check": "heat-rejection",
     "detail": {
-     "heat_kw": 9.338666666666667,
-     "sigma_kw": 0.8716783702464779
+     "heat_kw": 10.97028,
+     "sigma_kw": 1.0239744208538906
     },
-    "message": "Implied heat rejection 9.3 +/-0.9 kW (9%) at 20 L/min. That uncertainty is the honest width of the radiator-sizing input.",
+    "message": "Implied heat rejection 11.0 +/-1.0 kW (9%) at 20 L/min. That uncertainty is the honest width of the radiator-sizing input.",
     "severity": "info",
     "subsystems": [
      "cooling"
     ]
    }
   ],
-  "heat_kw": 9.338666666666667,
+  "heat_kw": 10.97028,
   "heat_relative_error": 0.09334077351297236,
   "relative_error": 0.08838834764831845,
   "sigma_delta_t_k": 0.7071067811865476,
-  "sigma_heat_kw": 0.8716783702464779
+  "sigma_heat_kw": 1.0239744208538906
  },
  "dt.8.0.None.False": {
   "delta_t_k": 8.0,
@@ -22568,21 +22568,21 @@
      {
       "check": "heat-rejection",
       "detail": {
-       "heat_kw": 6.303599999999999,
-       "sigma_kw": 0.7665781210444242
+       "heat_kw": 7.404939000000001,
+       "sigma_kw": 0.900511489477216
       },
-      "message": "Implied heat rejection 6.3 +/-0.8 kW (12%) at 18 L/min. That uncertainty is the honest width of the radiator-sizing input.",
+      "message": "Implied heat rejection 7.4 +/-0.9 kW (12%) at 18 L/min. That uncertainty is the honest width of the radiator-sizing input.",
       "severity": "info",
       "subsystems": [
        "cooling"
       ]
      }
     ],
-    "heat_kw": 6.303599999999999,
+    "heat_kw": 7.404939000000001,
     "heat_relative_error": 0.12160957564636467,
     "relative_error": 0.11785113019775793,
     "sigma_delta_t_k": 0.7071067811865476,
-    "sigma_heat_kw": 0.7665781210444242
+    "sigma_heat_kw": 0.900511489477216
    },
    "findings": [
     {
@@ -23135,10 +23135,10 @@
     {
      "check": "heat-rejection",
      "detail": {
-      "heat_kw": 6.303599999999999,
-      "sigma_kw": 0.7665781210444242
+      "heat_kw": 7.404939000000001,
+      "sigma_kw": 0.900511489477216
      },
-     "message": "Implied heat rejection 6.3 +/-0.8 kW (12%) at 18 L/min. That uncertainty is the honest width of the radiator-sizing input.",
+     "message": "Implied heat rejection 7.4 +/-0.9 kW (12%) at 18 L/min. That uncertainty is the honest width of the radiator-sizing input.",
      "severity": "info",
      "subsystems": [
       "cooling"
@@ -29210,21 +29210,21 @@
      {
       "check": "heat-rejection",
       "detail": {
-       "heat_kw": 2.8016000000000005,
-       "sigma_kw": 0.9940746381957447
+       "heat_kw": 3.2910839999999997,
+       "sigma_kw": 1.1677552600556123
       },
-      "message": "Implied heat rejection 2.8 +/-1.0 kW (35%) at 12 L/min. That uncertainty is the honest width of the radiator-sizing input.",
+      "message": "Implied heat rejection 3.3 +/-1.2 kW (35%) at 12 L/min. That uncertainty is the honest width of the radiator-sizing input.",
       "severity": "info",
       "subsystems": [
        "cooling"
       ]
      }
     ],
-    "heat_kw": 2.8016000000000005,
+    "heat_kw": 3.2910839999999997,
     "heat_relative_error": 0.3548238999842035,
     "relative_error": 0.3535533905932738,
     "sigma_delta_t_k": 1.4142135623730951,
-    "sigma_heat_kw": 0.9940746381957447
+    "sigma_heat_kw": 1.1677552600556123
    },
    "findings": [
     {
@@ -30497,10 +30497,10 @@
     {
      "check": "heat-rejection",
      "detail": {
-      "heat_kw": 2.8016000000000005,
-      "sigma_kw": 0.9940746381957447
+      "heat_kw": 3.2910839999999997,
+      "sigma_kw": 1.1677552600556123
      },
-     "message": "Implied heat rejection 2.8 +/-1.0 kW (35%) at 12 L/min. That uncertainty is the honest width of the radiator-sizing input.",
+     "message": "Implied heat rejection 3.3 +/-1.2 kW (35%) at 12 L/min. That uncertainty is the honest width of the radiator-sizing input.",
      "severity": "info",
      "subsystems": [
       "cooling"

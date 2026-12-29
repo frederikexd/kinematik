@@ -77,19 +77,22 @@ class Coolant:
 
 
 COOLANTS: dict[str, Coolant] = {
-    "water": Coolant("water", "Distilled water + inhibitor", 4180.0, 997.0,
+    "water": Coolant("water", "Plain water", 4180.0, 997.0,
                      100.0,
-                     "The best coolant by a wide margin and usually banned "
-                     "for road use, not competition — check your rules."),
+                     "The only water-based coolant Formula SAE allows, with "
+                     "no additives of any kind (T.5.4). Also the best one by "
+                     "a wide margin."),
     "eg50": Coolant("eg50", "50/50 ethylene glycol / water", 3400.0, 1070.0,
                     107.0,
+                    "Not allowed at Formula SAE (T.5.4). "
                     "About 19 % less heat capacity than water. The freeze "
                     "protection is worthless in a summer competition and you "
                     "pay for it in radiator area."),
     "eg30": Coolant("eg30", "30/70 ethylene glycol / water", 3750.0, 1040.0,
-                    104.0, "A reasonable compromise if you must run glycol."),
+                    104.0, "Not allowed at Formula SAE (T.5.4). For test rigs only."),
     "pg50": Coolant("pg50", "50/50 propylene glycol / water", 3480.0, 1040.0,
-                    106.0, "Less toxic, slightly worse pumping viscosity."),
+                    106.0, "Not allowed at Formula SAE (T.5.4). Less toxic, "
+                    "slightly worse pumping viscosity."),
 }
 
 
@@ -137,7 +140,7 @@ class LoopSpec:
     ENV_CHANNEL = "cooling_inlet"
 
     heat_w: float = 4000.0
-    coolant_key: str = "eg50"
+    coolant_key: str = "water"         # the rules allow no additives (T.5.4)
     flow_lpm: float = 12.0
     ambient_c: float = 35.0
     ambient_is_local: bool = False

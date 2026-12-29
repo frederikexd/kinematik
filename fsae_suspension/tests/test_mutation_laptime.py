@@ -521,16 +521,18 @@ def test_the_line_comparison(monkeypatch):
 
 
 def test_the_points_curve():
-    for ev, mx in (("skidpad", 75.0), ("autocross", 125.0), ("endurance", 275.0), ("acceleration", 100.0)):
-        mn = 0.05 * mx
+    # Formula SAE Rules 2027: D.9.4 (acceleration), D.10.4 (skidpad), D.11.4 (autocross), D.12.13 (endurance)
+    for ev, mx, mn, ratio, power in (("skidpad", 75.0, 3.5, 1.25, 2), ("autocross", 125.0, 6.5, 1.45, 1),
+                                     ("endurance", 275.0, 25.0, 1.45, 1), ("acceleration", 100.0, 4.5, 1.5, 1)):
         assert lt.event_points_estimate(50.0, 50.0, ev) == pytest.approx(mx)
-        assert lt.event_points_estimate(60.0, 50.0, ev) == pytest.approx(mn + (mx - mn) * (72.5 / 60 - 1) / 0.45)
-        assert lt.event_points_estimate(72.5, 50.0, ev) == mn and lt.event_points_estimate(80.0, 50.0, ev) == mn
+        assert lt.event_points_estimate(60.0, 50.0, ev) == pytest.approx(
+            mn + (mx - mn) * ((ratio * 50 / 60) ** power - 1) / (ratio ** power - 1))
+        assert lt.event_points_estimate(50.0 * ratio, 50.0, ev) == mn and lt.event_points_estimate(80.0, 50.0, ev) == mn
         assert lt.event_points_estimate(45.0, 50.0, ev) == pytest.approx(mx)
     assert lt.event_points_estimate(60.0, 50.0) == pytest.approx(lt.event_points_estimate(60.0, 50.0, "autocross"))
     for a, b in ((0.0, 50.0), (-1.0, 50.0), (60.0, 0.0), (60.0, -2.0), (math.inf, 50.0), (math.nan, 50.0)):
         assert lt.event_points_estimate(a, b) == 0.0
-    assert lt.event_points_estimate("x", 50.0) == 0.0
+    assert lt.event_points_estimate("x", 50.0) == 0.0 == lt.event_points_estimate(60.0, "x")
 
 
 def _loop(n=24, r=12.0, cx=5.0, cy=3.0, squash=0.6, span=2 * math.pi):

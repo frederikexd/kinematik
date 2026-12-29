@@ -615,7 +615,7 @@ _AUTOCROSS_LAYOUT = (                 # (length m, radius m or None, name): the 
 def autocross_track(laps: int = 1) -> Track:
     """
     A representative ~800 m autocross/endurance lap built from FSAE-legal features:
-    the rules cap straights ~60 m, constant-radius corners 9–45 m radius, hairpins
+    the rules cap straights ~60 m, constant turns 23–45 m in diameter, hairpins
     down to ~4.5 m inside radius, and slaloms. This is a *generic* layout standing
     in for the real event map (which changes yearly) — good for relative setup
     comparison and a realistic absolute lap. Swap in your own segment list to model
@@ -665,40 +665,36 @@ def simulate_events(veh: VehicleDynamics, params: LapSimParams | None = None,
 # --------------------------------------------------------------------------- #
 #  FSAE points models (so a lap-time delta becomes a POINTS delta)
 # --------------------------------------------------------------------------- #
+#: Scoring of the timed events (Formula SAE Rules 2027, D.9.4, D.10.4, D.11.4, D.12.13): points for speed, points every
+#: finisher keeps, slowest scoring time over the best, and the power on the time ratio. Endurance's 25 are for its laps.
+_SCORING = {"accel": (95.5, 4.5, 1.50, 1), "skid": (71.5, 3.5, 1.25, 2), "auto": (118.5, 6.5, 1.45, 1),
+            "endur": (250.0, 25.0, 1.45, 1)}
+
+
 def event_points(event: str, your_time: float,
                  best_time: float | None = None,
                  max_time: float | None = None) -> float:
     """
-    Approximate FSAE Rules points for a timed dynamic event given your time and a
-    reference best (Tmin) and worst-scoring (Tmax) time. Uses the standard FSAE
-    formulae shape (acceleration/skidpad on a ratio, autocross/endurance similar)
-    so a setup that's 0.3 s faster turns into an estimated points gain — the thing
-    that actually decides standings. Returns a safe 0.0 on bad input; never raises.
+    Formula SAE points for a timed dynamic event, from your time and the best time (s): the rules' own formula,
 
-    These are the published-form scoring curves; the exact Tmax/Tmin come from the
-    event each year, so pass them if you have them. Defaults use typical multiples.
+        points = P ((Tmax / T)^n - 1) / ((Tmax / Tmin)^n - 1) + P0
+
+    with n = 2 for skidpad and 1 for the others, and P0 for any time beyond Tmax. Endurance assumes every lap is
+    completed. Without a best time you are taken as the best. `max_time` (s) replaces the rules' multiple of the best.
+    An unknown event scores as autocross. Returns 0.0 on bad input; never raises.
     """
     try:
         if not np.isfinite(your_time) or your_time <= 0:
             return 0.0
-        ev = event.lower()
-        if ev.startswith("accel"):
-            tmin = best_time or your_time
-            tmax = max_time or 1.5 * tmin
-            pts_max, pts_min = 100.0, 4.5
-        elif ev.startswith("skid"):
-            tmin = best_time or your_time
-            tmax = max_time or 1.25 * tmin
-            pts_max, pts_min = 75.0, 3.5
-        else:  # autocross / endurance family
-            tmin = best_time or your_time
-            tmax = max_time or 1.45 * tmin
-            pts_max, pts_min = 125.0, 6.5
+        speed, kept, slowest, n = _SCORING["auto"]
+        for name, row in _SCORING.items():
+            if event.lower().startswith(name):
+                speed, kept, slowest, n = row
+        tmin = best_time or your_time
+        tmax = max_time or slowest * tmin
         if tmax <= tmin:
-            return pts_max
-        # standard shape: full points at Tmin, min points at/after Tmax
-        frac = (tmax - your_time) / (tmax - tmin)
-        frac = min(max(frac, 0.0), 1.0)
-        return float(pts_min + (pts_max - pts_min) * frac)
+            return speed + kept
+        frac = ((tmax / your_time) ** n - 1.0) / ((tmax / tmin) ** n - 1.0)
+        return float(speed * min(max(frac, 0.0), 1.0) + kept)
     except Exception:
         return 0.0

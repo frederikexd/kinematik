@@ -21147,11 +21147,11 @@ with tab_aero:
                 f'color:#a8b4bf;">{_pd["why"]}</p></div>',
                 unsafe_allow_html=True)
         st.caption(
-            "Rules note: aero devices must survive the scrutineering push-test — "
-            "classically 200 N spread over ≥ 225 cm² with ≤ 10 mm deflection, and "
-            "a 50 N point load in any direction with ≤ 25 mm deflection. Numbers "
-            "move year to year: verify against the current-year FSAE/FS rulebook "
-            "(T.7 / Aerodynamic Devices) before freezing the design.")
+            "Rules note: inspectors may push on an aero device at any point and in any "
+            "direction. If it moves a lot, they may push with about 200 N: it should "
+            "not bend more than 25 mm, and less than 5 mm may stay (Formula SAE Rules "
+            "2027, IN.6.2). Formula Student has its own numbers: check the rulebook of "
+            "your event before freezing the design.")
 
         # ---------------- front-end stack-up (nose vs IA) ------------------ #
         # The recurring nose question ("does the nose cone go in front of the
@@ -21282,8 +21282,8 @@ with tab_aero:
         _per_v = _el_down / _m_n
         _per_d = _el_drag / _m_n
         _per_res = float(np.hypot(_per_v, _per_d))
-        # rulebook push-test, spread over the same mounts (200 N distributed)
-        _per_rule = 200.0 / _m_n
+        # rulebook push-test: about 200 N at any point, so one mount can get all of it
+        _per_rule = 200.0
         _per_gov = max(_per_res, _per_rule)
         _gov_src = ("aero load @ speed" if _per_res >= _per_rule
                     else "rules push-test")
@@ -21297,7 +21297,7 @@ with tab_aero:
                 help="Vertical + drag combined at one attachment point, "
                      "evenly shared.")
         umetric(_mm[2], "Rules test per mount", _per_rule, "N",
-                help="The 200 N scrutineering push spread over the same points.")
+                help="The 200 N inspection push can land right at one mount.")
         umetric(_mm[3], "Governing design load", _per_gov * _m_fos, "N",
                 delta=f"{_gov_src} × FOS {_m_fos:g}",
                 help="What each fastener/bond must carry: the larger of the "
@@ -21377,8 +21377,8 @@ with tab_aero:
                 f"{_m_n} mounts → {_per_res:.0f} N per mount "
                 f"({_per_gov*_m_fos:.0f} N with FOS {_m_fos:g}).\n"
                 f"• Governing case: {_gov_src}.\n"
-                f"• Rules check: 200 N / ≥225 cm² push ≤10 mm and 50 N point "
-                f"≤25 mm deflection (verify current rulebook).\n"
+                f"• Rules check: about 200 N at any point and direction, at most 25 mm "
+                f"of bending and less than 5 mm left (FSAE 2027, IN.6.2).\n"
                 + ("• Nose stack-up: nose-cone skin (cover) over the honeycomb "
                    "impact attenuator → anti-intrusion plate → front bulkhead. "
                    "Wing brackets route around the IA to the bulkhead; nothing "
@@ -22804,23 +22804,29 @@ with tab_accum:
                                                    dir() else 8.0))
         except Exception:
             _acc_mass = 8.0
-        # FSAE EV rules: accumulator mounts are designed to a high decel (≥ 20 g
-        # in some load cases). Use a representative 20 g pull-off as the default
-        # external load, divided over a typical bolt count, so the seed is honest.
-        _acc_nbolt = st.columns(3)[0].number_input(
-            "Accumulator mount bolts", 4, 12, 6, 1, key="accum_bolt_n",
-            help="Bolts carrying the pack. FSAE-EV requires the mounts survive "
-                 "high decel load cases.")
-        _acc_g = st.columns(3)[0].slider(
-            "Design decel (g)", 5.0, 40.0, 20.0, 1.0, key="accum_bolt_g",
-            help="The load case the mounts are designed to. EV rules call out "
-                 "demanding decel cases for the accumulator container.")
-        _acc_extN = (_acc_mass * 9.81 * _acc_g) / max(_acc_nbolt, 1)
+        # Formula SAE Rules 2027, F.10.5: 40 g on a quarter of the pack at each corner, or 15 kN on each attachment.
+        from suspension import module_crush as _mcr
+        _mc4 = st.columns(4)
+        _acc_kg = unum(_mc4[0], "Whole pack with container (kg)", 1.0, 200.0, round(_acc_mass * 1.4, 1), "kg", step=0.5,
+                       key="accum_pack_total", help="Starts at the cells plus 40 % for the housing. Use your own number.")
+        _acc_corner = _mc4[1].radio("How the pack is attached", ["At the corners", "Load based"],
+                                    key="accum_mount_method",
+                                    help="At the corners: at least eight, within 50 mm of the corners of the modules. "
+                                         "Load based: fewer or more by weight, but each carries 15 kN.") == "At the corners"
+        _acc_nmin, _acc_load = _mcr.pack_attachment(_acc_kg, _acc_corner)
+        _acc_nbolt = _mc4[2].number_input("Bolts per attachment", 1, 6, 1, 1, key="accum_bolt_per",
+                                          help="Bolts closer together than 50 mm count as one attachment.")
+        _mc4[3].markdown(metric(f"{_acc_nmin} attachments or more, each", f"{round(_acc_load)}", "N"),
+                         unsafe_allow_html=True)
+        st.markdown('<p class="hint">Formula SAE Rules 2027, F.10.5: every attachment, with its bracket, insert and '
+                    'bolt, must withstand this load in any direction. The bolt check below looks at tension only.</p>',
+                    unsafe_allow_html=True)
+        _acc_extN = _acc_load / _acc_nbolt
         _render_mount_bolt_check(
-            "accum_bolt", default_ext_n=float(round(_acc_extN, 0)),
+            f"accum_bolt_{round(_acc_extN)}", default_ext_n=float(round(_acc_extN, 0)),
             default_base="Aluminium 6061", ledger_subsys="electrics",
-            context_label=f"the accumulator container mount "
-                          f"(~{_acc_mass:.0f} kg pack at {_acc_g:.0f} g)")
+            context_label=f"one attachment of the {_acc_kg:.0f} kg battery pack "
+                          f"({round(_acc_extN)} N per bolt)")
 
     # ---- MODULE STRUCTURE AT 40 g (F.10.3) ------------------------------- #
     from ui import module_crush as _mcrush
@@ -26421,8 +26427,8 @@ def render_pcb_doctor():
         'runs the physics DRC never sees — IPC-2221 heating at the bottleneck '
         'segment, Onderdonk fusing, the <b>via that chokes a wide trace</b>, '
         'true IR-drop → ECU brown-out by <b>nodal analysis of the actual routed '
-        'copper mesh</b>, copper opens the rats-nest missed, IPC-2221 B4 '
-        '<b>HV clearance</b>, differential-pair skew, HV nets coupling into '
+        'copper mesh</b>, copper opens the rats-nest missed, the '
+        '<b>spacing Formula SAE wants between high and low voltage</b> (EV.7.5.7), differential-pair skew, HV nets coupling into '
         'signal pairs, and <b>component-level derating</b> (the electrolytic on '
         'hot copper, the fuse rated under its own net). Every finding says why '
         'the board fails <i>on the car</i> even though it simulated fine, names '
@@ -26774,8 +26780,8 @@ def render_pcb_doctor():
             st.markdown(
                 f'<p class="hint"><b>{len(rep.via_recommendations)} stitching via(s) recommended</b> where a via '
                 f'is the bottleneck. Each sits beside an existing via of the same net, is joined to it on every '
-                f'layer it spans, and keeps {pdr_mod.FIX_MIN_CLEARANCE_MM:g} mm (or your net-class or IPC-2221 HV '
-                f'clearance) to all other copper. <b>None is added unless you tick it.</b> Check the placement '
+                f'layer it spans, and keeps {pdr_mod.FIX_MIN_CLEARANCE_MM:g} mm (or your net-class or high-voltage '
+                f'spacing) to all other copper. <b>None is added unless you tick it.</b> Check the placement '
                 f'against your mechanical and thermal intent before you do.</p>', unsafe_allow_html=True)
             for _k, _vf in enumerate(rep.via_recommendations):
                 if st.checkbox(f"Add via on {_vf.net} at ({round(_vf.at[0], 2)}, {round(_vf.at[1], 2)}) mm, "
@@ -26818,7 +26824,7 @@ def render_pcb_doctor():
                     f'file has <b>no finding the original did not have, and none worse</b>; '
                     f'a widening that would have caused one was withdrawn. Every widening '
                     f'keeps {pdr_mod.FIX_MIN_CLEARANCE_MM:g} mm to other nets on its layer '
-                    f'(IPC-2221 B4 next to a declared HV net). Only width tokens changed, in '
+                    f'(the high-voltage spacing next to a declared HV net). Only width tokens changed, in '
                     f'the file\'s own units.</p>',
                     unsafe_allow_html=True)
                 if _left:
@@ -28940,12 +28946,13 @@ with tab6:
                                  "", "good" if _eq["passes"] else "bad"),
                           unsafe_allow_html=True)
           st.markdown(
-              f'<p class="hint">vs class baseline: EI ratio '
-              f'<b>{_eq["EI_ratio"]:.2f}</b>, bending-strength ratio '
-              f'<b>{_eq["bending_strength_ratio"]:.2f}</b> (both must be ≥ 1), '
-              f'wall floor {_eq["wall_floor_mm"]:g} mm '
-              f'({"ok" if _eq["wall_ok"] else "VIOLATED"}), mass '
-              f'{_eq["mass_per_m_delta_kg"]:+.3f} kg/m. Pre-validation screen '
+              f'<p class="hint">Size {_eq["size"]}, all four must hold (F.3.4.1): '
+              + ", ".join(f'{_n} {"ok" if _eq[_ok] else "<b>TOO SMALL</b>"} (at least {_eq[_lim]:g} {_un})'
+                          for _n, _ok, _lim, _un in (
+                              ("moment of inertia", "I_ok", "I_min_mm4", "mm⁴"), ("area", "area_ok", "area_min_mm2", "mm²"),
+                              ("diameter", "od_ok", "od_min_mm", "mm"), ("wall", "wall_ok", "wall_floor_mm", "mm")))
+              + f'. Next to your Size {_eq["size"]} tube: stiffness ×{_eq["EI_ratio"]:.2f}, '
+              f'mass {_eq["mass_per_m_delta_kg"]:+.3f} kg/m. Pre-validation screen '
               f'— the rulebook text decides.</p>', unsafe_allow_html=True)
 
   # ---- 3 · panels & attachments (the four subteam briefs) ---------------- #
@@ -29013,8 +29020,8 @@ with tab6:
       _h_m = unum(_hc[0], "Driver + gear (kg)", 40.0, 150.0, 77.0, 'kg', step=1.0, key="tf_h_m")
       _h_g = _hc[1].number_input("Frontal decel (g)", 5.0, 40.0, 20.0, 1.0,
                                  key="tf_h_g",
-                                 help="Screening judgement figure — the "
-                                      "rulebook sites and proves the mounts.")
+                                 help="Screening judgement figure. The rules "
+                                      "ask for 15 kN per mount whatever it gives.")
       _h_sa = _hc[2].number_input("Shoulder belt angle (°)", 0.0, 45.0, 10.0,
                                   1.0, key="tf_h_sa")
       _h_la = _hc[3].number_input("Lap belt angle (°)", 30.0, 80.0, 55.0, 1.0,
@@ -29025,9 +29032,11 @@ with tab6:
       st.dataframe([{
           "Attachment": _p["point"], "Count": _p["n"],
           "Belt tension (N)": round(_p["belt_tension_N"]),
+          "Rules minimum (N)": round(_p["rule_min_N"]),
+          "Size it for (N)": round(_p["design_N"]),
           "Mounts to": _p["mounts_to"],
       } for _p in _har["points"]], width="stretch", hide_index=True)
-      st.markdown('<p class="hint">Drop each tension into the Brakes tab\'s '
+      st.markdown('<p class="hint">Put the last number into the Brakes tab\'s '
                   '<b>Bolt &amp; bracket FoS</b> screen as the bracket load '
                   'P (tension, not shear) to size the tab and weld. '
                   + _html.escape(_har["note"]) + '</p>',
@@ -32730,6 +32739,8 @@ with tab13:
         st.caption("🧭 No coordinate convention declared yet — set one in "
                    "**Checks → Frames & Datums** so x/y/z mean the same thing "
                    "to every subteam reading this ledger.")
+    from ui import rules_quick as _rules_quick
+    _rules_quick.render(st.session_state.get("vp"))
     _iview = feature_menu("integration",
         ["Verdict Center", "Cross-subsystem ledger",
          "Integration Document",
@@ -34384,13 +34395,25 @@ with tab_tractive:
           st.divider()
           _tc = st.columns(2)
           with _tc[0]:
-              st.markdown("**TSAL**")
+              st.markdown("**Tractive system light**")
+              _fsae_light = st.radio("Competition", ["Formula SAE (TSSI)", "Formula Student (TSAL)"],
+                                     key="tsal_series", horizontal=True,
+                                     help="They are different lights. Formula SAE's flashes red on a fault; Formula "
+                                          "Student's flashes red whenever high voltage is on.") == "Formula SAE (TSSI)"
               _flash = st.number_input("Flash rate (Hz)", 0.1, 20.0, 3.0,
                                        key="tsal_hz")
-              _tsal_v = st.number_input("Indicates 'safe' below (V)", 1.0, 600.0,
-                                        55.0, key="tsal_v")
-              _render_findings(tract_mod.check_tsal(
-                  tract_mod.TSAL(flash_hz=_flash, safe_threshold_v=_tsal_v), _rules))
+              if _fsae_light:
+                  _duty = st.number_input("Red on, share of the time (%)", 1.0, 100.0, 50.0, 1.0, key="tssi_duty")
+                  _tssi_g = st.checkbox("Green stays on when there is no fault, also with high voltage on", value=True,
+                                        key="tssi_green")
+                  _tssi_f = st.checkbox("Green goes off on a BMS or IMD fault", value=True, key="tssi_fault")
+                  _render_findings(tract_mod.check_tssi(_flash, green_steady_without_fault=_tssi_g,
+                                                        green_off_on_fault=_tssi_f, duty_pct=_duty, rules=_rules))
+              else:
+                  _tsal_v = st.number_input("Indicates 'safe' below (V)", 1.0, 600.0,
+                                            55.0, key="tsal_v")
+                  _render_findings(tract_mod.check_tsal(
+                      tract_mod.TSAL(flash_hz=_flash, safe_threshold_v=_tsal_v), _rules))
           with _tc[1]:
               st.markdown("**BSPD**")
               _react = st.number_input("Reaction time (ms)", 1.0, 2000.0, 300.0,

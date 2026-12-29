@@ -721,13 +721,13 @@ def test_size_cooling_hands_over_the_heat(monkeypatch):
     assert ice.size_cooling(_fr(mean_heat=8000.0)) == "sized"
     s = got[-1]
     assert (s.heat_w, s.coolant_key, s.flow_lpm, s.ambient_c, s.coolant_in_c, s.max_coolant_c, s.radiator_ua_w_per_k,
-            s.loop_volume_l, s.cap_pressure_bar) == (8000.0, "eg50", 25.0, 35.0, 85.0, 105.0, 700.0, 2.5, 1.1)
+            s.loop_volume_l, s.cap_pressure_bar) == (8000.0, "water", 25.0, 35.0, 85.0, 105.0, 700.0, 2.5, 1.1)
     ice.size_cooling(_fr(mean_heat=8000.0), flow_lpm=30.0, ambient_c=30.0, coolant_in_c=80.0, max_coolant_c=100.0,
-                     radiator_ua_w_per_k=650.0, loop_volume_l=3.0, cap_pressure_bar=1.3, coolant_key="water",
+                     radiator_ua_w_per_k=650.0, loop_volume_l=3.0, cap_pressure_bar=1.3, coolant_key="eg50",
                      use_peak=True)
     s = got[-1]
     assert (s.heat_w, s.coolant_key, s.flow_lpm, s.ambient_c, s.coolant_in_c, s.max_coolant_c, s.radiator_ua_w_per_k,
-            s.loop_volume_l, s.cap_pressure_bar) == (16000.0, "water", 30.0, 30.0, 80.0, 100.0, 650.0, 3.0, 1.3)
+            s.loop_volume_l, s.cap_pressure_bar) == (16000.0, "eg50", 30.0, 30.0, 80.0, 100.0, 650.0, 3.0, 1.3)
 
 
 # ------------------------------------------------------------------ the feasibility gate
@@ -745,8 +745,8 @@ def test_an_undeclared_car_is_missing_everything():
          f"peak {rc['peak_kw']:.1f} kW at {rc['peak_rpm']:.0f} rpm against a {rc['ceiling_kw']:.1f} kW ceiling at BTE "
          "0.30"),
         ("fuel tank", "MISSING", f"endurance needs {end.fuel_l:.2f} L plus 10% reserve; declare the usable tank volume"),
-        ("fuel limit", "WARN", f"{end.l_per_100km:.1f} L/100 km against 26 L/100 km (2024 efficiency proposal; check "
-                               f"the current rules); CO2 {end.co2_kg:.2f} kg"),
+        ("fuel limit", "WARN", f"{end.l_per_100km:.1f} L/100 km against 26 L/100 km (Formula "
+                               f"SAE Rules 2027, D.13.4.5); CO2 {end.co2_kg:.2f} kg"),
         ("fuel pump", "MISSING", f"peak demand {3.0 * 3.6 / 0.745:.1f} L/h; declare the pump's flow at regulated "
                                  "pressure"),
         ("injector duty", "MISSING", "declare the injector flow (cc/min at rail pressure)"),
@@ -770,8 +770,8 @@ def test_every_declared_check():
          "0.20; the curve is unrestricted or the BTE is low"),
         ("fuel tank", "PASS", f"{end.fuel_l:.2f} L for 22 km plus 10% reserve against 15.00 L "
                               f"(margin {end.tank_margin_l:+.2f} L)"),
-        ("fuel limit", "WARN", f"{end.l_per_100km:.1f} L/100 km against 26 L/100 km (2024 efficiency proposal; check "
-                               f"the current rules); CO2 {end.co2_kg:.2f} kg"),
+        ("fuel limit", "WARN", f"{end.l_per_100km:.1f} L/100 km against 26 L/100 km (Formula "
+                               f"SAE Rules 2027, D.13.4.5); CO2 {end.co2_kg:.2f} kg"),
         ("fuel pump", "FAIL", f"{1.2 * peak_lph - 0.01:.0f} L/h against {peak_lph:.1f} L/h peak x 1.2"),
         ("injector duty", "FAIL", f"{duty:.0%} at peak demand (limit 85%)"),
         ("top gear", "WARN", f"redline in top gear at {vmax * 3.6:.0f} km/h; the lap reaches {(vmax + 1) * 3.6:.0f} km/h"),

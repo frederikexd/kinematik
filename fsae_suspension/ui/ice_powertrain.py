@@ -188,7 +188,7 @@ def render():
             m4.metric("Endurance CO2", gv(end.co2_kg, "kg", 3, fuel_based=True))
             st.caption(f"{gv(end.l_per_100km, 'L/100 km', 3, fuel_based=True)} against the "
                        f"{ice.FUEL_LIMIT_L_PER_100KM} L/100 km "
-                       "combustion limit of the 2024 efficiency proposal (check the current rules). The "
+                       "combustion limit of the Formula SAE Rules 2027 (D.13.4.5). The "
                        "efficiency score needs the field's best values, so it is not computed.")
             st.line_chart(pd.DataFrame({"speed (km/h)": np.asarray(lap.lap.v) * 3.6, "gear": lap.gear_trace},
                                        index=lap.lap.s), x_label="distance (m)")

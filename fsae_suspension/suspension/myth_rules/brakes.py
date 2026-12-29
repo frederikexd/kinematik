@@ -120,7 +120,7 @@ def _r_throttle_sensor_is_spring(claim: ParsedClaim, context: Any) -> CheckOutco
          "failed; only a device that produces closing torque on its own satisfies it. "
          "Fit two real springs and run check_return_redundancy with each one removed."),
         grounding="asserted",  # pragma: no mutate (the default, written out: every answer states its grounding)
-        sources=('FSAE Rules T.8 / EV.4 (throttle actuation & return)',),
+        sources=('Formula SAE Rules 2027, IC.3.3 (throttle actuation and return)',),
         provenance="sensor provides zero closing torque; may add detent drag")
 _r_throttle_sensor_is_spring.reference_claim = (
     "The throttle position sensor can count as one of the two required return springs.")

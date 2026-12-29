@@ -1619,7 +1619,7 @@ precharge:   τ = R C,   V_cap(t) = V (1 − e^(−t/τ)),   t(frac) = −τ ln(
              I_peak = V/R,   P_R,peak = V²/R,   E_R = ½ C V² (independent of R)
 ```
 
-The shutdown chain (TSAL, BSPD, AMS, IMD) is a series of normally-closed nodes, each naming what trips it. Logged power and voltage are checked the way the energy meter checks them: a violation is the limit exceeded continuously for 100 ms or on a 500 ms moving average (EV.3.4.1, 2027 draft, flagged non-binding).
+The shutdown chain (TSAL, BSPD, AMS, IMD) is a series of normally-closed nodes, each naming what trips it. Logged power and voltage are checked the way the energy meter checks them: a violation is the limit exceeded continuously for 100 ms or on a 500 ms moving average (EV.3.4.1). The limits are those of the Formula SAE Rules 2027, version 1.0, and every report names that version. The whole-car check (`check_vehicle`) compares wheelbase, track ratio, wheel travel, steering free play and a rigid car's rollover angle, atan(track / 2h), with V.1, V.3 and IN.11.2.
 
 ### 27.7 BMS Daisy-Chain Polling (`bq796xx.py`)
 

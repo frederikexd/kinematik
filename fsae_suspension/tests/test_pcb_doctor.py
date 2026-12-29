@@ -91,7 +91,7 @@ class TestDiagnosis(unittest.TestCase):
         self.assertIn("fusing margin — FAN_PWR", checks)
         self.assertIn("component — C1", checks)      # cap on hot copper
         self.assertIn("component — F1", checks)      # 5 A fuse on an 8 A net
-        self.assertIn("HV clearance — HV_INV_SENSE", checks)
+        self.assertIn("HV to low voltage spacing — HV_INV_SENSE", checks)
         self.assertIn("HV coupling — CAN", checks)
         self.assertIn("diff pair skew — CAN", checks)
         self.assertTrue(any(f.severity == Severity.FAIL for f in rep.findings))
@@ -1052,7 +1052,7 @@ class TestDemoWorksOutOfTheBox(unittest.TestCase):
                 self.assertTrue([fx for fx in rep.fixes if fx.auto])
                 checks = {f.check for f in rep.findings}
                 for c in ("trace ampacity — FAN_PWR", "via bottleneck — FAN_PWR",
-                          "HV clearance — HV_INV_SENSE", "diff pair skew — CAN",
+                          "HV to low voltage spacing — HV_INV_SENSE", "diff pair skew — CAN",
                           "component — C1"):
                     self.assertIn(c, checks)
 
@@ -1521,21 +1521,22 @@ class TestVerifiedFix(unittest.TestCase):
                 self.assertTrue(all(f.severity.value in ("fail", "warning") for f in out["remaining"]))
 
     def test_a_widening_into_an_hv_gap_is_refused(self):
-        """LV default spacing is not enough next to 400 V: IPC-2221 B4 applies to the fix as it does to the check.
+        """LV default spacing is not enough next to 400 V: the rules' spacing applies to the fix as to the check.
         10 A needs 8.2 mm (heating and the 2x fusing margin); with the 400 V net 6 mm away that leaves 1.65 mm,
-        under the 2.5 mm B4 wants but well over the 0.2 mm LV default, so only an HV-aware fixer refuses it."""
-        from suspension.pcb_doctor import FIX_MIN_CLEARANCE_MM, clearance_required_mm, fix_board
+        under the 4 mm EV.7.5.7 wants even on a coated board but well over the 0.2 mm LV default, so only an
+        HV-aware fixer refuses it."""
+        from suspension.pcb_doctor import FIX_MIN_CLEARANCE_MM, fix_board, ts_lv_spacing_mm
         b = parse_kicad_pcb('(kicad_pcb (version 20221018) (layers (0 "F.Cu" signal)) (net 0 "") (net 1 "PWR") (net 2 "HV")'
                             ' (segment (start 0 0) (end 30 0) (width 0.2) (layer "F.Cu") (net 1))'
                             ' (segment (start 0 6.0) (end 30 6.0) (width 0.5) (layer "F.Cu") (net 2)))')
         asg = auto_assign_net_currents(b, ledger=None)
         asg[1] = {**asg.get(1, {}), "current_a": 10.0, "voltage_v": 12.0, "declared": True, "assumed": False, "source": "t"}
         asg[2] = {**asg.get(2, {}), "current_a": 0.1, "voltage_v": 400.0, "declared": True, "assumed": False, "source": "t"}
-        need_hv = clearance_required_mm(400.0)
+        need_hv = ts_lv_spacing_mm(400.0)[1]
         out = fix_board(b, asg)
         refused = [fx for fx in out["manual"] if fx.net == "PWR"]
         self.assertTrue(refused)
-        self.assertIn("'HV' (needs 2.5 mm)", refused[0].note)
+        self.assertIn("'HV' (needs 4 mm)", refused[0].note)
         lv_gap = 6.0 - refused[0].new_width_mm / 2 - 0.25
         self.assertTrue(FIX_MIN_CLEARANCE_MM < lv_gap < need_hv)     # an LV-only check would have written it
         b2 = parse_kicad_pcb(out["text"]) if out["text"] else b

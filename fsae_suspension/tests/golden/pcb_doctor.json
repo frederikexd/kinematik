@@ -8538,10 +8538,10 @@ null,
 "R10.1",
 "R11.1"
 ],
-"expected_mohm": 4.03537502,
+"expected_mohm": 4.03537503,
 "band_mohm": [
 3.02683395,
-4.62719301
+4.62719302
 ]
 }
 ]
@@ -13536,29 +13536,29 @@ null,
 "2ed9d226cf25af1537b4f592c5fd764bedfbad463f7663204b0a4eef4e30f9bb"
 ],
 "rules": [
-1080,
-"109738e64a7ddc05207c6820fcc56c08e9bd364b5e84764baa23140680586b55"
+1139,
+"6154bc549ee3f418fbe08cfd231b96ec3ca6140382e4f3d6e49561ba2729e9a0"
 ],
 "skip": [
 [
 "+12V",
 -0.225,
-2.5
+4.0
 ],
 [
 "+12V",
 -0.25,
-2.5
-],
-[
-"SW",
--0.3,
-0.2
+4.0
 ],
 [
 "+12V",
-0.511762802,
-2.5
+3.59926464,
+4.0
+],
+[
+"+12V",
+3.59926464,
+4.0
 ],
 [
 "+3V3",
@@ -13583,209 +13583,209 @@ null,
 [
 "+12V",
 -0.225,
-2.5
+4.0
 ],
 [
 "+12V",
 -0.225,
-2.5
+4.0
 ],
 [
 "+12V",
 1.274109,
-2.5
+4.0
 ],
 [
 "+12V",
 1.274109,
-2.5
+4.0
 ],
 [
 "+12V",
 -0.25,
-2.5
+4.0
 ],
 [
 "+12V",
 -0.25,
-2.5
+4.0
 ],
 [
 "+12V",
 -0.25,
-2.5
+4.0
 ],
 [
 "+12V",
 -0.25,
-2.5
+4.0
 ],
 [
 "+12V",
 0.098622971,
-2.5
+4.0
 ],
 [
 "+12V",
 0.098622971,
-2.5
+4.0
 ],
 [
 "+12V",
 0.444592711,
-2.5
+4.0
 ],
 [
 "+12V",
 0.444592711,
-2.5
+4.0
 ],
 [
 "+12V",
 0.78527618,
-2.5
+4.0
 ],
 [
 "+12V",
 0.78527618,
-2.5
+4.0
 ],
 [
 "+12V",
 1.11808057,
-2.5
+4.0
 ],
 [
 "+12V",
 1.11808057,
-2.5
+4.0
 ],
 [
 "+12V",
 1.44047305,
-2.5
+4.0
 ],
 [
 "+12V",
 1.44047305,
-2.5
+4.0
 ],
 [
 "+12V",
 1.75,
-2.5
+4.0
 ],
 [
 "+12V",
 1.75,
-2.5
+4.0
 ],
 [
 "+12V",
 2.04430575,
-2.5
+4.0
 ],
 [
 "+12V",
 2.04430575,
-2.5
+4.0
 ],
 [
 "+12V",
 2.32115044,
-2.5
+4.0
 ],
 [
 "+12V",
 2.32115044,
-2.5
+4.0
 ],
 [
 "+12V",
-2.32115044,
-2.5
+2.57842712,
+4.0
 ],
 [
 "+12V",
-2.32115044,
-2.5
+2.57842712,
+4.0
 ],
 [
 "+12V",
-2.32115044,
-2.5
+2.81417777,
+4.0
 ],
 [
 "+12V",
-2.32115044,
-2.5
+2.81417777,
+4.0
 ],
 [
 "+12V",
-2.32115044,
-2.5
+3.02660818,
+4.0
 ],
 [
 "+12V",
-2.32115044,
-2.5
+3.02660818,
+4.0
 ],
 [
 "+12V",
-2.32115044,
-2.5
+3.21410162,
+4.0
 ],
 [
 "+12V",
-2.32115044,
-2.5
+3.21410162,
+4.0
 ],
 [
 "+12V",
-2.32115044,
-2.5
+3.37523115,
+4.0
 ],
 [
 "+12V",
-2.32115044,
-2.5
+3.37523115,
+4.0
 ],
 [
 "+12V",
-2.32115044,
-2.5
+3.50877048,
+4.0
 ],
 [
 "+12V",
-2.32115044,
-2.5
+3.50877048,
+4.0
 ],
 [
 "+12V",
-2.32115044,
-2.5
+3.61370331,
+4.0
 ],
 [
 "+12V",
-2.32115044,
-2.5
+3.61370331,
+4.0
 ],
 [
 "+12V",
-2.32115044,
-2.5
+3.68923101,
+4.0
 ],
 [
 "+12V",
-2.32115044,
-2.5
+3.68923101,
+4.0
 ]
 ],
 "alone": {
-"segments": "a4b5a92e51239515bd0dd78937209f59ba91919b7b5515612329e4f05140ff04",
-"footprints": "5891d045827baded5c3ca8d98b5492ac85823010eed2f4ef2cadfa35eca3002a",
-"vias": "3ea575c84a854cae9f7e22456edbee3a6d8f24c72aba4e7d6cb346c8fbac0f54",
-"zones": "a3d5d53d607ea0fe62de55bfa83c5678be7478385ec5a984c3e264e47b69083f"
+"segments": "2b579c2835cdaaa78fb02519076934a24127c84bf6e3ca21038dd85015a6b00d",
+"footprints": "727f3650392cbaf43f1ecf0ff85da6b2a1ba8f75a050042dd04bb82f8fd2b161",
+"vias": "a62c231987f291fe7db0f0cde08327ce86e35eeb0a0eb03328ea4c34324329eb",
+"zones": "eb9e78c6caee86e2133c7e6eef8a911d49ade95a14cb9f2825c67ce0a432e1ad"
 }
 },
 "units": {
@@ -15823,17 +15823,17 @@ true
 ],
 "source": "sheet solve",
 "r_1d_ohm": 0.00447929583,
-"grid_change_pct": 0.606937627
+"grid_change_pct": 0.606937496
 },
 {
-"r_ohm": 0.00778831153,
+"r_ohm": 0.0077883116,
 "pair": [
 "R10.2",
 "R11.2"
 ],
 "source": "sheet solve",
 "r_1d_ohm": 0.00764272791,
-"grid_change_pct": 0.259105381
+"grid_change_pct": 0.259105966
 }
 ],
 "given": [
@@ -15873,17 +15873,17 @@ true
 ],
 "source": "sheet solve",
 "r_1d_ohm": 0.00447929583,
-"grid_change_pct": 0.606937627
+"grid_change_pct": 0.606937496
 },
 {
-"r_ohm": 0.00778831153,
+"r_ohm": 0.0077883116,
 "pair": [
 "R10.2",
 "R11.2"
 ],
 "source": "sheet solve",
 "r_1d_ohm": 0.00764272791,
-"grid_change_pct": 0.259105381
+"grid_change_pct": 0.259105966
 }
 ],
 "no_pair": [
@@ -26206,54 +26206,54 @@ true
 },
 "fuzz": {
 "boards": [
-"f931292e54fedad73694a10c2e62536f4b877bda3af353e55e4009af3a924c26",
-"3e2f7700ca9c3664b0e97a7f29605cd05bc5750709d6238266a7549d6e988001",
-"afd5a42c19b1948ce4d8ccc69a479893a734b568a7283ba9febf877f2018690e",
-"f0ef1a4ebc378851a09b1d7bca99f09f1c863e3afebc28c7a1421d56ecd7d371",
-"2451cc748913a2068413d3d880516f8bb2ab04031bb0d07343089f23b0019a05",
-"e7e7e5e844c4a67dbd1b30f9eccd73bf986aa5811463bc49709123dbed9bc2e9",
-"83d884e0e64238510b659bc4814d85d194bc62ab79fd9a6fc5e500a6e5279f07",
-"e2890e0101d78db6f31c4bb770a26a0bd4e71034759a8b3e451051f01dd64a3b",
-"68e95da94a4f194b96a71c8d277db982ab687d1993768a48b25e40b599baaa9d",
-"829889a53b516dd82079fa2c880e808ebe61220c465dc963e049f053875a0eed",
-"ee565dc87c12529f29e60b86f90fc18dec7e952895c89d8e0dcc06867ca42f85",
-"73e3db359d0c2a77ebeb6c40a2f644c88f1ee5cba06ef69a11ea519dc3b473af",
-"4d3986727f3311ca3a541e21acd52a06b4ba3087d9cda79cf4bfe27c176c1c43",
-"6cbda366866b35b230035d44f4593ad4d52552e4860ddfa7a652595c2e33fff3",
-"bedc6d7dd2d531499f4df6ddb80d432a0fd6b5196126a78c724be31922374212",
-"9711b890fde576cc115df4638eebeb0db94fc59c51881a78175f63b57281c12f",
-"6068f7c8b8239d0f0f248ab2f6a9be17492873e6e17e4482572647c2cbde9163",
-"20d094b1baa1a8591c932a7002e32e349cfafc1a82c43eb8e9d405860ae50429",
-"02e219d8ca4f807f6348ac9af1f167f4849f169ed0256cfa10ffcd1be7ee0f8b",
-"cec8f0d2b4467e9ec6b94d7aaa16a419a23177865c452d7b8b637e4aae787386",
-"ccf497a2d5f49a6e9978a8269c41f82ad1a07c4d9f587a1c8b4222dee5191363",
-"47e6140291219261f9bc081402bcefc0bd7dba3e8a5731a99d0fb3ecd7f4f90e",
-"1c616b4c97cbc91745214d4a5b790fc749bcc17be84697371454ff3eec3b007f",
-"9bc48c7e964bf180a230b5c925230075b105e1aae3698203b5d90ea1333f45ac",
-"2738b811f8a04095f44108cf142a5598280f47b2c1e5ca2f32293f68b7ddab3d",
-"33a60e8bdc8d04a10b7d2add57189fb5f6a7f12b53742496fd79d2f8d31db186",
-"c40084806e3f1a48fefa2d4f178b72b6fad283c7de08e3d484938a3d94f09879",
-"bd9fff92495276fc07ccdbaf5597eafe35ad06a68060d9253b786661a76f3221",
-"4acf02c45bd964516defdc38c57bc214a0b941fe95e04c1c1f0a9047f307dd58",
-"80e340099dd01d3ef4dcec9a63e631819e6af92c15628afb3d96ebff42e05998",
-"90ee49e8006b48be2ae23c035f9f3d0784a20da13e8cf2423ceab5739d2d7f11",
-"4670d8a58d3ea1ef4825cfbcfd659d10ccb8b42cb48ec25cb87813967e2f5b7d",
-"641e889e7fd978b47c65f3b81f862fb5b7796fbee7ce92759ad17e05345d4a02",
+"533fdbf3af5c70c72e4010afd21f9d4677d4966e4ff602c9b9d2d5bd0d5e1b05",
+"e228993c6fe48aeb764e0a8daada418de70841905e66f9c2a2f8507474757af5",
+"7cf7bf5f7bc8070804265d27cdda8f39b7c4688c8183d7e771de9f7fe884d230",
+"f9a5c24f6cc009d3f790fcc9acd9e21871460c418b6105532ac8b8b6fe7bad86",
+"d2051dad1357c48597de35418d35d4b038a3df84e08476699208d82fba11b49f",
+"f956f78d2cef692e65b2d13c918a0ad03490086085d04473bd46b9ae98dbaeb5",
+"0e6cbf25a77f837030a116041fa08fa6bf3ee545cc86c29ad30c2d0a2c62890d",
+"534bb84f0fdb298e0d370af6aa4176e1f3672eedca3a297c26362755fad85305",
+"22001d66970a1c979885396fe23dc68950f631a3f2ec426cc1514f179898c945",
+"9322b4ad8cd8b6738a5874802ef22a4ba7edae410df021ef3cbbc982ee20b5c5",
+"7bd0a9aa1aea7688433782a3ba7f7780e36a1254ca089a0df627b7e7fbf7ae44",
+"a67182ba7483f3340d9eb46d0d17bd3ab984f43d72c6e55290d5065f4cf3b657",
+"f0a18fb3d8f6d870dff84ffbd3164d3d91b75b0952e0ea1a6530a5916e3d45fd",
+"fbc1fd1459830c13d9e104080d381f0c0ec66d1d6fa80e6b31e9a69357e6c278",
+"5ba85c9efb368ef8326d468f9df09fd30ffced7038ec8dcf746e8b5e52a3bdf3",
+"a3ec757a2a32ab56cdce99cec2be1761a03b653fdb8391794b87c92ea0fe6c94",
+"78490d7343af588b127a6357fe6e51d0cbc0440ce25f6eace74583fb2eadc4db",
+"a8bca72b4ac69510a0cf2d603f21fa3cb613755f21ef1bb13332c99be47333c8",
+"68c7e77d1015f8c461b29207df10ab9c47e739d46ceee18670a4d11fa4c677a0",
+"c098258b92a9d126cdef8c1c45ebd399976329c19d38dd6ac7111fe245b716e7",
+"d561ec6949d9009e7b58b31a5b36acb68650dd86643e6fd8cb761feb86e77e9c",
+"4866ca84829e43e6bbf882e7e34d1d0bda7ebd6f9a340e08e4f18f88175b041c",
+"dff2d8080050709553c2510b6d23687fd9a22ed7b17fa3a041714e55838ab4f6",
+"ba3351f23994547751b2f2e8ef7a8f88779259738594ef7142b1f1fca723c9f9",
+"55a4ca36f5d12ba381d5bab7e0711c85c70548eeafaf7130bd67100bad85e069",
+"be3a7d9bcfd4d6524878f5997bac02c7c57b6d6bbad061c7a156bf3d7d4cdf04",
+"b5860a67e3d106c3f8658b308be0c480eaa1e79c43afa7189fc9bcbb1d843e85",
+"446c23f545fceea4e1162654a883da26197e0a0add08a950f11aed2158d8c4f9",
+"196b800d73ce579dce4ad85fb822363c5df1dd1b56a3fe171b54824f119d2a2a",
+"600443edd2b5bc8830b0695677d6e1d64c903e0d33190d5eae831c65d0685598",
+"3cd2577f354c20617934c807d58d1ccb5dbd78193e8b5cf33a2963d52974e838",
+"e6b454711f57abc9dda23bc0fb2d54becc5b78c096f5e1833c92436f3626329f",
+"526333e48db1668cc37f04f8681c20746e6982e91a7de210d94fafc69cb82b36",
 "cd528c0ccc94c218380be8f9c429bc021e30320db51eedde929cc3caaeb90899",
-"75415e0532bcdc54fdb76d60b5284bbabbc76c68e98565404dfeac108fdc871b",
-"4f3cbf56346e33d3a6c230dcd016ade4efa865ac0885d2e47f7ca771c0c5309d",
-"e449fef1b83dbe46a7fa221a412306d47a37dff92fea4c3b5492a07418970b00",
-"a6b173123d036a446980b4275ffd783e48feff529328460e6d32b8d51d9a2518",
-"635e3f4e779d122b70905b1b50f6f443da062c480beeb55a866d607535aea8ee",
-"339c743c542f50d978f781ddc8c7836cad902e25d2c549814845238671f17a72",
-"1c6669460382f244861c119434307e7439bf8e6872108289e3492eb6fe4c9775",
-"b91053ab5ae664ad7f2d7e39f54a56cecebfddaa48aec68c4b30ce67d12fb01b",
-"d219b5d64786258c1e124e682c3e8adb807cdc4bac6fd64cc1a6d381b654591d",
-"b2dff759496524d71deb49f1c01bddc9292775c15bc41053085091c0ea7ffd1e",
-"4f1a4b6a7a0ee7a9242ac4360cefa54c180160d40998224f0aac05474457a149",
-"6e14b190ba101d3afd6b8e28264ff7f915bf08dfdc0404b23a773ce15665e14d",
-"901864e2b30b8767aa1c0973f5ca695861351c7072cec518cd2a45d77e45c288",
-"d9ffe0a46db914b1f2af8a86490c1d4a6a875c479eb6cb7de37ff23035f5bd35"
+"31c54e38c69680f4f19225066ec67e2c3be6ea035938e02dfe40305e74ea9dcc",
+"666539db1ed7e5a70ed0c29e153af471ce3b3ce897d9a96172563eeec6cea6fe",
+"b426f46de1619e3fbcc977ef455f3abbb94233b1446e99197f8899795bf59a42",
+"1639ec5c30d4bf63a50f5d3211367be7f546a4445883aba30ebbd656c4b107ed",
+"2619004207ffdc15d39a83a59fa6165e266270d8c6758aecbc75796964bd0e4b",
+"49dbbed3ac97f3d1f74d69c34f0e14e308dd35adad37892289b06ca0fe0b0f91",
+"e4dfc8231d89bbbe651cfd868025b3a160e897ca6560bbad9aa4133e09556332",
+"af9d497c584c85e27b1c8bf940acc0ab5d584c804ff18d15bd31da6b59c54133",
+"3598be2249074e68dee0aefde13a1fe2ce942886b30d5b01e7393c2c8bf90b9b",
+"dbb5c3afc348351de2dd8caea8b849d2d16e98e163a27a50a20f48606146986a",
+"0468877b42d851b4cb357afbae0b4de992e2077cf19475128e873ea0e0617965",
+"e30fcff685c9484bed2a397e0f967afb314825004ff617f7f36f8afd51e54e11",
+"9da182c0d2b658fb94489e374c15310b569aa49154a7ed75daade1539efd6854",
+"2def5e913dd405a6f96b53137b8c464db50ffab0c38d59ae98beeb8b09802081"
 ],
 "first": {
 "pairs": [
@@ -27027,6 +27027,16 @@ true
 "message": "No peak current is declared for 'DIFFL', so its copper cannot be judged: its narrowest segment is 0.15 mm on F.Cu, which is fine for 0.80 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
 "subsystems": [
 "electrics"
+],
+"detail": {}
+},
+{
+"check": "HV to low voltage spacing — HV_INV_SENSE",
+"severity": "fail",
+"message": "'HV_INV_SENSE' (400 V) comes within 2.67 mm of 'SIG' seen from above (B.Cu and F.Cu). Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'SIG' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
+"subsystems": [
+"electrics",
+"powertrain"
 ],
 "detail": {}
 },
@@ -30413,9 +30423,9 @@ false
 "Bottleneck segment on 'THREE' (F.Cu) is 2.00 mm wide; at the assigned 3 A () it runs ≈46 °C (rise 6 °C over 40 °C ambient) — eating into the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥2.45 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥1.22 mm)."
 ],
 [
-"HV clearance — HV605",
-"warning",
-"'HV605' (60.5 V) runs 0.50 mm edge-to-edge from 'OTHA' on F.Cu — IPC-2221 B4 external/uncoated wants ≥0.60 mm at 60.5 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥0.60 mm, slot the board, or conformal-coat and re-rate to the coated column."
+"HV to low voltage spacing — HV605",
+"fail",
+"'HV605' (60.5 V) comes within 0.50 mm of 'OTHA' on F.Cu. Formula SAE wants at least 5 mm between the tractive system and low voltage on a bare board, or 1 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'OTHA' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board."
 ],
 [
 "component — F1",
@@ -30747,7 +30757,7 @@ false,
 8,
 24.5,
 false,
-"widening to 24.5 mm would leave 0.00 mm to 'V60' (needs 0.6 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"widening to 24.5 mm would leave 0.00 mm to 'V60' (needs 1 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 ],
 [
 "POURONLY",
@@ -31039,7 +31049,7 @@ false,
 8,
 24.5,
 false,
-"widening to 24.5 mm would leave 0.00 mm to 'V60' (needs 0.6 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"widening to 24.5 mm would leave 0.00 mm to 'V60' (needs 1 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 ],
 [
 "POURONLY",
@@ -31360,9 +31370,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -31798,9 +31808,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -32104,9 +32114,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -32254,7 +32264,7 @@ null,
 "",
 "## Findings (why it fails in real life)",
 "- **FAIL — fusing margin — FAN_PWR**: 'FAN_PWR' bottleneck fuses (physically melts, Onderdonk 10 s) at 0.9 A — under the required 2× safety factor on 2 A (4.0 A). A stalled fan or a short below the fuse rating opens this trace like a fuse wire, and the 'random component failure' the team chases later is actually vaporised copper. FIX covered by the ampacity width above; verify the upstream fuse trips below 0.9 A.",
-"- **FAIL — HV clearance — HV_INV_SENSE**: 'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"- **FAIL — HV to low voltage spacing — HV_INV_SENSE**: 'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "- **WARNING — trace ampacity — FAN_PWR**: Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 2 A (demo board — declared with the demo (edit me)) it runs ≈92 °C (rise 52 °C over 40 °C ambient) — eating into the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥1.63 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥0.82 mm).",
 "- **WARNING — IR drop — FAN_PWR**: 'FAN_PWR' drops 0.30 V at 2 A over its real routed mesh (up to 149 mΩ, J1.1→U1.1) — 59% of the brown-out margin gone in copper before any connector or harness drop is counted.",
 "- **WARNING — diff pair skew — CAN**: Pair 'CAN': H routed 65.0 mm, L routed 69.7 mm — 4.7 mm skew (7%). The pair's noise immunity is common-mode rejection; unequal lengths convert inverter noise to differential error and CAN starts dropping frames under load only. FIX: length-match to within 2 mm (serpentine the short side).",
@@ -32495,9 +32505,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -33130,9 +33140,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -33663,9 +33673,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -33987,9 +33997,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -34620,9 +34630,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -34804,9 +34814,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -35337,9 +35347,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -35399,7 +35409,7 @@ null,
 "- **FAIL — fusing margin — FAN_PWR**: 'FAN_PWR' bottleneck fuses (physically melts, Onderdonk 10 s) at 0.9 A — under the required 1.5× safety factor on 20 A (30.0 A). A stalled fan or a short below the fuse rating opens this trace like a fuse wire, and the 'random component failure' the team chases later is actually vaporised copper. FIX covered by the ampacity width above; verify the upstream fuse trips below 0.9 A.",
 "- **FAIL — via bottleneck — FAN_PWR**: 'FAN_PWR' crosses layers on 2 via(s) (⌀0.3 mm drill ≈ 0.9 A each at ΔT 10 °C) but carries 20 A. The wide trace is fine — the barrel is the choke point; it overheats, the solder joint fatigues, and the board dies weeks later with no visible damage. FIX: stitch the transition with ≥23 vias (add 21 more) or use a ⌀0.6 mm drill.",
 "- **FAIL — IR drop / brown-out — FAN_PWR**: Nodal analysis of the routed copper on 'FAN_PWR' gives 132 mΩ between J1.1 and U1.1, taken as up to 161 mΩ with the model's margin and copper up to 10 % thin from the fab. At 20 A that drops 3.22 V — the 5 V rail arrives at 1.78 V, below the 4.58 V brown-out (11 V on 12 V, the board's brown-out fraction, applied to this 5 V net). On track this is the ECU resetting exactly when the fans and brake light fire together — invisible on the bench at idle current. FIX: apply the width fixes below, add a pour, or feed U1.1 directly from the rail.",
-"- **FAIL — HV clearance — HV_INV_SENSE**: 'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"- **FAIL — HV to low voltage spacing — HV_INV_SENSE**: 'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "- **FAIL — component — F1**: Fuse F1 is marked 5 A but its net carries 20 A — it blows in normal operation, the exact 'component failed even though the design was fine' report. FIX: fit ≥25 A (25% headroom) and re-check the trace fusing margin above.",
 "- **WARNING — diff pair skew — CAN**: Pair 'CAN': H routed 65.0 mm, L routed 69.7 mm — 4.7 mm skew (7%). The pair's noise immunity is common-mode rejection; unequal lengths convert inverter noise to differential error and CAN starts dropping frames under load only. FIX: length-match to within 2 mm (serpentine the short side).",
 "- **WARNING — HV coupling — CAN**: Pair 'CAN' runs 0.80 mm from HV net 'HV_INV_SENSE' on F.Cu (≈1 mm exposed). The coupled voltage needs a field solver — not computed, not invented — but at this gap the screening budget is blown. FIX: reroute ≥2 mm away or drop a grounded guard trace between them.",
@@ -35629,9 +35639,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -36067,9 +36077,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -36373,9 +36383,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -36527,7 +36537,7 @@ null,
 "",
 "## Findings (why it fails in real life)",
 "- **FAIL — fusing margin — FAN_PWR**: 'FAN_PWR' bottleneck fuses (physically melts, Onderdonk 10 s) at 0.9 A — under the required 2× safety factor on 2 A (4.0 A). A stalled fan or a short below the fuse rating opens this trace like a fuse wire, and the 'random component failure' the team chases later is actually vaporised copper. FIX covered by the ampacity width above; verify the upstream fuse trips below 0.9 A.",
-"- **FAIL — HV clearance — HV_INV_SENSE**: 'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"- **FAIL — HV to low voltage spacing — HV_INV_SENSE**: 'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "- **WARNING — trace ampacity — FAN_PWR**: Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 2 A (demo board — declared with the demo (edit me)) it runs ≈92 °C (rise 52 °C over 40 °C ambient) — eating into the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥1.63 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥0.82 mm).",
 "- **WARNING — IR drop — FAN_PWR**: 'FAN_PWR' drops 0.30 V at 2 A over its real routed mesh (up to 149 mΩ, J1.1→U1.1) — 59% of the brown-out margin gone in copper before any connector or harness drop is counted.",
 "- **WARNING — diff pair skew — CAN**: Pair 'CAN': H routed 65.0 mm, L routed 69.7 mm — 4.7 mm skew (7%). The pair's noise immunity is common-mode rejection; unequal lengths convert inverter noise to differential error and CAN starts dropping frames under load only. FIX: length-match to within 2 mm (serpentine the short side).",
@@ -36766,9 +36776,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -37401,9 +37411,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -37934,9 +37944,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -38258,9 +38268,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -38791,9 +38801,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -38975,9 +38985,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -39508,9 +39518,9 @@ null,
 "detail": {}
 },
 {
-"check": "HV clearance — HV_INV_SENSE",
+"check": "HV to low voltage spacing — HV_INV_SENSE",
 "severity": "fail",
-"message": "'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"message": "'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "subsystems": [
 "electrics",
 "powertrain"
@@ -39574,7 +39584,7 @@ null,
 "- **FAIL — fusing margin — FAN_PWR**: 'FAN_PWR' bottleneck fuses (physically melts, Onderdonk 10 s) at 0.9 A — under the required 1.5× safety factor on 20 A (30.0 A). A stalled fan or a short below the fuse rating opens this trace like a fuse wire, and the 'random component failure' the team chases later is actually vaporised copper. FIX covered by the ampacity width above; verify the upstream fuse trips below 0.9 A.",
 "- **FAIL — via bottleneck — FAN_PWR**: 'FAN_PWR' crosses layers on 2 via(s) (⌀0.299999 mm drill ≈ 0.9 A each at ΔT 10 °C) but carries 20 A. The wide trace is fine — the barrel is the choke point; it overheats, the solder joint fatigues, and the board dies weeks later with no visible damage. FIX: stitch the transition with ≥23 vias (add 21 more) or use a ⌀0.6 mm drill.",
 "- **FAIL — IR drop / brown-out — FAN_PWR**: Nodal analysis of the routed copper on 'FAN_PWR' gives 132 mΩ between J1.1 and U1.1, taken as up to 161 mΩ with the model's margin and copper up to 10 % thin from the fab. At 20 A that drops 3.22 V — the 5 V rail arrives at 1.78 V, below the 4.58 V brown-out (11 V on 12 V, the board's brown-out fraction, applied to this 5 V net). On track this is the ECU resetting exactly when the fans and brake light fire together — invisible on the bench at idle current. FIX: apply the width fixes below, add a pour, or feed U1.1 directly from the rail.",
-"- **FAIL — HV clearance — HV_INV_SENSE**: 'HV_INV_SENSE' (400 V) runs 0.57 mm edge-to-edge from 'CAN_H' on F.Cu — IPC-2221 B4 external/uncoated wants ≥2.50 mm at 400 V. It passes a default DRC (set for LV) and works dry; add humidity, flux residue or dust and it tracks/arcs — the classic 'the board just died at the wet event'. FIX: open the gap to ≥2.50 mm, slot the board, or conformal-coat and re-rate to the coated column.",
+"- **FAIL — HV to low voltage spacing — HV_INV_SENSE**: 'HV_INV_SENSE' (400 V) comes within 0.57 mm of 'CAN_H' on F.Cu. Formula SAE wants at least 20 mm between the tractive system and low voltage on a bare board, or 4 mm under conformal coating (Rules 2027, EV.7.5.7), between traces on different layers too. It does not apply if 'CAN_H' belongs to the tractive system. FIX: keep the two in separate, marked areas of the board.",
 "- **FAIL — component — F1**: Fuse F1 is marked 5 A but its net carries 20 A — it blows in normal operation, the exact 'component failed even though the design was fine' report. FIX: fit ≥25 A (25% headroom) and re-check the trace fusing margin above.",
 "- **WARNING — diff pair skew — CAN**: Pair 'CAN': H routed 65.0 mm, L routed 69.7 mm — 4.7 mm skew (7%). The pair's noise immunity is common-mode rejection; unequal lengths convert inverter noise to differential error and CAN starts dropping frames under load only. FIX: length-match to within 2 mm (serpentine the short side).",
 "- **WARNING — HV coupling — CAN**: Pair 'CAN' runs 0.80 mm from HV net 'HV_INV_SENSE' on F.Cu (≈1 mm exposed). The coupled voltage needs a field solver — not computed, not invented — but at this gap the screening budget is blown. FIX: reroute ≥2 mm away or drop a grounded guard trace between them.",

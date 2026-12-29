@@ -3,6 +3,37 @@
 
 ## Unreleased
 
+**Checked against the final Formula SAE Rules 2027 (version 1.0) and the 2027 SES. Some results change, so run these again if you
+used them:**
+
+- **Belt mounts.** The harness table gave only the belt tension at 20 g, about 2.6 to 5.3 kN. The rules ask that every mount
+  carries at least 15 kN (30 kN where two belts share one point: F.7.9.1, T.2.4.3). The table shows both, and the bracket check
+  gets the larger.
+- **Battery mounts.** The bolt check started from 20 g on the cells' mass. It now uses F.10.5: 40 g on a quarter of the whole
+  pack per mount with at least eight at the corners, or 15 kN per mount with four to ten of them by weight.
+- **Frame tubes.** A tube was accepted on stiffness, strength and wall. F.3.4.1 sets four minimums (moment of inertia, area,
+  outside diameter, wall) and all must hold: 28.6 x 2.0 mm on a hoop or 30 x 1.2 mm on a side impact member passed before and
+  don't. Tubes a little lighter than KinematiK's own Size A, B or C were refused and can pass. Size D (bent upper side impact
+  tube) and the shoulder harness bracing are new.
+- **Points.** `lapsim.event_points` and `laptime.event_points_estimate` now use the rulebook's formulas, and give the same
+  answer. Before, one was a straight line between the times and the other used the autocross limits for every event.
+- **Coolant.** Formula SAE allows plain water without additives (T.5.4). Cooling sizing started from 50/50 glycol; it now starts
+  from water, and glycol is marked as not allowed. The heat worked out from a coolant's temperature rise in the sensor planner
+  goes up by 17 %.
+- **Wing mounts.** The inspection push is about 200 N at any point (IN.6.2), so one mount can get all of it. It was divided
+  over the mounts, and the limits shown were those of another series.
+- **PCB Doctor.** Between the tractive system and low voltage it now asks for the rules' spacing (EV.7.5.7), also between
+  layers: at 300 V, 10 mm on a bare board or 2 mm under coating, instead of 1.25 mm. Between two high-voltage nets it still uses
+  IPC-2221.
+- **Status light.** Formula SAE's light (EV.6.1.7) stays green without a fault and flashes red on a BMS or IMD fault. KinematiK
+  only had Formula Student's, which flashes red whenever high voltage is on. You can choose now.
+- **New: a basic rules check for the whole car**, in the Integration view: wheelbase, track ratio, wheel travel, steering free
+  play and the tilt test.
+
+The energy, power and voltage limits were already right; only their label changed from the draft to version 1.0. Not covered
+yet: the brackets, inserts and tear-out of the battery's mounts, and air holes in the battery box. None of this replaces the
+rulebook, the SES or an inspector.
+
 **New: does a battery module's own structure hold at 40 g?** Formula SAE Rules 2027, F.10.3, ask that a module's structure,
 without its cells and without the container, keeps the cells from being crushed at 40 g lengthwise and sideways and 20 g up and
 down. The Accumulator view now has a panel for it (`suspension/module_crush.py`): enter the module's mass, its material, how the

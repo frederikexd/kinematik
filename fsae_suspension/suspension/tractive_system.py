@@ -129,8 +129,10 @@ class Rules:
     precharge_fraction: float = 0.90
     precharge_max_time_s: float = 5.0
     precharge_min_time_s: float = 0.05   # faster than this ⇒ inrush essentially unlimited
-    tsal_flash_hz_min: float = 2.0
+    tsal_flash_hz_min: float = 2.0       # Formula Student's light: flashes red while the voltage is on
     tsal_flash_hz_max: float = 5.0
+    tssi_flash_hz_min: float = 2.5       # Formula SAE's light (EV.6.1.7): flashes red on a BMS or IMD fault
+    tssi_flash_hz_max: float = 5.0
     bspd_reaction_max_s: float = 0.5
 
     def __post_init__(self):
@@ -573,7 +575,8 @@ def check_shutdown_chain(chain: ShutdownChain,
 @dataclass
 class TSAL:
     """
-    Tractive-System-Active-Light logic. It must:
+    Tractive-System-Active-Light logic, as in the Formula Student rules (Formula SAE uses another light: `check_tssi`).
+    It must:
       * show the safe/green state ONLY when the bus is below the safe voltage, and
       * flash the HV-present indicator within the rules' rate band whenever HV is
         present.
@@ -616,6 +619,26 @@ def check_tsal(tsal: TSAL, rules: Rules | None = None) -> list:
             f"(≤ {rules.safe_voltage_v:.0f}V).",
             subsystems=subs))
     return out
+
+
+def check_tssi(flash_hz: float, *, green_steady_without_fault: bool, green_off_on_fault: bool,
+               duty_pct: float = 50.0, rules: Rules | None = None) -> list:
+    """Formula SAE's Tractive System Status Indicator (Rules 2027, EV.6.1.7), whenever the low-voltage master switch
+    is on: steady green and no red without a fault; on a BMS or IMD fault green goes off and red flashes at
+    `flash_hz` (Hz), on for `duty_pct` = 50% of the time. It reports faults, not voltage: Formula Student's light (`check_tsal`)
+    flashes red whenever high voltage is present, which would read as a fault here."""
+    rules = rules or Rules()
+    subs = ["electrics", "tractive"]
+    lo, hi = rules.tssi_flash_hz_min, rules.tssi_flash_hz_max
+    rows = (
+        ("tssi-flash", lo <= flash_hz <= hi, f"the red light flashes at {flash_hz:g} Hz; the rules ask {lo:g} to {hi:g} Hz"),
+        ("tssi-duty", abs(duty_pct - 50.0) <= 5.0, f"the red light is on {duty_pct:g} % of the time; the rules ask 50 %"),
+        ("tssi-green", bool(green_steady_without_fault), "green must be on all the time and red off when there is no fault, "
+                                                         "also with high voltage present"),
+        ("tssi-fault", bool(green_off_on_fault), "green must go off when the BMS or the IMD reports a fault"),
+    )
+    return [Finding(check, Severity.OK if ok else Severity.FAIL, f"Status indicator (EV.6.1.7): {text}.", subsystems=subs)
+            for check, ok, text in rows]
 
 
 @dataclass

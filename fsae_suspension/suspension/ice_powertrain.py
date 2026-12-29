@@ -33,9 +33,9 @@ WHAT IS DECLARED, NOT COMPUTED
 
 RULE NUMBERS USED (check them against the current year's rules before relying on them)
 -------------------------------------------------------------------------------------
-* Restrictor 20.0 mm for gasoline and 19.0 mm for E85 (Formula SAE rule IC.2.4.3 in the 2021 rules).
+* Restrictor 20.0 mm for gasoline and 19.0 mm for E85 (Formula SAE Rules 2027 v1.0, IC.2.4.3).
 * CO2 factors 2.31 kg/L gasoline, 1.65 kg/L E85, 0.65 kg/kWh electric, and the 26 L/100 km combustion fuel
-  limit, from the Formula SAE efficiency rules and the 2024 efficiency proposal. The efficiency SCORE needs the
+  limit, from the Formula SAE Rules 2027 v1.0, D.13.4. The efficiency SCORE needs the
   field's best values, so it is not computed here.
 
 Units: SI unless the name says otherwise (mm, kW, g/s, L). Never raises from the public entry points that the UI
@@ -81,7 +81,7 @@ FUELS: dict[str, Fuel] = {
                 "density, LHV, AFR: typical published values for E85; CO2 factor and restrictor: FSAE rules"),
 }
 CO2_KG_PER_KWH_EV = 0.65
-FUEL_LIMIT_L_PER_100KM = 26.0          # combustion limit in the 2024 efficiency proposal; check the current rules
+FUEL_LIMIT_L_PER_100KM = 26.0          # Formula SAE Rules 2027, D.13.4.5: no efficiency points above it
 ENDURANCE_KM = 22.0
 
 
@@ -423,7 +423,7 @@ def simulate_launch(eng: EngineMap, gb: Gearbox, veh: ICEVehicle | None = None, 
     Semi-implicit Euler, as engine.simulate_launch for the EV.
 
     staged_m (m): the car starts this far behind the start line and the clock starts when it crosses it. Formula SAE
-    stages the car 0.30 m behind the line and starts timing at the line (FSAE Rules 2024, D.9.2.3), so an official
+    stages the car 0.30 m behind the line and starts timing at the line (FSAE Rules 2027, D.9.2.3), so an official
     75 m time includes that short roll; 0 times the run from rest. A launch_rpm above the redline would make no
     torque, so it is held at the redline, with a warning."""
     veh = veh or ICEVehicle()
@@ -894,7 +894,7 @@ def brake_balance_with_engine_braking(decel_g: float, bias_front: float, v_ms: f
 # =========================================================================== #
 def size_cooling(fuel_res: FuelResult, *, flow_lpm: float = 25.0, ambient_c: float = 35.0,
                  coolant_in_c: float = 85.0, max_coolant_c: float = 105.0, radiator_ua_w_per_k: float = 700.0,
-                 loop_volume_l: float = 2.5, cap_pressure_bar: float = 1.1, coolant_key: str = "eg50",
+                 loop_volume_l: float = 2.5, cap_pressure_bar: float = 1.1, coolant_key: str = "water",
                  use_peak: bool = False):
     """cooling.size_loop with the engine's lap-mean (or peak) coolant heat and engine-side temperatures. Heat in W, temperatures in °C, flow in L/min, UA in W/K."""
     from .cooling import LoopSpec, size_loop
@@ -945,8 +945,8 @@ def feasibility_gate(eng: EngineMap, gb: Gearbox, per_lap: FuelResult, *, fuel_k
                            f"{end.fuel_l:.2f} L for {ENDURANCE_KM:.0f} km plus 10% reserve against {tank_l:.2f} L "
                            f"(margin {end.tank_margin_l:+.2f} L)"))
     out.append(Finding("fuel limit", "PASS" if end.within_fuel_limit else "WARN",
-                       f"{end.l_per_100km:.1f} L/100 km against {FUEL_LIMIT_L_PER_100KM:.0f} L/100 km (2024 "
-                       "efficiency proposal; check the current rules); CO2 "
+                       f"{end.l_per_100km:.1f} L/100 km against {FUEL_LIMIT_L_PER_100KM:.0f} L/100 km (Formula "
+                       "SAE Rules 2027, D.13.4.5); CO2 "
                        f"{end.co2_kg:.2f} kg"))
     peak_lph = per_lap.peak_fuel_g_s * 3.6 / f.density_kg_l
     if fuel_pump_lph is None:

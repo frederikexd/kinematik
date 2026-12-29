@@ -17,7 +17,7 @@ def test_the_rules():
     r = ts.Rules()
     assert r.as_dict() == dict(safe_voltage_v=60.0, discharge_time_s=5.0, precharge_fraction=0.90,
                                precharge_max_time_s=5.0, precharge_min_time_s=0.05, tsal_flash_hz_min=2.0,
-                               tsal_flash_hz_max=5.0, bspd_reaction_max_s=0.5)
+                               tsal_flash_hz_max=5.0, tssi_flash_hz_min=2.5, tssi_flash_hz_max=5.0, bspd_reaction_max_s=0.5)
     with pytest.raises(ValueError) as e:
         ts.Rules(precharge_min_time_s=6.0)
     assert str(e.value) == ("precharge_min_time_s (6.0) is above precharge_max_time_s (5.0); no precharge duration "
