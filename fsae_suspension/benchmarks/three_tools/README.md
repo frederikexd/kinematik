@@ -49,7 +49,8 @@ Two can't be closed by a better number:
   KinematiK. The flex-fuel engine that gives the low end leaves 31 % of its heat unnamed (27 brake, 12.3 coolant, 29.4 exhaust).
 - **Tire fit.** The cast tire peaks near 5 degrees, and the fit had one measured point below that. With 2 degrees measured, it
   follows all seven points within 1.1 % of peak. Leaving out each angle in turn, 20 cases on four tires, the worst is 9.7 %, that same
-  gap. The fit now says when fewer than two slip angles below the peak were measured.
+  gap. The fit now says when fewer than two slip angles below the peak were measured. With so few
+  angles the answer between them also moves by up to about 4 % of the peak from one computer to the next; no verdict changes.
 
 One repair to the reference side: PteraSoftware's wing had been placed under the mirror plane instead of above it, which is a
 different case (a wing making downforce). It is corrected in both batches; the first runs keep the old values.

@@ -13,6 +13,10 @@ import three_tools_batch6 as bench  # noqa: E402
 
 ROUND1, STORED = (json.loads((bench.BENCH / f).read_text()) for f in ("results_batch6_round1.json", "results_batch6.json"))
 NEEDS = {"trace_limit_by_board": ("skfem",), "coolant_heat_range": (), "tire_fit_left_out": (), "wing_wake": ("aerosandbox", "pterasoftware", "openaerostruct")}
+#: percent of peak force. Four to six slip angles do not pin the tire fit down: several curves fit them equally well, and which
+#: one the solver lands on depends on the processor's rounding (up to 4.2 in 42 runs with the start nudged by 1e-13 to 1e-6).
+#: No verdict changed in those runs, and the live run below checks the verdicts themselves.
+TIRE_ROUNDING = 6.0
 
 
 def _misses(results):
@@ -49,7 +53,8 @@ def test_the_scoring_rejects_a_wrong_result(name):
 
 @pytest.mark.parametrize("name", list(bench.REG))
 def test_kinematik_still_gives_the_stored_numbers(name):
-    assert [float(v) for v in getattr(bench, name)(bench.REG[name])] == pytest.approx(STORED[name]["kinematik"], rel=1e-6, abs=1e-6)
+    got = [float(v) for v in getattr(bench, name)(bench.REG[name])]
+    assert got == pytest.approx(STORED[name]["kinematik"], rel=1e-6, abs=TIRE_ROUNDING if name == "tire_fit_left_out" else 1e-6)
 
 
 @pytest.mark.filterwarnings("ignore")
