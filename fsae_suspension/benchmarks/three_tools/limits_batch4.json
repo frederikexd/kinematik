@@ -1,0 +1,75 @@
+{
+  "registered": "2026-12-28, before KinematiK was compared with any reference below and before any new reference model was built. DISCLOSURE: the twelve cases in the SES and the closed forms of the column strength had been compared while the module check was written. Of the official results, some printed times and scores were seen in search results while looking for the files; none had been compared with KinematiK.",
+  "rule": "Each check has at least three independent references: tools, published numbers or official results. A miss stays a miss. KinematiK's code is not changed for the registered run.",
+  "checks": {
+    "event_points": {
+      "what": "lapsim.event_points under each competition's rulebook, from the printed best time (penalties included) and the fastest time of the event",
+      "references": [
+        "Formula SAE Michigan 2026, combustion class, official results: acceleration, skidpad, autocross, endurance",
+        "Formula Student Germany 2026, official results: acceleration, skidpad, autocross, endurance",
+        "Formula Student UK 2026, official results: acceleration, skidpad, endurance"
+      ],
+      "limit_points": 0.06,
+      "why": "scores are printed to 0.01 or 0.1 points and times to 0.001 or 0.01 s, so 0.05 points can be rounding alone",
+      "left_out": "runs without a scored time, teams that did not finish endurance (they score laps, not time), and the run-off points of the UK's fastest six in acceleration, which KinematiK says it leaves out"
+    },
+    "module_columns": {
+      "what": "module_crush.column_strength_n for slender plates and boxes, ends held rigidly (end factor 0.5) and free to rotate (1.0)",
+      "references": [
+        "OpenSees, corotational beam elements",
+        "CalculiX, B32R beam elements, linear buckling",
+        "scikit-fem, Hermite beam elements, eigenvalue",
+        "the 2027 SES's own column math, twelve filled-in cases (short and slender)"
+      ],
+      "limit_rel": 0.02,
+      "e_mpa": 13800.0,
+      "strength_mpa": 1000.0,
+      "sections_mm": [
+        ["plate", 70.0, 6.0],
+        ["plate", 60.0, 5.0],
+        ["plate", 80.0, 3.0],
+        ["box", 60.0, 40.0, 4.0]
+      ],
+      "length_over_sqrt_i_over_a": [150.0, 250.0]
+    },
+    "tube_sections": {
+      "what": "tubeframe.TubeSpec area (mm2) and second moment of area (mm4)",
+      "references": [
+        "the formulas of the 2027 SES's tube sheet, which rounds to whole mm2 and mm4",
+        "sectionproperties, finite-element cross-section analysis",
+        "Shapely (GEOS) polygons with 4,000 sides, moments by Green's theorem"
+      ],
+      "limit_rel": 0.002,
+      "tubes_od_wall_mm": [
+        [25.0, 2.5], [25.4, 2.4], [25.4, 1.65], [25.4, 1.6], [25.4, 1.2], [35.0, 1.2], [28.6, 2.0], [30.0, 1.2]
+      ]
+    },
+    "pack_mounts": {
+      "what": "module_crush.pack_attachment: load per mount of a rigid pack at 40 g, at the corners (a quarter of the pack each) and shared evenly by 2, 4 and 6 mounts",
+      "references": ["MuJoCo, constraint forces of a welded pack", "OpenSees, rigid pack on equal springs", "PyNite, rigid pack on equal springs"],
+      "limit_rel": 0.001,
+      "pack_kg": [35.0, 68.6],
+      "mounts": [2, 4, 6]
+    },
+    "tilt_angle": {
+      "what": "rules_fsae.check_vehicle: tilt at which a rigid car's uphill wheels lift",
+      "references": ["MuJoCo, wheel forces on a tilted table", "OpenSees, support forces on a tilted table", "NHTSA's static stability factor, track over twice the center of gravity height (published)"],
+      "limit_deg": 0.1,
+      "track_mm_cg_mm": [[1200.0, 1150.0, 280.0], [1200.0, 1180.0, 300.0], [1250.0, 1000.0, 330.0], [1150.0, 1150.0, 340.0]]
+    },
+    "board_gap": {
+      "what": "pcb_doctor: gap between two copper tracks with round ends, which the spacing check uses",
+      "references": ["Shapely (GEOS)", "MuJoCo, distance between capsules", "SciPy, bounded minimization of the distance between two points on the tracks"],
+      "limit_mm": 0.001,
+      "random_pairs": 200,
+      "seed": 20261228
+    },
+    "violation_window": {
+      "what": "rules_fsae.check_measured: how often a logged power trace breaks 80 kW, by Formula SAE's rule (100 ms continuous, or a 500 ms average) and by Formula Student's (500 ms average only)",
+      "references": ["pandas, centered rolling mean", "SciPy, uniform filter", "Octave, conv"],
+      "limit_count": 0,
+      "random_logs": 40,
+      "seed": 20261229
+    }
+  }
+}
