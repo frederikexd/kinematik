@@ -481,11 +481,12 @@ def _floor(x: float) -> float:
 def check_vehicle(params: dict[str, float]) -> list[Finding]:
     """The whole car against V.1, V.3 and the tilt test: `wheelbase_mm`,
     `track_front_mm`, `track_rear_mm`, `travel_front_mm` and `travel_rear_mm`
-    (total usable, mm), `steering_play_deg`, `cg_height_mm` with the driver in.
+    (total usable, mm), `steering_play_deg`, `cg_height_mm` with the driver in, `front_weight_pct`.
     Absent values become `unknown`, never `ok`.
 
     The rollover angle is that of a rigid car: atan(half the track / CG
-    height), at the narrower axle. Soft springs and tires let a real car lean
+    height), with the track where the CG sits between the two axles, or that of
+    the narrower axle if `front_weight_pct` is not given. Soft springs and tires let a real car lean
     out and roll earlier, so a small margin is no margin.
     """
     def _get(k: str) -> float | None:
@@ -505,7 +506,9 @@ def check_vehicle(params: dict[str, float]) -> list[Finding]:
                         "front and rear wheel travel are both needed"))
     play = params.get("steering_play_deg")
     out.append(_cmp("V.3.2.5", play, what="no steering free play stated"))
-    roll = math.degrees(math.atan(min(tf, tr) / 2.0 / cg)) if both and cg is not None else None
+    share = _get("front_weight_pct")
+    at_cg = None if not both else min(tf, tr) if share is None else tr + (tf - tr) * share / 100.0
+    roll = math.degrees(math.atan(at_cg / 2.0 / cg)) if both and cg is not None else None
     out.append(_at_least("IN.11.2.2", None if roll is None else _floor(roll),
                         "both tracks and the CG height with driver are needed"))
     return out

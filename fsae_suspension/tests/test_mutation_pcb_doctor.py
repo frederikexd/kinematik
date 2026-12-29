@@ -765,7 +765,7 @@ def _sizing():
                          for oz in (-1.0, 0.0, 0.5)],
             "vias": [pd.vias_needed(5.0, 0.0, 10.0), pd.vias_needed(5.0, 0.3, 0.0), pd.vias_needed(5.0, 0.3, 10.0, plating_mm=0.05),
                      pd.vias_needed(0.0, 0.3, 10.0)],
-            "segdist": [pd._seg_seg_dist_2d(*q) for q in quads],
+            "segdist": [pd._seg_seg_mm(*q) for q in quads],
             "declared": _plain(dict(a[9])), "write": [changed, _plain(led), errs], "loads": loads,
             "pour": _plain({k: pour[k] for k in ("r_ohm", "pair")}) if pour else None}
 

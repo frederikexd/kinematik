@@ -25,6 +25,12 @@ Taken from the Formula Student Rules 2027, version 1.1, and the UK 2027 Suppleme
 Republic, Austria, Australasia, Japan...) build on one of these and add their own rules, which KinematiK does not know. Points for
 driving without a driver are not included, and the module structure check at 40 g still follows Formula SAE's spreadsheet only.
 
+**The parts that came with the 2027 rules, each checked against at least three outside sources** (official 2026 results, the
+2027 SES, OpenSees, CalculiX, MuJoCo, PyNite and others; limits set before the run, [table](BENCHMARK.md#three-tools-per-feature)).
+Points agree within 0.055 points with 463 official scores from Michigan and Germany, and with 19 of 20 from the UK. The run
+found two mistakes in the new checks below, both corrected before this version: the spacing check missed a low voltage track that
+crosses a high-voltage one on another layer, and the tilt angle read up to 3.1 degrees low when the front and rear track differ.
+
 **Checked against the final Formula SAE Rules 2027 (version 1.0) and the 2027 SES. Some results change, so run these again if you
 used them:**
 

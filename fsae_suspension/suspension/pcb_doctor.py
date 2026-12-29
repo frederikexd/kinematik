@@ -2020,21 +2020,6 @@ def _pt_seg_dist(p, a, b) -> float:
     return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
 
 
-def _seg_seg_dist_2d(p1, p2, q1, q2) -> float:
-    """Min distance between two 2-D segments (numpy-free fast path)."""
-    def pt_seg(p, a, b):
-        ax, ay = a; bx, by = b; px, py = p
-        dx, dy = bx - ax, by - ay
-        L2 = dx * dx + dy * dy
-        if L2 <= 0:
-            return math.hypot(px - ax, py - ay)
-        t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / L2))
-        return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
-    # cheap exact-enough: endpoints against opposite segments
-    return min(pt_seg(p1, q1, q2), pt_seg(p2, q1, q2),
-               pt_seg(q1, p1, p2), pt_seg(q2, p1, p2))
-
-
 # --------------------------------------------------------------------------- #
 #  Differential pair detection
 # --------------------------------------------------------------------------- #
@@ -2416,7 +2401,7 @@ def _diagnose_3(st):
             for h in hv_segs:
                 if h.layer != s.layer and not low:
                     continue
-                d = _seg_seg_dist_2d(h.start, h.end, s.start, s.end)
+                d = _seg_seg_mm(h.start, h.end, s.start, s.end)
                 gap = d - (h.width_mm + s.width_mm) / 2.0
                 if low:
                     if worst_lv is None or gap < worst_lv[0]:
@@ -2566,7 +2551,7 @@ def _diagnose_6(st):
                                  f"and re-check the trace fusing margin above.")))
         # anything parked on hot copper — distance to the *whole* hot net
         for nid, (t_run, bn) in hot_nets.items():
-            d = min(_seg_seg_dist_2d(sg.start, sg.end, fp.at, fp.at) for sg in board.segments_of(nid))  # a hot net has tracks
+            d = min(_seg_seg_mm(sg.start, sg.end, fp.at, fp.at) for sg in board.segments_of(nid))  # a hot net has tracks
             if d < 3.0:
                 if r0 == "C":
                     F.append(Finding(

@@ -300,8 +300,9 @@ Tabs outside every role's list, shown under "All tabs".
 
 ## Three tools per feature
 
-Twenty-seven parts, each against at least three outside checks. Limits were committed before the new reference models were
-built or run; all but the underfloor are within them. These show the equations are solved
+Thirty-four parts, each against at least three outside checks. Limits were committed before the new reference models were
+built or run. Thirty-one are within them against every reference; the underfloor, one row of the event points and one
+reference of the module columns are not. These show the equations are solved
 correctly, not that a real car behaves that way ([what it shows, and the largest
 differences](fsae_suspension/benchmarks/three_tools/README.md)).
 
@@ -334,6 +335,13 @@ differences](fsae_suspension/benchmarks/three_tools/README.md)).
 | Wire voltage drop | NBS Handbook 100 at 20, 75 and 100 °C, ngspice, pandapower: within 0.32 % (limit 1 %). The wire only, no connectors | Published, another tool | as above |
 | Grip-limited launch | Gillespie's closed form, MuJoCo, Octave: within 0.04 % (limit 1 %). Grip is an input; the measured launches above missed | Closed form, another tool | as above |
 | Underfloor downforce, first model (since replaced) | **Miss** on three wind-tunnel bodies (Southampton 2003, Cranfield 2019, Southampton rake body): 4 to 48 times too high (limit 30 %) | Published | as above |
+| Event points | The official 2026 results of Formula SAE Michigan (266 scores) and Formula Student Germany (197): within 0.055 points (limit 0.06). **One miss** in 20 scores of Formula Student UK, 0.40 points on the slowest endurance finisher | Published | `scripts/three_tools_batch4.py`, `tests/test_three_tools_batch4.py` |
+| Module structure at 40 g, column strength | OpenSees and scikit-fem within 0.4 %, the 2027 SES in 12 cases (limit 2 %). **Miss** against CalculiX on wide plates held at both ends: KinematiK up to 7 % lower, the safe side | Another tool, published | as above |
+| Frame tube area and moment of inertia | The 2027 SES, sectionproperties, Shapely: within 0.02 % (limit 0.2 %) | Published, another tool | as above |
+| Battery mount loads at 40 g | MuJoCo, OpenSees, PyNite and the 2027 SES: within 0.005 % (limit 0.1 %) | Another tool, published | as above |
+| Tilt table angle | MuJoCo, OpenSees and NHTSA's static stability factor: within 0.05° (limit 0.1°). Missed first, by up to 3.1°; run on the corrected code | Another tool, published | as above |
+| Gap between tracks on a board | Shapely, MuJoCo and SciPy, 200 random pairs: the same to 1e-14 mm (limit 0.001 mm). Missed first, on tracks that cross; run on the corrected code | Another tool | as above |
+| Counting power violations | pandas, SciPy and Octave, 40 random logs under both rulebooks: the same counts. Against the rule as written, not against an event's Energy Meter | Another tool | as above |
 
 ## Adding a benchmark
 

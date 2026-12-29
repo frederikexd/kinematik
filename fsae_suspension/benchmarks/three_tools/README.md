@@ -1,13 +1,15 @@
 # Three tools per feature
 
-Twenty-seven parts of KinematiK, each against at least three outside checks. The cases and limits were committed before the
-new reference models were built or run. Twenty-six are within their limits. The underfloor model misses all three of its.
+Thirty-four parts of KinematiK, each against at least three outside checks. The cases and limits were committed before the
+new reference models were built or run. Thirty-one are within their limits against every reference. The underfloor model misses
+all three of its, the event points miss one official score, and the module columns miss one tool of four.
 
 | Batch | Limits | Results | Run |
 |---|---|---|---|
 | 1, nine checks | `limits.json` | `results.json` | `python scripts/three_tools_benchmark.py` |
 | 2, eight checks | `limits_batch2.json` | `results_batch2.json` | `python scripts/three_tools_batch2.py` |
 | 3, ten checks | `limits_batch3.json` | `results_batch3.json` | `python scripts/three_tools_batch3.py` |
+| 4, seven checks: the parts that came with the 2027 rules | `limits_batch4.json` | `results_batch4_round1.json`, then `results_batch4.json` | `python scripts/three_tools_batch4.py` |
 
 Batch 3 also uses published numbers and measurements, not only tools. Its disclosure says which published answers had been
 read, and that the brake pressures and the stopping energy had been checked by eye, before the limits were written.
@@ -21,6 +23,34 @@ python-control, and the tyre forces in the braking check), so they check the sol
 
 Brake bias, voltage drop and launch are checked as calculations. None of them is a measurement on a car: a real brake bias
 moves with pad friction, connectors add to a wire's drop, and launch grip is an input.
+
+## Batch 4: what the first run found
+
+The first run was made with KinematiK as it was (`results_batch4_round1.json`). Two parts were wrong and were corrected
+afterwards, so their second run confirms the corrected code and is not a first test:
+
+- **Tracks that cross on a board.** The gap between a high-voltage track and another was measured from their ends only, so two
+  tracks that cross on different layers got a gap of up to 7.8 mm (28 of 200 random pairs) instead of none. The spacing check
+  could miss them.
+- **Tilt table angle.** It used the narrower axle, also when the weight split was known. A rigid car rolls over the line between
+  its two outer tires, so the track at the center of gravity counts. It read up to 3.1 degrees low when the two tracks differ,
+  which is the safe side. Without a weight split it still uses the narrower axle.
+
+Two misses stay:
+
+- **Event points, Formula Student UK.** 19 of 20 scores agree within 0.05 points. The slowest endurance finisher (2,229.38 s)
+  got 0.40 points more than the formula gives. The cause is not known. The UK rows were read from a search engine's text of the
+  official files and are only a part of them.
+- **Module columns, CalculiX.** On plates held at both ends CalculiX reads up to 7 % higher. Its beams are made of solid
+  elements, and a wide plate held at its ends can't narrow sideways, which column formulas leave out. With Poisson's ratio at
+  zero those six agree within 0.6 % (a check made afterwards, not scored). KinematiK's strength is the lower one.
+
+Disclosed before the run: the twelve SES cases had already been compared when the module check was written. The SES's mount
+loads were added as a fourth reference afterwards.
+
+Repairs to the reference side, made after the first attempt; KinematiK and the limits were not touched: OpenSees' column needed
+a search for the buckling load instead of a straight line from a small load, which read 3.5 % off scikit-fem as well; PyNite's rigid arms were too stiff to
+solve; two mounts on one line need the pack held against swinging; MuJoCo's car stood on feet that let it sink.
 
 ## The underfloor misses
 

@@ -76,6 +76,14 @@ def _hv(b, a):
     return [(f.check, f.severity) for f in pd.diagnose(b, a).findings if f.check.startswith(("HV to low", "HV clearance"))]
 
 
+def test_tracks_that_cross_have_no_gap():
+    """A low voltage track across the high-voltage one, on another layer: the ends are 15 mm away, the tracks 0 mm."""
+    b, a = _board(5.0, layer="B.Cu")
+    b.segments[1].start, b.segments[1].end = (15.0, -15.0), (15.0, 15.0)
+    found = [f for f in pd.diagnose(b, a).findings if f.check == "HV to low voltage spacing — HV_BUS"]
+    assert [f.severity for f in found] == [Severity.FAIL] and "comes within 0.00 mm of 'CAN_H'" in found[0].message
+
+
 @pytest.mark.parametrize("layer", ["F.Cu", "B.Cu"])                       # traces on different layers count too
 def test_the_board_check_uses_the_rules_spacing(layer):
     name = "HV to low voltage spacing — HV_BUS"
@@ -131,6 +139,15 @@ def test_the_whole_car():
     assert bad(travel_front_mm=49.0) == ["V.3.1.1"] == bad(travel_rear_mm=49.0)
     assert bad(steering_play_deg=8.0) == ["V.3.2.5"]
     assert bad(cg_height_mm=335.0) == ["IN.11.2.2"] and bad(cg_height_mm=330.0) == []
+
+
+@pytest.mark.parametrize("front, track", [(None, 1000.0), (50.0, 1125.0), (40.0, 1100.0), (100.0, 1250.0)])
+def test_the_tilt_uses_the_track_where_the_weight_is(front, track):
+    """A rigid car rolls over the line between its two outer tires, so the track at the CG counts; without the weight
+    split, the narrower axle."""
+    car = {**CAR, "track_front_mm": 1250.0, "track_rear_mm": 1000.0, "cg_height_mm": 320.0, "front_weight_pct": front}
+    tilt = next(f for f in rf.check_vehicle(car) if f.rid == "IN.11.2.2").value
+    assert tilt == math.floor(math.degrees(math.atan(track / 2.0 / 320.0)) * 10) / 10
 
 
 def test_missing_numbers_are_unknown_not_ok():

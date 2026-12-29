@@ -23,7 +23,8 @@ def rows(params: Mapping[str, float]) -> list[dict[str, str]]:
 
 
 def render(vp: Mapping[str, float] | None = None, key: str = "_rq") -> None:
-    """Draw the panel. `vp` holds the car's wheelbase, track_front, track_rear and cg_height (mm)."""
+    """Draw the panel. `vp` holds the car's wheelbase, track_front, track_rear and cg_height (mm) and
+    weight_dist_front (share of the weight on the front axle)."""
     import streamlit as st
     vp = vp or {}
     with st.expander(f"📏 Basic rules check for the whole car ({_rulebook.current().competition})"):
@@ -35,9 +36,10 @@ def render(vp: Mapping[str, float] | None = None, key: str = "_rq") -> None:
                                  help="Total, at the steering wheel.")
         cg = c[3].number_input("CG height with driver (mm)", 100.0, 600.0,
                                min(max(float(vp.get("cg_height") or 300.0), 100.0), 600.0), 5.0, key=key + "_cg")
-        st.dataframe(rows({"wheelbase_mm": vp.get("wheelbase"), "track_front_mm": vp.get("track_front"),
+        share = vp.get("weight_dist_front")
+        st.dataframe(rows({"front_weight_pct": None if share is None else 100.0 * share, "wheelbase_mm": vp.get("wheelbase"), "track_front_mm": vp.get("track_front"),
                            "track_rear_mm": vp.get("track_rear"), "travel_front_mm": front, "travel_rear_mm": rear,
                            "steering_play_deg": play, "cg_height_mm": cg}), width="stretch", hide_index=True)
-        st.caption(f"{_rulebook.current().label()}. Wheelbase, track and the first CG height come from the car in KinematiK. The tilt angle is that of a "
+        st.caption(f"{_rulebook.current().label()}. Wheelbase, track, front weight and the first CG height come from the car in KinematiK. The tilt angle is that of a "
                    "rigid car: springs and tires let a real one roll a little earlier. This checks five numbers, not the "
                    "whole rulebook.")
