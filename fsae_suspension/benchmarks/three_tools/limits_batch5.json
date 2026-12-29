@@ -1,0 +1,450 @@
+{
+ "registered": "2026-12-28, before KinematiK was compared with any new reference below and before any new reference model was built or run. DISCLOSURE: the code was read first. Four things were suspected from reading it and are kept in the checks: the CAN response time counts messages that arrive while the frame is already being sent; the wax hold time takes the heat a bare, hotter cell keeps; the pad fade fit ignores the floor; the wax and CAN results may therefore miss. The published engine heat balances, Adam's trace currents, Davis' response times and Calspan's tire forces had been read before the limits were written; Adam's four currents had been compared by hand (KinematiK about 30 % high on the bare board).",
+ "rule": "Each check has at least three independent references: tools, published numbers or measurements. References marked 'stored' were run in an earlier registered benchmark of this repository and are listed, not scored again. A miss stays a miss. KinematiK's code is not changed for the registered run.",
+ "checks": {
+  "gearbox": {
+   "what": "ice_powertrain.Gearbox: best-gear drive force and upshift speeds of the 600 cc map at three final drives",
+   "references": [
+    "OpenLAP's OpenVEHICLE gear selection, its own lines run in Octave",
+    "CasADi, interpolated torque curves and a root finder",
+    "SciPy, piecewise-linear curves and Brent's method"
+   ],
+   "stored": [
+    "TUM's lap time simulation, benchmarks/gearbox: no gear mismatch, force within 0.013 %"
+   ],
+   "limit_rel": 0.005,
+   "final_drives": [
+    2.6,
+    3.0,
+    3.6
+   ],
+   "speeds_ms": [
+    6.0,
+    9.0,
+    12.0,
+    15.0,
+    18.0,
+    21.0,
+    24.0,
+    27.0,
+    30.0
+   ]
+  },
+  "engine_braking": {
+   "what": "ice_powertrain.brake_balance_with_engine_braking: engine braking force and the front share of the total",
+   "references": [
+    "MuJoCo, a car on two wheels with the engine geared to the rear one, tire forces read at the ground",
+    "ngspice, the driveline as an ideal transformer",
+    "Octave, the wheels' and the engine's equations of motion solved as one linear system"
+   ],
+   "limit_rel": 0.01,
+   "cases_gear_speed_decel_bias": [
+    [
+     1,
+     12.0,
+     0.3,
+     0.6
+    ],
+    [
+     1,
+     18.0,
+     1.0,
+     0.65
+    ],
+    [
+     3,
+     20.0,
+     0.5,
+     0.6
+    ],
+    [
+     5,
+     28.0,
+     1.4,
+     0.7
+    ]
+   ]
+  },
+  "welds": {
+   "what": "bracket_fos.screen_bracket: combined throat stress of fillet welds",
+   "references": [
+    "OpenSees, a fiber section of the weld throats",
+    "sectionproperties, finite-element section of the weld throats",
+    "CalculiX, the throats as solid strips on a rigid tab, average force per length at the line's end"
+   ],
+   "stored": [
+    "Shigley problem 9-1 and table 9-2, benchmarks/weld: within 0.02 %"
+   ],
+   "limit_rel": 0.02,
+   "cases_p_lever_leg_length_lines": [
+    [
+     4000.0,
+     40.0,
+     4.0,
+     50.0,
+     1
+    ],
+    [
+     4000.0,
+     40.0,
+     4.0,
+     100.0,
+     2
+    ],
+    [
+     2500.0,
+     80.0,
+     3.0,
+     60.0,
+     1
+    ],
+    [
+     8000.0,
+     25.0,
+     5.0,
+     120.0,
+     2
+    ]
+   ],
+   "note": "the third reference is dropped if a strip model can't be made without choosing its stiffness; Shigley then is the third"
+  },
+  "bolted_joint": {
+   "what": "bolted_joint.analyze_joint: highest bolt force and separation load",
+   "references": [
+    "OpenSees, a stretched bolt and members that only push",
+    "PyNite, the same with springs",
+    "scikit-fem, an axisymmetric solid of the clamped plates for their stiffness"
+   ],
+   "stored": [
+    "Shigley 8-22, 8-25, 8-46, 8-47, benchmarks/bolted_joint"
+   ],
+   "limit_rel": 0.005,
+   "limit_rel_solid": 0.1,
+   "cases_d_grip_torque_load": [
+    [
+     8.0,
+     16.0,
+     25.0,
+     6000.0
+    ],
+    [
+     8.0,
+     16.0,
+     10.0,
+     9000.0
+    ],
+    [
+     10.0,
+     30.0,
+     50.0,
+     15000.0
+    ],
+    [
+     6.0,
+     12.0,
+     10.0,
+     3000.0
+    ]
+   ]
+  },
+  "bearing_tearout": {
+   "what": "bracket_fos.screen_bracket: the load at which a pin-loaded hole reaches yield (the lower of bearing and tear-out)",
+   "references": [
+    "CalculiX, elastic-plastic plate with a rigid pin: the load at which the plate collapses"
+   ],
+   "stored": [
+    "Shigley 8-68, 8-70, 8-71 (bearing), benchmarks/weld and bracket",
+    "AISC 360-16 J3.10 (tear-out), the same"
+   ],
+   "rule": "KinematiK's load is not above the collapse load, and not below 40 % of it",
+   "cases_width_thickness_hole_edge": [
+    [
+     60.0,
+     3.0,
+     8.0,
+     8.0
+    ],
+    [
+     60.0,
+     3.0,
+     8.0,
+     12.0
+    ],
+    [
+     60.0,
+     3.0,
+     8.0,
+     16.0
+    ]
+   ]
+  },
+  "bms_link": {
+   "what": "bq796xx: checksums of 500 random frames and cell voltages decoded from 100 random blocks",
+   "references": [
+    "crcmod",
+    "crccheck",
+    "pymodbus"
+   ],
+   "stored": [
+    "TI's documented frames, tests/test_bq796xx.py"
+   ],
+   "limit_count": 0,
+   "seed": 20261230
+  },
+  "pcb_trace_heating": {
+   "what": "pcb_doctor.trace_ampacity_a: current for a 20 K rise, 35 um copper on 1.6 mm FR-4",
+   "references": [
+    "Adam, SEMI-THERM 2004, board without other copper (scenario 1)",
+    "Adam, board with one copper plane (scenarios 2 and 3)",
+    "scikit-fem, heat conduction in the board's cross-section with 10 W/m2K on both faces, with and without a copper plane"
+   ],
+   "stored": [
+    "NBS Report 4283 (measured), used to calibrate",
+    "IPC-2152 chart, a miss"
+   ],
+   "limit_rel": 0.2,
+   "widths_mm": [
+    2.0,
+    10.0
+   ]
+  },
+  "pcb_impedance": {
+   "what": "electronics.DiffPair: single-ended and differential impedance of a microstrip on FR-4, 35 um copper",
+   "references": [
+    "atlc, two-dimensional field solver",
+    "wcalc, coupled microstrip",
+    "scikit-fem, two-dimensional electric field by finite elements"
+   ],
+   "limit_rel_single": 0.05,
+   "limit_rel_differential": 0.1,
+   "er": 4.6,
+   "h_mm": 0.2,
+   "w_s_mm": [
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.2,
+     0.2
+    ],
+    [
+     0.35,
+     0.2
+    ],
+    [
+     0.35,
+     0.5
+    ]
+   ]
+  },
+  "wire_limits": {
+   "what": "wiring.ampacity_scale: derating with ambient temperature, relative to 30 C, and electronics' fusing current",
+   "references": [
+    "IEC 60364-5-52 table B.52.14, correction factors for 70 C and 90 C insulation (scale only)",
+    "ngspice, copper heated by its own current with no heat lost (fusing only)",
+    "Octave, the same equation (fusing only)",
+    "IEC 60364-5-54 adiabatic constant (fusing only)"
+   ],
+   "stored": [
+    "NEC 310.16 table and correction factors"
+   ],
+   "limit_rel_scale": 0.05,
+   "limit_rel_fusing": 0.03,
+   "ambient_c": [
+    10.0,
+    20.0,
+    40.0,
+    50.0,
+    55.0
+   ],
+   "fusing_awg_s": [
+    [
+     24,
+     1.0
+    ],
+    [
+     20,
+     5.0
+    ],
+    [
+     16,
+     10.0
+    ],
+    [
+     12,
+     2.0
+    ]
+   ]
+  },
+  "pcm_buffer": {
+   "what": "pcm_cooling.evaluate_pcm_buffer: time the wax holds a cell, with and without air cooling",
+   "references": [
+    "ngspice, the cell and its wax as a temperature-dependent capacitor",
+    "Octave, enthalpy method",
+    "CasADi with SUNDIALS, enthalpy method"
+   ],
+   "limit_rel": 0.05,
+   "cases_current_h_wax_g": [
+    [
+     45.0,
+     0.0,
+     6.0
+    ],
+    [
+     45.0,
+     40.0,
+     6.0
+    ],
+    [
+     35.0,
+     25.0,
+     4.0
+    ]
+   ]
+  },
+  "can_load": {
+   "what": "daq_plan.can_frame_bits and bus_load: longest frame, and the longest time until a message is through",
+   "references": [
+    "Davis, Burns, Bril and Lukkien 2007: frame length formula, tables 3 and 5",
+    "can-utils, the Linux CAN tools' own frame length code (length only)",
+    "pycpa, response time analysis of a CAN bus (time only)",
+    "frames built bit by bit and stuffed as the standard says (length only)",
+    "SimPy, a simulated bus at the critical instant (time only)"
+   ],
+   "limit_rel": 0.005
+  },
+  "engine_coolant_heat": {
+   "what": "ice_powertrain.fuel_for_lap: the default share of the fuel's energy that goes to the coolant, 22 %",
+   "references": [
+    "Gharehghani et al. 2013, measured, 17.5 to 29.2 % (stored)",
+    "Korczak 2009, measured on a Formula SAE Honda F4i: 20.6 kW against 21.8 kW (stored)",
+    "Heywood, published range at full power, 17 to 26 %",
+    "Santana et al., cited in SIMEA 2024 PAP05: 1.4 L flex-fuel engine on gasoline, measured mean 12.3 %, highest 16.9 %"
+   ],
+   "rule": "inside the published or measured range"
+  },
+  "wing_ground_effect": {
+   "what": "aero.vortex_lattice: lift of a flat rectangular wing, aspect ratio 4, 4 deg, away from the ground and at two heights",
+   "references": [
+    "AeroSandbox, vortex lattice with a mirrored wing",
+    "PteraSoftware, ring vortex lattice with a mirrored wing",
+    "OpenAeroStruct, vortex lattice with its own ground plane"
+   ],
+   "stored": [
+    "Zerihan's measured wing, a miss",
+    "Tuck 1993, benchmarks/vortex_lattice"
+   ],
+   "limit_rel": 0.05,
+   "h_over_c": [
+    1000.0,
+    1.0,
+    0.5
+   ]
+  },
+  "tire_fit": {
+   "what": "tiremodel.fit_mf52_lateral: side force at slip angles left out of the fit (2, 6, 10 deg), from 0, 4, 8 and 12 deg",
+   "references": [
+    "Calspan, AFFDL-TR-76-95 table 9, measured 6.00-6 aircraft tire: standard production",
+    "the same table: replaceable tread, circumferential grooves",
+    "the same table: replaceable tread, knobby",
+    "the same table: cast tire"
+   ],
+   "stored": [
+    "VeTyT bicycle tire (Dell'Orto et al. 2023), measured, held-out load within 4.6 % of peak"
+   ],
+   "limit_of_peak": 0.1
+  },
+  "thermic_patch": {
+   "what": "thermic_patch.run_thermic_patch: surface, core and carcass temperature over a 20 s run",
+   "references": [
+    "ngspice, the three layers as a resistor-capacitor ladder",
+    "Octave, ode45",
+    "CasADi with SUNDIALS"
+   ],
+   "limit_k": 0.5,
+   "note": "checks the solution of the equations; the tire's own numbers stay uncalibrated"
+  },
+  "simulforge": {
+   "what": "simulforge.run_simulforge: lowest bus voltage, highest bus current, energy and actuator moment, with the roll motion taken from KinematiK's run",
+   "references": [
+    "ngspice, bus, windings and controller as a circuit",
+    "Octave, the same equations",
+    "CasADi with SUNDIALS"
+   ],
+   "limit_rel": 0.02,
+   "degradations": [
+    "nominal",
+    "worst preset by bus voltage without a reboot"
+   ]
+  },
+  "stochastic": {
+   "what": "kinematik_stochastic.stochastic_sweep: share of corners inside the bands, and the 5 to 95 % spread of each metric",
+   "references": [
+    "Pinocchio kinematics, samples drawn by OpenTURNS",
+    "CasADi kinematics, samples drawn by Chaospy",
+    "SciPy rigid-body kinematics (scripts/independent_kinematics.py), samples drawn by NumPy"
+   ],
+   "limit_yield": 0.05,
+   "limit_spread_of_band": 0.1,
+   "samples": 1500,
+   "shop": [
+    "hand_weld",
+    "jig_weld"
+   ]
+  },
+  "inverse_genesis": {
+   "what": "inverse_genesis: the curves of the geometry it finds, recomputed by other solvers",
+   "references": [
+    "Pinocchio",
+    "CasADi",
+    "MuJoCo"
+   ],
+   "limit_deg": 0.02,
+   "rule": "and inside the drawn band at every station"
+  },
+  "omnicore": {
+   "what": "omnicore.pareto_mask on 60 random sets, and knee_pick on their fronts",
+   "references": [
+    "pymoo",
+    "DEAP",
+    "paretoset",
+    "scikit-criteria (pick only)",
+    "pymcdm (pick only)"
+   ],
+   "limit_count": 0,
+   "seed": 20261231
+  },
+  "proof_planner": {
+   "what": "proof_engine.analyze_objective: uncertainty of the four car-level numbers",
+   "references": [
+    "uncertainties",
+    "GTC, the Measurement Standards Laboratory of New Zealand's GUM Tree Calculator",
+    "OpenTURNS, Taylor expansion"
+   ],
+   "limit_rel": 0.05
+  },
+  "pad_fade": {
+   "what": "measurement_fits.fit_fade_law: onset and slope of a brake pad's fade from noisy data, without and with points on the floor",
+   "references": [
+    "SciPy curve_fit",
+    "lmfit",
+    "pwlf"
+   ],
+   "limit_c": 15.0,
+   "limit_rel_slope": 0.1,
+   "seed": 20270101
+  },
+  "ledger_rules": {
+   "what": "interfaces.IntegrationLedger.check_all: every verdict on 300 random cars",
+   "references": [
+    "SQLite",
+    "pandas",
+    "Octave"
+   ],
+   "limit_count": 0,
+   "seed": 20270102,
+   "note": "the rules were written again from their description for each tool; their thresholds (5 % over the mass target, 25 mm off the centreline, 5 % voltage) are KinematiK's own and no outside source gives them"
+  }
+ }
+}
