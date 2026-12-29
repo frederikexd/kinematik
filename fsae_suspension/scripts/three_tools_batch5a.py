@@ -941,8 +941,8 @@ def _rules_sqlite(cars: list) -> list:
     db = sqlite3.connect(":memory:")
     db.execute(f"CREATE TABLE c (car, {', '.join(CAR)})"); db.execute(f"CREATE TABLE p (car, part, {', '.join(FIELDS)}, susp, est, known)")
     for k, (car, rows, on, est) in enumerate(cars):
-        db.execute(f"INSERT INTO c VALUES ({','.join('?' * (len(CAR) + 1))})", [k, *car])
-        db.executemany(f"INSERT INTO p VALUES ({','.join('?' * (len(FIELDS) + 5))})",
+        db.execute("INSERT INTO c VALUES (?,?,?,?,?,?,?,?,?,?)", [k, *car])
+        db.executemany("INSERT INTO p VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                        [[k, n, *r, int(o), int(e), int(o or any(v is not None for v in r))] for n, r, o, e in zip(PARTS, rows, on, est)])
     return [float(v) for row in db.execute(_SQL) for v in row]
 
