@@ -384,7 +384,8 @@ def bms_link_refs(c: dict) -> dict:
 def pcb_trace_heating(c: dict) -> list:
     """The current for a 20 K rise at 2 and 10 mm, twice: for the bare board and the board with a plane."""
     from suspension import pcb_doctor as pd
-    return [pd.trace_ampacity_a(w, 20.0, 35.0 / pd.OZ_TO_UM) for _ in range(2) for w in c["widths_mm"]]
+    # plane=True is the limit as it was when batch 5 ran; batch 6 checks the limit for boards without one
+    return [pd.trace_ampacity_a(w, 20.0, 35.0 / pd.OZ_TO_UM, plane=True) for _ in range(2) for w in c["widths_mm"]]
 
 
 def _board_skfem(w_mm, plane: bool) -> float:

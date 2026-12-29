@@ -231,6 +231,13 @@ def render():
                 f"{gv(fr_c.peak_coolant_heat_w / 1e3, 'kW', 3, fuel_based=True)}); radiator UA margin "
                 f"{gv(cool.ua_margin, '', 3, fuel_based=True)}; steady coolant "
                 f"{gv(cool.steady_coolant_c, '°C', 3, fuel_based=True)}.")
+            lo_w, hi_w = ice.coolant_heat_range_w(fr_c, share)
+            hot = ice.size_cooling(ice.fuel_for_lap(lap.lap, eng, gb, veh, fuel_key=fuel_key, bte=bte,
+                                                    coolant_frac=ice.COOLANT_SHARE_RANGE[1]), radiator_ua_w_per_k=ua, flow_lpm=flow)
+            st.caption(f"Measured engines send {round(100 * ice.COOLANT_SHARE_RANGE[0])} to {round(100 * ice.COOLANT_SHARE_RANGE[1])} % of the "
+                       f"fuel's energy to the coolant. For this lap that is {gv(lo_w / 1e3, 'kW', 2, fuel_based=True)} to "
+                       f"{gv(hi_w / 1e3, 'kW', 2, fuel_based=True)}; at the high end the radiator UA margin is "
+                       f"{gv(hot.ua_margin, '', 3, fuel_based=True)}. Measure your own engine to narrow it.")
             for n in cool.notes:
                 st.caption(n)
 

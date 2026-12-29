@@ -3,68 +3,68 @@
  "bracket_other_orientation": [
   {
    "h_c": null,
-   "downforce_CL": 0.6662111714817106,
+   "downforce_CL": 0.6613617824953228,
    "sign": -1.0
   },
   {
    "h_c": 0.671,
-   "downforce_CL": 0.79329831837759,
+   "downforce_CL": 0.8081007832908735,
    "sign": -1.0
   }
  ],
  "points": [
   {
    "h_c": null,
-   "downforce_CL": 0.6365564465103574,
+   "downforce_CL": 0.6343909511049484,
    "sign": -1.0
   },
   {
    "h_c": 0.671,
-   "downforce_CL": 0.765894136349396,
+   "downforce_CL": 0.7829501957852523,
    "sign": -1.0
   },
   {
    "h_c": 0.448,
-   "downforce_CL": 0.8523004421044311,
+   "downforce_CL": 0.8843659706245766,
    "sign": -1.0
   },
   {
    "h_c": 0.313,
-   "downforce_CL": 0.9686381511285549,
+   "downforce_CL": 1.022902142135382,
    "sign": -1.0
   },
   {
    "h_c": 0.224,
-   "downforce_CL": 1.121473606742328,
+   "downforce_CL": 1.2084383206550162,
    "sign": -1.0
   },
   {
    "h_c": 0.134,
-   "downforce_CL": 1.4633359340590781,
+   "downforce_CL": 1.6366561655930796,
    "sign": -1.0
   },
   {
    "h_c": 0.082,
-   "downforce_CL": 1.9448266175467677,
+   "downforce_CL": 2.2641740487970496,
    "sign": -1.0
   }
  ],
  "graded": {
   "freestream_CL": {
-   "kinematik": 0.6365564465103574,
+   "kinematik": 0.6343909511049484,
    "measured": 0.69,
-   "rel": -0.07745442534730806,
+   "rel": -0.08059282448558203,
    "passes": true
   },
   "h_c_0.671_CL": {
-   "kinematik": 0.765894136349396,
+   "kinematik": 0.7829501957852523,
    "measured": 0.84,
-   "rel": -0.08822126625071902,
+   "rel": -0.06791643358898536,
    "passes": true
   }
  },
  "reported": {
-  "h_c_0.082_CL": 1.9448266175467677,
+  "h_c_0.082_CL": 2.2641740487970496,
   "measured_max_CL_at_0.082": 1.72
  },
  "passed": true

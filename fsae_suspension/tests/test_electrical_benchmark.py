@@ -259,7 +259,7 @@ def test_trace_heating_against_nbs_measurements():
     ratios, ipc = [], []
     for o in used:
         width_mm = o["area_sqmil"] / MM2_TO_MIL2 / 0.03479            # 1 oz copper, the same area
-        i = trace_ampacity_a(width_mm, o["dT_c"], 1.0, external=True)
+        i = trace_ampacity_a(width_mm, o["dT_c"], 1.0, external=True, plane=True)     # IPC-2221 alone
         assert i == pytest.approx(o["i_kinematik_a"], rel=2e-3)
         ratios.append(i / o["i_read1_a"]); ipc.append(o["i_ipc2221_a"] / o["i_read1_a"])
     r, q = np.array(ratios), np.array(ipc)

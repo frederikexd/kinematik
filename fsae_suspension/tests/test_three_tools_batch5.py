@@ -1,5 +1,6 @@
 """The 22 parts that had fewer than three outside checks (scripts/three_tools_batch5.py). Three were wrong in the first run
-and were corrected: the CAN response time, the wax hold time and the pad fade fit. Five references miss and stay."""
+and were corrected: the CAN response time, the wax hold time and the pad fade fit. The wing near the ground was corrected in
+batch 6. Four references still miss here; batch 6 says what became of them."""
 import importlib.util
 import json
 import shutil
@@ -14,8 +15,8 @@ import three_tools_batch5 as bench  # noqa: E402
 
 ROUND1, STORED = (json.loads((bench.BENCH / f).read_text()) for f in ("results_batch5_round1.json", "results_batch5.json"))
 MISSES = {("pcb_trace_heating", "Adam 2004, bare board"), ("pcb_trace_heating", "scikit-fem"), ("engine_coolant_heat", "Santana et al., measured"),
-          ("tire_fit", "Calspan, cast"), ("wing_ground_effect", "AeroSandbox")}
-FIXED = {("can_load", "Davis et al. 2007"), ("can_load", "pycpa"), ("can_load", "SimPy"), ("pcm_buffer", "ngspice"), ("pcm_buffer", "Octave"),
+          ("tire_fit", "Calspan, cast")}
+FIXED = {("wing_ground_effect", "AeroSandbox"), ("can_load", "Davis et al. 2007"), ("can_load", "pycpa"), ("can_load", "SimPy"), ("pcm_buffer", "ngspice"), ("pcm_buffer", "Octave"),
          ("pcm_buffer", "CasADi and SUNDIALS"), ("pad_fade", "SciPy"), ("pad_fade", "lmfit"), ("pad_fade", "pwlf")}
 #: what each live run needs; the slow ones (field solvers, plastic collapse, the inverse solve) and the ones that read a GPL
 #: tool's own source are checked from the stored run
@@ -40,7 +41,7 @@ def test_which_way_the_misses_go():
     k = STORED["pcb_trace_heating"]
     assert all(a > 1.2 * b for a, b in zip(k["kinematik"], k["references"]["Adam 2004, bare board"]) if b)      # too much current on a bare board
     assert STORED["engine_coolant_heat"]["kinematik"][0] > 16.9                                                 # more heat than measured: a larger radiator
-    assert STORED["tire_fit"]["scores"]["Calspan, cast"]["beyond"] == 1 == STORED["wing_ground_effect"]["scores"]["AeroSandbox"]["beyond"]
+    assert STORED["tire_fit"]["scores"]["Calspan, cast"]["beyond"] == 1
 
 
 @pytest.mark.parametrize("name", list(bench.REG))

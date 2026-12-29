@@ -26,7 +26,7 @@ Republic, Austria, Australasia, Japan...) build on one of these and add their ow
 driving without a driver are not included, and the module structure check at 40 g still follows Formula SAE's spreadsheet only.
 
 **Every part that had fewer than three outside checks now has them**: 22 parts, from welds and bolts to the CAN bus and OmniCore
-([table](BENCHMARK.md#three-tools-per-feature)). Three were wrong and are corrected. **Run these again if you used them:**
+([table](BENCHMARK.md#three-tools-per-feature)). Five were wrong and are corrected. **Run these again if you used them:**
 
 - **CAN bus plan.** It could say that a message can't get through in time when it can. Response times now follow Davis et al.
   (2007), and on a busy bus they are shorter than before.
@@ -35,8 +35,16 @@ driving without a driver are not included, and the module structure check at 40 
 - **Pad fade from measurements.** With points on the floor of the fade curve, the slope came out at about half and the onset
   too low.
 
-Four parts miss one or two of their references, and the table says so. The one to know: on a board without a copper plane, PCB Doctor's
-main trace limit allows 31 to 46 % too much current. Follow the IPC-2152 warning there.
+- **PCB traces on a board without a copper plane.** The limit allowed 31 to 46 % too much current. PCB Doctor now looks for a
+  plane under the net and, if there is none, uses a limit for bare boards. In its findings this matters from about 10 A on
+  1 oz copper: below that its melting rule already asked for more width. The trace calculator asks whether there is a plane, and
+  no longer says that inner layers need twice the width.
+- **Wings near the ground.** The vortex lattice read a flat plate's lift 2.4 % high at half a chord above the road, and
+  downforce a little low. It now uses the air's speed at each vortex. Against the measured Southampton wing the difference goes
+  from 9 to 7 % at h/c 0.67.
+
+Also new: the cooling tab shows how much the coolant heat differs between measured engines, 12 to 30 % of the fuel's energy, with
+the radiator margin at the high end, and the tire fit warns when too few slip angles were measured below the peak.
 
 **The parts that came with the 2027 rules, each checked against at least three outside sources** (official 2026 results, the
 2027 SES, OpenSees, CalculiX, MuJoCo, PyNite and others; limits set before the run, [table](BENCHMARK.md#three-tools-per-feature)).

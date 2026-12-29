@@ -845,6 +845,19 @@ def fuel_for_lap(lap, eng: EngineMap, gb: Gearbox, veh: ICEVehicle | None = None
                       float(chem_w.max() * coolant_frac), fuel_l / lap_safe * 1e5, w)
 
 
+#: Share of the fuel's energy that goes to the coolant, over the measured engines KinematiK was compared with: 12.3 % (mean of a
+#: 1.4 L flex-fuel engine at full load) to 29.2 % (a 1.7 L gas engine at half load and 1,500 rpm); benchmarks/three_tools, batch 6.
+#: The default, 22 %, sits inside it. It is a spread, not a prediction: measure your own engine for less.
+COOLANT_SHARE_RANGE = (0.12, 0.30)
+
+
+def coolant_heat_range_w(fuel_res: FuelResult, coolant_frac: float) -> tuple[float, float]:
+    """Lap-mean coolant heat (W) if the engine sent the lowest or the highest measured share of its fuel to the coolant,
+    from a result worked out with `coolant_frac`."""
+    low, high = (fuel_res.mean_coolant_heat_w * s / coolant_frac for s in COOLANT_SHARE_RANGE)
+    return low, high
+
+
 @dataclass
 class EnduranceFuel:
     laps: float

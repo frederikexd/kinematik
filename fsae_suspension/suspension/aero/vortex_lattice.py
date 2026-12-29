@@ -30,7 +30,7 @@ three-quarter-chord, which makes the trailing-edge Kutta condition come out of
 the collocation rather than being imposed as an extra equation.
 
   * Circulation from  A·Γ = −V∞·n  at every control point.
-  * Lift by Kutta–Joukowski, L = ρ V∞ Σ Γ Δy.
+  * Lift by Kutta–Joukowski with the local speed at each bound vortex.
   * Induced drag from the downwash the lattice induces on its own bound
     vortices — the physical mechanism, not a fitted efficiency factor.
   * GROUND EFFECT by image vortices reflected through z = 0 with the
@@ -50,7 +50,8 @@ On a flat rectangular AR = 8 wing at 4 degrees in free air, 40 x 10 panels
     0.95 expected for a rectangular wing: induced drag is less trustworthy
     than lift.
   * Grid-converged to 0.2% between 30 x 8 and 40 x 10 panels.
-  * C_L rises 2.4 times from free air to h/c = 0.15 in ground effect.
+  * Downforce rises 2.3 times from free air to h/c = 0.15 in ground effect
+    (4 degrees nose down).
 
 WHAT IT HONESTLY DOES NOT DO
 ----------------------------
@@ -601,8 +602,13 @@ class VortexLatticeModel:
             raise VortexLatticeUnavailable(f"lattice solve failed: {e}")
 
         ref_area = float(spec.reference_area_m2 or area or 1.0)
-        #  Kutta-Joukowski at rho = V = 1: L = sum(G dy) against q = 1/2.
-        c_lift = 2.0 * float(np.sum(G * dy)) / ref_area
+        #  Kutta-Joukowski at rho = V = 1, against q = 1/2: each bound vortex feels the air's speed where it is, not the free
+        #  stream's. In free air the two agree. Near the road the image changes the speed over the wing: with the free
+        #  stream alone a flat plate at 4 degrees and half a chord read 2.4 % high (benchmarks/three_tools, batch 6).
+        Pmid = 0.5 * (Abnd + Bbnd)
+        Vmid = influence(Pmid)                              # (N, N, 3)
+        speed = np.einsum("pnk,n->pk", Vmid, G) + Vinf
+        c_lift = 2.0 * float(np.sum(G * np.cross(speed, Bbnd - Abnd)[:, 2])) / ref_area
 
         #  Induced drag from the downwash the lattice induces on its own bound
         #  vortices. This is the physical mechanism rather than C_L^2/(pi AR e)
@@ -611,8 +617,7 @@ class VortexLatticeModel:
         #  Induced drag from the downwash the lattice induces on its own bound
         #  vortices — the physical mechanism, not C_L^2/(pi AR e) with a fitted
         #  efficiency. Same vectorisation as the influence matrix.
-        Pmid = 0.5 * (Abnd + Bbnd)
-        w = influence(Pmid)[..., 2] @ G                     # (N,) downwash
+        w = Vmid[..., 2] @ G                                # (N,) downwash
         c_drag_i = -2.0 * float(np.sum(w * G * dy)) / ref_area
 
         #  SECTION THICKNESS (spec.extra["section_profile"]). The lattice sees
@@ -624,7 +629,7 @@ class VortexLatticeModel:
         #  thick section to its camber line at the same height (panel2d, Hess-
         #  Smith against lumped vortex, both with the road image). A strip
         #  correction: it assumes the 3D loss is the same for thin and thick.
-        #  With it, the Zerihan wing reads -8 % and -9 % at the two graded
+        #  With it, the Zerihan wing reads -8 % and -7 % at the two graded
         #  points instead of -14 % and -18 % (benchmarks/aero_ground_effect).
         thickness_factor = None
         _sp = (spec.extra or {}).get("section_profile") if hasattr(spec, "extra") else None  # pragma: no mutate (a guard for duck-typed specs; CaseSpec always has extra)

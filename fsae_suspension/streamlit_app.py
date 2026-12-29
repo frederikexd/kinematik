@@ -26949,9 +26949,8 @@ def _render_trace_prescriber(pdr_mod, board_ctx):
         st.markdown(
             '<p class="hint">The three questions that actually confuse people '
             'routing a multi-layer board, answered as one table: the minimum '
-            'IPC-2221 width for your current at each copper weight, <b>outer vs '
-            'inner</b> (buried copper cools ~half as well, so inner layers need '
-            'roughly twice the width), and how many vias every layer change '
+            'width for your current at each copper weight (outer and inner layers need '
+            'the same: IPC-2152 found buried traces no hotter), and how many vias every layer change '
             'needs so the barrel — not the trace — doesn\'t become the '
             'fuse.</p>', unsafe_allow_html=True)
         pc = st.columns(4)
@@ -26961,8 +26960,11 @@ def _render_trace_prescriber(pdr_mod, board_ctx):
                                      "45 °C aggressive (hot underhood board).")
         ln = unum(pc[2], "Run length (mm)", 5.0, 2000.0, 120.0, 'mm', step=5.0, key="pdr_rx_len")
         drill = unum(pc[3], "Via drill (mm)", 0.15, 1.2, 0.3, 'mm', step=0.05, key="pdr_rx_drill")
+        plane = st.checkbox("A copper plane lies under the trace", False, key="pdr_rx_plane",
+                            help="A ground or power plane spreads the heat, so IPC-2221's width is enough. Without one, wide "
+                                 "traces run hotter and need more width.")
         p = pdr_mod.prescribe_trace(
-            cur, dT_c=dT, length_mm=ln,
+            cur, dT_c=dT, length_mm=ln, plane=plane,
             rail_v=float(board_ctx.rail_nominal_v), via_drill_mm=drill)
         rows = "".join(
             f"<tr><td>{r['copper_oz']:g} oz</td><td>{r['layer_class']}</td>"
@@ -30307,6 +30309,8 @@ with tab9:
                                   unsafe_allow_html=True)
                 fcols[2].markdown(metric("Points fit", f"{_fit['n']}", ""),
                                   unsafe_allow_html=True)
+                for _w in _fit.get("warnings", []):
+                    st.warning(_w)
                 if r2 < 0.9:
                     st.markdown(
                         '<p class="hint">R² below 0.9 — the fit is loose. Check the file is '

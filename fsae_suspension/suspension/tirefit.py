@@ -85,6 +85,23 @@ def _seed_zero_slope(fnomin):
     return (seed.fy(a, fnomin) - seed.fy(-a, fnomin)) / (2 * a)
 
 
+def _slip_gaps(sa_rad, peak_deg: float) -> list[str]:
+    """A warning if fewer than two slip angles (at least half a degree apart) were measured between zero and the fitted peak.
+
+    The curve bends there, and one point on the way up doesn't say how: a cast aircraft tire fitted on 0, 4, 8 and 12
+    degrees came out 13 % of its peak too high at 2 degrees, and within 1.1 % once 2 degrees was measured
+    (benchmarks/three_tools, batch 6)."""
+    slip = np.sort(np.abs(np.degrees(_vec(sa_rad))))
+    seen, last = 0, 0.0
+    for a in slip[slip < peak_deg]:
+        if a - last >= 0.5:  # pragma: no mutate (half a degree is a judgement)
+            seen, last = seen + 1, a
+    if seen >= 2:
+        return []
+    return [f"Only {seen} slip angle{'' if seen == 1 else 's'} measured between 0 and the peak at {peak_deg:.1f}°: the fit guesses how "
+            f"the force builds up there. Add points below the peak before you trust it at small slip angles."]
+
+
 def fit_mf52_lateral(SA_rad, FZ_N, FY_N, IA_rad=None,
                      fnomin=None, weight_by_load=True, verbose=False):
     """
@@ -109,6 +126,7 @@ def fit_mf52_lateral(SA_rad, FZ_N, FY_N, IA_rad=None,
         rmse_N  : RMS force error over the fit set, newtons
         r2      : coefficient of determination on Fy
         n       : number of points fit
+        warnings: what the measured points can't pin down (`_slip_gaps`)
     """
     SA = _vec(SA_rad).ravel()
     FZ = np.abs(_vec(FZ_N).ravel())
@@ -170,7 +188,7 @@ def fit_mf52_lateral(SA_rad, FZ_N, FY_N, IA_rad=None,
               f"RMSE={rmse:.1f} N | R^2={r2:.4f}")
 
     return {"coeffs": coeffs, "FNOMIN": fnomin, "rmse_N": rmse,
-            "r2": r2, "n": int(len(SA))}
+            "r2": r2, "n": int(len(SA)), "warnings": _slip_gaps(SA, tire.alpha_peak(fnomin))}
 
 
 def fit_from_ttc_channels(chans: dict, **kw):

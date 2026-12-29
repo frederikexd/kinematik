@@ -529,6 +529,7 @@ files = ["suspension/electronics.py"]
 tests = [
     "tests/test_electronics.py",
     "tests/test_mutation_electronics.py",
+    "tests/test_bare_board_traces.py",
 ]
 deselect = []
 

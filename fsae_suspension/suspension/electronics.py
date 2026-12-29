@@ -102,6 +102,53 @@ IPC2152_BASE_DT_EXP = 0.5355   # exponent on the rise (unitless)  # pragma: no m
 IPC2152_BASE_AREA_EXP = 0.5526  # exponent on the cross-section (unitless)  # pragma: no mutate
 
 
+# A trace on a board without a copper plane. The board spreads the heat to both sides of the trace like a cooling fin and
+# gives it to the air on both faces (Adam, "New Correlations Between Electrical Current and Temperature Rise in PCB Traces",
+# SEMI-THERM 2004, equations 8 to 10). IPC-2221 rests on measurements that Adam could reproduce only with copper on the back
+# of the board, and allows more current than this on traces over about 1 mm.
+BOARD_K_W_MK = 0.3             # FR-4, Adam's value  # pragma: no mutate
+
+
+def _board_film(rise_c: float, ambient_c: float) -> float:
+    """W/m2K from each face: radiation at an emissivity of 0.9 and still air (McAdams, 1.32 (dT / 0.1 m)^0.25), the board
+    being half as warm as the trace on average. About 10 at a 20 C rise, the value Adam uses."""
+    return 4.0 * 0.9 * 5.67e-8 * (ambient_c + 273.15 + rise_c / 4.0) ** 3 + 1.32 * (rise_c / 2.0 / 0.1) ** 0.25
+
+
+def _bare_board(rise_c: float, thickness_mm: float, ambient_c: float, board_mm: float) -> tuple[float, float, float]:
+    """The copper's resistivity over its thickness when warm (ohm), the film (W/m2K) and what the board beside the trace
+    carries off (W/mK)."""
+    rho = RHO_CU_20C * (1.0 + ALPHA_CU * (ambient_c + rise_c - 20.0))
+    film = _board_film(rise_c, ambient_c)
+    return rho / (thickness_mm / 1000.0), film, 2.0 * math.sqrt(2.0 * film * BOARD_K_W_MK * board_mm / 1000.0)
+
+
+def bare_board_current_a(rise_c: float, width_mm: float, thickness_mm: float, ambient_c: float = 20.0, board_mm: float = 1.6) -> float:
+    """Current (A) that heats a trace by `rise_c` (C) on a board without a copper plane."""
+    if width_mm <= 0.0 or thickness_mm <= 0.0 or rise_c <= 0.0:  # pragma: no mutate (at 0 the formula gives 0 too)
+        return 0.0
+    sheet, film, side = _bare_board(rise_c, thickness_mm, ambient_c, board_mm)
+    w = width_mm / 1000.0
+    return math.sqrt(rise_c * (2.0 * film * w + side) * w / sheet)
+
+
+def bare_board_rise_c(current_a: float, width_mm: float, thickness_mm: float, ambient_c: float = 20.0, board_mm: float = 1.6) -> float:
+    """Steady rise (C) of a trace carrying `current_a` (A) on a board without a copper plane, at most 1063 C (it melts)."""
+    if current_a <= 0.0:
+        return 0.0
+    lo, hi = 0.0, 1063.0  # pragma: no mutate (0: any start under the answer)
+    for _ in range(50):  # pragma: no mutate (halvings)
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if bare_board_current_a(mid, width_mm, thickness_mm, ambient_c, board_mm) < current_a else (lo, mid)  # pragma: no mutate (ties)
+    return hi
+
+
+def bare_board_width_mm(current_a: float, rise_c: float, thickness_mm: float, ambient_c: float = 20.0, board_mm: float = 1.6) -> float:
+    """Width (mm) that keeps `current_a` (A) within `rise_c` (C) on a board without a copper plane."""
+    sheet, film, side = _bare_board(rise_c, thickness_mm, ambient_c, board_mm)
+    return 1000.0 * (math.sqrt(side ** 2 + 8.0 * film * max(current_a, 0.0) ** 2 * sheet / rise_c) - side) / (4.0 * film)
+
+
 def ipc2152_baseline_rise_c(current_a: float, area_mil2: float) -> float:
     """Steady rise (C) of a trace of `area_mil2` (sq mil) carrying `current_a` (A) on IPC-2152's worst-case board."""
     if current_a <= 0.0 or area_mil2 <= 0.0:  # pragma: no mutate (zero current gives zero rise on either branch)

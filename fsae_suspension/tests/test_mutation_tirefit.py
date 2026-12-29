@@ -47,7 +47,7 @@ def test_the_fit_recovers_the_tire_that_made_the_data(capsys):
     err = pred - FY
     assert r["rmse_N"] == pytest.approx(math.sqrt(np.mean(err ** 2)))
     assert r["r2"] == pytest.approx(1 - np.sum(err ** 2) / np.sum((FY - FY.mean()) ** 2))
-    assert set(r) == {"coeffs", "FNOMIN", "rmse_N", "r2", "n"}
+    assert set(r) == {"coeffs", "FNOMIN", "rmse_N", "r2", "n", "warnings"} and r["warnings"] == []
 
 
 def test_a_flipped_sign_convention_and_the_default_nominal_load():
@@ -182,3 +182,14 @@ def test_every_channel_is_checked_by_name():
     with pytest.raises(ValueError) as e:
         tf.fit_from_ttc_channels({**_CH, "SA": _SA[:50]})
     _says(e, "tire data channels must be the same length, got {'FY': 60, 'FZ': 60, 'SA': 50}")
+
+
+def test_a_gap_before_the_peak_is_named():
+    """The curve bends between zero and the peak: one measured angle there says nothing about how."""
+    deg = np.radians
+    assert tf._slip_gaps(deg([0.0, 4.0, 8.0, 12.0]), 12.5) == [] == tf._slip_gaps(deg([-4.0, -2.0, 0.0, 6.0]), 5.0)
+    assert tf._slip_gaps(deg([0.0, 0.8, 3.0, 6.0]), 5.0) == []
+    one = tf._slip_gaps(deg([0.0, 4.0, -4.2, 4.4, 8.0]), 5.24)                # 4.2 and 4.4 are the same place as 4
+    assert one == ["Only 1 slip angle measured between 0 and the peak at 5.2°: the fit guesses how the force builds up there. "
+                   "Add points below the peak before you trust it at small slip angles."]
+    assert tf._slip_gaps(deg([0.0, 0.3, 5.0, 8.0]), 5.0)[0].startswith("Only 0 slip angles measured")   # the peak itself doesn't count

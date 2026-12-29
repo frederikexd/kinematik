@@ -8,7 +8,7 @@
 true,
 6.48684188,
 0.240519907,
-1.40486796
+1.39795237
 ],
 [
 0.5,
@@ -17,7 +17,7 @@ true,
 false,
 6.48684188,
 0.240519907,
-1.40486796
+1.39795237
 ],
 [
 0.5,
@@ -26,7 +26,7 @@ false,
 true,
 6.48684188,
 0.120259954,
-2.32210715
+1.9770032
 ],
 [
 0.5,
@@ -35,7 +35,7 @@ true,
 false,
 6.48684188,
 0.120259954,
-2.32210715
+1.9770032
 ],
 [
 0.5,
@@ -44,7 +44,7 @@ false,
 true,
 6.48684188,
 0.0601299769,
-3.83821239
+2.79590474
 ],
 [
 0.5,
@@ -53,7 +53,7 @@ true,
 false,
 6.48684188,
 0.0601299769,
-3.83821239
+2.79590474
 ],
 [
 0.5,
@@ -80,7 +80,7 @@ false,
 true,
 4.25930996,
 0.0789636048,
-3.15018061
+2.81032539
 ],
 [
 0.5,
@@ -89,7 +89,7 @@ true,
 false,
 4.25930996,
 0.0789636048,
-3.15018061
+2.81032539
 ],
 [
 0.5,
@@ -98,7 +98,7 @@ false,
 true,
 4.25930996,
 0.0394818024,
-5.20693553
+3.97440028
 ],
 [
 0.5,
@@ -107,7 +107,7 @@ true,
 false,
 4.25930996,
 0.0394818024,
-5.20693553
+3.97440028
 ],
 [
 3.0,
@@ -115,8 +115,8 @@ false,
 0.5,
 true,
 76.7971992,
-2.84749583,
-1.40486796
+3.72119636,
+1.39795237
 ],
 [
 3.0,
@@ -124,8 +124,8 @@ true,
 0.5,
 false,
 76.7971992,
-2.84749583,
-1.40486796
+3.72119636,
+1.39795237
 ],
 [
 3.0,
@@ -133,8 +133,8 @@ false,
 1.0,
 true,
 76.7971992,
-1.42374792,
-2.32210715
+2.10075418,
+1.9770032
 ],
 [
 3.0,
@@ -142,8 +142,8 @@ true,
 1.0,
 false,
 76.7971992,
-1.42374792,
-2.32210715
+2.10075418,
+1.9770032
 ],
 [
 3.0,
@@ -151,8 +151,8 @@ false,
 2.0,
 true,
 76.7971992,
-0.711873959,
-3.83821239
+1.13765194,
+2.79590474
 ],
 [
 3.0,
@@ -160,8 +160,8 @@ true,
 2.0,
 false,
 76.7971992,
-0.711873959,
-3.83821239
+1.13765194,
+2.79590474
 ],
 [
 3.0,
@@ -169,7 +169,7 @@ false,
 0.5,
 true,
 50.425628,
-1.86968753,
+2.076125,
 1.90584996
 ],
 [
@@ -178,7 +178,7 @@ true,
 0.5,
 false,
 50.425628,
-1.86968753,
+2.076125,
 1.90584996
 ],
 [
@@ -187,8 +187,8 @@ false,
 1.0,
 true,
 50.425628,
-0.934843764,
-3.15018061
+1.12658463,
+2.81032539
 ],
 [
 3.0,
@@ -196,8 +196,8 @@ true,
 1.0,
 false,
 50.425628,
-0.934843764,
-3.15018061
+1.12658463,
+2.81032539
 ],
 [
 3.0,
@@ -205,8 +205,8 @@ false,
 2.0,
 true,
 50.425628,
-0.467421882,
-5.20693553
+0.591715676,
+3.97440028
 ],
 [
 3.0,
@@ -214,8 +214,8 @@ true,
 2.0,
 false,
 50.425628,
-0.467421882,
-5.20693553
+0.591715676,
+3.97440028
 ],
 [
 12.0,
@@ -223,8 +223,8 @@ false,
 0.5,
 true,
 519.72422,
-19.2703974,
-1.40486796
+24.2905327,
+1.39795237
 ],
 [
 12.0,
@@ -232,8 +232,8 @@ true,
 0.5,
 false,
 519.72422,
-19.2703974,
-1.40486796
+24.2905327,
+1.39795237
 ],
 [
 12.0,
@@ -241,8 +241,8 @@ false,
 1.0,
 true,
 519.72422,
-9.63519872,
-2.32210715
+15.9698122,
+1.9770032
 ],
 [
 12.0,
@@ -250,8 +250,8 @@ true,
 1.0,
 false,
 519.72422,
-9.63519872,
-2.32210715
+15.9698122,
+1.9770032
 ],
 [
 12.0,
@@ -259,8 +259,8 @@ false,
 2.0,
 true,
 519.72422,
-4.81759936,
-3.83821239
+10.2104281,
+2.79590474
 ],
 [
 12.0,
@@ -268,8 +268,8 @@ true,
 2.0,
 false,
 519.72422,
-4.81759936,
-3.83821239
+10.2104281,
+2.79590474
 ],
 [
 12.0,
@@ -277,7 +277,7 @@ false,
 0.5,
 true,
 341.254895,
-12.6530902,
+15.646798,
 1.90584996
 ],
 [
@@ -286,7 +286,7 @@ true,
 0.5,
 false,
 341.254895,
-12.6530902,
+15.646798,
 1.90584996
 ],
 [
@@ -295,8 +295,8 @@ false,
 1.0,
 true,
 341.254895,
-6.32654512,
-3.15018061
+10.0208832,
+2.81032539
 ],
 [
 12.0,
@@ -304,8 +304,8 @@ true,
 1.0,
 false,
 341.254895,
-6.32654512,
-3.15018061
+10.0208832,
+2.81032539
 ],
 [
 12.0,
@@ -313,8 +313,8 @@ false,
 2.0,
 true,
 341.254895,
-3.16327256,
-5.20693553
+6.19391185,
+3.97440028
 ],
 [
 12.0,
@@ -322,8 +322,8 @@ true,
 2.0,
 false,
 341.254895,
-3.16327256,
-5.20693553
+6.19391185,
+3.97440028
 ]
 ],
 "vias": [
@@ -485,44 +485,44 @@ false,
 {
 "copper_oz": 0.5,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 1.62771589,
-"ir_drop_v": 0.13609506,
-"dissipation_w": 0.272190121
+"width_mm": 1.89799126,
+"ir_drop_v": 0.116715022,
+"dissipation_w": 0.233430045
 },
 {
 "copper_oz": 0.5,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 1.62771589,
-"ir_drop_v": 0.13609506,
-"dissipation_w": 0.272190121
+"width_mm": 1.89799126,
+"ir_drop_v": 0.116715022,
+"dissipation_w": 0.233430045
 },
 {
 "copper_oz": 1.0,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 0.813857943,
-"ir_drop_v": 0.13609506,
-"dissipation_w": 0.272190121
+"width_mm": 1.0214836,
+"ir_drop_v": 0.108432525,
+"dissipation_w": 0.216865051
 },
 {
 "copper_oz": 1.0,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 0.813857943,
-"ir_drop_v": 0.13609506,
-"dissipation_w": 0.272190121
+"width_mm": 1.0214836,
+"ir_drop_v": 0.108432525,
+"dissipation_w": 0.216865051
 },
 {
 "copper_oz": 2.0,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 0.406928972,
-"ir_drop_v": 0.13609506,
-"dissipation_w": 0.272190121
+"width_mm": 0.533429524,
+"ir_drop_v": 0.103820693,
+"dissipation_w": 0.207641386
 },
 {
 "copper_oz": 2.0,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 0.406928972,
-"ir_drop_v": 0.13609506,
-"dissipation_w": 0.272190121
+"width_mm": 0.533429524,
+"ir_drop_v": 0.103820693,
+"dissipation_w": 0.207641386
 }
 ],
 "vias_per_transition": 3,
@@ -566,16 +566,16 @@ false,
 {
 "copper_oz": 2.0,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 0.267192673,
-"ir_drop_v": 0.21455661,
-"dissipation_w": 0.429113219
+"width_mm": 0.271185039,
+"ir_drop_v": 0.211397923,
+"dissipation_w": 0.422795846
 },
 {
 "copper_oz": 2.0,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 0.267192673,
-"ir_drop_v": 0.21455661,
-"dissipation_w": 0.429113219
+"width_mm": 0.271185039,
+"ir_drop_v": 0.211397923,
+"dissipation_w": 0.422795846
 }
 ],
 "vias_per_transition": 2,
@@ -591,44 +591,44 @@ false,
 {
 "copper_oz": 0.5,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 26.2155911,
-"ir_drop_v": 0.0633756714,
-"dissipation_w": 0.950635071
+"width_mm": 31.4610243,
+"ir_drop_v": 0.0528091735,
+"dissipation_w": 0.792137603
 },
 {
 "copper_oz": 0.5,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 26.2155911,
-"ir_drop_v": 0.0633756714,
-"dissipation_w": 0.950635071
+"width_mm": 31.4610243,
+"ir_drop_v": 0.0528091735,
+"dissipation_w": 0.792137603
 },
 {
 "copper_oz": 1.0,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 13.1077956,
-"ir_drop_v": 0.0633756714,
-"dissipation_w": 0.950635071
+"width_mm": 20.9773638,
+"ir_drop_v": 0.0396005596,
+"dissipation_w": 0.594008394
 },
 {
 "copper_oz": 1.0,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 13.1077956,
-"ir_drop_v": 0.0633756714,
-"dissipation_w": 0.950635071
+"width_mm": 20.9773638,
+"ir_drop_v": 0.0396005596,
+"dissipation_w": 0.594008394
 },
 {
 "copper_oz": 2.0,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 6.55389779,
-"ir_drop_v": 0.0633756714,
-"dissipation_w": 0.950635071
+"width_mm": 13.6673519,
+"ir_drop_v": 0.0303905012,
+"dissipation_w": 0.455857517
 },
 {
 "copper_oz": 2.0,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 6.55389779,
-"ir_drop_v": 0.0633756714,
-"dissipation_w": 0.950635071
+"width_mm": 13.6673519,
+"ir_drop_v": 0.0303905012,
+"dissipation_w": 0.455857517
 }
 ],
 "vias_per_transition": 17,
@@ -644,44 +644,44 @@ false,
 {
 "copper_oz": 0.5,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 17.2133575,
-"ir_drop_v": 0.0999130251,
-"dissipation_w": 1.49869538
+"width_mm": 20.5352394,
+"ir_drop_v": 0.0837505999,
+"dissipation_w": 1.256259
 },
 {
 "copper_oz": 0.5,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 17.2133575,
-"ir_drop_v": 0.0999130251,
-"dissipation_w": 1.49869538
+"width_mm": 20.5352394,
+"ir_drop_v": 0.0837505999,
+"dissipation_w": 1.256259
 },
 {
 "copper_oz": 1.0,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 8.60667876,
-"ir_drop_v": 0.0999130251,
-"dissipation_w": 1.49869538
+"width_mm": 13.3983231,
+"ir_drop_v": 0.0641811145,
+"dissipation_w": 0.962716717
 },
 {
 "copper_oz": 1.0,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 8.60667876,
-"ir_drop_v": 0.0999130251,
-"dissipation_w": 1.49869538
+"width_mm": 13.3983231,
+"ir_drop_v": 0.0641811145,
+"dissipation_w": 0.962716717
 },
 {
 "copper_oz": 2.0,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 4.30333938,
-"ir_drop_v": 0.0999130251,
-"dissipation_w": 1.49869538
+"width_mm": 8.48088975,
+"ir_drop_v": 0.0506974702,
+"dissipation_w": 0.760462053
 },
 {
 "copper_oz": 2.0,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 4.30333938,
-"ir_drop_v": 0.0999130251,
-"dissipation_w": 1.49869538
+"width_mm": 8.48088975,
+"ir_drop_v": 0.0506974702,
+"dissipation_w": 0.760462053
 }
 ],
 "vias_per_transition": 13,
@@ -711,30 +711,30 @@ false,
 {
 "copper_oz": 1.0,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 88.7068656,
-"ir_drop_v": 0.0374588974,
-"dissipation_w": 2.24753385
+"width_mm": 97.6164205,
+"ir_drop_v": 0.0340399839,
+"dissipation_w": 2.04239903
 },
 {
 "copper_oz": 1.0,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 88.7068656,
-"ir_drop_v": 0.0374588974,
-"dissipation_w": 2.24753385
+"width_mm": 97.6164205,
+"ir_drop_v": 0.0340399839,
+"dissipation_w": 2.04239903
 },
 {
 "copper_oz": 2.0,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 44.3534328,
-"ir_drop_v": 0.0374588974,
-"dissipation_w": 2.24753385
+"width_mm": 67.5882028,
+"ir_drop_v": 0.0245816669,
+"dissipation_w": 1.47490002
 },
 {
 "copper_oz": 2.0,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 44.3534328,
-"ir_drop_v": 0.0374588974,
-"dissipation_w": 2.24753385
+"width_mm": 67.5882028,
+"ir_drop_v": 0.0245816669,
+"dissipation_w": 1.47490002
 }
 ],
 "vias_per_transition": 67,
@@ -764,30 +764,30 @@ false,
 {
 "copper_oz": 1.0,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 58.2456059,
-"ir_drop_v": 0.0590547079,
-"dissipation_w": 3.54328247
+"width_mm": 66.0084617,
+"ir_drop_v": 0.052109641,
+"dissipation_w": 3.12657846
 },
 {
 "copper_oz": 1.0,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 58.2456059,
-"ir_drop_v": 0.0590547079,
-"dissipation_w": 3.54328247
+"width_mm": 66.0084617,
+"ir_drop_v": 0.052109641,
+"dissipation_w": 3.12657846
 },
 {
 "copper_oz": 2.0,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 29.122803,
-"ir_drop_v": 0.0590547079,
-"dissipation_w": 3.54328247
+"width_mm": 45.3338722,
+"ir_drop_v": 0.0379371657,
+"dissipation_w": 2.27622994
 },
 {
 "copper_oz": 2.0,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 29.122803,
-"ir_drop_v": 0.0590547079,
-"dissipation_w": 3.54328247
+"width_mm": 45.3338722,
+"ir_drop_v": 0.0379371657,
+"dissipation_w": 2.27622994
 }
 ],
 "vias_per_transition": 50,
@@ -7664,44 +7664,44 @@ false
 {
 "copper_oz": 0.5,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 2.22635246,
-"ir_drop_v": 0.379687108,
-"dissipation_w": 1.13906133
+"width_mm": 2.65394803,
+"ir_drop_v": 0.318513143,
+"dissipation_w": 0.95553943
 },
 {
 "copper_oz": 0.5,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 2.22635246,
-"ir_drop_v": 0.379687108,
-"dissipation_w": 1.13906133
+"width_mm": 2.65394803,
+"ir_drop_v": 0.318513143,
+"dissipation_w": 0.95553943
 },
 {
 "copper_oz": 1.0,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 1.11317623,
-"ir_drop_v": 0.379687108,
-"dissipation_w": 1.13906133
+"width_mm": 1.46253115,
+"ir_drop_v": 0.288991222,
+"dissipation_w": 0.866973665
 },
 {
 "copper_oz": 1.0,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 1.11317623,
-"ir_drop_v": 0.379687108,
-"dissipation_w": 1.13906133
+"width_mm": 1.46253115,
+"ir_drop_v": 0.288991222,
+"dissipation_w": 0.866973665
 },
 {
 "copper_oz": 2.0,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 0.556588115,
-"ir_drop_v": 0.379687108,
-"dissipation_w": 1.13906133
+"width_mm": 0.776937477,
+"ir_drop_v": 0.27200301,
+"dissipation_w": 0.816009029
 },
 {
 "copper_oz": 2.0,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 0.556588115,
-"ir_drop_v": 0.379687108,
-"dissipation_w": 1.13906133
+"width_mm": 0.776937477,
+"ir_drop_v": 0.27200301,
+"dissipation_w": 0.816009029
 }
 ],
 "vias_per_transition": 2,
@@ -7784,30 +7784,30 @@ false
 {
 "copper_oz": 1.0,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 56.8719858,
-"ir_drop_v": 0.0861187668,
-"dissipation_w": 6.88950135
+"width_mm": 61.0450307,
+"ir_drop_v": 0.0802316787,
+"dissipation_w": 6.41853429
 },
 {
 "copper_oz": 1.0,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 56.8719858,
-"ir_drop_v": 0.0861187668,
-"dissipation_w": 6.88950135
+"width_mm": 61.0450307,
+"ir_drop_v": 0.0802316787,
+"dissipation_w": 6.41853429
 },
 {
 "copper_oz": 2.0,
 "layer_class": "outer (F.Cu / B.Cu)",
-"width_mm": 28.4359929,
-"ir_drop_v": 0.0861187668,
-"dissipation_w": 6.88950135
+"width_mm": 41.8959327,
+"ir_drop_v": 0.0584513218,
+"dissipation_w": 4.67610574
 },
 {
 "copper_oz": 2.0,
 "layer_class": "inner (In*.Cu)",
-"width_mm": 28.4359929,
-"ir_drop_v": 0.0861187668,
-"dissipation_w": 6.88950135
+"width_mm": 41.8959327,
+"ir_drop_v": 0.0584513218,
+"dissipation_w": 4.67610574
 }
 ],
 "vias_per_transition": 49,
@@ -14045,7 +14045,7 @@ false
 ],
 "width": [
 Infinity,
-0.81385794331447
+1.021483595552709
 ],
 "ampacity": [
 0.0,
@@ -26206,54 +26206,54 @@ true
 },
 "fuzz": {
 "boards": [
-"47723369eaadb366b2ced48256d9cd5efd759046b4b0d3e8fe54a92af7a1298d",
-"873cacc0a3d13a28ac0cfe2ff7b33a6dfcb68f134409b10de41a1210151d864c",
-"9787110d2243b35451e726ace25abd310e1fc031b363a2318d0c970b51ac2de5",
-"fedf2cf9a53933036d79686e7d55d3300080667e00f9c322d57177fae6e7bf9a",
-"69be93560016bf25d205f3ad8092076ad1548c8b195642610dbb49ee9f60f048",
-"67245a73987d503f92578c852f8db0aacadc2e6dad065ef73b6455a4a3eb140b",
+"213e8d8d616ebfc99d5c4eb940b23b51d76d80e66a0741eccacda5c47403489a",
+"721757747dc9e30839e8b288ec3350eca9a61511957c6fd9d24301e41ce07417",
+"9cdfb45e042fc91163dc4aa9e376c7dbd8ad7a30eb20ee0a508c692dd53eee2e",
+"fd1529be5c47ba1d829f848a16ee2aa4b43ed35393f0e0cd7160f42032f5c1c9",
+"3e6c41a1f8883fa5d95f0c6bb9a6bbd1bc4e349b295da8f1b7783e6657049362",
+"489fe11fda66d3ce358dee98fb04cf21d4ea093e6bea84e124e0f895d5e4e840",
 "f8bc16164e8951e880566e7100cde87d9a33ede4567f67bc248af3d67184e265",
-"9d624523172d71022fe48505e7e909830617233245cdf9b1ee59bbdf6e4e3243",
-"879dd4afebb94cbdddf2642966b8d23a492c37061d648703b1df50499a9d3971",
+"1c1c5beab7bab966d0ef7611f039fde781270e0f82b6b8748a095a9a428e4492",
+"c06a11c3092da52784f79ef641b7883f77c03743c2fba91d267d3af6c06c78ca",
 "3c9dc960e7ccb43a9e3c95aa4f3a583bd795e4f4dd17e3d9f97e381f2b6b05fc",
 "e87736a31a9aa6f0fabf8d5bfbc57403889a24e31d9f785f846614ce9af5674f",
-"5e2539ed7c67e35f8d46943c566d9c18b3efb024d1410af1522fdc01427a7c33",
-"6795df46f6d89df2d99764692576fb186d2dad8aa90c3fafd19788fad90a0510",
-"d295b142e0448020698381b95dd50e0105384de7f42c3a1e6e6c88e5fd9dac94",
-"aa0162f308e50162f937ec7011c8598085c5222ce5e7ae52288662c44265e448",
-"9a174f857d7549f68ede6f64e5202ea703c8ebe7c577e79c3e65907eb00acf48",
-"f8d0127c0edbf7a9d3b5850d1a5d17c7b0da0184d83f324596ef93da2d92997b",
-"fce158dc858a8b7d67810f3098eefe53c59bd67cbdf0a3056b5fc9bbaafe3644",
+"1de90154c628c5a7d45d00040b4b323f4ed0273943b5ab590d219ff7fbbc7db4",
+"be8e6469bacb957b7fa09110cf1d9f87cd52d17853974f005b41f4e3f0e10092",
+"32a764155be7b0198badce79f6f209b9a2c7d21abc0bac969e6baa9afed215b2",
+"089d0efd58118a5350f4d3cdad0d76e0a9cb8f1ef1033b983f2c4cdfedf01ea2",
+"5acffb22284d37f80a08fafb13879200e064238601a5a054f23ef09d367a2e1e",
+"f370c38edcf4d2f9e7f3bc35def0283b8456f0614ad3850d482b558b855b20f9",
+"0c8446715690cbe8154201b4205b56d01cc4a3cf06d5162be18a4e39143f7c0b",
 "fabdf02a0e00e9d789b978ab686e89b944da3300e82aaeacfa5e744bf2cef0de",
-"983aa3ee27a888265b9add4b2a1823d051379e5263fc361c29106d7a0a1974a8",
-"9487ca4b4dab14eb7df8c49e5154f1a7a37d7a256af861857446f38ac4521dff",
+"995042e13cc8a7c5cd0656008bec32dd73d4a4bc3473ddbee10baa8f524a6bdd",
+"f1840b5d35a8df0685b5f6fa7bc6fb60c064a269c2e8ccbceeb66a9c9029f3d4",
 "f2f3c45e871bba34da13c48034bfd56cfb92ffbed4dece5241112ddfcd272e84",
 "771ec8600ba632ad5b3e06f410ee3311206537234dad101943fb54d517bcea2c",
-"130d288a03b424a3c66f651d2cde6fc3bdc2ad3b804ba2c8354bd14c424eee44",
+"6cbbe537e72f9c65f9ad5f2e2f7e91a35d96060dea9ec37b4b9a85874572bd9b",
 "c408882ed51466789dbd264d9e29c9d6e1f28f5bb58ba2c13e628022ae8a2604",
-"bbcaadfbd89983ccfebd1105abcfc020a825f23d06bb43a5533b20c14144e8b2",
-"c6df633b828e7a3b1deea3bd23ebd5462e47abfc3b41122fe2fc99119af9df96",
+"e57c562bbc81299aa376f26b0084cc55013f4ffcc7246dffe7d6e8d594565002",
+"cf4504d43fa09daf742b7068df99079fdecf1bc0f3fd9ab7d4971a4a898ae48e",
 "de076c269b6b9537c12b99ccbe058f2851dcf80112e51adbaa09f8e7370e463b",
-"7a79ed66aa7dcfe85e56904ab91a86fb6e3084efff82f4a31a0f951a4020a46b",
-"09a077a8e93c355666509911d0db293b51e20f90197ae7c3e8757ccdbe323428",
+"42384693232aa7f41d6ba181aa26e8d0512d2d1d24051bc370936a3b8e110405",
+"a8a5d1f4b5cc8b1a6c0da0d55a1f9363017735499b8c817a690d38db66c5df25",
 "3f3029257a9506674a1d1385a6e706572dd39f165c6a523492bbdc1e91822de5",
-"341011739464fc25c9f080ddcb276b6efa9c63a636231cf64689d5a74b4c4670",
-"61defa5431856b940289fa3e01e958f43da4e1b6c4edfd9de1eaefbe4285283c",
+"52782de15269c43a2f8e5fbc3b195f6fd0d85bd6d27d67bdf485835787b2a8a9",
+"9846b75031036d217d7fa246730a6aaa111306252fab0133c6e12b13b22e333c",
 "cd528c0ccc94c218380be8f9c429bc021e30320db51eedde929cc3caaeb90899",
-"166a66b19f2f066101ce958c757c95eab844fb09f365517250c9a1920b61ccda",
-"8b413b6b78a277ea23c9f5f3353c6d269d5bbd01caf6a4ede767d9695f99ccb4",
-"e9d9f63181def265e2a8ce76420751b89ca2bf3883a39124102ac89958d099cf",
-"4ecbf92616cf0dab0230e2bbc0d5a5af1d7ac1783ad60c0c4f12f27d2988e43e",
-"49bdb9c971e70f69b0960fa266656ff27e5dd1c89e0e89f2eda84a07963aa1c9",
+"eb6358e58d5328511bc5e7fff16cedd9ded225e153e41d5e0745786c9152a4e9",
+"3c7aa68af7c6dd8995414216ede8dcb409663d2cb0a06b830a4fc215b588c7d9",
+"7973c064670c34121676aac4adbc3df3adb88dc136e018c4045fb7a8db41f0c3",
+"946f05b96005e7933f50712ce4a976b21c365420f3f1998622e0ef4ae2b4442c",
+"8b7cc5c970c963f958a634b7fffb723f1a50f0397c3fce237ea20d53e22b6a44",
 "41783eb1449ae42f7d6cdf039f7925de2ab78ac8277f2f4e320e0d68ebaf4366",
-"0675a3583456949b8b689085cbd89ebdb80019c80013ab6268d80af674721a3f",
-"271ea4149bc155feae96faba736da0c3bed7bc4407f80fd660e623db66be8dc6",
+"551238f239871562029b3b5e35774ca033d232ba6904b6c2951a5fd49345b99b",
+"ddd3a6cdcac4bbd65f66553e4e545413dea5712b56a0cdb46758f23584442d58",
 "b86e4a8126745e9bfc62decbda36051782bbb22e08561fdea5affaf21a4113af",
-"a616f87686d5aed37198bb50ac1ab9ecef8ed3b3aa802d7806b0e13ff4d417ca",
-"bdd2f9067fe852c5f1dbc7e74af6e214b318b9683e8682c90454981737e57708",
+"e28372a7356751526fe99d28036074c7658c1ba232c6ed99dee4aa0bfc0e0319",
+"d8402cb7c496ef7a3314184000efe91ee615497b4643f5fba213409c08a2e385",
 "3bb22eadd98708a9592da6f8171c253838d0dccab5669efed1dea49168a7e7c8",
-"4a690181800ce09232d5e7c92d9cb11290530013692374ea92df3ef4d0fa4e51",
-"e1be376debe9f901ae1861200f62fb719a6abe463a73d2449ca5db2ee17b7721"
+"997aefa8bcaac1be15ef683a15489349995e8c00a1b9a4f422d6d7350cca63da",
+"844d6db9ab9d25f8717fa7e67fe84cb23d6778da24a33a44eb637599bda916a2"
 ],
 "first": {
 "pairs": [
@@ -26913,13 +26913,13 @@ true
 {
 "check": "trace ampacity — FAN_PWR",
 "severity": "warning",
-"message": "Bottleneck segment on 'FAN_PWR' (B.Cu) is 0.40 mm wide; at the assigned 0.5 A (declared by hand) it runs ≈41 °C (rise 1 °C over 40 °C ambient) — eating into the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥0.41 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥0.20 mm).",
+"message": "Bottleneck segment on 'FAN_PWR' (B.Cu) is 0.40 mm wide; at the assigned 0.5 A (declared by hand) it runs ≈42 °C (rise 2 °C over 40 °C ambient) — eating into the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥0.41 mm (heating on a board without a copper plane under this net + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥0.20 mm).",
 "subsystems": [
 "electrics"
 ],
 "detail": {
 "required_width_mm": 0.407854236,
-"run_temp_c": 41.3803428
+"run_temp_c": 41.7847464
 }
 },
 {
@@ -26970,7 +26970,7 @@ true
 {
 "check": "current not declared — USB_P",
 "severity": "missing",
-"message": "No peak current is declared for 'USB_P', so its copper cannot be judged: its narrowest segment is 1.00 mm on F.Cu, which is fine for 3.15 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
+"message": "No peak current is declared for 'USB_P', so its copper cannot be judged: its narrowest segment is 1.00 mm on F.Cu, which is fine for 2.81 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
 "subsystems": [
 "electrics"
 ],
@@ -30410,7 +30410,7 @@ false
 [
 "trace ampacity — PWR",
 "fail",
-"Bottleneck segment on 'PWR' (F.Cu) is 0.15 mm wide; at the assigned 8 A () it runs ≈1103 °C (rise 1063 °C over 40 °C ambient) — past the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥6.53 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥3.26 mm)."
+"Bottleneck segment on 'PWR' (F.Cu) is 0.15 mm wide; at the assigned 8 A () it runs ≈1103 °C (rise 1063 °C over 40 °C ambient) — past the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥6.53 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥3.34 mm)."
 ],
 [
 "fusing margin — PWR",
@@ -30420,7 +30420,7 @@ false
 [
 "trace ampacity — THREE",
 "warning",
-"Bottleneck segment on 'THREE' (F.Cu) is 2.00 mm wide; at the assigned 3 A () it runs ≈46 °C (rise 6 °C over 40 °C ambient) — eating into the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥2.45 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥1.22 mm)."
+"Bottleneck segment on 'THREE' (F.Cu) is 2.00 mm wide; at the assigned 3 A () it runs ≈51 °C (rise 11 °C over 40 °C ambient) — eating into the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥2.45 mm (heating on a board without a copper plane under this net + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥1.22 mm)."
 ],
 [
 "HV to low voltage spacing — HV605",
@@ -30574,7 +30574,7 @@ false
 [
 "trace ampacity — NODES",
 "warning",
-"Bottleneck segment on 'NODES' (F.Cu) is 0.30 mm wide; at the assigned 0.5 A () it runs ≈42 °C (rise 2 °C over 40 °C ambient) — eating into the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥0.41 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥0.20 mm).",
+"Bottleneck segment on 'NODES' (F.Cu) is 0.30 mm wide; at the assigned 0.5 A () it runs ≈42 °C (rise 2 °C over 40 °C ambient) — eating into the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥0.41 mm (heating on a board without a copper plane under this net + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥0.20 mm).",
 [
 "electrics"
 ]
@@ -30590,7 +30590,7 @@ false
 [
 "trace ampacity — V60",
 "fail",
-"Bottleneck segment on 'V60' (F.Cu) is 0.10 mm wide; at the assigned 30 A () it runs ≈1103 °C (rise 1063 °C over 40 °C ambient) — past the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥24.47 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥12.24 mm).",
+"Bottleneck segment on 'V60' (F.Cu) is 0.10 mm wide; at the assigned 30 A () it runs ≈1103 °C (rise 1063 °C over 40 °C ambient) — past the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥30.24 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥20.22 mm).",
 [
 "electrics"
 ]
@@ -30622,7 +30622,7 @@ false
 [
 "trace ampacity — V605",
 "fail",
-"Bottleneck segment on 'V605' (F.Cu) is 0.10 mm wide; at the assigned 30 A () it runs ≈1103 °C (rise 1063 °C over 40 °C ambient) — past the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥24.47 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥12.24 mm).",
+"Bottleneck segment on 'V605' (F.Cu) is 0.10 mm wide; at the assigned 30 A () it runs ≈1103 °C (rise 1063 °C over 40 °C ambient) — past the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥30.24 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥20.22 mm).",
 [
 "electrics"
 ]
@@ -30638,7 +30638,7 @@ false
 [
 "trace ampacity — POURONLY",
 "fail",
-"Bottleneck segment on 'POURONLY' (F.Cu) is 0.50 mm wide; at the assigned 100 A () it runs ≈1103 °C (rise 1063 °C over 40 °C ambient) — past the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥117.83 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥58.92 mm).",
+"Bottleneck segment on 'POURONLY' (F.Cu) is 0.50 mm wide; at the assigned 100 A () it runs ≈1103 °C (rise 1063 °C over 40 °C ambient) — past the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥117.83 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥77.07 mm).",
 [
 "electrics"
 ]
@@ -30748,16 +30748,16 @@ true,
 [
 "V60",
 7,
-24.5,
+30.25,
 false,
-"widening to 24.5 mm would leave 0.00 mm to 'NODES' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"widening to 30.25 mm would leave 0.00 mm to 'NODES' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 ],
 [
 "V605",
 8,
-24.5,
+30.25,
 false,
-"widening to 24.5 mm would leave 0.00 mm to 'V60' (needs 1 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"widening to 30.25 mm would leave 0.00 mm to 'V60' (needs 1 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 ],
 [
 "POURONLY",
@@ -30858,7 +30858,7 @@ false,
 [
 "trace ampacity — NODES",
 "warning",
-"Bottleneck segment on 'NODES' (F.Cu) is 0.30 mm wide; at the assigned 0.5 A () it runs ≈42 °C (rise 2 °C over 40 °C ambient) — eating into the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥0.41 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥0.20 mm).",
+"Bottleneck segment on 'NODES' (F.Cu) is 0.30 mm wide; at the assigned 0.5 A () it runs ≈42 °C (rise 2 °C over 40 °C ambient) — eating into the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥0.41 mm (heating on a board without a copper plane under this net + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥0.20 mm).",
 [
 "electrics"
 ]
@@ -30874,7 +30874,7 @@ false,
 [
 "trace ampacity — V60",
 "fail",
-"Bottleneck segment on 'V60' (F.Cu) is 0.10 mm wide; at the assigned 30 A () it runs ≈1103 °C (rise 1063 °C over 40 °C ambient) — past the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥24.47 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥12.24 mm).",
+"Bottleneck segment on 'V60' (F.Cu) is 0.10 mm wide; at the assigned 30 A () it runs ≈1103 °C (rise 1063 °C over 40 °C ambient) — past the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥30.24 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥20.22 mm).",
 [
 "electrics"
 ]
@@ -30906,7 +30906,7 @@ false,
 [
 "trace ampacity — V605",
 "fail",
-"Bottleneck segment on 'V605' (F.Cu) is 0.10 mm wide; at the assigned 30 A () it runs ≈1103 °C (rise 1063 °C over 40 °C ambient) — past the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥24.47 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥12.24 mm).",
+"Bottleneck segment on 'V605' (F.Cu) is 0.10 mm wide; at the assigned 30 A () it runs ≈1103 °C (rise 1063 °C over 40 °C ambient) — past the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥30.24 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥20.22 mm).",
 [
 "electrics"
 ]
@@ -30930,7 +30930,7 @@ false,
 [
 "trace ampacity — POURONLY",
 "fail",
-"Bottleneck segment on 'POURONLY' (F.Cu) is 0.50 mm wide; at the assigned 100 A () it runs ≈1103 °C (rise 1063 °C over 40 °C ambient) — past the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥117.83 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥58.92 mm).",
+"Bottleneck segment on 'POURONLY' (F.Cu) is 0.50 mm wide; at the assigned 100 A () it runs ≈1103 °C (rise 1063 °C over 40 °C ambient) — past the 105 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥117.83 mm (IPC-2221 heating + Onderdonk fusing at 2×, 1 oz) or move the net to 2 oz copper (≥77.07 mm).",
 [
 "electrics"
 ]
@@ -31040,16 +31040,16 @@ true,
 [
 "V60",
 7,
-24.5,
+30.25,
 false,
-"widening to 24.5 mm would leave 0.00 mm to 'NODES' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"widening to 30.25 mm would leave 0.00 mm to 'NODES' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 ],
 [
 "V605",
 8,
-24.5,
+30.25,
 false,
-"widening to 24.5 mm would leave 0.00 mm to 'V60' (needs 1 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"widening to 30.25 mm would leave 0.00 mm to 'V60' (needs 1 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 ],
 [
 "POURONLY",
@@ -32432,12 +32432,12 @@ null,
 {
 "check": "trace ampacity — FAN_PWR",
 "severity": "fail",
-"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥19.49 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥9.75 mm).",
+"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥28.03 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥18.71 mm).",
 "subsystems": [
 "electrics"
 ],
 "detail": {
-"required_width_mm": 19.4921144,
+"required_width_mm": 28.0261622,
 "run_temp_c": 1128.0
 }
 },
@@ -32498,7 +32498,7 @@ null,
 {
 "check": "current not declared — LV_5V",
 "severity": "missing",
-"message": "No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.40 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
+"message": "No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.37 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
 "subsystems": [
 "electrics"
 ],
@@ -32577,47 +32577,47 @@ null,
 "nid": 2,
 "seg_index": 0,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 1,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 2,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 3,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 4,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "B.Cu",
 "auto": true,
 "note": ""
@@ -33007,14 +33007,14 @@ null,
 }
 },
 "fixed": {
-"text": "379a7fcea65197ddfbeccc64695bae5b8136c3163fbb2f4c1909f703cbf55edd",
+"text": "ca5567369fd44a537cd78b1c40f5c155ec841296b5b9d1afd29e2172acc3cf12",
 "applied": [
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 4,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "B.Cu",
 "auto": true,
 "note": ""
@@ -33026,40 +33026,40 @@ null,
 "nid": 2,
 "seg_index": 0,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 1,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 2,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 3,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 }
 ],
 "report": {
@@ -33067,12 +33067,12 @@ null,
 {
 "check": "trace ampacity — FAN_PWR",
 "severity": "fail",
-"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥19.49 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥9.75 mm).",
+"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥28.03 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥18.71 mm).",
 "subsystems": [
 "electrics"
 ],
 "detail": {
-"required_width_mm": 19.4921144,
+"required_width_mm": 28.0261622,
 "run_temp_c": 1128.0
 }
 },
@@ -33133,7 +33133,7 @@ null,
 {
 "check": "current not declared — LV_5V",
 "severity": "missing",
-"message": "No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.40 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
+"message": "No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.37 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
 "subsystems": [
 "electrics"
 ],
@@ -33212,40 +33212,40 @@ null,
 "nid": 2,
 "seg_index": 0,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 1,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 2,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 3,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 }
 ],
 "via_recommendations": [
@@ -33425,7 +33425,7 @@ null,
 },
 "B.Cu": {
 "len": 25.0,
-"min_w": 19.5
+"min_w": 28.05
 }
 },
 "bottleneck": {
@@ -33451,7 +33451,7 @@ null,
 },
 "layer_transitions": 1,
 "open_groups": [],
-"worst_r_ohm": 0.0818615857,
+"worst_r_ohm": 0.0816243687,
 "worst_pair": [
 "J1.1",
 "U1.1"
@@ -33484,8 +33484,8 @@ null,
 40.0
 ],
 "width_span": [
-3070,
-3073
+3071,
+3074
 ],
 "width_scale_mm": 1.0,
 "width_unit": "",
@@ -33527,8 +33527,8 @@ null,
 41.5
 ],
 "width_span": [
-3146,
-3149
+3147,
+3150
 ],
 "width_scale_mm": 1.0,
 "width_unit": "",
@@ -33570,8 +33570,8 @@ null,
 39.2
 ],
 "width_span": [
-3444,
-3448
+3445,
+3449
 ],
 "width_scale_mm": 1.0,
 "width_unit": "",
@@ -33613,8 +33613,8 @@ null,
 25.0
 ],
 "width_span": [
-3672,
-3675
+3673,
+3676
 ],
 "width_scale_mm": 1.0,
 "width_unit": "",
@@ -33636,12 +33636,12 @@ null,
 {
 "check": "trace ampacity — FAN_PWR",
 "severity": "fail",
-"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥19.49 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥9.75 mm).",
+"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥28.03 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥18.71 mm).",
 "subsystems": [
 "electrics"
 ],
 "detail": {
-"required_width_mm": 19.4921144,
+"required_width_mm": 28.0261622,
 "run_temp_c": 1128.0
 }
 },
@@ -33820,18 +33820,18 @@ null,
 "| `LV_5V` | U1.2 – C2.1 | 10.4 mΩ | 7.8–11.9 mΩ |",
 ""
 ],
-"svg": "c1c3170201d435bab637d05c99b0c465afcfec3e72e57c4ca313d49577a85dfa",
+"svg": "b83560b91177bfe7ad82db87dcd6881ce638c2bd7fa701ae3fb0b8321d17900a",
 "svg_plain": "c82bb1f50bed70ff6682f5377b3754f092e9a20eafcab80bb805dfdbfb9068e8",
-"svg_applied": "9f3a50da69dcc9ac9e8ebb53d53fd6550812b3f2e94b4d7fc8d9c5c79a94d484",
+"svg_applied": "5d772cdda0364c965124761f5d7a2b51241094d60d4f26d17203a5dc4ba33424",
 "fixed_vias": {
-"text": "e295f1d6f1cea22822beec9ecfedeb2c5359157c608749320b7a0ff972a17273",
+"text": "316063b48482206ed5f35e8c74e85fa6cbe003760aa1cd08920bfd3e5eee4335",
 "applied": [
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 4,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "B.Cu",
 "auto": true,
 "note": ""
@@ -33883,40 +33883,40 @@ null,
 "nid": 2,
 "seg_index": 0,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 1,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 2,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 3,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 }
 ],
 "report": {
@@ -33924,12 +33924,12 @@ null,
 {
 "check": "trace ampacity — FAN_PWR",
 "severity": "fail",
-"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥19.49 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥9.75 mm).",
+"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥28.03 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥18.71 mm).",
 "subsystems": [
 "electrics"
 ],
 "detail": {
-"required_width_mm": 19.4921144,
+"required_width_mm": 28.0261622,
 "run_temp_c": 1128.0
 }
 },
@@ -33954,7 +33954,7 @@ null,
 {
 "check": "IR drop / brown-out — FAN_PWR",
 "severity": "fail",
-"message": "Nodal analysis of the routed copper on 'FAN_PWR' gives 82 mΩ between J1.1 and U1.1, taken as up to 100 mΩ with the model's margin and copper up to 10 % thin from the fab. At 20 A that drops 2.00 V — the 5 V rail arrives at 3.00 V, below the 4.58 V brown-out (11 V on 12 V, the board's brown-out fraction, applied to this 5 V net). On track this is the ECU resetting exactly when the fans and brake light fire together — invisible on the bench at idle current. FIX: apply the width fixes below, add a pour, or feed U1.1 directly from the rail.",
+"message": "Nodal analysis of the routed copper on 'FAN_PWR' gives 82 mΩ between J1.1 and U1.1, taken as up to 100 mΩ with the model's margin and copper up to 10 % thin from the fab. At 20 A that drops 1.99 V — the 5 V rail arrives at 3.01 V, below the 4.58 V brown-out (11 V on 12 V, the board's brown-out fraction, applied to this 5 V net). On track this is the ECU resetting exactly when the fans and brake light fire together — invisible on the bench at idle current. FIX: apply the width fixes below, add a pour, or feed U1.1 directly from the rail.",
 "subsystems": [
 "electrics"
 ],
@@ -33990,7 +33990,7 @@ null,
 {
 "check": "current not declared — LV_5V",
 "severity": "missing",
-"message": "No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.40 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
+"message": "No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.37 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
 "subsystems": [
 "electrics"
 ],
@@ -34069,57 +34069,57 @@ null,
 "nid": 2,
 "seg_index": 0,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 1,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 2,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 3,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 14,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 15,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "B.Cu",
 "auto": true,
 "note": ""
@@ -34129,17 +34129,17 @@ null,
 "nid": 2,
 "seg_index": 16,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 17,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "B.Cu",
 "auto": true,
 "note": ""
@@ -34408,7 +34408,7 @@ null,
 },
 "layer_transitions": 1,
 "open_groups": [],
-"worst_r_ohm": 0.0818424487,
+"worst_r_ohm": 0.0816110648,
 "worst_pair": [
 "J1.1",
 "U1.1"
@@ -34441,8 +34441,8 @@ null,
 40.0
 ],
 "width_span": [
-3070,
-3073
+3071,
+3074
 ],
 "width_scale_mm": 1.0,
 "width_unit": "",
@@ -34484,8 +34484,8 @@ null,
 41.5
 ],
 "width_span": [
-3146,
-3149
+3147,
+3150
 ],
 "width_scale_mm": 1.0,
 "width_unit": "",
@@ -34527,8 +34527,8 @@ null,
 39.2
 ],
 "width_span": [
-3444,
-3448
+3445,
+3449
 ],
 "width_scale_mm": 1.0,
 "width_unit": "",
@@ -34570,8 +34570,8 @@ null,
 25.0
 ],
 "width_span": [
-3672,
-3675
+3673,
+3676
 ],
 "width_scale_mm": 1.0,
 "width_unit": "",
@@ -34593,12 +34593,12 @@ null,
 {
 "check": "trace ampacity — FAN_PWR",
 "severity": "fail",
-"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥19.49 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥9.75 mm).",
+"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥28.03 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥18.71 mm).",
 "subsystems": [
 "electrics"
 ],
 "detail": {
-"required_width_mm": 19.4921144,
+"required_width_mm": 28.0261622,
 "run_temp_c": 1128.0
 }
 },
@@ -34623,7 +34623,7 @@ null,
 {
 "check": "IR drop / brown-out — FAN_PWR",
 "severity": "fail",
-"message": "Nodal analysis of the routed copper on 'FAN_PWR' gives 82 mΩ between J1.1 and U1.1, taken as up to 100 mΩ with the model's margin and copper up to 10 % thin from the fab. At 20 A that drops 2.00 V — the 5 V rail arrives at 3.00 V, below the 4.58 V brown-out (11 V on 12 V, the board's brown-out fraction, applied to this 5 V net). On track this is the ECU resetting exactly when the fans and brake light fire together — invisible on the bench at idle current. FIX: apply the width fixes below, add a pour, or feed U1.1 directly from the rail.",
+"message": "Nodal analysis of the routed copper on 'FAN_PWR' gives 82 mΩ between J1.1 and U1.1, taken as up to 100 mΩ with the model's margin and copper up to 10 % thin from the fab. At 20 A that drops 1.99 V — the 5 V rail arrives at 3.01 V, below the 4.58 V brown-out (11 V on 12 V, the board's brown-out fraction, applied to this 5 V net). On track this is the ECU resetting exactly when the fans and brake light fire together — invisible on the bench at idle current. FIX: apply the width fixes below, add a pour, or feed U1.1 directly from the rail.",
 "subsystems": [
 "electrics"
 ],
@@ -34681,14 +34681,14 @@ null,
 "rounds": 2
 },
 "fixed_one_round": {
-"text": "379a7fcea65197ddfbeccc64695bae5b8136c3163fbb2f4c1909f703cbf55edd",
+"text": "ca5567369fd44a537cd78b1c40f5c155ec841296b5b9d1afd29e2172acc3cf12",
 "applied": [
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 4,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "B.Cu",
 "auto": true,
 "note": ""
@@ -34700,40 +34700,40 @@ null,
 "nid": 2,
 "seg_index": 0,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 1,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 2,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 3,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 }
 ],
 "report": {
@@ -34741,12 +34741,12 @@ null,
 {
 "check": "trace ampacity — FAN_PWR",
 "severity": "fail",
-"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥19.49 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥9.75 mm).",
+"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥28.03 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥18.71 mm).",
 "subsystems": [
 "electrics"
 ],
 "detail": {
-"required_width_mm": 19.4921144,
+"required_width_mm": 28.0261622,
 "run_temp_c": 1128.0
 }
 },
@@ -34807,7 +34807,7 @@ null,
 {
 "check": "current not declared — LV_5V",
 "severity": "missing",
-"message": "No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.40 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
+"message": "No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.37 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
 "subsystems": [
 "electrics"
 ],
@@ -34886,40 +34886,40 @@ null,
 "nid": 2,
 "seg_index": 0,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 1,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 2,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 3,
 "old_width_mm": 0.3,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 }
 ],
 "via_recommendations": [
@@ -35099,7 +35099,7 @@ null,
 },
 "B.Cu": {
 "len": 25.0,
-"min_w": 19.5
+"min_w": 28.05
 }
 },
 "bottleneck": {
@@ -35125,7 +35125,7 @@ null,
 },
 "layer_transitions": 1,
 "open_groups": [],
-"worst_r_ohm": 0.0818615857,
+"worst_r_ohm": 0.0816243687,
 "worst_pair": [
 "J1.1",
 "U1.1"
@@ -35158,8 +35158,8 @@ null,
 40.0
 ],
 "width_span": [
-3070,
-3073
+3071,
+3074
 ],
 "width_scale_mm": 1.0,
 "width_unit": "",
@@ -35201,8 +35201,8 @@ null,
 41.5
 ],
 "width_span": [
-3146,
-3149
+3147,
+3150
 ],
 "width_scale_mm": 1.0,
 "width_unit": "",
@@ -35244,8 +35244,8 @@ null,
 39.2
 ],
 "width_span": [
-3444,
-3448
+3445,
+3449
 ],
 "width_scale_mm": 1.0,
 "width_unit": "",
@@ -35287,8 +35287,8 @@ null,
 25.0
 ],
 "width_span": [
-3672,
-3675
+3673,
+3676
 ],
 "width_scale_mm": 1.0,
 "width_unit": "",
@@ -35310,12 +35310,12 @@ null,
 {
 "check": "trace ampacity — FAN_PWR",
 "severity": "fail",
-"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥19.49 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥9.75 mm).",
+"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥28.03 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥18.71 mm).",
 "subsystems": [
 "electrics"
 ],
 "detail": {
-"required_width_mm": 19.4921144,
+"required_width_mm": 28.0261622,
 "run_temp_c": 1128.0
 }
 },
@@ -35405,7 +35405,7 @@ null,
 "Nets diagnosed: 5 · 6 FAIL · 3 WARN · 4 MISSING · 2 INFO · 0 OK — 1 segment width fixes ready to apply",
 "",
 "## Findings (why it fails in real life)",
-"- **FAIL — trace ampacity — FAN_PWR**: Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥19.49 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥9.75 mm).",
+"- **FAIL — trace ampacity — FAN_PWR**: Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥28.03 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥18.71 mm).",
 "- **FAIL — fusing margin — FAN_PWR**: 'FAN_PWR' bottleneck fuses (physically melts, Onderdonk 10 s) at 0.9 A — under the required 1.5× safety factor on 20 A (30.0 A). A stalled fan or a short below the fuse rating opens this trace like a fuse wire, and the 'random component failure' the team chases later is actually vaporised copper. FIX covered by the ampacity width above; verify the upstream fuse trips below 0.9 A.",
 "- **FAIL — via bottleneck — FAN_PWR**: 'FAN_PWR' crosses layers on 2 via(s) (⌀0.3 mm drill ≈ 0.9 A each at ΔT 10 °C) but carries 20 A. The wide trace is fine — the barrel is the choke point; it overheats, the solder joint fatigues, and the board dies weeks later with no visible damage. FIX: stitch the transition with ≥23 vias (add 21 more) or use a ⌀0.6 mm drill.",
 "- **FAIL — IR drop / brown-out — FAN_PWR**: Nodal analysis of the routed copper on 'FAN_PWR' gives 132 mΩ between J1.1 and U1.1, taken as up to 161 mΩ with the model's margin and copper up to 10 % thin from the fab. At 20 A that drops 3.22 V — the 5 V rail arrives at 1.78 V, below the 4.58 V brown-out (11 V on 12 V, the board's brown-out fraction, applied to this 5 V net). On track this is the ECU resetting exactly when the fans and brake light fire together — invisible on the bench at idle current. FIX: apply the width fixes below, add a pour, or feed U1.1 directly from the rail.",
@@ -35417,20 +35417,20 @@ null,
 "- **MISSING — current not declared — CAN_H**: No peak current is declared for 'CAN_H', so its copper cannot be judged: its narrowest segment is 0.20 mm on F.Cu, which is fine for 0.72 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
 "- **MISSING — current not declared — CAN_L**: No peak current is declared for 'CAN_L', so its copper cannot be judged: its narrowest segment is 0.20 mm on F.Cu, which is fine for 0.72 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
 "- **MISSING — current not declared — HV_INV_SENSE**: No peak current is declared for 'HV_INV_SENSE', so its copper cannot be judged: its narrowest segment is 0.25 mm on F.Cu, which is fine for 0.85 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
-"- **MISSING — current not declared — LV_5V**: No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.40 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
+"- **MISSING — current not declared — LV_5V**: No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.37 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
 "- **INFO — component — J1**: Connector J1 carries a 20 A net; a typical 2.54 mm header pin is rated ~3 A and derates hot. The pin, not the trace, becomes the fuse. Verify the contact rating or split the current across paralleled pins.",
 "- **INFO — component — U1**: U1 (VNH7070) is 0.0 mm from the ≈1128 °C copper of 'FAN_PWR' — add that rise to its junction-temperature budget before trusting the datasheet derating curve.",
 "",
 "## Widths rewritten in the patched file",
-"- `FAN_PWR` on B.Cu: 0.3 mm → **19.5 mm** (segment #4)",
+"- `FAN_PWR` on B.Cu: 0.3 mm → **28.05 mm** (segment #4)",
 "",
 "Open the patched file in KiCad and re-run DRC: a widened trace can newly crowd a neighbour — the Doctor re-checks HV clearance on the patched geometry, but LV clearance is DRC's job.",
 "",
 "## Prescribed but NOT auto-applied",
-"- `FAN_PWR` (F.Cu) needs 19.5 mm equivalent — widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper",
-"- `FAN_PWR` (F.Cu) needs 19.5 mm equivalent — widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper",
-"- `FAN_PWR` (F.Cu) needs 19.5 mm equivalent — widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper",
-"- `FAN_PWR` (F.Cu) needs 19.5 mm equivalent — widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper",
+"- `FAN_PWR` (F.Cu) needs 28.05 mm equivalent — widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper",
+"- `FAN_PWR` (F.Cu) needs 28.05 mm equivalent — widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper",
+"- `FAN_PWR` (F.Cu) needs 28.05 mm equivalent — widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper",
+"- `FAN_PWR` (F.Cu) needs 28.05 mm equivalent — widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper",
 "",
 "## Bring-up measurements (on the built board)",
 "The file is not the board: copper comes back thinner or thicker, joints vary. Before powering the car, measure each declared power net with a 4-wire (Kelvin) milliohm meter, board unpowered, probes on the two pads named. Above the band: thin copper, a cracked joint or a wrong track; re-run the brown-out check with the measured value.",
@@ -36703,12 +36703,12 @@ null,
 {
 "check": "trace ampacity — FAN_PWR",
 "severity": "fail",
-"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥19.49 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥9.75 mm).",
+"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥28.03 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥18.71 mm).",
 "subsystems": [
 "electrics"
 ],
 "detail": {
-"required_width_mm": 19.4921144,
+"required_width_mm": 28.0261622,
 "run_temp_c": 1128.0
 }
 },
@@ -36769,7 +36769,7 @@ null,
 {
 "check": "current not declared — LV_5V",
 "severity": "missing",
-"message": "No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.40 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
+"message": "No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.37 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
 "subsystems": [
 "electrics"
 ],
@@ -36848,47 +36848,47 @@ null,
 "nid": 2,
 "seg_index": 0,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 1,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 2,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 3,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 4,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "B.Cu",
 "auto": true,
 "note": ""
@@ -37278,14 +37278,14 @@ null,
 }
 },
 "fixed": {
-"text": "896d3c51f35928899c0049b0e1615b4827b25869e033eb0dbe976a9c9ca134b7",
+"text": "d3cc8b6f3da2bbf7503ef55dfacaae57b5d3271fa479ac97552a822e586ff833",
 "applied": [
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 4,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "B.Cu",
 "auto": true,
 "note": ""
@@ -37297,40 +37297,40 @@ null,
 "nid": 2,
 "seg_index": 0,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 1,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 2,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 3,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 }
 ],
 "report": {
@@ -37338,12 +37338,12 @@ null,
 {
 "check": "trace ampacity — FAN_PWR",
 "severity": "fail",
-"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥19.49 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥9.75 mm).",
+"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥28.03 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥18.71 mm).",
 "subsystems": [
 "electrics"
 ],
 "detail": {
-"required_width_mm": 19.4921144,
+"required_width_mm": 28.0261622,
 "run_temp_c": 1128.0
 }
 },
@@ -37404,7 +37404,7 @@ null,
 {
 "check": "current not declared — LV_5V",
 "severity": "missing",
-"message": "No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.40 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
+"message": "No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.37 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
 "subsystems": [
 "electrics"
 ],
@@ -37483,40 +37483,40 @@ null,
 "nid": 2,
 "seg_index": 0,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 1,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 2,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 3,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 }
 ],
 "via_recommendations": [
@@ -37696,7 +37696,7 @@ null,
 },
 "B.Cu": {
 "len": 25.0000008,
-"min_w": 19.5000118
+"min_w": 28.049982
 }
 },
 "bottleneck": {
@@ -37722,7 +37722,7 @@ null,
 },
 "layer_transitions": 1,
 "open_groups": [],
-"worst_r_ohm": 0.0818648379,
+"worst_r_ohm": 0.0816276159,
 "worst_pair": [
 "J1.1",
 "U1.1"
@@ -37907,12 +37907,12 @@ null,
 {
 "check": "trace ampacity — FAN_PWR",
 "severity": "fail",
-"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥19.49 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥9.75 mm).",
+"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥28.03 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥18.71 mm).",
 "subsystems": [
 "electrics"
 ],
 "detail": {
-"required_width_mm": 19.4921144,
+"required_width_mm": 28.0261622,
 "run_temp_c": 1128.0
 }
 },
@@ -38091,18 +38091,18 @@ null,
 "| `LV_5V` | U1.2 – C2.1 | 10.4 mΩ | 7.8–11.9 mΩ |",
 ""
 ],
-"svg": "8d27608c7ca51727e62fb326505c77da2d0df37449646ce0d87d8d8fc6e8f7ae",
+"svg": "33d16a1762b5effe49db3115ee79891523d97e43bf47a61e2b2365731463913c",
 "svg_plain": "c27916deaf84230f6b4481880d43cbc2204e6f113a347193afb3c6c5cb1443bc",
-"svg_applied": "41b1fc7a08ccd2cedf61b5f4ceeee1a51db808bac478d4e354dfcd579ebe9e01",
+"svg_applied": "b98189e4ac87d6881b954241416cb89a15692bec92f42296872f7b2ee5e96640",
 "fixed_vias": {
-"text": "896d3c51f35928899c0049b0e1615b4827b25869e033eb0dbe976a9c9ca134b7",
+"text": "d3cc8b6f3da2bbf7503ef55dfacaae57b5d3271fa479ac97552a822e586ff833",
 "applied": [
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 4,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "B.Cu",
 "auto": true,
 "note": ""
@@ -38114,40 +38114,40 @@ null,
 "nid": 2,
 "seg_index": 0,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 1,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 2,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 3,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
@@ -38195,12 +38195,12 @@ null,
 {
 "check": "trace ampacity — FAN_PWR",
 "severity": "fail",
-"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥19.49 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥9.75 mm).",
+"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥28.03 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥18.71 mm).",
 "subsystems": [
 "electrics"
 ],
 "detail": {
-"required_width_mm": 19.4921144,
+"required_width_mm": 28.0261622,
 "run_temp_c": 1128.0
 }
 },
@@ -38261,7 +38261,7 @@ null,
 {
 "check": "current not declared — LV_5V",
 "severity": "missing",
-"message": "No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.40 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
+"message": "No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.37 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
 "subsystems": [
 "electrics"
 ],
@@ -38340,40 +38340,40 @@ null,
 "nid": 2,
 "seg_index": 0,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 1,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 2,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 3,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 }
 ],
 "via_recommendations": [
@@ -38553,7 +38553,7 @@ null,
 },
 "B.Cu": {
 "len": 25.0000008,
-"min_w": 19.5000118
+"min_w": 28.049982
 }
 },
 "bottleneck": {
@@ -38579,7 +38579,7 @@ null,
 },
 "layer_transitions": 1,
 "open_groups": [],
-"worst_r_ohm": 0.0818648379,
+"worst_r_ohm": 0.0816276159,
 "worst_pair": [
 "J1.1",
 "U1.1"
@@ -38764,12 +38764,12 @@ null,
 {
 "check": "trace ampacity — FAN_PWR",
 "severity": "fail",
-"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥19.49 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥9.75 mm).",
+"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥28.03 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥18.71 mm).",
 "subsystems": [
 "electrics"
 ],
 "detail": {
-"required_width_mm": 19.4921144,
+"required_width_mm": 28.0261622,
 "run_temp_c": 1128.0
 }
 },
@@ -38852,14 +38852,14 @@ null,
 "rounds": 2
 },
 "fixed_one_round": {
-"text": "896d3c51f35928899c0049b0e1615b4827b25869e033eb0dbe976a9c9ca134b7",
+"text": "d3cc8b6f3da2bbf7503ef55dfacaae57b5d3271fa479ac97552a822e586ff833",
 "applied": [
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 4,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "B.Cu",
 "auto": true,
 "note": ""
@@ -38871,40 +38871,40 @@ null,
 "nid": 2,
 "seg_index": 0,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 1,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 2,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 3,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 }
 ],
 "report": {
@@ -38912,12 +38912,12 @@ null,
 {
 "check": "trace ampacity — FAN_PWR",
 "severity": "fail",
-"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥19.49 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥9.75 mm).",
+"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥28.03 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥18.71 mm).",
 "subsystems": [
 "electrics"
 ],
 "detail": {
-"required_width_mm": 19.4921144,
+"required_width_mm": 28.0261622,
 "run_temp_c": 1128.0
 }
 },
@@ -38978,7 +38978,7 @@ null,
 {
 "check": "current not declared — LV_5V",
 "severity": "missing",
-"message": "No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.40 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
+"message": "No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.37 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
 "subsystems": [
 "electrics"
 ],
@@ -39057,40 +39057,40 @@ null,
 "nid": 2,
 "seg_index": 0,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 1,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 2,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 },
 {
 "net": "FAN_PWR",
 "nid": 2,
 "seg_index": 3,
 "old_width_mm": 0.2999994,
-"new_width_mm": 19.5,
+"new_width_mm": 28.05,
 "layer": "F.Cu",
 "auto": false,
-"note": "widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
+"note": "widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper"
 }
 ],
 "via_recommendations": [
@@ -39270,7 +39270,7 @@ null,
 },
 "B.Cu": {
 "len": 25.0000008,
-"min_w": 19.5000118
+"min_w": 28.049982
 }
 },
 "bottleneck": {
@@ -39296,7 +39296,7 @@ null,
 },
 "layer_transitions": 1,
 "open_groups": [],
-"worst_r_ohm": 0.0818648379,
+"worst_r_ohm": 0.0816276159,
 "worst_pair": [
 "J1.1",
 "U1.1"
@@ -39481,12 +39481,12 @@ null,
 {
 "check": "trace ampacity — FAN_PWR",
 "severity": "fail",
-"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥19.49 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥9.75 mm).",
+"message": "Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥28.03 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥18.71 mm).",
 "subsystems": [
 "electrics"
 ],
 "detail": {
-"required_width_mm": 19.4921144,
+"required_width_mm": 28.0261622,
 "run_temp_c": 1128.0
 }
 },
@@ -39580,7 +39580,7 @@ null,
 "- Lengths without a unit suffix read as mil; widths are written back in the unit the file used, so the patched board stays imperial.",
 "",
 "## Findings (why it fails in real life)",
-"- **FAIL — trace ampacity — FAN_PWR**: Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥19.49 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥9.75 mm).",
+"- **FAIL — trace ampacity — FAN_PWR**: Bottleneck segment on 'FAN_PWR' (F.Cu) is 0.30 mm wide; at the assigned 20 A (demo board — declared with the demo (edit me)) it runs ≈1128 °C (rise 1063 °C over 65 °C ambient) — past the 95 °C derate ceiling. This is the failure that passes every simulation: the schematic has no widths, DRC has no amps. FIX: widen to ≥28.03 mm (IPC-2221 heating + Onderdonk fusing at 1.5×, 1 oz) or move the net to 2 oz copper (≥18.71 mm).",
 "- **FAIL — fusing margin — FAN_PWR**: 'FAN_PWR' bottleneck fuses (physically melts, Onderdonk 10 s) at 0.9 A — under the required 1.5× safety factor on 20 A (30.0 A). A stalled fan or a short below the fuse rating opens this trace like a fuse wire, and the 'random component failure' the team chases later is actually vaporised copper. FIX covered by the ampacity width above; verify the upstream fuse trips below 0.9 A.",
 "- **FAIL — via bottleneck — FAN_PWR**: 'FAN_PWR' crosses layers on 2 via(s) (⌀0.299999 mm drill ≈ 0.9 A each at ΔT 10 °C) but carries 20 A. The wide trace is fine — the barrel is the choke point; it overheats, the solder joint fatigues, and the board dies weeks later with no visible damage. FIX: stitch the transition with ≥23 vias (add 21 more) or use a ⌀0.6 mm drill.",
 "- **FAIL — IR drop / brown-out — FAN_PWR**: Nodal analysis of the routed copper on 'FAN_PWR' gives 132 mΩ between J1.1 and U1.1, taken as up to 161 mΩ with the model's margin and copper up to 10 % thin from the fab. At 20 A that drops 3.22 V — the 5 V rail arrives at 1.78 V, below the 4.58 V brown-out (11 V on 12 V, the board's brown-out fraction, applied to this 5 V net). On track this is the ECU resetting exactly when the fans and brake light fire together — invisible on the bench at idle current. FIX: apply the width fixes below, add a pour, or feed U1.1 directly from the rail.",
@@ -39592,20 +39592,20 @@ null,
 "- **MISSING — current not declared — CAN_H**: No peak current is declared for 'CAN_H', so its copper cannot be judged: its narrowest segment is 0.20 mm on F.Cu, which is fine for 0.72 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
 "- **MISSING — current not declared — CAN_L**: No peak current is declared for 'CAN_L', so its copper cannot be judged: its narrowest segment is 0.20 mm on F.Cu, which is fine for 0.72 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
 "- **MISSING — current not declared — HV_INV_SENSE**: No peak current is declared for 'HV_INV_SENSE', so its copper cannot be judged: its narrowest segment is 0.25 mm on F.Cu, which is fine for 0.85 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
-"- **MISSING — current not declared — LV_5V**: No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.40 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
+"- **MISSING — current not declared — LV_5V**: No peak current is declared for 'LV_5V', so its copper cannot be judged: its narrowest segment is 0.50 mm on F.Cu, which is fine for 1.37 A and not fine above it. FIX: declare this net's peak in the integration ledger, or type its current into the table above — the Doctor will not guess a number and then fail your board against its own guess.",
 "- **INFO — component — J1**: Connector J1 carries a 20 A net; a typical 2.54 mm header pin is rated ~3 A and derates hot. The pin, not the trace, becomes the fuse. Verify the contact rating or split the current across paralleled pins.",
 "- **INFO — component — U1**: U1 (VNH7070) is 0.0 mm from the ≈1128 °C copper of 'FAN_PWR' — add that rise to its junction-temperature budget before trusting the datasheet derating curve.",
 "",
 "## Widths rewritten in the patched file",
-"- `FAN_PWR` on B.Cu: 0.299999 mm → **19.5 mm** (segment #4)",
+"- `FAN_PWR` on B.Cu: 0.299999 mm → **28.05 mm** (segment #4)",
 "",
 "Open the patched file in KiCad and re-run DRC: a widened trace can newly crowd a neighbour — the Doctor re-checks HV clearance on the patched geometry, but LV clearance is DRC's job.",
 "",
 "## Prescribed but NOT auto-applied",
-"- `FAN_PWR` (F.Cu) needs 19.5 mm equivalent — widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper",
-"- `FAN_PWR` (F.Cu) needs 19.5 mm equivalent — widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper",
-"- `FAN_PWR` (F.Cu) needs 19.5 mm equivalent — widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper",
-"- `FAN_PWR` (F.Cu) needs 19.5 mm equivalent — widening to 19.5 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper",
+"- `FAN_PWR` (F.Cu) needs 28.05 mm equivalent — widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper",
+"- `FAN_PWR` (F.Cu) needs 28.05 mm equivalent — widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper",
+"- `FAN_PWR` (F.Cu) needs 28.05 mm equivalent — widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper",
+"- `FAN_PWR` (F.Cu) needs 28.05 mm equivalent — widening to 28.05 mm would leave 0.00 mm to 'GND' (needs 0.2 mm): not applied — reroute this segment, or move the net to 2 oz copper",
 "",
 "## Bring-up measurements (on the built board)",
 "The file is not the board: copper comes back thinner or thicker, joints vary. Before powering the car, measure each declared power net with a 4-wire (Kelvin) milliohm meter, board unpowered, probes on the two pads named. Above the band: thin copper, a cracked joint or a wrong track; re-run the brown-out check with the measured value.",

@@ -26,7 +26,7 @@ injected code faults that the tests catch).
 | Brackets and plate FE | Published verification problems of Ansys, MSC Nastran, Creo Simulate, Autodesk Nastran and Abaqus (above); scikit-fem, SfePy and OpenSees | Bracket root-bending stress equals each manual's theory value; the plate solver (MorphMesh) within 0.01–0.71 % of the tools' published deflections |
 | Powertrain | NREL FASTSim 3.1.0, five published GT-SUITE studies, MathWorks' Formula Student model (blind: 7 cases sealed on GitHub before they ran), Argonne dyno data | FASTSim 20 of 20 within 0.04 %; GT-SUITE 41 of 44 within 5 %; blind 28 of 39 within 3 %; dyno energy 3.7 % on average |
 | Electrics | KiCad 7 and 9, Altium Designer 26, SPICE (ngspice), PyBaMM, liionpack | Board reading matched KiCad and Altium on every count tested (30 of 30 on native Altium boards); precharge within 0.001 %; net resistance with copper pours 203 of 204 within 2 % |
-| Fifty-six further parts | At least three outside checks each, among them official 2026 results, the 2027 SES, CoolProp, Cantera, EPANET, CalculiX, OpenSees, MuJoCo, Pinocchio, ngspice and Octave | 49 of 56 within limits set before the runs, against every reference. Five of the 49 missed first and were corrected (tilt angle, gap between crossing tracks, CAN response time, wax hold time, pad fade). Six more miss some of their references: event points (1 of 483 official scores), module columns, trace heating on a bare board (31 to 46 % too much current), coolant heat, tire fits (1 of 4 tires) and the wing near the ground. The first underfloor model missed, 4 to 48 times too high, and has been replaced ([table](../BENCHMARK.md#three-tools-per-feature)) |
+| Fifty-six further parts | At least three outside checks each, among them official 2026 results, the 2027 SES, CoolProp, Cantera, EPANET, CalculiX, OpenSees, MuJoCo, Pinocchio, ngspice and Octave | 51 of 56 within limits set before the runs, against every reference. Seven of the 51 missed first and were corrected (tilt angle, gap between crossing tracks, CAN response time, wax hold time, pad fade, traces on a bare board, the wing near the ground). Event points miss 1 of 483 official scores and module columns one tool of four; coolant heat is given as a range because its measured engines disagree; a tire fit needs a measured point below the peak. The first underfloor model missed, 4 to 48 times too high, and has been replaced ([table](../BENCHMARK.md#three-tools-per-feature)) |
 | Real cars | Official Formula Student skidpad and acceleration times (FSG 2023 to 2026, FS Czech, FS Italy), predicted from each team's public car data. Hindcasts: the results were public, but the protocol and calibration were registered first | Registered tests on FSG 2023 and 2024: skidpad 4.8 % mean error (17 of 26 within 5 %), acceleration 7.1 % (17 of 29). Autocross pace did not beat a spec-blind baseline |
 | Wrong inputs | Sealed rounds of realistic input errors (pounds for kilograms, percent for fraction, typos) | 64 of 83 harmful errors caught at entry on two cars the checks were never written against, 0 false alarms on the valid inputs in those rounds |
 
@@ -117,8 +117,8 @@ Full tables, limits and links to each run: [BENCHMARK.md](../BENCHMARK.md), [VAL
   even parallel-cell split misses 52 of 54 measured modules (a resistive ladder halves the error and still misses);
   vented-rotor cooling with the default area reads 57 to 66 % low against CFD; a blind test against IPC-2152's 1-oz internal chart
   missed (23 of 68 points): KinematiK's trace check allows more current than IPC-2152's worst-case board, up to twice as
-  much on wide traces at low rises. The trace checks now add an IPC-2152 warning, fitted to that same chart and so
-  not yet validated ([results](../fsae_suspension/benchmarks/published_ipc2152_jouppi/RESULTS.md)); autocross pace from public specs did
+  much on wide traces at low rises. PCB Doctor now has a limit for boards without a copper plane that stays within 20 % of
+  the chart without being fitted to it ([results](../fsae_suspension/benchmarks/published_ipc2152_jouppi/RESULTS.md)); autocross pace from public specs did
   not beat a spec-blind baseline. Details and fixes are in [BENCHMARK.md](../BENCHMARK.md) and
   [VALIDATION.md](../VALIDATION.md).
 
@@ -181,7 +181,7 @@ right, not that they describe a real car. Only measurements show that. A longer 
 | Brake hydraulics, pedal box | Hand calculations, Shigley, OpenSees | None | Forces and pressures |
 | Frame, brackets, bolts, welds | ANSYS verification manual, OpenSees, scikit-fem, SfePy, Shigley | None | Early screening, not full structural analysis |
 | Accumulator | ngspice and PyBaMM within 0.005 K | An air-cooled pack: 56 to 83 % low out of the box, within 8 % once calibrated. 54 parallel modules: miss | Electrical behaviour; calibrate before trusting cell temperatures |
-| PCB traces | IEC and NEC tables | IPC-2152 chart, blind: miss (23 of 68 points) | Treat current limits as optimistic |
+| PCB traces | IEC and NEC tables | IPC-2152 chart, blind: miss (23 of 68 points) | PCB Doctor's limit for boards without a plane: within 20 % of all 68 points, at most 15 % too much current. Traces typed into the ledger still use IPC-2221 with the IPC-2152 warning |
 | Input checks | Sealed garbage-in benchmark | 77 % of harmful errors caught on two held-out cars | Catching typos before they cost a run |
 
 ## What it does: maturity of each subsystem

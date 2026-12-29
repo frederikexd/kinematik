@@ -105,7 +105,7 @@ import numpy as np
 
 from . import rulebook as _rulebook
 from .interfaces import Finding, Severity
-from .electronics import (OZ_TO_UM, RHO_CU_20C, ALPHA_CU, Trace, IPC_K, ipc2152_baseline_area_mil2,
+from .electronics import (OZ_TO_UM, RHO_CU_20C, ALPHA_CU, Trace, IPC_K, bare_board_current_a, bare_board_rise_c, bare_board_width_mm, ipc2152_baseline_area_mil2,
                           min_parallel_distance_mm, parallel_run_length_mm)
 
 MM2_TO_MIL2 = 39.3701 ** 2          # mm² → mil²
@@ -998,23 +998,45 @@ def required_area_mil2(current_a: float, dT_c: float, external: bool = True) -> 
     return float((max(current_a, 0.0) / (k * dT_c ** 0.44)) ** (1.0 / 0.725))
 
 
-def required_width_mm(current_a: float, dT_c: float, copper_oz: float, external: bool = True) -> float:  # pragma: no mutate (internal is sized as external (IPC-2152), so `external` is not read)
-    """Minimum finished trace width for a current at a temperature-rise budget."""
+def required_width_mm(current_a: float, dT_c: float, copper_oz: float, external: bool = True, *, plane: bool = False, ambient_c: float = 20.0) -> float:  # pragma: no mutate (internal is sized as external (IPC-2152), so `external` is not read)
+    """Minimum finished trace width for a current at a temperature-rise budget. Without a copper `plane` under the trace
+    the larger of IPC-2221's width and a bare board's (electronics.bare_board_width_mm)."""
     a_mm2 = required_area_mil2(current_a, dT_c, external) / MM2_TO_MIL2  # pragma: no mutate (internal is sized as external, so `external` is not read)
     t_mm = copper_oz * OZ_TO_UM / 1000.0
-    return a_mm2 / t_mm if t_mm > 0 else math.inf
+    if t_mm <= 0:
+        return math.inf
+    return a_mm2 / t_mm if plane or dT_c <= 0 else max(a_mm2 / t_mm, bare_board_width_mm(current_a, dT_c, t_mm, ambient_c))
 
 
-def trace_ampacity_a(width_mm: float, dT_c: float, copper_oz: float, external: bool = True) -> float:  # pragma: no mutate (internal is sized as external (IPC-2152), so `external` is not read)
-    """The forward IPC-2221 question: what current does *this* copper carry at
-    a given rise? `required_width_mm` answers the reverse. Both directions are
+def trace_ampacity_a(width_mm: float, dT_c: float, copper_oz: float, external: bool = True, *, plane: bool = False) -> float:  # pragma: no mutate (internal is sized as external (IPC-2152), so `external` is not read)
+    """The forward question: what current does *this* copper carry at a given
+    rise? IPC-2221's answer if a copper `plane` lies under it, else the lower of
+    that and a bare board's. `required_width_mm` answers the reverse. Both directions are
     needed, because when no current is declared the only honest thing to report
     is the capacity the trace already has — a fact about the board — rather
     than a verdict against a current nobody stated."""
     t_mm = copper_oz * OZ_TO_UM / 1000.0
     a_mil2 = max(width_mm, 0.0) * max(t_mm, 0.0) * MM2_TO_MIL2      # no copper, or no rise allowed: no current
     k = IPC_K       # internal as external: IPC-2152 found buried traces no hotter (see electronics.Trace)
-    return k * (max(dT_c, 0.0) ** 0.44) * (a_mil2 ** 0.725)
+    ipc = k * (max(dT_c, 0.0) ** 0.44) * (a_mil2 ** 0.725)
+    return ipc if plane else min(ipc, bare_board_current_a(dT_c, width_mm, t_mm))
+
+
+PLANE_MIN_MM2 = 1000.0     # a pour smaller than about 32 x 32 mm spreads little heat  # pragma: no mutate (a judgement)
+
+
+def plane_under(board: PcbBoard, seg) -> bool:
+    """True if one copper pour on another layer lies under (or over) the whole track: both ends and the middle, and at
+    least 1,000 mm2 of it. Any net counts: it carries heat, not current."""
+    (x0, y0), (x1, y1) = seg.start, seg.end
+    pts = ((x0, y0), (x1, y1), ((x0 + x1) / 2.0, (y0 + y1) / 2.0))
+    for z in board.zones:
+        o = z.outline
+        if z.layer == seg.layer or not all(z.contains(p) for p in pts):
+            continue
+        if abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(o, [*o[1:], o[0]]))) / 2.0 >= PLANE_MIN_MM2:  # pragma: no mutate (no pour has exactly this area)
+            return True
+    return False
 
 
 def via_ampacity_a(drill_mm: float, dT_c: float,
@@ -1042,14 +1064,15 @@ def via_resistance_ohm(drill_mm: float, length_mm: float,
 def prescribe_trace(current_a: float, dT_c: float = 20.0,
                     length_mm: float = 100.0, rail_v: float = 5.0,
                     via_drill_mm: float = 0.3,
-                    board_thickness_mm: float = DEFAULT_BOARD_THICKNESS_MM) -> dict:
+                    board_thickness_mm: float = DEFAULT_BOARD_THICKNESS_MM, plane: bool = False) -> dict:
     """The one-shot answer to "how do I trace this?": required width for each
     copper weight on outer and inner layers, via count per layer transition, and
-    the IR drop / dissipation the chosen width implies. Pure IPC-2221 analytics."""
+    the IR drop / dissipation the chosen width implies. `plane`: a copper plane lies
+    under the trace (IPC-2221 alone); without one the bare board's width counts too."""
     rows = []
     for oz in (0.5, 1.0, 2.0):
         for ext, cls in ((True, "outer (F.Cu / B.Cu)"), (False, "inner (In*.Cu)")):  # pragma: no mutate (internal and external layers are sized alike (IPC-2152), so the layer class changes no figure)
-            w = required_width_mm(current_a, dT_c, oz, ext)  # pragma: no mutate (internal and external layers are sized alike (IPC-2152), so the layer class changes no figure)
+            w = required_width_mm(current_a, dT_c, oz, ext, plane=plane)  # pragma: no mutate (internal and external layers are sized alike (IPC-2152), so the layer class changes no figure)
             tr = Trace(name="rx", net="rx", owner_subsystem="electrics",  # pragma: no mutate (a scratch trace: its names are never read)
                        width_mm=max(w, 1e-4), copper_oz=oz,
                        length_mm=length_mm, is_external=ext)  # pragma: no mutate (internal and external layers are sized alike (IPC-2152), so the layer class changes no figure)
@@ -2172,7 +2195,7 @@ def _diagnose_2(st):
                 message=(f"No peak current is declared for '{name}', so its copper "
                          f"cannot be judged: its narrowest segment is "
                          f"{bn_a.width_mm:.2f} mm on {bn_a.layer}, which is fine "
-                         f"for {trace_ampacity_a(bn_a.width_mm, dT_budget_c, board.copper_oz):.2f} A "
+                         f"for {trace_ampacity_a(bn_a.width_mm, dT_budget_c, board.copper_oz, plane=plane_under(board, bn_a)):.2f} A "
                          f"and not fine above it. FIX: declare this net's peak in "
                          f"the integration ledger, or type its current into the "
                          f"table above — the Doctor will not guess a number and "
@@ -2182,10 +2205,12 @@ def _diagnose_2(st):
         # -- ampacity at the bottleneck segment ---------------------------------- #
         bn = nr["bottleneck"]
 
+        plane = all(plane_under(board, sg) for sg in segs)
+
         def _req_w(oz: float) -> float:
-            """Width that satisfies BOTH the IPC-2221 heating budget and the
-            Onderdonk fusing safety factor (fusing is pure cross-section). Any layer: inner is sized as outer."""
-            w_heat = required_width_mm(cur, dT_budget_c, oz)
+            """Width that satisfies BOTH the heating budget and the Onderdonk
+            fusing safety factor (fusing is pure cross-section). Any layer: inner is sized as outer."""
+            w_heat = required_width_mm(cur, dT_budget_c, oz, plane=plane, ambient_c=ambient_c)
             c = math.sqrt(math.log10((1083.0 - ambient_c) / (234.0 + ambient_c)
                                      + 1.0) / (33.0 * 10.0))
             a_fuse_mil2 = (fuse_sf * cur) / c
@@ -2197,7 +2222,9 @@ def _diagnose_2(st):
         eq = Trace(name=name, net=name, owner_subsystem="electrics",  # pragma: no mutate (a scratch trace: its names are never read)
                    width_mm=bn.width_mm, copper_oz=board.copper_oz,
                    length_mm=bn.length_mm)          # the layer does not enter (IPC-2152)
-        rise = eq.temp_rise_c(cur)
+        rise = rise_2221 = eq.temp_rise_c(cur)
+        if not plane:
+            rise = max(rise, bare_board_rise_c(cur, bn.width_mm, eq.thickness_mm, ambient_c))
         t_run = ambient_c + rise
         fuse_i = eq.fusing_current_a(ambient_c=ambient_c)
         is_pair_member = any(nid in (h, l) for _, h, l in find_diff_pairs(board))
@@ -2215,7 +2242,7 @@ def _diagnose_2(st):
                          f"{max_temp_c:g} °C derate ceiling. This is the failure "
                          f"that passes every simulation: the schematic has no "
                          f"widths, DRC has no amps. FIX: widen to "
-                         f"≥{req_w:.2f} mm (IPC-2221 heating + Onderdonk fusing "
+                         f"≥{req_w:.2f} mm ({'IPC-2221 heating' if rise == rise_2221 else 'heating on a board without a copper plane under this net'} + Onderdonk fusing "
                          f"at {fuse_sf:g}×, {board.copper_oz:g} oz) or move the "
                          f"net to 2 oz copper "
                          f"(≥{_req_w(2.0):.2f} mm)."),
@@ -2242,7 +2269,7 @@ def _diagnose_2(st):
         # -- IPC-2152's worst-case board, where the IPC-2221 check passes ---------- #
         rise_2152 = eq.temp_rise_ipc2152_baseline_c(cur)
         passed_2221 = t_run <= max_temp_c and bn.width_mm >= req_w * 0.999  # pragma: no mutate (a computed temperature or width never lands exactly on its limit)
-        if passed_2221 and rise_2152 > dT_budget_c:  # pragma: no mutate (a computed rise never lands exactly on its budget)
+        if not plane and passed_2221 and rise_2152 > dT_budget_c:  # pragma: no mutate (a computed rise never lands exactly on its budget)
             t_mm = board.copper_oz * OZ_TO_UM / 1000.0
             w_2152 = ipc2152_baseline_area_mil2(cur, dT_budget_c) / MM2_TO_MIL2 / t_mm
             F.append(Finding(
@@ -2252,8 +2279,8 @@ def _diagnose_2(st):
                          f"(rise ≈{rise:.0f} °C at {cur:g} A). On IPC-2152's worst-case board "
                          f"(no copper planes, 0.070 in polyimide, still air) its {bn.width_mm:.2f} mm "
                          f"bottleneck would rise ≈{rise_2152:.0f} °C: KinematiK's IPC-2221 equation "
-                         f"allows more current than IPC-2152 on wide traces. A plane under it or "
-                         f"thicker FR-4 runs cooler; if neither applies, widen to ≥{w_2152:.2f} mm."),
+                         f"allows more current than IPC-2152 on wide traces. FR-4 and a trace on "
+                         f"the outside run a little cooler; to be safe, widen to ≥{w_2152:.2f} mm."),
                 detail={"rise_c_ipc2152_baseline": rise_2152, "required_width_mm_ipc2152_baseline": w_2152}))
 
         # -- fusing margin -------------------------------------------------------- #

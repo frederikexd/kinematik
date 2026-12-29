@@ -604,7 +604,7 @@ def _wing_ptera(h) -> float:
             airfoil=ps.geometry.airfoil.Airfoil(name="naca0001"), num_spanwise_panels=n, chord=CHORD, Lp_Wcsp_Lpp=(0.0, y, 0.0), angles_Wcsp_to_Wcs_ixyz=(0.0, 0.0, 0.0),
             spanwise_spacing="uniform" if n else None) for n, y in ((40, 0.0), (None, SPAN))]
         planes.append(ps.geometry.airplane.Airplane(wings=[ps.geometry.wing.Wing(
-            wing_cross_sections=sections, Ler_Gs_Cgs=(0.0, -SPAN / 2, -sign * h), angles_Gs_to_Wn_ixyz=(0.0, sign * ANGLE, 0.0), symmetric=False, mirror_only=False,
+            wing_cross_sections=sections, Ler_Gs_Cgs=(0.0, -SPAN / 2, sign * h), angles_Gs_to_Wn_ixyz=(0.0, sign * ANGLE, 0.0), symmetric=False, mirror_only=False,
             num_chordwise_panels=10, chordwise_spacing="uniform")], s_ref=CHORD * SPAN, c_ref=CHORD, b_ref=SPAN))
     op = ps.operating_point.OperatingPoint(vCg__E=20.0, alpha=0.0, beta=0.0)
     problem = ps.problems.SteadyProblem(airplanes=planes, operating_point=op)

@@ -39,7 +39,7 @@ joints. A built frame is softer than its model.
 | Radiator heat rejection from a rating | Against two measured radiators: worst miss 11.4 %. A fixed rating is on the unsafe side at low air speed, so use the flow-scaled rating |
 | Brake rotor cooling | Blind on a pin-vented disc: within 17 % at all 16 points. On a curved-vane disc, about half the measured convection, so temperatures read high (the safe side). An FSAE rotor on track misses. Give a vented rotor its wetted area ([case study](case-studies/vented-rotor-misses.md)). The rotor design optimiser in `brakes.py` read rotors too cool until 2026-12-20; it now uses the on-car coefficient ([review](PHYSICS_REVIEW.md)) |
 | Pack temperature | 56 to 83 % low out of the box against a measured pack; within 8 % once calibrated to the cell. Calibrate first |
-| Wide PCB traces near their current limit | Blind against IPC-2152's worst-case chart: the IPC-2221 equation allows up to twice the current on wide traces at low temperature rises. An IPC-2152 warning flags those traces; it is fitted to that chart, not yet validated. On a bare board, simulations by Adam (2004) and scikit-fem allow 24 to 31 % less current than KinematiK |
+| Wide PCB traces near their current limit | PCB Doctor uses IPC-2221 where a copper plane lies under the net, and a limit for bare boards elsewhere: within 20 % of IPC-2152's 68 chart points, at most 15 % too much current. Traces typed into the ledger still use IPC-2221, which allows up to twice the chart's current on wide traces at low rises; an IPC-2152 warning flags those |
 | Lap time | Matches TUM's simulator; not tested against a measured lap |
 
 ## 4. Not compared with a measurement yet

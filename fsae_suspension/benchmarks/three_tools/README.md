@@ -1,8 +1,9 @@
 # Three tools per feature
 
 Fifty-six parts of KinematiK, each against at least three outside checks. The cases and limits were committed before the
-new reference models were built or run. Forty-nine are within their limits against every reference. The underfloor model misses
-all three of its, and six parts miss some of theirs (batches 4 and 5 below).
+new reference models were built or run. Fifty-one are within their limits against every reference, seven of them after a
+correction. The underfloor model misses all three of its, two parts miss some of theirs (batch 4), and two are answered in
+another way (batch 6).
 
 | Batch | Limits | Results | Run |
 |---|---|---|---|
@@ -11,6 +12,7 @@ all three of its, and six parts miss some of theirs (batches 4 and 5 below).
 | 3, ten checks | `limits_batch3.json` | `results_batch3.json` | `python scripts/three_tools_batch3.py` |
 | 4, seven checks: the parts that came with the 2027 rules | `limits_batch4.json` | `results_batch4_round1.json`, then `results_batch4.json` | `python scripts/three_tools_batch4.py` |
 | 5, 22 checks: every part that had fewer than three outside checks | `limits_batch5.json` | `results_batch5_round1.json`, then `results_batch5.json` | `python scripts/three_tools_batch5.py` |
+| 6, four checks: what became of batch 5's misses | `limits_batch6.json` | `results_batch6_round1.json`, then `results_batch6.json` | `python scripts/three_tools_batch6.py` |
 
 Batch 3 also uses published numbers and measurements, not only tools. Its disclosure says which published answers had been
 read, and that the brake pressures and the stopping energy had been checked by eye, before the limits were written.
@@ -25,6 +27,33 @@ python-control, and the tyre forces in the braking check), so they check the sol
 Brake bias, voltage drop and launch are checked as calculations. None of them is a measurement on a car: a real brake bias
 moves with pad friction, connectors add to a wire's drop, and launch grip is an input.
 
+## Batch 6: what became of batch 5's misses
+
+Two were KinematiK's own and are corrected:
+
+- **Traces on a bare board.** KinematiK allowed 31 to 46 % more current than Adam's simulations and scikit-fem. It now treats a
+  board without a copper plane as a cooling fin (Adam's equations). The first version cooled with a fixed 10 W/m2K and missed 10
+  of IPC-2152's 68 points, up to 31 % too high at rises of 1 and 2 degrees, where still air cools less. With the textbook
+  dependence on temperature (radiation and McAdams' still-air formula, nothing fitted) all 68 are within 19.3 %, the worst on
+  the unsafe side 14.8 %. It is a simple board: FR-4, 1.6 mm, still air, one hot trace.
+- **Wing near the ground.** KinematiK summed the lift with the free stream's speed instead of the speed at each vortex. A separate
+  small lattice shows it: 0.3359 the old way (KinematiK gave 0.3360), 0.3283 complete (OpenAeroStruct gives 0.3283). AeroSandbox still
+  reads 3.8 % less, for a reason not found. The first guess, that its wake goes straight back, was tested and is **wrong**: that
+  would read higher, not lower. Against the measured Southampton wing the correction helps at h/c 0.67 (from 9 to 7 % low). Very
+  close to the road, h/c 0.08, it reads further above the measurement, where the real flow separates.
+
+Two can't be closed by a better number:
+
+- **Coolant heat.** The four sources disagree with each other, 12.3 to 29.2 % of the fuel's energy, so no default fits them all. The
+  app shows that spread and the radiator margin at its high end. That is a statement of the measurements, not a test of
+  KinematiK. The flex-fuel engine that gives the low end leaves 31 % of its heat unnamed (27 brake, 12.3 coolant, 29.4 exhaust).
+- **Tire fit.** The cast tire peaks near 5 degrees, and the fit had one measured point below that. With 2 degrees measured, it
+  follows all seven points within 1.1 % of peak. Leaving out each angle in turn, 20 cases on four tires, the worst is 9.7 %, that same
+  gap. The fit now says when fewer than two slip angles below the peak were measured.
+
+One repair to the reference side: PteraSoftware's wing had been placed under the mirror plane instead of above it, which is a
+different case (a wing making downforce). It is corrected in both batches; the first runs keep the old values.
+
 ## Batch 5: what the first run found
 
 Three parts were wrong and were corrected, so their second run confirms the corrected code and is not a first test:
@@ -37,16 +66,8 @@ Three parts were wrong and were corrected, so their second run confirms the corr
   bare one, so it could say the wax never melts when it does. It now solves cell and wax together.
 - **Pad fade fit.** Points on the floor of the fade curve pulled the line down: half the slope and an onset 79 °C too low.
 
-Four parts keep a miss:
-
-- **Trace heating, bare board.** KinematiK allows 31 to 46 % more current than Adam's simulations and a conduction model in
-  scikit-fem. On boards with a copper plane it is within 11 %. It is calibrated on measurements from 1956, and Adam could
-  reproduce those only with copper on the back. This is the unsafe side; the app's IPC-2152 warning is there for it.
-- **Coolant heat.** The default share, 22 % of the fuel's energy, is above the 12.3 % (highest 16.9 %) measured on a 1.4 L
-  flex-fuel engine. It is inside two other measured ranges, one of them a Formula SAE engine, and Heywood's.
-- **Tire fit.** One of four aircraft tires, a cast one that peaks early, is 12.7 % of its peak off at 2 degrees.
-- **Wing near the ground.** At half a chord above the road AeroSandbox reads 6.3 % less lift. The two ring-vortex tools agree
-  within 2.4 %. A likely cause: AeroSandbox was set to send its wake straight back from each panel, not along the wing first.
+Four parts missed a reference: traces on a bare board, coolant heat, one tire of four, and the wing near the ground. Batch 6 follows
+them up.
 
 What these do not show: ThermicPatch, SimulForge and Proof Planner are checked as equations. Their inputs (a tire's heat
 numbers, an actuator's data, the uncertainty of an evidence grade) and the ledger's thresholds are still KinematiK's own.

@@ -104,8 +104,9 @@ def _lattice(grid, V=20.0, yaw=0.0, h=None, ref=None, area=None, plates=()):
     dy = np.array([pk[4] for pk in pan])
     S = ref or area
     q = 0.5 * 1.225 * V * V
-    L = 1.225 * V * np.sum(G * dy)
-    w = np.array([sum(vel(0.5 * (a + b), pk[5])[2] * gk for pk, gk in zip(pan, G)) for a, b, *_ in pan])
+    u = np.array([sum(vel(0.5 * (a + b), pk[5]) * gk for pk, gk in zip(pan, G)) for a, b, *_ in pan])
+    L = 1.225 * sum(gk * np.cross(ui + Vinf, b - a)[2] for gk, ui, (a, b, *_) in zip(G, u, pan))      # the local speed
+    w = u[:, 2]
     D = -1.225 * np.sum(w * G * dy)
     return L / (q * S), D / (q * S), len(pan), np.linalg.cond(M)
 

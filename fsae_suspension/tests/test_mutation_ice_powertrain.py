@@ -1142,3 +1142,13 @@ def test_launch_above_the_redline_is_held_at_the_redline():
     assert high.finished and high.time_s == at.time_s
     assert any("above the redline" in w and "8000" in w for w in high.warnings)
     assert not any("above the redline" in w for w in at.warnings)
+
+
+def test_the_coolant_heat_of_the_measured_engines():
+    """The default share sits inside the spread of measured engines, and the range follows from it."""
+    import inspect
+    from types import SimpleNamespace
+    from suspension import ice_powertrain as ice
+    assert ice.COOLANT_SHARE_RANGE == (0.12, 0.30)
+    assert 0.12 < inspect.signature(ice.fuel_for_lap).parameters["coolant_frac"].default < 0.30
+    assert ice.coolant_heat_range_w(SimpleNamespace(mean_coolant_heat_w=11000.0), 0.22) == pytest.approx((6000.0, 15000.0))
