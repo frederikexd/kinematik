@@ -1,0 +1,52 @@
+{
+ "registered": "2026-12-28, as a follow-up to the four misses of batch 5, before the new trace limit was written or run. DISCLOSURE: the four misses had been studied. The fin formula below had been worked out by hand at two widths (4.2 and 12.1 A against Adam's 4.0 and 12.6). KinematiK, AeroSandbox and PteraSoftware had been compared at 0.5, 1 and 2 degrees, and the tire fit had been tried on the cast tire with 2 degrees put in and with 10 or 2 degrees left out. IPC-2152's 68 points were known to miss the old limit and had not been compared with the new one.",
+ "rule": "The batch 5 results stay as they are. Each check here says what changed since, and has at least three references.",
+ "checks": {
+  "trace_limit_by_board": {
+   "what": "pcb_doctor.trace_ampacity_a with the new choice between a board with and without a copper plane under the trace. Without one, the limit is the lower of IPC-2221 and a trace that heats a board like a fin: conduction in 1.6 mm FR-4 (0.3 W/mK), 10 W/m2K on both faces, Adam's values",
+   "references": [
+    "Adam 2004, bare board",
+    "scikit-fem, bare board, as in batch 5",
+    "IPC-2152's 1-oz internal chart, 68 points read from Jouppi (APEX 2010), a board without planes",
+    "Adam 2004, scenarios 2 and 3, with a plane"
+   ],
+   "limit_rel": 0.2,
+   "widths_mm": [
+    2.0,
+    10.0
+   ]
+  },
+  "coolant_heat_range": {
+   "what": "ice_powertrain.COOLANT_SHARE_RANGE, the spread of measured engines that the app now shows beside its default",
+   "references": [
+    "Gharehghani et al. 2013, measured: 17.5 to 29.2 %",
+    "Korczak 2009, measured: 20.8 %",
+    "Heywood, published: 17 to 26 %",
+    "Santana et al., measured: 12.3 % mean, 16.9 % highest"
+   ],
+   "rule": "every measured share lies inside the range. This closes the miss by stating the spread, not by a better prediction: the measurements disagree with each other",
+   "balance": "brake + coolant + exhaust, percent of the fuel's energy: Gharehghani 1500 rpm full load 89.2, 5000 rpm 100.3; Santana's means 27 + 12.3 + 29.4 = 68.7, so 31 % of its heat went somewhere it doesn't name"
+  },
+  "tire_fit_left_out": {
+   "what": "tiremodel fit on all measured slip angles but one, for each of 2, 4, 6, 8 and 10 degrees, four tires; and the new warning, which must appear for the cast tire on 0, 4, 8 and 12 degrees and for no other",
+   "references": [
+    "Calspan, standard production",
+    "Calspan, circumferential grooves",
+    "Calspan, knobby",
+    "Calspan, cast"
+   ],
+   "limit_of_peak": 0.1
+  },
+  "wing_wake": {
+   "what": "the wing of batch 5 at 1 degree, where the way the wake leaves the wing hardly matters; and at 4 degrees a small separate vortex lattice with the wake either following the wing first or going straight back",
+   "references": [
+    "AeroSandbox",
+    "PteraSoftware",
+    "OpenAeroStruct"
+   ],
+   "limit_rel": 0.05,
+   "limit_cause": 0.02,
+   "rule": "the separate lattice agrees with KinematiK when its wake follows the wing, and with AeroSandbox when it goes straight back, both within 2 %"
+  }
+ }
+}
