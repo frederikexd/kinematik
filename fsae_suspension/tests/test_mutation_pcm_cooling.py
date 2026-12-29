@@ -1,6 +1,6 @@
 """suspension/pcm_cooling.py: the apparent-heat-capacity law (cp + L / window inside the melt window), the melt
-fraction, the latent buffer and wax volume, the energy accounting that holds the hottest cell at the plateau until
-the buffer is spent (heat above onset = C x the rising steps whose midpoint is above onset), the inverse sizing, and
+fraction, the latent buffer and wax volume, the energy balance of the hottest cell with its wax (one temperature, the
+bare cell's heat plus what it lost to the air by being hotter), the inverse sizing, and
 the findings text. Stand-in pack results give hand-countable temperature histories."""
 import math
 from types import SimpleNamespace as NS
@@ -58,48 +58,89 @@ def test_the_provenance_wording():
 T_RUN = [30.0, 38.0, 42.0, 44.0, 47.0, 50.0, 49.0, 53.0, 56.0]
 
 
-def _above(T, onset=43.0, C=45.0):
-    T = np.asarray(T)
-    dT, mid = np.diff(T), 0.5 * (T[1:] + T[:-1])
-    return np.cumsum(C * np.clip(dT, 0, None) * (mid >= onset))
+def _melts(T, g, c=45.0, m=M, dt=10.0):
+    """(first melt, last solid) in s for a history without cooling, by hand: the lump's heat is c x (T - T[0]); it needs
+    (c + g cp_solid) x (43 - T[0]) to begin, and the window's own heat and g x L more to finish."""
+    T = np.asarray(T, float)
+    heat, t = c * (T - T[0]), np.arange(T.size) * dt
+    need = (c + g * m.cp_solid_j_per_gk) * (43.0 - T[0])
+    full = 4.0 * (c + g * (m.cp_solid_j_per_gk + m.cp_liquid_j_per_gk) / 2) + g * m.latent_heat_j_per_g
+
+    def first(q):
+        for k in range(1, T.size):
+            if heat[k - 1] < q <= heat[k]:
+                return t[k - 1] + dt * (q - heat[k - 1]) / (heat[k] - heat[k - 1])
+        return math.inf
+    return first(need), first(need + full)
 
 
 def test_the_wax_holds_the_whole_run():
     res, lay = _pack(T_RUN)
-    total = _above(T_RUN)[-1]                                         # 45 J/K x (2+3+3+4+3) = 675 J
-    r = pc.evaluate_pcm_buffer(res, lay, pc.PCMAllocation(M, mass_per_cell_g=total / 200.0 + 0.01))
+    a = pc.PCMAllocation(M, mass_per_cell_g=4.0)
+    r = pc.evaluate_pcm_buffer(res, lay, a)
+    assert _melts(T_RUN, 4.0)[1] == math.inf
     assert r.ok and r.hold_time_s is None and r.fully_melted is False and r.warnings == []
-    assert (r.peak_cell_c_with_pcm, r.peak_cell_c_without_pcm, r.plateau_temp_c) == (47.0, 56.0, 45.0)
-    assert r.total_pcm_mass_kg == pytest.approx((total / 200 + 0.01) * 420 / 1000)
-    assert r.total_pcm_volume_cc == pytest.approx((total / 200 + 0.01) / 0.8 * 420)
+    # at the end 45 x 26 J went in, 53 x 13 J of it before the melt; the window takes 4 x (45 + 4 x 2.2) + 800 J
+    want = 43.0 + 4.0 * (45 * 26 - 53 * 13) / (4 * (45 + 4 * 2.2) + 800)
+    assert (r.peak_cell_c_with_pcm, r.peak_cell_c_without_pcm, r.plateau_temp_c) == (pytest.approx(want), 56.0, 45.0)
+    assert r.total_pcm_mass_kg == pytest.approx(4.0 * 420 / 1000) and r.total_pcm_volume_cc == pytest.approx(4.0 / 0.8 * 420)
+    assert r.latent_buffer_j_per_cell == 800.0
     assert r.synthesized is True and r.provenance == pc._provenance(False, False)
-    exact = pc.evaluate_pcm_buffer(res, lay, pc.PCMAllocation(M, mass_per_cell_g=total / 200.0))
-    assert exact.fully_melted is False                                # the buffer exactly covers it
     cool, lay2 = _pack([30.0, 35.0, 40.0, 41.0], cal=True)
     c = pc.evaluate_pcm_buffer(cool, lay2, pc.PCMAllocation(M, 5.0), material=pc.PCMMaterial(calibrated=True))
-    assert c.peak_cell_c_with_pcm == 41.0 and c.synthesized is False and c.provenance.startswith("calibrated")
-    low, lay3 = _pack([30.0, 44.0, 46.0, 40.0])
-    lo = pc.evaluate_pcm_buffer(low, lay3, pc.PCMAllocation(M, 50.0))
-    assert lo.peak_cell_c_with_pcm == 46.0                            # under the window top: its own peak
+    assert c.peak_cell_c_with_pcm == pytest.approx(30.0 + 45 * 11 / (45 + 5 * 2.0))          # the wax warms up too
+    assert c.synthesized is False and c.provenance.startswith("calibrated")
 
 
 def test_the_wax_melts_out():
     res, lay = _pack(T_RUN)
-    cq = _above(T_RUN)
-    r = pc.evaluate_pcm_buffer(res, lay, pc.PCMAllocation(M, mass_per_cell_g=300.0 / 200.0))
-    idx = min(max(int(np.searchsorted(cq, 300.0)), 0), len(T_RUN) - 2)
-    first = int(np.argmax(np.asarray(T_RUN) >= 43.0))
-    assert r.hold_time_s == pytest.approx(10.0 * (idx + 1) - 10.0 * first) and r.fully_melted is True
-    assert r.peak_cell_c_with_pcm == 56.0 and r.warnings == [
+    a, b = _melts(T_RUN, 1.0)
+    r = pc.evaluate_pcm_buffer(res, lay, pc.PCMAllocation(M, mass_per_cell_g=1.0))
+    assert r.hold_time_s == pytest.approx(b - a) and r.fully_melted is True
+    # after the last solid wax the lump warms with the liquid's heat capacity
+    left = 45 * 26 - 47 * 13 - (4 * (45 + 2.2) + 200)
+    assert r.peak_cell_c_with_pcm == pytest.approx(47.0 + left / (45 + 2.4)) and r.warnings == [
         f"Wax fully melts {r.hold_time_s:.1f}s into the high-load phase — after that the plateau is gone and cells "
         f"resume climbing. Either add wax or bring airflow in before then."]
-    late = pc.evaluate_pcm_buffer(res, lay, pc.PCMAllocation(M, mass_per_cell_g=(cq[-1] - 1.0) / 200.0))
-    assert late.hold_time_s == pytest.approx(10.0 * (len(T_RUN) - 1) - 10.0 * first)
     none = pc.evaluate_pcm_buffer(res, lay, pc.PCMAllocation(M, mass_per_cell_g=0.0))
     assert (none.hold_time_s, none.fully_melted, none.peak_cell_c_with_pcm) == (0.0, True, 56.0)
     assert none.warnings == ["PCM mass is zero — no latent buffer; equals bare cell."]
     other = pc.evaluate_pcm_buffer(res, lay, pc.PCMAllocation(M, 1.0), material=pc.PCMMaterial(t_melt_c=60.0))
     assert other.plateau_temp_c == 60.0 and other.fully_melted is False
+
+
+def test_a_run_that_starts_in_or_above_the_melt():
+    res, lay = _pack([45.0, 60.0, 80.0])                             # half molten at the start: 45 J/K, 2 g
+    full = 4 * (45 + 2 * 2.2) + 400
+    T, start, end = pc._with_wax(res, lay, M, 2.0)
+    assert start == 0.0 and end == pytest.approx(10.0 * (full / 2) / (45 * 15))
+    assert T[0] == 45.0 and T[1] == pytest.approx(47 + (45 * 15 - full / 2) / (45 + 4.8))
+    assert T[2] == pytest.approx(47 + (45 * 35 - full / 2) / (45 + 4.8))
+    hot, lay = _pack([50.0, 55.0])
+    T, start, end = pc._with_wax(hot, lay, M, 2.0)
+    assert (start, end) == (0.0, 0.0) and T[1] == pytest.approx(50 + 45 * 5 / 49.8)
+    air, lay = _pack([50.0, 60.0, 80.0])                             # and with 1 W/K to the air, two steps by hand
+    air.cooling_w_per_k = np.array([0.0, 1.0, 0.0])
+    t1 = 50 + (45 * 10 + 10 * (55 - 50)) / 49.8
+    assert pc._with_wax(air, lay, M, 2.0)[0] == pytest.approx([50.0, t1, t1 + (45 * 20 + 10 * (70 - t1)) / 49.8])
+    back, lay = _pack([30.0, 60.0, 30.0, 60.0])                      # it melts, freezes and melts again: the first time counts
+    assert pc._with_wax(back, lay, M, 1.0)[1:] == pytest.approx(_melts([30.0, 60.0], 1.0))
+
+
+def test_the_air_cools_the_waxed_cell_less():
+    """A bare cell that settles at 50 C still melts all of the wax: the cooler, waxed cell loses less to the air."""
+    g, t = 0.2, np.arange(0.0, 3000.0, 0.5)                          # 4 W against 0.2 W/K to air at 30 C
+    bare = 30.0 + 20.0 * (1 - np.exp(-g * t / 45.0))
+    res, lay = _pack(bare, t=t)
+    assert pc.evaluate_pcm_buffer(res, lay, pc.PCMAllocation(M, 3.0)).fully_melted is False    # no cooling given: adiabatic share only
+    res.cooling_w_per_k = np.array([9.0, g, 9.0])
+    r = pc.evaluate_pcm_buffer(res, lay, pc.PCMAllocation(M, 3.0))
+    c, full = 45 + 3 * 2.0, 4 * (45 + 3 * 2.2) + 600
+    rate = full / 4                                                  # J per K inside the window
+    want = -(rate / g) * math.log((50.0 - 47.0) / (50.0 - 43.0))     # dT/dt = g (50 - T) / rate, from 43 to 47 C
+    assert r.fully_melted is True and r.hold_time_s == pytest.approx(want, rel=2e-3)
+    T, start, _ = pc._with_wax(res, lay, M, 3.0)
+    assert start == pytest.approx(-(c / g) * math.log(7.0 / 20.0), rel=5e-3) and T[-1] == pytest.approx(50.0, abs=0.05)
 
 
 def test_failures_are_reported_not_raised():
@@ -121,34 +162,38 @@ def test_failures_are_reported_not_raised():
 
 
 def test_sizing_the_wax_for_a_hold_time():
-    res, lay = _pack(T_RUN)
-    cq = _above(T_RUN)
-    first = int(np.argmax(np.asarray(T_RUN) >= 43.0))                 # index 3 (44 °C)
-    r = pc.size_pcm_for_hold(res, lay, M, 25.0)
-    end = min(max(int(np.searchsorted(np.arange(9) * 10.0, 30.0 + 25.0)), first), len(cq) - 1)
-    q = cq[end] - cq[first - 1]
-    assert r == {"ok": True, "warnings": [], "required_buffer_j_per_cell": pytest.approx(q),
-                 "pcm_mass_per_cell_g": pytest.approx(q / 200), "pcm_volume_per_cell_cc": pytest.approx(q / 200 / 0.8),
-                 "pack_pcm_mass_kg": pytest.approx(q / 200 * 420 / 1000),
-                 "pack_pcm_volume_cc": pytest.approx(q / 200 / 0.8 * 420), "n_cells": 420, "synthesized": True,
+    T = np.linspace(30.0, 90.0, 61)                                  # 1 K every 10 s: 4.5 W
+    res, lay = _pack(T)
+    r = pc.size_pcm_for_hold(res, lay, M, 200.0)
+    g = r["pcm_mass_per_cell_g"]
+    a, b = _melts(T, g)
+    assert b - a == pytest.approx(200.0, abs=1e-3)                   # exactly enough
+    assert g == pytest.approx((4.5 * 200 - 4 * 45) / (200 + 4 * 2.2), rel=1e-5)
+    assert r == {"ok": True, "warnings": [], "required_buffer_j_per_cell": pytest.approx(g * 200), "pcm_mass_per_cell_g": g,
+                 "pcm_volume_per_cell_cc": pytest.approx(g / 0.8), "pack_pcm_mass_kg": pytest.approx(g * 420 / 1000),
+                 "pack_pcm_volume_cc": pytest.approx(g / 0.8 * 420), "n_cells": 420, "synthesized": True,
                  "provenance": pc._provenance(False, False)}
-    long = pc.size_pcm_for_hold(res, lay, M, 1e4)
-    assert long["required_buffer_j_per_cell"] == pytest.approx(cq[-1] - cq[first - 1])
-    hot0, lay0 = _pack([44.0, 46.0, 50.0, 52.0], cal=True)
-    z = pc.size_pcm_for_hold(hot0, lay0, pc.PCMMaterial(calibrated=True, latent_heat_j_per_g=0.0,
-                                                         density_g_per_cc=0.0), 15.0)
-    q0 = _above([44.0, 46.0, 50.0, 52.0])[2]
-    assert z["required_buffer_j_per_cell"] == pytest.approx(q0) and z["pcm_mass_per_cell_g"] == pytest.approx(q0 / 1e-9)
-    assert z["pcm_volume_per_cell_cc"] == pytest.approx(q0 / 1e-9 / 1e-9) and z["synthesized"] is False
+    long = pc.size_pcm_for_hold(res, lay, M, 1e4)["pcm_mass_per_cell_g"]       # longer than the run: solid wax to its end
+    assert _melts(T, long)[1] == math.inf and _melts(T, long * 0.999)[1] < math.inf
+    small = pc.size_pcm_for_hold(res, lay, M, 60.0)["pcm_mass_per_cell_g"]     # under the first guess of 1 g
+    assert small == pytest.approx((4.5 * 60 - 4 * 45) / (200 + 4 * 2.2), rel=1e-5)
     cold, lay1 = _pack([20.0, 25.0, 30.0, 35.0])
-    assert pc.size_pcm_for_hold(cold, lay1, M, 10.0)["required_buffer_j_per_cell"] == 0.0
-    neg, lay1 = _pack([44.0, 50.0, 46.0, 45.0])
-    assert pc.size_pcm_for_hold(neg, lay1, M, -50.0)["required_buffer_j_per_cell"] >= 0.0
+    assert pc.size_pcm_for_hold(cold, lay1, M, 10.0)["pcm_mass_per_cell_g"] == 0.0            # it never melts
+    assert pc.size_pcm_for_hold(res, lay, M, 40.0)["pcm_mass_per_cell_g"] == 0.0              # the cell alone takes 40 s
+    assert pc.size_pcm_for_hold(res, lay, M, -50.0)["required_buffer_j_per_cell"] == 0.0
     nok, lay1 = _pack(T_RUN, ok=False)
     assert pc.size_pcm_for_hold(nok, lay1, M, 10.0) == {"ok": False, "warnings": ["bare pack-thermal result was not ok"]}
     br, lay1 = _pack(T_RUN, hot=9)
     b = pc.size_pcm_for_hold(br, lay1, M, 10.0)
     assert b["ok"] is False and b["warnings"][0].startswith("PCM sizing crashed: IndexError(")
+    cal, lay3 = _pack(T, cal=True)
+    z = pc.size_pcm_for_hold(cal, lay3, M, 100.0)
+    assert z["synthesized"] is True and z["provenance"] == pc._provenance(True, False)
+    z2 = pc.size_pcm_for_hold(cal, lay3, pc.PCMMaterial(calibrated=True, density_g_per_cc=0.0), 100.0)
+    assert z2["provenance"] == pc._provenance(True, True)
+    cold_wax = pc.PCMMaterial(latent_heat_j_per_g=0.0, cp_solid_j_per_gk=0.0, cp_liquid_j_per_gk=0.0)
+    assert pc.size_pcm_for_hold(cal, lay3, cold_wax, 100.0)["ok"] is False                     # nothing in it takes up heat
+    assert z2["synthesized"] is False and z2["pcm_volume_per_cell_cc"] == pytest.approx(z2["pcm_mass_per_cell_g"] * 1e9)
 
 
 def test_the_findings():
@@ -181,33 +226,11 @@ def test_the_findings():
     assert len(nohold) == 1 and nohold[0].detail["hold_time_s"] == 0.0 and "melts 0s" in nohold[0].message
 
 
-def test_the_wax_runs_out_in_the_first_hot_step_and_onset_ties():
-    T = [30.0, 43.0, 47.0, 50.0]                                      # 43 is exactly the onset
-    res, lay = _pack(T)
-    cq = _above(T)
-    r = pc.evaluate_pcm_buffer(res, lay, pc.PCMAllocation(M, mass_per_cell_g=cq[1] * 0.5 / 200.0))
-    assert r.hold_time_s == pytest.approx(10.0 * 2 - 10.0 * 1) and r.latent_buffer_j_per_cell == pytest.approx(
-        cq[1] * 0.5)
+def test_two_samples_are_enough_and_the_wax_keeps_its_flag():
     two, lay2 = _pack([44.0, 48.0])
     assert pc.evaluate_pcm_buffer(two, lay2, pc.PCMAllocation(M, 1.0)).ok is True
-    cal, lay3 = _pack(T, cal=True)
-    assert pc.evaluate_pcm_buffer(cal, lay3, pc.PCMAllocation(M, 1.0)).synthesized is True     # the wax is not
-    z = pc.size_pcm_for_hold(cal, lay3, M, 15.0)
-    assert z["synthesized"] is True and z["provenance"] == pc._provenance(True, False)
-    z2 = pc.size_pcm_for_hold(res, lay, pc.PCMMaterial(calibrated=True), 15.0)
-    assert z2["provenance"] == pc._provenance(False, True)
-    s = pc.size_pcm_for_hold(res, lay, M, 15.0)
-    first = 1
-    end = min(max(int(np.searchsorted(np.arange(4) * 10.0, 10.0 + 15.0)), first), 2)
-    assert s["required_buffer_j_per_cell"] == pytest.approx(cq[end] - cq[first - 1])
-    later, lay4 = _pack([42.0, 50.0, 53.0, 56.0])                  # onset first reached at index 1, step 0 counts
-    cl = _above([42.0, 50.0, 53.0, 56.0])
-    assert cl[0] > 0
-    s2 = pc.size_pcm_for_hold(later, lay4, M, 1e4)
-    assert s2["required_buffer_j_per_cell"] == pytest.approx(cl[-1] - cl[0])
-    zc, lay5 = _pack([44.0, 46.0, 50.0], mass=0.0)
-    q = pc.size_pcm_for_hold(zc, lay5, M, 1e4)["required_buffer_j_per_cell"]
-    assert q == pytest.approx(1e-9 * 6.0)
+    cal, lay3 = _pack([30.0, 43.0, 47.0, 50.0], cal=True)
+    assert pc.evaluate_pcm_buffer(cal, lay3, pc.PCMAllocation(M, 1.0)).synthesized is True     # the wax is not calibrated
 
 
 def test_small_windows_volumes_and_the_dictionaries():

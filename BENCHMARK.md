@@ -39,7 +39,7 @@ Planner, Saboteur, Phantom Car, Earshot, Fusebox, Analytics.
 | | Thermal fit reproduces its closed form | Closed form | `tests/test_setup_checks.py::test_thermal_fit_matches_the_closed_form` |
 | | GUM uncertainty budget reproduces the supplement's S7.4 reference row | Published | `tests/test_setup_checks.py::test_gum_budget_s74_reference_row` |
 | | Transducer dynamic error matches the source paper; Euler buckling and shunt values | Published, closed form | `tests/test_transducer.py::test_dynamic_error_matches_the_paper`, `::test_euler_and_shunt` |
-| Proof Planner | No benchmark: checked against its own tests only | | `tests/test_proof_engine.py` |
+| Proof Planner | Its uncertainty sums against three uncertainty tools, see [Three tools per feature](#three-tools-per-feature). The numbers behind each evidence grade are KinematiK's own | Another tool | `tests/test_proof_engine.py` |
 | Saboteur | A deck corrupted with a known mutation is named by its fingerprint | Known answer | `tests/test_saboteur.py::test_fingerprint_names_the_injected_corruption` |
 | Phantom Car | Normal-distribution helpers match the standard normal | Closed form | `tests/test_phantom_car.py::test_helper_math_matches_the_standard_normal` |
 | Earshot | z-values against textbook tables; run-order drift bias exact; tilt-test angle term by hand | Closed form | `tests/test_earshot.py::test_z_helpers_match_textbook`, `::test_ordering_bias_exact`, `::test_tilt_angle_term_hand_check` |
@@ -90,7 +90,7 @@ InverseGenesis, InverseGenesis-FullCar, MorphMesh, OmniCore, Setup Optimiser, Tr
 | | Inflation gas heats at constant volume | Closed form | `tests/test_energy_rotor_gas_physics.py::test_inflation_gas_heats_at_constant_volume` |
 | | Magic Formula lateral force against MFeval 4.3.1 (Marco Furlan's MATLAB evaluator of MF 5.2, 6.1 and 6.2 .tir files), on the six .tir files that ship with it, run in MATLAB by `benchmarks/tyre/mfeval_reference.m`: slip −15° to 15°, load 0.5 to 1.5 × FNOMIN, camber 0, −2 and −4°, 465 points each. Limit 1 N or 0.1 % of peak, set before the output was seen. Phase 1, MF5.2 only: the MF5.2 file within 3e-7 N everywhere; the MF6.1 files were 5 to 14 % off with camber, because KinematiK had no MF6.1. Phase 2: MF6.1/6.2 added (camber stiffness, PKY4–PKY7, PEY5, pressure terms) with a .tir reader; every point of all six files, MF5.2, 6.1 and 6.2, within 4e-7 N. The first MF6.1 run used the book's tan α and sin γ and missed by up to 35 N (0.7 %); MFeval uses the angles as given, as the MF5.2 path already did, and the MF6.1 path was changed to match, a convention chosen after seeing the reference. This checks the equations, not a fit to a tyre | Another tool | `scripts/tyre_benchmark.py`, `tests/test_tyre_benchmark.py`, [benchmarks/tyre](fsae_suspension/benchmarks/tyre/results.json) |
 | | Not benchmarked: the default tire is a synthetic set, not a TTC fit | | |
-| ThermicPatch | No benchmark: flagged uncalibrated until fed measured temperatures | | `tests/test_thermic_patch.py` |
+| ThermicPatch | Its equations against three solvers, see [Three tools per feature](#three-tools-per-feature). No measured tire yet: flagged uncalibrated until fed measured temperatures | Another tool | `tests/test_thermic_patch.py` |
 | SimulForge | Bus voltage obeys V = V_oc − I·R at every step | Closed form | `tests/test_simulforge.py::test_bus_algebraic_constraint_holds` |
 | Stochastic Inversion | Sensitivity matrix predicts a direct solve; linear yield agrees with full nonlinear solves | Cross-check | `tests/test_kinematik_stochastic.py::test_sensitivity_matches_direct_solve`, `::test_full_mode_agrees_with_linear` |
 | | A planted weld pull is restored by the alignment prescription | Known answer | `tests/test_kinematik_stochastic.py::test_prescription_restores_injected_error` |
@@ -300,9 +300,9 @@ Tabs outside every role's list, shown under "All tabs".
 
 ## Three tools per feature
 
-Thirty-four parts, each against at least three outside checks. Limits were committed before the new reference models were
-built or run. Thirty-one are within them against every reference; the underfloor, one row of the event points and one
-reference of the module columns are not. These show the equations are solved
+Fifty-six parts, each against at least three outside checks. Limits were committed before the new reference models were
+built or run. Forty-nine are within them against every reference. The underfloor misses all of its references, and six parts
+miss some of theirs: event points, module columns, trace heating, coolant heat, tire fits and the wing near the ground. These show the equations are solved
 correctly, not that a real car behaves that way ([what it shows, and the largest
 differences](fsae_suspension/benchmarks/three_tools/README.md)).
 
@@ -342,6 +342,28 @@ differences](fsae_suspension/benchmarks/three_tools/README.md)).
 | Tilt table angle | MuJoCo, OpenSees and NHTSA's static stability factor: within 0.05° (limit 0.1°). Missed first, by up to 3.1°; run on the corrected code | Another tool, published | as above |
 | Gap between tracks on a board | Shapely, MuJoCo and SciPy, 200 random pairs: the same to 1e-14 mm (limit 0.001 mm). Missed first, on tracks that cross; run on the corrected code | Another tool | as above |
 | Counting power violations | pandas, SciPy and Octave, 40 random logs under both rulebooks: the same counts. Against the rule as written, not against an event's Energy Meter | Another tool | as above |
+| Gearbox: drive force and shift speeds | OpenLAP's own gear code, CasADi, SciPy: within 0.04 % (limit 0.5 %). TUM's simulation as before | Another tool | `scripts/three_tools_batch5.py`, `tests/test_three_tools_batch5.py` |
+| Engine braking and brake balance | MuJoCo (a geared engine on a rolling car), ngspice, Octave: within 0.002 % (limit 1 %) | Another tool | as above |
+| Weld throat stress | OpenSees, sectionproperties: within 0.02 % (limit 2 %), besides Shigley | Another tool, published | as above |
+| Bolted joint: bolt force, separation, plate stiffness | OpenSees and PyNite within 0.0001 % (limit 0.5 %); the clamped plates as a solid in scikit-fem within 7 % (limit 10 %), besides Shigley | Another tool, published | as above |
+| Bearing and tear-out at a hole | CalculiX, elastic-plastic: KinematiK's load is 50 to 67 % of the collapse load (rule: 40 to 100 %), besides Shigley and AISC | Another tool, published | as above |
+| BMS link: checksums and cell voltages | crcmod, crccheck, pymodbus: 500 frames and 1,600 voltages the same, besides TI's documents | Another tool, published | as above |
+| PCB trace heating | Adam 2004: within 11 % on two boards with extra copper (limit 20 %). **Miss** on a bare board, where KinematiK allows 31 to 46 % too much current (Adam and scikit-fem). The IPC-2152 warning is there for such boards | Published, another tool | as above |
+| Trace impedance | atlc, FreeFEM, scikit-fem: single within 2 % (limit 5 %), pairs within 6.1 % (limit 10 %) | Another tool | as above |
+| Wire current limits | IEC 60364-5-52 derating within 0.5 % (limit 5 %); melting current against ngspice, Octave and IEC 60364-5-54 within 0.4 % (limit 3 %), besides NEC | Published, another tool | as above |
+| Phase-change cooling: hold time | ngspice, Octave, SUNDIALS: within 1.4 % (limit 5 %). Missed first, 14 to 28 % short; run on the corrected code | Another tool | as above |
+| CAN bus: frame length and response time | Davis et al. 2007, can-utils, pycpa, SimPy: the same to 0.05 % (limit 0.5 %). Missed first; run on the corrected code | Published, another tool | as above |
+| Engine heat to the coolant, default share | Inside two measured ranges and Heywood's published one. **Miss** against a 1.4 L flex-fuel engine: 22 % against at most 16.9 % measured, the side that asks for a larger radiator | Published | as above |
+| Wing near the ground, flat plate | PteraSoftware and OpenAeroStruct within 2.4 % (limit 5 %). **Miss** against AeroSandbox at the lowest height, 6.3 %. The measured wing above still misses | Another tool | as above |
+| Tire fit on measured points | Calspan's 6.00-6 aircraft tires, slip angles the fit never saw: three tires within 1.1 % of peak (limit 10 %). **Miss** on the fourth, a cast tire, 12.7 % at one angle. The bicycle tire as before | Published | as above |
+| ThermicPatch | ngspice, Octave, SUNDIALS: within 0.003 K over 20 s (limit 0.5 K). The equations only: no measured tire | Another tool | as above |
+| SimulForge | ngspice, Octave, SUNDIALS: voltage, current, energy and moment within 0.005 % (limit 2 %), with the roll motion taken from KinematiK | Another tool | as above |
+| Stochastic Inversion | Pinocchio, CasADi and SciPy, each solving 1,500 sampled corners in full: share inside the bands within 0.8 points (limit 5) | Another tool | as above |
+| InverseGenesis | The geometry it found, solved again by Pinocchio, CasADi and MuJoCo: within 0.0002° and inside every drawn band (limit 0.02°) | Another tool | as above |
+| OmniCore: front and pick | pymoo, DEAP, paretoset, scikit-criteria, pymcdm on 60 random sets: no difference | Another tool | as above |
+| Proof Planner: uncertainty | uncertainties, GTC, OpenTURNS: within 0.3 % (limit 5 %) | Another tool | as above |
+| Brake pad fade fit | SciPy, lmfit, pwlf on noisy data: onset within 6 °C (limit 15), slope within 1 % (limit 10 %). Missed first, once the pad reached its floor; run on the corrected code | Another tool | as above |
+| Integration ledger: pass and fail | SQLite, pandas, Octave: 4,200 verdicts on 300 random cars the same. The thresholds are KinematiK's own | Another tool | as above |
 
 ## Adding a benchmark
 

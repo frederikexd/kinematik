@@ -39,7 +39,7 @@ joints. A built frame is softer than its model.
 | Radiator heat rejection from a rating | Against two measured radiators: worst miss 11.4 %. A fixed rating is on the unsafe side at low air speed, so use the flow-scaled rating |
 | Brake rotor cooling | Blind on a pin-vented disc: within 17 % at all 16 points. On a curved-vane disc, about half the measured convection, so temperatures read high (the safe side). An FSAE rotor on track misses. Give a vented rotor its wetted area ([case study](case-studies/vented-rotor-misses.md)). The rotor design optimiser in `brakes.py` read rotors too cool until 2026-12-20; it now uses the on-car coefficient ([review](PHYSICS_REVIEW.md)) |
 | Pack temperature | 56 to 83 % low out of the box against a measured pack; within 8 % once calibrated to the cell. Calibrate first |
-| Wide PCB traces near their current limit | Blind against IPC-2152's worst-case chart: the IPC-2221 equation allows up to twice the current on wide traces at low temperature rises. An IPC-2152 warning flags those traces; it is fitted to that chart, not yet validated |
+| Wide PCB traces near their current limit | Blind against IPC-2152's worst-case chart: the IPC-2221 equation allows up to twice the current on wide traces at low temperature rises. An IPC-2152 warning flags those traces; it is fitted to that chart, not yet validated. On a bare board, simulations by Adam (2004) and scikit-fem allow 24 to 31 % less current than KinematiK |
 | Lap time | Matches TUM's simulator; not tested against a measured lap |
 
 ## 4. Not compared with a measurement yet
@@ -54,7 +54,8 @@ joints. A built frame is softer than its model.
   steer, and the same equations solved in MuJoCo, Pinocchio and Octave within 0.01 %; no logged run yet.
 - The integration ledger (bookkeeping across subsystems): total mass and centre of gravity match a published Formula SAE
   car and OpenSees ([run](../fsae_suspension/benchmarks/ledger_mass_cg)). Its pass/fail rules (space, airflow, LV power,
-  torque, mount loads) compare declared numbers and have no outside check.
+  torque, mount loads) compare declared numbers: SQLite, pandas and Octave give the same 4,200 verdicts on 300 random
+  cars. The thresholds are KinematiK's own.
 
 Use these to organise and compare, and check any number that matters.
 

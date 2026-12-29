@@ -119,8 +119,19 @@ def test_a_fade_onset_seen_by_only_two_hot_points():
     noisy = r + np.array([0.0, 0.004, -0.003, 0.002, -0.002])
     g = mfit.fit_fade_law(T, noisy)
     on, s = g["T_fade_onset_c"], g["fade_per_C"]
-    pred = np.where(T > on, 1.0 - s * (T - on), 1.0)
-    assert g["rms"] == pytest.approx(math.sqrt(np.mean((noisy - pred) ** 2)), rel=1e-9) and g["rms"] > 0
+    pred = np.maximum(1.0 - s * np.maximum(T - on, 0.0), g["fade_floor"])
+    assert g["rms"] == pytest.approx(math.sqrt(np.mean((noisy - pred) ** 2)), rel=1e-6) and g["rms"] > 0
+
+
+def test_a_fade_that_reaches_its_floor():
+    """Half of the points sit on the floor: they must not flatten the slope."""
+    from suspension import measurement_fits as mfit
+    T = np.linspace(100.0, 700.0, 61)
+    f = mfit.fit_fade_law(T, np.maximum(1.0 - 0.002 * np.maximum(T - 250.0, 0.0), 0.6))        # on the floor from 450 C
+    assert f["T_fade_onset_c"] == pytest.approx(250.0, abs=3.0) and f["fade_per_C"] == pytest.approx(0.002, rel=0.03)
+    assert f["fade_floor"] == pytest.approx(0.6, abs=1e-3) and f["rms"] < 2e-3
+    wavy = np.maximum(1.0 - 0.002 * np.maximum(T - 250.0, 0.0), 0.6) + np.where(T > 500, 0.01 * (-1.0) ** np.arange(T.size), 0.0)
+    assert mfit.fit_fade_law(T, wavy)["fade_floor"] == pytest.approx(0.6, abs=2e-3)               # the level, not the lowest point
 
 
 def test_the_trail_fit_scale_and_threshold():

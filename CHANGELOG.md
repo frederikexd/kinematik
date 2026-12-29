@@ -25,6 +25,19 @@ Taken from the Formula Student Rules 2027, version 1.1, and the UK 2027 Suppleme
 Republic, Austria, Australasia, Japan...) build on one of these and add their own rules, which KinematiK does not know. Points for
 driving without a driver are not included, and the module structure check at 40 g still follows Formula SAE's spreadsheet only.
 
+**Every part that had fewer than three outside checks now has them**: 22 parts, from welds and bolts to the CAN bus and OmniCore
+([table](BENCHMARK.md#three-tools-per-feature)). Three were wrong and are corrected. **Run these again if you used them:**
+
+- **CAN bus plan.** It could say that a message can't get through in time when it can. Response times now follow Davis et al.
+  (2007), and on a busy bus they are shorter than before.
+- **Phase-change cooling.** The hold time was 14 to 28 % short in the test cases, and with good air cooling it could say the wax
+  never melts when it does. Cell and wax are now solved together, and the wax mass for a hold time follows from that.
+- **Pad fade from measurements.** With points on the floor of the fade curve, the slope came out at about half and the onset
+  too low.
+
+Four parts miss one or two of their references, and the table says so. The one to know: on a board without a copper plane, PCB Doctor's
+main trace limit allows 31 to 46 % too much current. Follow the IPC-2152 warning there.
+
 **The parts that came with the 2027 rules, each checked against at least three outside sources** (official 2026 results, the
 2027 SES, OpenSees, CalculiX, MuJoCo, PyNite and others; limits set before the run, [table](BENCHMARK.md#three-tools-per-feature)).
 Points agree within 0.055 points with 463 official scores from Michigan and Germany, and with 19 of 20 from the UK. The run

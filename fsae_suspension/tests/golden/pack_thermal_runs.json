@@ -626,6 +626,7 @@
   "any_cell_breached_limit": false,
   "breach_count": 0,
   "cols": 3,
+  "cooling_w_per_k": null,
   "final_temp_c": [
    "NaN",
    "NaN",

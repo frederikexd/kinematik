@@ -69,8 +69,7 @@
    "what": "bracket_fos.screen_bracket: combined throat stress of fillet welds",
    "references": [
     "OpenSees, a fiber section of the weld throats",
-    "sectionproperties, finite-element section of the weld throats",
-    "CalculiX, the throats as solid strips on a rigid tab, average force per length at the line's end"
+    "sectionproperties, finite-element section of the weld throats"
    ],
    "stored": [
     "Shigley problem 9-1 and table 9-2, benchmarks/weld: within 0.02 %"
@@ -106,7 +105,8 @@
      2
     ]
    ],
-   "note": "the third reference is dropped if a strip model can't be made without choosing its stiffness; Shigley then is the third"
+   "note": "the third reference is dropped if a strip model can't be made without choosing its stiffness; Shigley then is the third",
+   "amended": "before any run: the CalculiX strips were dropped, as their stiffness would have to be chosen"
   },
   "bolted_joint": {
    "what": "bolted_joint.analyze_joint: highest bolt force and separation load",
@@ -212,7 +212,7 @@
    "what": "electronics.DiffPair: single-ended and differential impedance of a microstrip on FR-4, 35 um copper",
    "references": [
     "atlc, two-dimensional field solver",
-    "wcalc, coupled microstrip",
+    "FreeFEM, two-dimensional electric field by finite elements",
     "scikit-fem, two-dimensional electric field by finite elements"
    ],
    "limit_rel_single": 0.05,
@@ -236,7 +236,8 @@
      0.35,
      0.5
     ]
-   ]
+   ],
+   "amended": "before any run: 'wcalc, coupled microstrip' was registered; the package of that name is an ordinary calculator, so FreeFEM takes its place"
   },
   "wire_limits": {
    "what": "wiring.ampacity_scale: derating with ambient temperature, relative to 30 C, and electronics' fusing current",
@@ -300,8 +301,14 @@
      35.0,
      25.0,
      4.0
+    ],
+    [
+     18.0,
+     40.0,
+     4.0
     ]
-   ]
+   ],
+   "amended": "before any run: a fourth case was added, at the current of an average lap, where cooling matters most"
   },
   "can_load": {
    "what": "daq_plan.can_frame_bits and bus_load: longest frame, and the longest time until a message is through",
@@ -353,7 +360,8 @@
    "stored": [
     "VeTyT bicycle tire (Dell'Orto et al. 2023), measured, held-out load within 4.6 % of peak"
    ],
-   "limit_of_peak": 0.1
+   "limit_of_peak": 0.1,
+   "amended": "before any result: the fit refuses fewer than 50 points, so each of the four measured points is entered 13 times"
   },
   "thermic_patch": {
    "what": "thermic_patch.run_thermic_patch: surface, core and carcass temperature over a 20 s run",
@@ -413,7 +421,8 @@
     "pymcdm (pick only)"
    ],
    "limit_count": 0,
-   "seed": 20261231
+   "seed": 20261231,
+   "amended": "after a first try: rounded numbers gave equal scores and so no single right pick; the pick now uses unrounded numbers, the front keeps its ties"
   },
   "proof_planner": {
    "what": "proof_engine.analyze_objective: uncertainty of the four car-level numbers",

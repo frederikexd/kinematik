@@ -110,7 +110,7 @@ Integration tools, where every subsystem's numbers meet:
 | **Chassis** | Early screening | OpenSees, Ansys, Shigley, AISC | No measured frame or bracket |
 | **Electrics** | Board checks, and PE3 and MoTeC M1 harness checks, before power-up | KiCad, Altium, SPICE; one team's harness (PE3) | Trace current limits are optimistic (a blind miss); assembly faults are not visible to it |
 | **Powertrain** | Energy, gearing, comparing setups | FASTSim, GT-SUITE; MathWorks, blind: 28 of 39 metrics | Launch times missed on two cars; no real lap time |
-| **Integration** | Seeing what a change moves | Mass and CG of a published car | Its pass/fail rules have no outside check |
+| **Integration** | Seeing what a change moves | Mass and CG of a published car | Its pass/fail rules give the same verdicts in three other programs; the thresholds are its own |
 
 The numbers behind each row: [full table](docs/EVIDENCE.md#how-far-to-trust-each-part-full-table). What to use as is and
 what to check first: [docs/WHERE_TO_TRUST_IT.md](docs/WHERE_TO_TRUST_IT.md). Full feature list, with the DXF exports for

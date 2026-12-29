@@ -399,6 +399,7 @@ class PackThermalResult:
     synthesized: bool                   # True ⇒ outputs are physically-shaped, not measured
     provenance: str                     # one-line honesty flag
     warnings: list[str] = field(default_factory=list)
+    cooling_w_per_k: np.ndarray | None = None   # (n_cells,) heat each cell gives to the air per K, W/K
 
     @staticmethod
     def failed(rows: int, cols: int, warnings: list[str]) -> PackThermalResult:
@@ -737,7 +738,7 @@ class PackThermalModel:
                 any_cell_breached_limit=bool(breach_mask.any()),
                 breach_count=int(breach_mask.sum()),
                 synthesized=synthesized, provenance=prov,
-                warnings=list(self.warnings),
+                warnings=list(self.warnings), cooling_w_per_k=h_cell * A_surf,
             )
         except Exception as exc:
             return PackThermalResult.failed(

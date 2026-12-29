@@ -457,6 +457,40 @@ class BusLoadResult:
     findings: list = field(default_factory=list)
 
 
+def _response_time_s(ordered: list[CanMessage], i: int, bitrate_bps: float) -> float:
+    """Longest time (s) from queuing message `i` of a list in priority order to the end of its frame; infinite if it can
+    take longer than its own period.
+
+    Davis, Burns, Bril and Lukkien, "Controller Area Network (CAN) schedulability analysis: Refuted, revisited and
+    revised", Real-Time Systems 35 (2007), equations 8 to 13. A message waits for the longest lower-priority frame that
+    may just have begun and for the higher-priority ones that arrive until its own frame begins: one that arrives later
+    has to wait, as a frame can't be interrupted. Its next frames, queued while the bus stays busy, can wait longer than the first.
+    """
+    tau = 1.0 / bitrate_bps  # pragma: no mutate (one bit: it only counts when a frame arrives in that very bit)
+    m, higher = ordered[i], ordered[:i]
+    c_m = m.frame_time_s(bitrate_bps)
+    period = 1.0 / m.rate_hz if m.rate_hz > 0 else math.inf  # pragma: no mutate (nothing under 1 Hz is ever late)
+    blocking = max((x.frame_time_s(bitrate_bps) for x in ordered[i + 1:]), default=0.0)
+    all_m = [*higher, m]
+    if sum(x.rate_hz * x.frame_time_s(bitrate_bps) for x in all_m) >= 1.0:
+        return math.inf                                         # the bus never gets through its queue
+
+    def _settle(start: float, others: list[CanMessage], late: float) -> float:
+        """The time w = start + every frame of `others` that is queued before w + late."""
+        w = start
+        while True:
+            nxt = start + sum(math.ceil((w + late) * x.rate_hz - 1e-9) * x.frame_time_s(bitrate_bps) for x in others)  # pragma: no mutate (1e-9: rounding)
+            if abs(nxt - w) < 1e-12:  # pragma: no mutate (convergence tolerance)
+                return w
+            w = nxt
+
+    busy = _settle(max(blocking, 1e-9), all_m, 1e-9)            # the bus stays busy with this priority and above
+    worst = 0.0
+    for q in range(max(math.ceil(busy / period - 1e-9), 1)):  # pragma: no mutate (one frame more than needed never waits longest)
+        worst = max(worst, _settle(blocking + q * c_m, higher, tau) + c_m - (q * period if q else 0.0))
+    return worst if worst <= period + 1e-9 else math.inf  # pragma: no mutate (rounding)
+
+
 def bus_load(messages: list[CanMessage], bus: BusSpec) -> BusLoadResult:
     """Exact bus utilisation and worst-case per-message latency.
 
@@ -527,32 +561,11 @@ def bus_load(messages: list[CanMessage], bus: BusSpec) -> BusLoadResult:
     latencies: dict[str, float] = {}
     unschedulable: list[str] = []
     for i, m in enumerate(ordered):
-        c_m = m.frame_time_s(br)
-        period = 1.0 / m.rate_hz if m.rate_hz > 0 else math.inf
-        lower = ordered[i + 1:]
-        blocking = max((x.frame_time_s(br) for x in lower), default=0.0)
-        hp = ordered[:i]
-        w = blocking + c_m
-        ok = False  # pragma: no mutate (the loop always converges or passes the period before 500 steps)
-        for _ in range(500):  # pragma: no mutate (iteration cap; the response time converges long before it)
-            nxt = blocking + c_m
-            for x in hp:
-                if x.rate_hz <= 0:  # pragma: no mutate (a 0 Hz message contributes ceil(w/inf) = 0 interferences either way)
-                    continue
-                nxt += math.ceil((w + tau_bit) * x.rate_hz) * x.frame_time_s(br)
-            if abs(nxt - w) < 1e-12:  # pragma: no mutate (convergence tolerance)
-                ok = True
-                break
-            w = nxt
-            if w > period and math.isfinite(period):  # pragma: no mutate (deadline edge)
-                break
-        if ok and w <= period:  # pragma: no mutate (deadline edge)
-            latencies[m.name] = w
-        else:
-            latencies[m.name] = math.inf
+        w = _response_time_s(ordered, i, br)
+        latencies[m.name] = w
+        if math.isinf(w):
             unschedulable.append(m.name)
 
-    # --- verdict on the load ----------------------------------------------- #
     if load >= bus.load_fail:
         findings.append(Finding(
             "bus-over-budget", Severity.FAIL,

@@ -181,6 +181,24 @@ class TestLatency:
         # the victim is a low-priority message, never the highest
         assert "m0" not in r.unschedulable
 
+    def test_the_published_example_is_schedulable(self):
+        """Davis et al. 2007, table 3: C gets through in 3.5 ms, exactly its period, although the bus is 97 % full. Its
+        second frame waits longest. A frame that has begun can't be interrupted, so what arrives during it doesn't count."""
+        msgs = [dp.CanMessage(n, k, 7, 1000.0 / p) for k, (n, p) in enumerate((("a", 2.5), ("b", 3.5), ("c", 3.5)))]
+        r = dp.bus_load(msgs, dp.BusSpec(bitrate_bps=125_000))
+        assert [r.latencies[n] * 1000 for n in "abc"] == pytest.approx([2.0, 3.0, 3.5]) and not r.unschedulable
+        msgs[2].rate_hz = 1000.0 / 3.4                          # a little faster and it can miss its own period
+        assert dp.bus_load(msgs, dp.BusSpec(bitrate_bps=125_000)).unschedulable == ["c"]
+
+    def test_a_bus_full_to_the_brim_and_a_silent_message(self):
+        full = [dp.CanMessage("a", 1, 7, 500.0), dp.CanMessage("b", 2, 7, 500.0)]          # 2 x 1 ms every 2 ms
+        assert dp.bus_load(full, dp.BusSpec(bitrate_bps=125_000)).unschedulable == ["b"]
+        slow = [dp.CanMessage("a", 1, 7, 990.0), dp.CanMessage("b", 2, 7, 0.5)]            # once every 2 s, on a bus 99 % full
+        assert dp.bus_load(slow, dp.BusSpec(bitrate_bps=125_000)).latencies["b"] < 2.0
+        quiet = [dp.CanMessage("z", 1, 8, 0.0), dp.CanMessage("a", 2, 8, 10.0)]            # z is never sent
+        r = dp.bus_load(quiet, dp.BusSpec())
+        assert r.latencies == pytest.approx({"z": 2 * 135 / 500e3, "a": 135 / 500e3})
+
     def test_single_message_meets_its_own_deadline(self):
         bus = dp.BusSpec(bitrate_bps=500_000)
         r = dp.bus_load([dp.CanMessage("solo", 0x100, 8, 100.0)], bus)

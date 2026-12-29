@@ -214,23 +214,59 @@ def _provenance(cell_cal: bool, pcm_cal: bool) -> str:
             f"layouts and finding where the wax runs out, not absolute °C")
 
 
+def _with_wax(result: PackThermalResult, layout: PackLayout, mat: PCMMaterial, mass_g: float) -> tuple[np.ndarray, float, float]:
+    """The hottest cell of a run without wax, run again with `mass_g` of wax around it: its temperature history (deg C), and
+    the times (s) at which the wax begins to melt and is fully melted (infinite if it doesn't).
+
+    Cell and wax share one temperature. Between two times they take up the heat the bare cell took up, plus the heat the bare
+    cell lost to the air by being hotter than they are. Their own heat capacity counts over the melt window too. The cells
+    around them are taken to have wax as well, so no heat is exchanged with them beyond what the bare run had.
+    """
+    hot = int(result.hottest_cell_index)
+    bare, t = _vec(result.temp_history_c)[:, hot], _vec(result.time_s)
+    g_air = getattr(result, "cooling_w_per_k", None)
+    g_air = 0.0 if g_air is None else float(g_air[hot])
+    c_cell = max(layout.cell.mass_kg * layout.cell.cp, 1e-9)
+    lo, hi = mat.t_melt_c - 0.5 * mat.melt_window_c, mat.t_melt_c + 0.5 * mat.melt_window_c
+    c_lo, c_hi = c_cell + mass_g * mat.cp_solid_j_per_gk, c_cell + mass_g * mat.cp_liquid_j_per_gk
+    # heat (J) from the first melt to the last solid
+    full = max(0.5 * (c_lo + c_hi) * (hi - lo) + mass_g * mat.latent_heat_j_per_g, 1e-9)  # pragma: no mutate (a guard)
+
+    def _temperature(h: float) -> float:                                            # h: heat (J) above the start of melting
+        if h < 0:  # pragma: no mutate (the pieces meet)
+            return lo + h / c_lo
+        if h > full:  # pragma: no mutate (as above)
+            return hi + (h - full) / c_hi
+        return lo + (hi - lo) * h / full
+
+    molten = min(max((bare[0] - lo) / max(hi - lo, 1e-9), 0.0), 1.0)  # pragma: no mutate (1e-9: a guard)
+    h = c_lo * min(bare[0] - lo, 0.0) + c_hi * max(bare[0] - hi, 0.0) + full * molten
+    temp = [float(bare[0])]
+    start, end = (t[0] if h >= 0 else math.inf), (t[0] if h >= full else math.inf)  # pragma: no mutate (exact ties)
+    for k in range(1, bare.size):
+        dt = t[k] - t[k - 1]
+        new = h + c_cell * (bare[k] - bare[k - 1]) + g_air * dt * (0.5 * (bare[k] + bare[k - 1]) - temp[-1])
+        if h < 0 <= new:  # pragma: no mutate (exact ties)
+            start = min(start, t[k - 1] + dt * -h / (new - h))
+        if h < full <= new:  # pragma: no mutate (exact ties)
+            end = min(end, t[k - 1] + dt * (full - h) / (new - h))
+        h = new
+        temp.append(_temperature(h))
+    return np.array(temp), float(start), float(end)
+
+
 def evaluate_pcm_buffer(result: PackThermalResult,
                         layout: PackLayout,
                         alloc: PCMAllocation,
                         material: PCMMaterial | None = None) -> PCMResult:
     """
-    Wrap a completed bare-cell `PackThermalResult` (no PCM) with the latent buffer
-    and report the headline cooling-team numbers WITHOUT re-running the heavy
-    solver: it reads the heat the hottest cell absorbed over the run and asks how
-    far the declared wax pushes back the climb.
+    Put wax around the hottest cell of a finished run without wax, and report how long
+    the wax holds it and how hot it gets, WITHOUT re-running the pack.
 
-    Method: above the melt onset the bare model's heat that WOULD have raised the
-    cell by sensible cp is instead spent melting wax until the latent buffer is
-    exhausted; the cell is held near T_melt for that hold time, then resumes the
-    bare trajectory. This is a post-process energy accounting on the seam
-    pack_thermal already exposes (`temp_history_c`, `pack_current_a`), in the same
-    spirit as how pack_thermal wraps the EV lap sim — it never reaches into the
-    integrator.
+    Method (`_with_wax`): cell and wax share one temperature. They take up the heat the
+    bare cell took up, plus what it lost to the air by being hotter; the latent heat is
+    spread over the melt window. The hold time runs from the first melt to the last
+    solid wax.
     """
     mat = material or alloc.material
     warns: list[str] = []
@@ -241,48 +277,29 @@ def evaluate_pcm_buffer(result: PackThermalResult,
         cell = layout.cell
         hottest = int(result.hottest_cell_index)
         T_hist = _vec(result.temp_history_c)[:, hottest]
-        t = _vec(result.time_s)
         if T_hist.size < 2:
             return PCMResult.failed(["temperature history too short"])
 
         peak_no_pcm = float(np.max(T_hist))
-        C_cell = max(cell.mass_kg * cell.cp, 1e-9)         # J/K sensible
         buffer_j = alloc.latent_buffer_j_per_cell()        # J latent available
 
-        # Heat the hottest cell accumulated ABOVE the melt onset in the bare run,
-        # reconstructed from its sensible temperature rise above T_melt.
-        onset = mat.t_melt_c - 0.5 * mat.melt_window_c
-        # incremental sensible heat per step that took the cell above onset:
-        dT = np.diff(T_hist)
-        T_mid = 0.5 * (T_hist[1:] + T_hist[:-1])
-        heating = np.clip(dT, 0.0, None)                    # only rising portions
-        above = T_mid >= onset
-        q_above = C_cell * heating * above                  # J per step above onset
-        cum_q = np.cumsum(q_above)
-
         plateau = mat.t_melt_c
-        total_above = float(cum_q[-1])                      # at least one step: the history has two points
+        T_wax, melt_from, melt_to = _with_wax(result, layout, mat, alloc.mass_per_cell_g)
 
         if buffer_j <= 0.0:
             warns.append("PCM mass is zero — no latent buffer; equals bare cell.")
             hold_time = 0.0
             fully = True
             peak_with = peak_no_pcm
-        elif total_above <= buffer_j:
+        elif math.isinf(melt_to):
             # the wax never fully melts during the run — it holds the whole stint
             hold_time = None
             fully = False
-            # with the buffer, the cell is pinned near the plateau once it reaches
-            # onset; peak is ~the top of the melt window (it never melts out)
-            peak_with = min(peak_no_pcm, mat.t_melt_c + 0.5 * mat.melt_window_c)   # below the window: its own peak
+            peak_with = float(T_wax.max())
         else:
-            # find the step where cumulative heat above onset exhausts the buffer
-            idx = int(np.searchsorted(cum_q, buffer_j))
-            # hold time = time from first reaching onset to buffer exhaustion
-            first_onset_i = int(np.argmax(T_hist >= onset))
-            hold_time = float(t[idx + 1] - t[first_onset_i])
+            hold_time = melt_to - melt_from
             fully = True
-            peak_with = peak_no_pcm   # after melt-out it resumes the bare climb
+            peak_with = float(T_wax.max())
             warns.append(
                 f"Wax fully melts {hold_time:.1f}s into the high-load phase — "
                 f"after that the plateau is gone and cells resume climbing. "
@@ -319,9 +336,9 @@ def size_pcm_for_hold(result: PackThermalResult,
     The inverse, sizing question the slide implies: how many grams of wax per cell
     keep the hottest cell from melting out its PCM for `hold_time_s` of the run?
 
-    Reads the hottest cell's heat-above-onset rate from the bare result and
-    returns the required latent buffer and the corresponding wax mass/volume per
-    cell and for the whole 140s3p pack. Never raises.
+    The smallest wax mass for which the cell, run again with it (`_with_wax`), still has
+    solid wax `hold_time_s` after the first of it melts, or at the end of the run. Returns
+    that mass with its latent heat and volume, per cell and for the whole pack. Never raises.
     """
     out = {"ok": False, "warnings": []}
     try:
@@ -329,25 +346,24 @@ def size_pcm_for_hold(result: PackThermalResult,
             out["warnings"].append("bare pack-thermal result was not ok")
             return out
         cell = layout.cell
-        hottest = int(result.hottest_cell_index)
-        T_hist = _vec(result.temp_history_c)[:, hottest]
-        t = _vec(result.time_s)
-        onset = material.t_melt_c - 0.5 * material.melt_window_c
-        C_cell = max(cell.mass_kg * cell.cp, 1e-9)
 
-        dT = np.diff(T_hist)
-        T_mid = 0.5 * (T_hist[1:] + T_hist[:-1])
-        q_above = C_cell * np.clip(dT, 0.0, None) * (T_mid >= onset)
-        cum_q = np.cumsum(q_above)
-        # heat absorbed above onset within the requested hold window
-        first_onset_i = int(np.argmax(T_hist >= onset))       # never reached: 0, and no heat counts anyway
-        t_target = t[first_onset_i] + hold_time_s
-        end_i = int(np.searchsorted(t, t_target))
-        end_i = min(max(end_i, first_onset_i), cum_q.size - 1)
-        q_needed = float(cum_q[end_i] - (cum_q[first_onset_i - 1] if first_onset_i > 0 else 0.0))
-        q_needed = max(q_needed, 0.0)
+        def _holds(mass_g: float) -> bool:
+            _, start, end = _with_wax(result, layout, material, mass_g)
+            return math.isinf(end) or end - start >= hold_time_s
 
-        mass_g = q_needed / max(material.latent_heat_j_per_g, 1e-9)
+        few, enough = 0.0, 1.0  # pragma: no mutate (a first guess)
+        if _holds(0.0):                                            # it never gets there, or not for long enough
+            enough = 0.0
+        else:
+            while not _holds(enough):
+                few, enough = enough, 2.0 * enough  # pragma: no mutate (any growth)
+                if enough > 1e5:  # pragma: no mutate (100 kg per cell)
+                    raise ValueError("no amount of this wax holds that long")  # pragma: no mutate (words)
+            for _ in range(30):  # pragma: no mutate (halvings: well under a milligram)
+                mid = 0.5 * (few + enough)
+                few, enough = (few, mid) if _holds(mid) else (mid, enough)
+        mass_g = enough
+        q_needed = mass_g * material.latent_heat_j_per_g
         n = layout.n_cells
         out.update({
             "ok": True,

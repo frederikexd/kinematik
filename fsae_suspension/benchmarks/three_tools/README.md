@@ -1,8 +1,8 @@
 # Three tools per feature
 
-Thirty-four parts of KinematiK, each against at least three outside checks. The cases and limits were committed before the
-new reference models were built or run. Thirty-one are within their limits against every reference. The underfloor model misses
-all three of its, the event points miss one official score, and the module columns miss one tool of four.
+Fifty-six parts of KinematiK, each against at least three outside checks. The cases and limits were committed before the
+new reference models were built or run. Forty-nine are within their limits against every reference. The underfloor model misses
+all three of its, and six parts miss some of theirs (batches 4 and 5 below).
 
 | Batch | Limits | Results | Run |
 |---|---|---|---|
@@ -10,6 +10,7 @@ all three of its, the event points miss one official score, and the module colum
 | 2, eight checks | `limits_batch2.json` | `results_batch2.json` | `python scripts/three_tools_batch2.py` |
 | 3, ten checks | `limits_batch3.json` | `results_batch3.json` | `python scripts/three_tools_batch3.py` |
 | 4, seven checks: the parts that came with the 2027 rules | `limits_batch4.json` | `results_batch4_round1.json`, then `results_batch4.json` | `python scripts/three_tools_batch4.py` |
+| 5, 22 checks: every part that had fewer than three outside checks | `limits_batch5.json` | `results_batch5_round1.json`, then `results_batch5.json` | `python scripts/three_tools_batch5.py` |
 
 Batch 3 also uses published numbers and measurements, not only tools. Its disclosure says which published answers had been
 read, and that the brake pressures and the stopping energy had been checked by eye, before the limits were written.
@@ -23,6 +24,38 @@ python-control, and the tyre forces in the braking check), so they check the sol
 
 Brake bias, voltage drop and launch are checked as calculations. None of them is a measurement on a car: a real brake bias
 moves with pad friction, connectors add to a wire's drop, and launch grip is an input.
+
+## Batch 5: what the first run found
+
+Three parts were wrong and were corrected, so their second run confirms the corrected code and is not a first test:
+
+- **CAN response time.** It counted messages that arrive while the frame is already being sent, which can't interrupt it. In the
+  published example it said a message would miss its period, and it doesn't. It now follows Davis et al. (2007), and gives the
+  same times as pycpa for 1,473 messages on 300 random buses (a check made afterwards, not scored).
+- **Wax hold time.** It used the heat a cell without wax keeps. That left out the heat capacity of cell and wax over the melt
+  window, so the time was 14 to 28 % short, and it left out that a cell held at 45 °C gives less heat to the air than a hotter
+  bare one, so it could say the wax never melts when it does. It now solves cell and wax together.
+- **Pad fade fit.** Points on the floor of the fade curve pulled the line down: half the slope and an onset 79 °C too low.
+
+Four parts keep a miss:
+
+- **Trace heating, bare board.** KinematiK allows 31 to 46 % more current than Adam's simulations and a conduction model in
+  scikit-fem. On boards with a copper plane it is within 11 %. It is calibrated on measurements from 1956, and Adam could
+  reproduce those only with copper on the back. This is the unsafe side; the app's IPC-2152 warning is there for it.
+- **Coolant heat.** The default share, 22 % of the fuel's energy, is above the 12.3 % (highest 16.9 %) measured on a 1.4 L
+  flex-fuel engine. It is inside two other measured ranges, one of them a Formula SAE engine, and Heywood's.
+- **Tire fit.** One of four aircraft tires, a cast one that peaks early, is 12.7 % of its peak off at 2 degrees.
+- **Wing near the ground.** At half a chord above the road AeroSandbox reads 6.3 % less lift. The two ring-vortex tools agree
+  within 2.4 %. A likely cause: AeroSandbox was set to send its wake straight back from each panel, not along the wing first.
+
+What these do not show: ThermicPatch, SimulForge and Proof Planner are checked as equations. Their inputs (a tire's heat
+numbers, an actuator's data, the uncertainty of an evidence grade) and the ledger's thresholds are still KinematiK's own.
+SimulForge's reference runs take the roll motion from KinematiK. The tire fit wants 50 points, so each of Calspan's four was
+entered 13 times. The tire forces, trace currents, response times and heat balances had been read before the limits were
+written; `limits_batch5.json` says so, and lists the changes made to it before the runs.
+
+Repairs to the reference side, made while the models were being built: the first InverseGenesis target asked for a static camber
+the geometry can't change; the ledger reader took a warning's name wrong; one ngspice run was too short.
 
 ## Batch 4: what the first run found
 

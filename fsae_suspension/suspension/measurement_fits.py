@@ -106,25 +106,29 @@ def fit_fade_law(temp_c, mu_ratio) -> dict:
 
     ``mu_ratio`` is measured pad friction over its cold value. The law of
     ``brake_thermal.BrakeThermalParams.mu_fade`` (1 to the onset, then linear,
-    floored) is fitted by a grid over onset with least squares on the slope;
-    the floor is the lowest measured ratio if the data reach it.
+    floored) is fitted by a grid over the onset and the temperature where the floor
+    begins, with least squares on the loss between them. If the best fit has no
+    floor inside the test, ``fade_floor`` is the lowest measured ratio.
     """
     T = _vec(temp_c); r = _vec(mu_ratio)
+    grid, top = np.linspace(T.min(), T.max(), 300), T.max()  # pragma: no mutate (search grid)
     best = None
-    for onset in np.linspace(T.min(), T.max(), 300):  # pragma: no mutate (search grid)
-        hot = T > onset
-        if np.count_nonzero(hot) < 2:
+    for onset in grid:
+        if np.count_nonzero(T > onset) < 2:
             break                           # onsets only rise: no later one has two hot points either
-        x = T[hot] - onset
-        s = float(np.sum(x * (1.0 - r[hot])) / np.sum(x * x))
-        pred = np.where(hot, 1.0 - s * (T - onset), 1.0)
-        err = float(np.sqrt(np.mean((r - pred) ** 2)))
-        if best is None or err < best[2]:  # pragma: no mutate (float threshold: the two comparisons differ only on exact equality)
-            best = (onset, s, err)
+        # the loss grows from the onset to `end` and stays there: a floor inside the test, or none if `end` is the top
+        end = grid[grid > onset]
+        rise = np.clip((T - onset) / (end[:, None] - onset), 0.0, 1.0)
+        loss = rise @ (1.0 - r) / np.sum(rise * rise, axis=1)
+        err = np.sqrt(np.mean((1.0 - r - loss[:, None] * rise) ** 2, axis=1))
+        k = end.size - 1 - int(np.argmin(err[::-1]))  # pragma: no mutate (on a tie, no floor)
+        if best is None or err[k] < best[3]:  # pragma: no mutate (float threshold: the two comparisons differ only on exact equality)
+            best = (onset, end[k], loss[k], err[k])
     if best is None:
         raise ValueError("fit_fade_law needs temperatures above an onset.")
-    return {"T_fade_onset_c": float(best[0]), "fade_per_C": max(best[1], 0.0),
-            "fade_floor": float(np.min(r)), "rms": best[2]}
+    onset, end, loss, err = map(float, best)
+    return {"T_fade_onset_c": onset, "fade_per_C": max(loss / (end - onset), 0.0),
+            "fade_floor": 1.0 - loss if end < top else float(np.min(r)), "rms": err}
 
 
 def fit_plunge_friction(torque_nm, axial_force_n,
