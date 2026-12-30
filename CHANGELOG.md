@@ -3,6 +3,13 @@
 
 ## Unreleased
 
+**New: one spur gear stage** (`suspension/spur_gear.py`, from Python only for now). For a motor torque and speed it gives the
+bending stress at the root of both gears' teeth, the contact stress between them, the life of the ball bearings and the
+fatigue safety of a shaft that bends and turns. The bending factor is calculated from the tooth shape instead of read from
+a chart. Compared with Shigley's worked examples: contact stress within 0.5 %, bending stress within 5 %, bearing life and
+shaft safety the same. A separate 2D finite element check of one design gave 2 % more bending stress in the pinion and
+13 % more in the gear. Oil, heat, scuffing, noise, profile shift and shaft deflection are not included.
+
 **Battery cooling: your own pack shape and openings, and warmer cells at the air's outlet.**
 
 - New in the battery cooling panel: **cells side by side across the air** (it used to assume a roughly square pack) and the
