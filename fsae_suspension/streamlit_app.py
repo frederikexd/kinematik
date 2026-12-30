@@ -10035,8 +10035,8 @@ def _pcm_cooling_band(rows, cols, series, par, ambient_c, pitch_mm, ducted, cfm,
         cell.pitch_mm = pitch_mm
     layout = pack_mod.PackLayout(rows=rows, cols=cols, series=series, parallel=par, cell=cell, ambient_c=ambient_c,
                                  r_interconnect_ohm=r_link_ohm)
-    t = np.arange(0.0, stint_s + 0.25, 0.5)
-    cur = 0.4 * peak_a + peak_a * np.clip(np.sin(2 * np.pi * t / 8), 0, 1)
+    from suspension.pack_report import stint_load
+    t, cur = stint_load(peak_a, stint_s)
     air = _cl.duct_air(cell_name, cfm) if ducted else pack_mod.AirflowParams()
     return pack_mod.cooling_band(layout, t, cur, airflow=air)
 
@@ -34638,6 +34638,8 @@ with tab_tractive:
                          "pre-validation figure, not a sign-off number: confirm with a measured pack.")
               if _from_fan and _cfm > 0:
                   _prep_ui.render(_prep_run)
+                  from ui import fan_gap as _fan_gap_ui
+                  _fan_gap_ui.render(_prep_run)
               _share = _layout.cell_current_share()
               _icell = float(np.max(_cur)) * (float(np.max(_share)) if _share is not None
                                               else 1.0 / max(int(_par), 1))

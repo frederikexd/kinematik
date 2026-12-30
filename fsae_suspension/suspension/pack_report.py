@@ -42,11 +42,21 @@ class PackRun:
         """What the fans move between the cells (cfm), with the opening and the open channels."""
         return pf.pack_airflow(self.layout, self.fan.through_opening(self.opening_cm2), self.air, bypass=self.bypass)
 
+    def average_cell_a(self) -> float:
+        """Average (RMS) current of one cell, A."""
+        return self.peak_a * CURRENT_RMS_OF_PEAK / max(self.layout.parallel, 1)
+
     def needed_pa(self, cells_cfm: float) -> tuple[float, float]:
         """(total airflow in cfm, pressure in Pa the fans must give) for `cells_cfm` between the cells."""
         pack = pf.pack_pressure_pa(cells_cfm, self.layout, self.air)
         total = cells_cfm + pf.bypass_cfm(pack, self.layout, self.bypass, self.air)
         return total, pack + pf.opening_pressure_pa(total, self.opening_cm2)
+
+
+def stint_load(peak_a: float, stint_s: float) -> tuple[np.ndarray, np.ndarray]:
+    """(time in s, pack current in A) of the battery cooling panel's load: 8 s pulses from 0.4 to 1.4 times `peak_a`."""
+    t = np.arange(0.0, stint_s + 0.25, 0.5)
+    return t, 0.4 * peak_a + peak_a * np.clip(np.sin(2 * np.pi * t / 8), 0, 1)
 
 
 def _m3min(cfm: float) -> str:
@@ -93,7 +103,7 @@ def report_markdown(runs: list[PackRun], *, date: str, made_for: str = "", made_
     row("Cells across the air, and behind each other", lambda r: f"{r.layout.rows} x {r.layout.cols}")
     row("Cell pitch", lambda r: f"{r.layout.cell.pitch_mm:g} mm")
     row("Resistance of one cell", lambda r: f"{r.r_dc_mohm:g} mΩ")
-    row("Average (RMS) current per cell", lambda r: f"{r.peak_a * CURRENT_RMS_OF_PEAK / max(r.layout.parallel, 1):.1f} A")
+    row("Average (RMS) current per cell", lambda r: f"{r.average_cell_a():.1f} A")
     row("Air going in", lambda r: f"{r.layout.ambient_c:g} °C")
     row("Fans, and one fan's free airflow", lambda r: f"{r.fan.count} x {r.fan.curve()[0][-1] / r.fan.count / pf.CFM_PER['m³/min']:.2f} m³/min")
     row("Smallest opening", lambda r: f"{r.opening_cm2:g} cm²" if r.opening_cm2 > 0 else "left out")
@@ -157,12 +167,16 @@ def chart_png(runs: list[PackRun]) -> bytes | None:
 
 def report_pdf(runs: list[PackRun], **words) -> bytes:
     """The report as PDF bytes. `words` are `report_markdown`'s: date, made_for, made_by, conclusion, assumed."""
+    return _pdf_bytes(report_markdown(runs, **words), {CHART: chart_png(runs)})
+
+
+def _pdf_bytes(markdown: str, figures: dict[str, bytes | None]) -> bytes:
+    """Markdown and its charts as PDF bytes; a chart that is None is left out with a note."""
     import tempfile
     from pathlib import Path
 
     from .project import render_pdf
-    png = chart_png(runs)
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "report.pdf"
-        render_pdf(report_markdown(runs, **words), str(path), figures={CHART: png} if png else None)
+        render_pdf(markdown, str(path), figures={k: v for k, v in figures.items() if v})
         return path.read_bytes()

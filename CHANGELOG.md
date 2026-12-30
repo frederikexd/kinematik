@@ -15,6 +15,10 @@
 - New: **a report of the layouts you tried.** Save each one under a name in the panel, write your own conclusion, and download a PDF
   with the results, the inputs and the pressure chart side by side (`suspension/pack_report.py`).
 
+- New: **how much room to leave between the exhaust channel and the fans.** A sweep of the gap gives the airflow, the hottest cell and
+  the weight of the taller wall, and the gap that already gives 90 % of the gain. When the whole lid goes up, it also shows how much
+  air skips the cells by going over them (`suspension/fan_gap.py`).
+
 These are estimates. The new parts match separate calculations of the same formulas, not a measured pack.
 
 **New: choose your competition.** The sidebar now asks for it: Formula SAE, Formula Student (Germany) or Formula Student UK. The
