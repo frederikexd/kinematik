@@ -1,0 +1,364 @@
+{
+ "A": {
+  "verdict": "hit",
+  "counts": {
+   "hit": 17,
+   "partial": 2,
+   "miss": 0
+  },
+  "points": [
+   {
+    "run": "BL, 42 km/h",
+    "measured": 322.5,
+    "predicted": 309.9,
+    "error": -0.0391,
+    "in_tool_range": true,
+    "error_unchanged": -0.0781,
+    "verdict": "hit"
+   },
+   {
+    "run": "BL, 60 km/h",
+    "measured": 410.5,
+    "predicted": 410.1,
+    "error": -0.001,
+    "in_tool_range": true,
+    "error_unchanged": -0.2758,
+    "verdict": "hit"
+   },
+   {
+    "run": "BL, 80 km/h",
+    "measured": 485.9,
+    "predicted": 516.8,
+    "error": 0.0636,
+    "in_tool_range": true,
+    "error_unchanged": 0.2723,
+    "verdict": "hit"
+   },
+   {
+    "run": "BL, 88 km/h",
+    "measured": 559.7,
+    "predicted": 570.8,
+    "error": 0.0198,
+    "in_tool_range": true,
+    "error_unchanged": 0.1045,
+    "verdict": "hit"
+   },
+   {
+    "run": "BL, 100 km/h",
+    "measured": 582.6,
+    "predicted": 622.8,
+    "error": 0.069,
+    "in_tool_range": true,
+    "error_unchanged": 0.0611,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 1, 42 km/h",
+    "measured": 360.3,
+    "predicted": 384.7,
+    "error": 0.0677,
+    "in_tool_range": false,
+    "error_unchanged": -0.1749,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 1, 60 km/h",
+    "measured": 457.0,
+    "predicted": 480.7,
+    "error": 0.0519,
+    "in_tool_range": true,
+    "error_unchanged": 0.3527,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 1, 88 km/h",
+    "measured": 611.7,
+    "predicted": 673.9,
+    "error": 0.1017,
+    "in_tool_range": false,
+    "error_unchanged": 0.0106,
+    "verdict": "partial"
+   },
+   {
+    "run": "Mod 1, 100 km/h",
+    "measured": 661.7,
+    "predicted": 737.0,
+    "error": 0.1138,
+    "in_tool_range": false,
+    "error_unchanged": -0.0657,
+    "verdict": "partial"
+   },
+   {
+    "run": "Mod 2, 60 km/h",
+    "measured": 376.4,
+    "predicted": 374.4,
+    "error": -0.0053,
+    "in_tool_range": true,
+    "error_unchanged": -0.2101,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 2, 88 km/h",
+    "measured": 498.2,
+    "predicted": 510.9,
+    "error": 0.0255,
+    "in_tool_range": true,
+    "error_unchanged": 0.2409,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 2, 100 km/h",
+    "measured": 541.6,
+    "predicted": 577.3,
+    "error": 0.0659,
+    "in_tool_range": true,
+    "error_unchanged": 0.1414,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 3, 42 km/h",
+    "measured": 573.9,
+    "predicted": 573.0,
+    "error": -0.0016,
+    "in_tool_range": true,
+    "error_unchanged": 0.0772,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 3, 60 km/h",
+    "measured": 603.9,
+    "predicted": 596.8,
+    "error": -0.0118,
+    "in_tool_range": true,
+    "error_unchanged": 0.0237,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 3, 88 km/h",
+    "measured": 684.3,
+    "predicted": 671.8,
+    "error": -0.0183,
+    "in_tool_range": true,
+    "error_unchanged": -0.0966,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 3, 100 km/h",
+    "measured": 697.4,
+    "predicted": 710.0,
+    "error": 0.0181,
+    "in_tool_range": true,
+    "error_unchanged": -0.1136,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 7, 42 km/h",
+    "measured": 581.6,
+    "predicted": 587.9,
+    "error": 0.0108,
+    "in_tool_range": true,
+    "error_unchanged": 0.0629,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 7, 88 km/h",
+    "measured": 694.8,
+    "predicted": 714.8,
+    "error": 0.0288,
+    "in_tool_range": true,
+    "error_unchanged": -0.1102,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 7, 100 km/h",
+    "measured": 737.3,
+    "predicted": 774.6,
+    "error": 0.0506,
+    "in_tool_range": true,
+    "error_unchanged": -0.1615,
+    "verdict": "hit"
+   }
+  ]
+ },
+ "B": {
+  "verdict": "partial",
+  "counts": {
+   "hit": 15,
+   "partial": 4,
+   "miss": 0
+  },
+  "points": [
+   {
+    "run": "BL, 42 km/h",
+    "measured": 322.5,
+    "predicted": 317.7,
+    "error": -0.0149,
+    "in_tool_range": true,
+    "error_unchanged": 0.0518,
+    "verdict": "hit"
+   },
+   {
+    "run": "BL, 60 km/h",
+    "measured": 410.5,
+    "predicted": 421.9,
+    "error": 0.0278,
+    "in_tool_range": true,
+    "error_unchanged": -0.1737,
+    "verdict": "hit"
+   },
+   {
+    "run": "BL, 80 km/h",
+    "measured": 485.9,
+    "predicted": 532.9,
+    "error": 0.0967,
+    "in_tool_range": false,
+    "error_unchanged": 0.2745,
+    "verdict": "hit"
+   },
+   {
+    "run": "BL, 88 km/h",
+    "measured": 559.7,
+    "predicted": 589.2,
+    "error": 0.0527,
+    "in_tool_range": true,
+    "error_unchanged": 0.1065,
+    "verdict": "hit"
+   },
+   {
+    "run": "BL, 100 km/h",
+    "measured": 582.6,
+    "predicted": 643.4,
+    "error": 0.1044,
+    "in_tool_range": false,
+    "error_unchanged": 0.063,
+    "verdict": "partial"
+   },
+   {
+    "run": "Mod 1, 42 km/h",
+    "measured": 360.3,
+    "predicted": 395.5,
+    "error": 0.0977,
+    "in_tool_range": false,
+    "error_unchanged": -0.0586,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 1, 60 km/h",
+    "measured": 457.0,
+    "predicted": 495.5,
+    "error": 0.0842,
+    "in_tool_range": false,
+    "error_unchanged": -0.2578,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 1, 88 km/h",
+    "measured": 611.7,
+    "predicted": 697.0,
+    "error": 0.1394,
+    "in_tool_range": false,
+    "error_unchanged": 0.0124,
+    "verdict": "partial"
+   },
+   {
+    "run": "Mod 1, 100 km/h",
+    "measured": 661.7,
+    "predicted": 762.9,
+    "error": 0.1529,
+    "in_tool_range": false,
+    "error_unchanged": -0.0641,
+    "verdict": "partial"
+   },
+   {
+    "run": "Mod 2, 60 km/h",
+    "measured": 376.4,
+    "predicted": 384.8,
+    "error": 0.0223,
+    "in_tool_range": true,
+    "error_unchanged": -0.0988,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 2, 88 km/h",
+    "measured": 498.2,
+    "predicted": 526.6,
+    "error": 0.057,
+    "in_tool_range": true,
+    "error_unchanged": 0.2431,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 2, 100 km/h",
+    "measured": 541.6,
+    "predicted": 595.9,
+    "error": 0.1003,
+    "in_tool_range": false,
+    "error_unchanged": 0.1435,
+    "verdict": "partial"
+   },
+   {
+    "run": "Mod 3, 42 km/h",
+    "measured": 573.9,
+    "predicted": 591.9,
+    "error": 0.0314,
+    "in_tool_range": true,
+    "error_unchanged": 0.0791,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 3, 60 km/h",
+    "measured": 603.9,
+    "predicted": 616.8,
+    "error": 0.0214,
+    "in_tool_range": true,
+    "error_unchanged": 0.0255,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 3, 88 km/h",
+    "measured": 684.3,
+    "predicted": 694.8,
+    "error": 0.0153,
+    "in_tool_range": true,
+    "error_unchanged": -0.095,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 3, 100 km/h",
+    "measured": 697.4,
+    "predicted": 734.7,
+    "error": 0.0535,
+    "in_tool_range": true,
+    "error_unchanged": -0.112,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 7, 42 km/h",
+    "measured": 581.6,
+    "predicted": 607.5,
+    "error": 0.0445,
+    "in_tool_range": true,
+    "error_unchanged": 0.0648,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 7, 88 km/h",
+    "measured": 694.8,
+    "predicted": 739.8,
+    "error": 0.0648,
+    "in_tool_range": true,
+    "error_unchanged": -0.1087,
+    "verdict": "hit"
+   },
+   {
+    "run": "Mod 7, 100 km/h",
+    "measured": 737.3,
+    "predicted": 802.4,
+    "error": 0.0883,
+    "in_tool_range": false,
+    "error_unchanged": -0.16,
+    "verdict": "hit"
+   }
+  ]
+ }
+}

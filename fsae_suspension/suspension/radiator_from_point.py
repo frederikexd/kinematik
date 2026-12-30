@@ -12,12 +12,14 @@ cooling.ua_at_flow. No core dimensions are used.
 **Two points at different air flows are much better than one.** Radiators differ in how strongly their UA follows the
 air flow, and one point cannot show it. With a second point that exponent is solved instead of assumed.
 
-How far it has been tested, all on published wind-tunnel measurements. Blind, from one point: a louvered core at half to
+How far it has been tested, all on published measurements. Blind, from one point: a louvered core at half to
 twice its air flow, 3 of 3 within 10 % (benchmarks/published_michigan_louvered). Blind, from two points: a car radiator at
 air speeds up to 2.2 m/s, 6 of 6 within 5 % (benchmarks/published_taler_radiator). In an open check on 20 measured heat
 exchangers (tests/test_radiator_from_point.py) the UA from one point was within 20 % for 89 % of the predictions and up to
 39 % off; from two points, within 10 % for 99 %. The range reported with each result holds at least 99 % of those.
-Changing the coolant flow was up to 15 % off. Not tested on a car. Outside the tested air flows a result is marked.
+Changing the coolant flow was up to 15 % off. In an open check on a road car while driving, 19 of 19 runs were within 16 %,
+mostly too high, and uneven air explains little of it (benchmarks/falcon_road). Not tested on a
+Formula Student car. Outside the tested air flows a result is marked.
 
 A wrong measurement carries straight through: the coolant's temperature drop is often small, so match both sensors in
 the same water first.
@@ -188,7 +190,7 @@ def summary(res: dict) -> str:
         lines.append("The coolant flow differs from the measured one: up to 15 % off in earlier tests.")
     if sensor_warning(res):
         lines.append(sensor_warning(res))
-    lines.append("Checked on published wind-tunnel measurements, not on a car.")
+    lines.append("Checked on published measurements. On a road car it read up to 15 % too high; not tested on a Formula Student car.")
     return "\n".join(lines)
 
 

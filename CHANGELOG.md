@@ -3,6 +3,11 @@
 
 ## Unreleased
 
+**The two-point radiator method checked on a car while driving.** An open check, not a blind test, against a published study of a
+Ford Falcon on a road at 42 to 100 km/h. From two road points, 17 of 19 runs were within 10 % and the worst 11 % off. From two wind
+tunnel points, 15 of 19 and 15 %. It was mostly too high; uneven air explains only a small part of that. The report now
+says so (`benchmarks/falcon_road`).
+
 **First blind test of the two-point radiator method: a hit.** From a published car radiator's heat at two measured air speeds,
 KinematiK predicted it at two others: 6 of 6 runs within 5 %, all inside the range it reports. One radiator in a laboratory, with
 air up to 2.2 m/s, not a car on track (`benchmarks/published_taler_radiator`).
