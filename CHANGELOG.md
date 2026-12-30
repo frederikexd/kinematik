@@ -26,6 +26,11 @@ speed, which read too low once the flow turns turbulent (above a Reynolds number
 turbulent correlation (`suspension/radiator_geometry.py`). On a published measured fin surface, 12 of 12 points are within 20 %,
 against 3 of 12 before. This is an open check, not a blind test. Low air speeds are unchanged; run it again if yours are higher.
 
+**Two blind tests on car radiators from a 1975 wind tunnel paper: one miss, one hit.** Rating a plain-finned core from its dimensions
+missed: about half the measured heat transfer. Predicting a louvered core at other air flows from one measured point hit: 3 of 3 points,
+all within 10 %. So measure your radiator once and scale from there; treat a rating from its dimensions as rough
+(`benchmarks/published_michigan_radiator`, `benchmarks/published_michigan_louvered`).
+
 **New: choose your competition.** The sidebar now asks for it: Formula SAE, Formula Student (Germany) or Formula Student UK. The
 checks and points follow that 2027 rulebook, and results name it (`suspension/rulebook.py`). Formula SAE stays the default, so
 nothing changes until you choose. The choice is saved with your project, and Express follows the competition you name in your

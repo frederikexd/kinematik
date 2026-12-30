@@ -280,9 +280,12 @@
     "REGISTRATION.md",
     "predictions.json"
    ],
-   "results": [],
-   "status": "waiting",
-   "verdict": "waiting for the louvered core's curve to be read (Figure 2)",
+   "results": [
+    "RESULTS.md",
+    "results.json"
+   ],
+   "status": "scored",
+   "verdict": "hit: 3 of 3 points, from one measured point",
    "source": "Yang and Clark, University of Michigan, 1975",
    "scored_by": "author"
   },
