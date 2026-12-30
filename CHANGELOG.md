@@ -31,6 +31,13 @@ missed: about half the measured heat transfer. Predicting a louvered core at oth
 all within 10 %. So measure your radiator once and scale from there; treat a rating from its dimensions as rough
 (`benchmarks/published_michigan_radiator`, `benchmarks/published_michigan_louvered`).
 
+**New: measure your radiator once, and get its heat at other air speeds.** A new panel in the Powertrain tab takes one measured point
+and predicts the heat from half to twice that air flow, and at other temperatures (`suspension/radiator_from_point.py`). This is the
+method that hit its blind test. It warns when your two temperature sensors are too far apart to trust.
+
+**The radiator check from dimensions now says it is rough.** It missed its blind test, so don't choose a radiator from it. Its numbers
+are unchanged, and the most heat the air can carry still holds.
+
 **New: choose your competition.** The sidebar now asks for it: Formula SAE, Formula Student (Germany) or Formula Student UK. The
 checks and points follow that 2027 rulebook, and results name it (`suspension/rulebook.py`). Formula SAE stays the default, so
 nothing changes until you choose. The choice is saved with your project, and Express follows the competition you name in your

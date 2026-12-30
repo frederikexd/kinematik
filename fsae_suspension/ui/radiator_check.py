@@ -97,11 +97,13 @@ def render():
         key, label, lo, hi, _default, step = _NUMBERS[field]
         return col.number_input(label, min_value=lo, max_value=hi, step=step, key=key)
 
-    with st.expander("🧊 Radiator design check: can it reject your target heat, from its core size?", expanded=False):
+    with st.expander("🧊 No measurement yet? Rough radiator check from its core size", expanded=False):
         st.caption(
             "For a radiator with no datasheet rating. The UA comes from the core geometry with plain fins (no louvres), "
-            "the heat from effectiveness-NTU. The tube rows are treated as one deep tube. A design check, not a "
-            "validation: nothing here is measured.")
+            "the heat from effectiveness-NTU. The tube rows are treated as one deep tube. ")
+        st.warning("**Rough, don't choose a radiator from this.** In a blind test on a published radiator, this rating "
+                   "was about half the measured heat transfer on the air side. The most heat the air can carry is an "
+                   "energy balance and still holds. If you can measure one point, use the panel above.")
         up = st.file_uploader("Load saved inputs (JSON)", type=["json"], key="rc_upload",
                               help="A file from 'Download these inputs' below, or the --config file of "
                                    "python -m suspension.radiator_check.")

@@ -21480,6 +21480,12 @@ with tab_ev:
   try:
     _subsystem_cad_import("powertrain", key_prefix="ev")       # engine or motor CAD: both car types
     _subsystem_cad_import("cooling", key_prefix="ev_cooling")
+    # --- A radiator measured once, at other air flows (ui/radiator_from_point.py): EV and ICE alike. --- #
+    try:
+      from ui import radiator_from_point as _rp_ui
+      _rp_ui.render()
+    except Exception as _rp_err:          # noqa: BLE001 — a broken panel must not kill the tab
+      st.error(f"Radiator from one point failed to render: {_rp_err}")
     # --- Radiator design check from core size at a design point (ui/radiator_check.py): EV and ICE alike. --- #
     try:
       from ui import radiator_check as _rc_ui

@@ -14,8 +14,10 @@ and treating the tube rows as one deep tube.
 What it reports at the design point: the UA the target needs, the UA and heat from the geometry with plain fins, the
 same times a model factor (for example 1.4, what Nottingham's plain-finned radiator shed over the geometry rating,
 docs/case-studies/uon-cooling-blind-miss.md), the factor still missing to reach the target, and the most heat the air
-can carry at full and half air flow (air heated to the coolant's inlet temperature). A design check, not a
-validation: nothing here was measured.
+can carry at full and half air flow (air heated to the coolant's inlet temperature). A rough design check: in a blind
+test on a published radiator the plain-fin rating was about half the measured air-side heat transfer
+(benchmarks/published_michigan_radiator). The air limit is an energy balance and holds. With one measured point, use
+radiator_from_point.
 
     python -m suspension.radiator_check --config radiator.json
 """
@@ -133,6 +135,11 @@ def check(dp: RadiatorDesignPoint) -> dict:
                 air_limit_half_flow_kw=0.5 * m_air * rg.AIR_CP_J_KGK * dt / 1000.0)
 
 
+ROUGH = ("Rough, not for choosing a radiator: rating one from its dimensions missed a blind test on a published radiator "
+         "(air side 38 to 49 % too low, and 13 to 29 % too low with the 1.4). Measure one point and use "
+         "radiator_from_point instead.")
+
+
 def summary(res: dict) -> str:
     """A short plain-text report of check()."""
     qs = [r["q_kw"] for r in res["rows"]]
@@ -149,6 +156,7 @@ def summary(res: dict) -> str:
     need = [r["extra_factor_needed"] for r in res["rows"] if r["extra_factor_needed"] is not None]
     if need:
         lines.append(f"Still missing to reach the target: {min(need):.2f} to {max(need):.2f} times the factored UA.")
+    lines.append(ROUGH)
     return "\n".join(lines)
 
 
