@@ -1,0 +1,38 @@
+{
+ "read_from": "Figure 5, dry plain-finned curve (solid, spray rate 0.0)",
+ "verdict": "miss",
+ "points": [
+  {
+   "re": 500,
+   "j_measured": 0.01775,
+   "j_predicted": 0.011056,
+   "error_pct": -37.7,
+   "verdict": "miss",
+   "with_1_4_error_pct_not_scored": -12.8
+  },
+  {
+   "re": 1000,
+   "j_measured": 0.01172,
+   "j_predicted": 0.006187,
+   "error_pct": -47.2,
+   "verdict": "miss",
+   "with_1_4_error_pct_not_scored": -26.1
+  },
+  {
+   "re": 1500,
+   "j_measured": 0.00936,
+   "j_predicted": 0.004778,
+   "error_pct": -48.9,
+   "verdict": "miss",
+   "with_1_4_error_pct_not_scored": -28.5
+  },
+  {
+   "re": 2000,
+   "j_measured": 0.00806,
+   "j_predicted": 0.004428,
+   "error_pct": -45.1,
+   "verdict": "miss",
+   "with_1_4_error_pct_not_scored": -23.1
+  }
+ ]
+}

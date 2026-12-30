@@ -262,9 +262,12 @@
     "REGISTRATION.md",
     "predictions.json"
    ],
-   "results": [],
-   "status": "waiting",
-   "verdict": "waiting for the measured curve to be read (Figure 5)",
+   "results": [
+    "RESULTS.md",
+    "results.json"
+   ],
+   "status": "scored",
+   "verdict": "miss: about half the measured heat transfer, 4 of 4 points",
    "source": "Yang and Clark, University of Michigan, 1975",
    "scored_by": "author"
   },
