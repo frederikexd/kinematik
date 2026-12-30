@@ -22,7 +22,11 @@ fin passages leave laminar flow gradually. Checked in the open, not blind, again
 (benchmarks/platefin_measured): 12 of 12 points within 20 %, against 3 of 12 with the laminar film alone.
 Air and water properties follow the temperature (Sutherland's law; Vogel's equation for water viscosity).
 
-Textbook correlations, not fitted to any radiator: no louvres, no fin-to-tube contact resistance, no fouling,
+Louvered fins (FlatTubeCore.louver) use the measured correlation of Chang and Wang (1997) instead for the air film. In an
+open check on a published louvered radiator it was within 15 % of the measured j at Re 500 to 4000 from the dimensions
+alone (benchmarks/louver_measured); it has no blind test yet.
+
+Plain fins: textbook correlations, not fitted to any radiator: no louvres, no fin-to-tube contact resistance, no fouling,
 no maldistribution of air or water. Written before any team's logged temperatures were received.
 """
 from __future__ import annotations
@@ -33,6 +37,15 @@ from dataclasses import dataclass
 AIR_CP_J_KGK = 1007.0
 WATER_CP_J_KGK = 4180.0
 WATER_RHO_KG_M3 = 997.0
+
+
+@dataclass
+class Louver:
+    """A louvered fin's cuts: the louver pitch along the air path and the louver's length across the gap between
+    tubes, both in m, and its angle in degrees."""
+    pitch_m: float
+    length_m: float
+    angle_deg: float
 
 
 @dataclass
@@ -54,6 +67,7 @@ class FlatTubeCore:
     fin_thickness_m: float = 0.0001
     fin_k_w_mk: float = 180.0              # aluminium alloy
     wall_k_w_mk: float = 180.0
+    louver: Louver | None = None           # louvered fins; None for plain ones
 
     @property
     def face_area_m2(self) -> float:
@@ -105,6 +119,20 @@ def nu_air(re: float, pr: float, dh_m: float, length_m: float, aspect: float) ->
     return (lam ** 3 + nu_gnielinski(re, pr) ** 3) ** (1.0 / 3.0)
 
 
+LOUVER_RE_RANGE = (100.0, 3000.0)         # louver-pitch Reynolds number the correlation was made for
+
+
+def j_louver(re_lp: float, louver: Louver, *, fin_pitch_m: float, gap_m: float, depth_m: float, tube_pitch_m: float,
+             fin_thickness_m: float) -> float:
+    """Colburn j (dimensionless) of louvered fins between flat tubes at a louver-pitch Reynolds number re_lp
+    (dimensionless), lengths in m: the correlation of Chang and Wang (1997), made from 91 measured heat exchangers.
+    They report 89.3 % of the corrugated-fin data within 15 %."""
+    lp = louver.pitch_m
+    return (re_lp ** -0.49 * (louver.angle_deg / 90.0) ** 0.27 * (fin_pitch_m / lp) ** -0.14 * (gap_m / lp) ** -0.29
+            * (depth_m / lp) ** -0.23 * (louver.length_m / lp) ** 0.68 * (tube_pitch_m / lp) ** -0.28
+            * (fin_thickness_m / lp) ** -0.05)
+
+
 def air_props(t_c: float) -> tuple[float, float, float]:
     """Air viscosity (Pa·s), conductivity (W/m·K) and Prandtl number (dimensionless) at t_c (°C), at 1 atm."""
     t = t_c + 273.15
@@ -147,7 +175,17 @@ def ua_from_geometry(core: FlatTubeCore, air_mass_flow_kg_s: float, water_mass_f
 
     mu_a, k_a, pr_a = air_props(air_c)
     re_a = air_mass_flow_kg_s / a_free * dh / mu_a
-    h_a = nu_air(re_a, pr_a, dh, length, aspect) * k_a / dh
+    if core.louver is None:
+        h_a = nu_air(re_a, pr_a, dh, length, aspect) * k_a / dh
+    else:
+        if min(core.louver.pitch_m, core.louver.length_m, core.louver.angle_deg) <= 0 or core.louver.length_m > g:
+            raise ValueError("the louver's pitch, length and angle must be positive, and its length at most the gap")
+        flux = air_mass_flow_kg_s / a_free
+        out["re_louver"] = flux * core.louver.pitch_m / mu_a
+        j = j_louver(out["re_louver"], core.louver, fin_pitch_m=pitch, gap_m=g, depth_m=core.core_depth_m,
+                     tube_pitch_m=g + core.channel_inner_height_m + 2.0 * core.channel_wall_m,
+                     fin_thickness_m=core.fin_thickness_m)
+        h_a = j * flux * AIR_CP_J_KGK / pr_a ** (2.0 / 3.0)
     a_air = lanes * restarts * 2.0 * (w + h_p) * length
     # Primary surface: the channel faces the passages touch. The rest (fin walls, any separators) is fin, conducting
     # from the channel on each side towards the middle of the gap.

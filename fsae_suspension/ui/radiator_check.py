@@ -11,9 +11,11 @@ def _table(res: dict):
     import pandas as pd
     return pd.DataFrame([{
         "assumed fin gap (mm)": r["fin_gap_mm"], "tubes": r["n_tubes"], "fins per row": r["fins_per_row"],
-        "UA plain fins (W/K)": round(r["ua_w_per_k"]), "heat plain fins (kW)": round(r["q_kw"], 1),
-        f"UA × {res['model_factor']:g} (W/K)": round(r["ua_factored_w_per_k"]),
-        f"heat × {res['model_factor']:g} (kW)": round(r["q_factored_kw"], 1),
+        **({"UA (W/K)": round(r["ua_w_per_k"]), "heat (kW)": round(r["q_kw"], 1)} if res["louvered"] else {
+            "UA plain fins (W/K)": round(r["ua_w_per_k"]), "heat plain fins (kW)": round(r["q_kw"], 1)}),
+        **({} if res["louvered"] else {
+            f"UA × {res['model_factor']:g} (W/K)": round(r["ua_factored_w_per_k"]),
+            f"heat × {res['model_factor']:g} (kW)": round(r["q_factored_kw"], 1)}),
         "factor still missing": (None if r["extra_factor_needed"] is None else round(r["extra_factor_needed"], 2)),
     } for r in res["rows"]])
 
@@ -34,6 +36,12 @@ _NUMBERS = {
     "tube_wall_mm": ("rc_tw", "Tube wall (mm)", 0.05, 5.0, 0.3, 0.05),
     "model_factor": ("rc_f", "Model factor on the plain-fin UA", 0.5, 5.0, 1.4, 0.1),
 }
+_LOUVERS = {
+    "louver_pitch_mm": ("rc_lp", "Louver pitch, along the air path (mm)", 0.3, 5.0, 1.2, 0.1),
+    "louver_length_mm": ("rc_ll", "Louver length, across the gap (mm)", 1.0, 20.0, 5.0, 0.1),
+    "louver_angle_deg": ("rc_la", "Louver angle (degrees)", 5.0, 45.0, 27.0, 1.0),
+}
+_FINS_KEY, _FINS = "rc_fins", ("Plain", "Louvered")
 _AIR_SPEED = ("rc_air_v", "Air speed through the core (m/s)", 0.1, 50.0, 5.0, 0.1)
 _GAPS_KEY, _COOL_KEY, _AIR_MODE_KEY = "rc_gaps", "rc_cool", "rc_air_mode"
 _AIR_MODES = ("Air flow (m³/h)", "Air speed through the core (m/s)")
@@ -58,8 +66,10 @@ def session_values_from_json(data: dict) -> dict:
         raise ValueError("the file must hold one JSON object of design-point fields")
     out = {}
     for name, value in data.items():
-        if name in _NUMBERS:
-            key, label, lo, hi, _, _ = _NUMBERS[name]
+        if name in _LOUVERS and value is None:
+            continue
+        if name in _NUMBERS or name in _LOUVERS:
+            key, label, lo, hi, _, _ = {**_NUMBERS, **_LOUVERS}[name]
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not lo <= value <= hi:
                 raise ValueError(f"{label}: {value!r} is outside {lo:g} to {hi:g}")
             out[key] = int(value) if name == "tube_rows" else float(value)
@@ -72,6 +82,7 @@ def session_values_from_json(data: dict) -> dict:
             out[_COOL_KEY] = cooling.coolant(str(value)).key
         else:
             raise ValueError(f"unknown field {name!r}")
+    out[_FINS_KEY] = _FINS[any(data.get(name) is not None for name in _LOUVERS)]
     if "air_m3_h" in data:
         out[_AIR_MODE_KEY] = _AIR_MODES[0]
     return out
@@ -87,22 +98,24 @@ def render():
     from suspension import radiator_check as rc
 
     ss = st.session_state
-    for key, _label, _lo, _hi, default, _step in list(_NUMBERS.values()) + [_AIR_SPEED]:
+    for key, _label, _lo, _hi, default, _step in list(_NUMBERS.values()) + list(_LOUVERS.values()) + [_AIR_SPEED]:
         ss.setdefault(key, default)
     ss.setdefault(_GAPS_KEY, "6, 8, 10")
     ss.setdefault(_COOL_KEY, "water")
+    ss.setdefault(_FINS_KEY, _FINS[0])
     ss.setdefault(_AIR_MODE_KEY, _AIR_MODES[0])
 
     def num(col, field):
-        key, label, lo, hi, _default, step = _NUMBERS[field]
+        key, label, lo, hi, _default, step = {**_NUMBERS, **_LOUVERS}[field]
         return col.number_input(label, min_value=lo, max_value=hi, step=step, key=key)
 
     with st.expander("🧊 No measurement yet? Rough radiator check from its core size", expanded=False):
         st.caption(
-            "For a radiator with no datasheet rating. The UA comes from the core geometry with plain fins (no louvres), "
+            "For a radiator with no datasheet rating. The UA comes from the core geometry, with plain or louvered fins, "
             "the heat from effectiveness-NTU. The tube rows are treated as one deep tube. ")
-        st.warning("**Rough, don't choose a radiator from this.** In a blind test on a published radiator, this rating "
-                   "was about half the measured heat transfer on the air side. The most heat the air can carry is an "
+        st.warning("**Rough, don't choose a radiator from this alone.** With plain fins, a blind test on a published "
+                   "radiator missed: about half the measured heat transfer on the air side. Louvered fins use a "
+                   "measured formula and were within 12 % on one published radiator, but not in a blind test yet. The most heat the air can carry is an "
                    "energy balance and still holds. If you can measure one point, use the panel above.")
         up = st.file_uploader("Load saved inputs (JSON)", type=["json"], key="rc_upload",
                               help="A file from 'Download these inputs' below, or the --config file of "
@@ -121,6 +134,12 @@ def render():
         c1, c2, c3 = st.columns(3)
         h, w, d = num(c1, "core_height_mm"), num(c2, "core_width_mm"), num(c3, "core_depth_mm")
         rows, pitch = num(c1, "tube_rows"), num(c2, "fin_pitch_mm")
+        fins = st.radio("Fins", _FINS, key=_FINS_KEY, horizontal=True,
+                        help="Louvered fins have rows of small angled slits cut into them. Most car radiators do.")
+        louver = {}
+        if fins == _FINS[1]:
+            c1, c2, c3 = st.columns(3)
+            louver = {name: num(c, name) for c, name in zip((c1, c2, c3), _LOUVERS)}
 
         st.markdown("**Coolant side**")
         c1, c2, c3 = st.columns(3)
@@ -153,7 +172,7 @@ def render():
                 core_height_mm=h, core_width_mm=w, core_depth_mm=d, tube_rows=int(rows), fin_pitch_mm=pitch,
                 coolant_lpm=lpm, coolant_in_c=t_cool, air_m3_h=air, air_in_c=t_air, target_kw=target,
                 coolant_key=cool_key, fin_gaps_mm=parse_gaps(gaps_text), tube_inner_height_mm=t_in,
-                tube_wall_mm=t_wall, model_factor=factor)
+                tube_wall_mm=t_wall, model_factor=factor, **louver)
             res = rc.check(dp)
         except ValueError as e:
             st.error(f"Could not run the check: {e}")

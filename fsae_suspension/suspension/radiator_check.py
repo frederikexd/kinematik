@@ -52,11 +52,22 @@ class RadiatorDesignPoint:
     tube_inner_height_mm: float = 1.4     # assumed
     tube_wall_mm: float = 0.3             # assumed
     model_factor: float = 1.4             # applied on top of the plain-fin UA; 1.0 for the geometry alone
+    louver_pitch_mm: float | None = None  # louvered fins: give all three; model_factor is then not used
+    louver_length_mm: float | None = None    # across the gap between tubes
+    louver_angle_deg: float | None = None
 
 
 def air_density_kg_m3(t_c: float) -> float:
     """Dry air at sea-level pressure (ideal gas), kg/m³."""
     return P_ATM_PA / (R_AIR_J_KGK * (t_c + 273.15))
+
+
+def louvered(dp: RadiatorDesignPoint) -> bool:
+    """Whether the fins are louvered (dimensionless flag). ValueError when only some louver numbers are given."""
+    given = [v is not None for v in (dp.louver_pitch_mm, dp.louver_length_mm, dp.louver_angle_deg)]
+    if any(given) and not all(given):
+        raise ValueError("louvered fins need the louver's pitch, length and angle, all three")
+    return all(given)
 
 
 def _core(dp: RadiatorDesignPoint, gap_mm: float) -> rg.FlatTubeCore:
@@ -68,7 +79,9 @@ def _core(dp: RadiatorDesignPoint, gap_mm: float) -> rg.FlatTubeCore:
                            channel_inner_height_m=inner,
                            channel_inner_depth_m=d - 2.0 * wall * dp.tube_rows,   # the rows as one deep tube
                            fins_per_row=round(w / (dp.fin_pitch_mm / 1000.0)),
-                           fin_rows_per_gap=1, rows_stacked=True, gap_m=gap, channel_wall_m=wall)
+                           fin_rows_per_gap=1, rows_stacked=True, gap_m=gap, channel_wall_m=wall,
+                           louver=(rg.Louver(dp.louver_pitch_mm / 1000.0, dp.louver_length_mm / 1000.0,
+                                             dp.louver_angle_deg) if louvered(dp) else None))
 
 
 def _heat_w(ua: float, m_air: float, m_cool: float, cp: float, dp: RadiatorDesignPoint) -> float:
@@ -118,19 +131,21 @@ def check(dp: RadiatorDesignPoint) -> dict:
     target_w = dp.target_kw * 1000.0
     ua_req = ua_needed_w_per_k(target_w, m_air, m_cool, cool.cp_j_kgk, dp)
     dt = dp.coolant_in_c - dp.air_in_c
+    factor = 1.0 if louvered(dp) else dp.model_factor
     rows = []
     for gap in dp.fin_gaps_mm:
         core = _core(dp, gap)
-        ua = rg.ua_from_geometry(core, m_air, m_cool, dp.air_in_c, dp.coolant_in_c)["ua_w_per_k"]
-        ua_f = ua * dp.model_factor
-        rows.append(dict(fin_gap_mm=gap, n_tubes=core.n_channels, fins_per_row=core.fins_per_row,
+        rated = rg.ua_from_geometry(core, m_air, m_cool, dp.air_in_c, dp.coolant_in_c)
+        ua = rated["ua_w_per_k"]
+        ua_f = ua * factor
+        rows.append(dict(**({"re_louver": rated["re_louver"]} if louvered(dp) else {}), fin_gap_mm=gap, n_tubes=core.n_channels, fins_per_row=core.fins_per_row,
                          ua_w_per_k=ua, q_kw=_heat_w(ua, m_air, m_cool, cool.cp_j_kgk, dp) / 1000.0,
                          ua_factored_w_per_k=ua_f,
                          q_factored_kw=_heat_w(ua_f, m_air, m_cool, cool.cp_j_kgk, dp) / 1000.0,
                          extra_factor_needed=(None if ua_req is None else ua_req / ua_f)))
     return dict(coolant=cool.key, coolant_mass_flow_kg_s=m_cool, air_mass_flow_kg_s=m_air,
                 face_velocity_m_s=dp.air_m3_h / 3600.0 / face_m2, target_kw=dp.target_kw,
-                ua_needed_w_per_k=ua_req, model_factor=dp.model_factor, rows=rows,
+                ua_needed_w_per_k=ua_req, model_factor=factor, louvered=louvered(dp), rows=rows,
                 air_limit_kw=m_air * rg.AIR_CP_J_KGK * dt / 1000.0,
                 air_limit_half_flow_kw=0.5 * m_air * rg.AIR_CP_J_KGK * dt / 1000.0)
 
@@ -138,6 +153,11 @@ def check(dp: RadiatorDesignPoint) -> dict:
 ROUGH = ("Rough, not for choosing a radiator: rating one from its dimensions missed a blind test on a published radiator "
          "(air side 38 to 49 % too low, and 13 to 29 % too low with the 1.4). Measure one point and use "
          "radiator_from_point instead.")
+
+
+LOUVERED = ("Louvered fins, from a published formula: within 15 % for 89 % of the measurements it was made from, and on one "
+            "other published radiator in an open check. Not blind tested yet, and all the air must go through the core. "
+            "One measured point is still better: use radiator_from_point.")
 
 
 def summary(res: dict) -> str:
@@ -149,14 +169,18 @@ def summary(res: dict) -> str:
              (f"UA needed for {res['target_kw']:g} kW: {res['ua_needed_w_per_k']:.0f} W/K."
               if res["ua_needed_w_per_k"] is not None
               else f"No UA reaches {res['target_kw']:g} kW: the flows cannot carry it."),
-             f"Plain fins: {min(qs):.1f} to {max(qs):.1f} kW. Times {res['model_factor']:g}: {min(qf):.1f} to "
-             f"{max(qf):.1f} kW.",
+             (f"Louvered fins: {min(qs):.1f} to {max(qs):.1f} kW." if res["louvered"] else
+              f"Plain fins: {min(qs):.1f} to {max(qs):.1f} kW. Times {res['model_factor']:g}: {min(qf):.1f} to "
+              f"{max(qf):.1f} kW."),
              f"Most the air can carry: {res['air_limit_kw']:.1f} kW at full flow, "
              f"{res['air_limit_half_flow_kw']:.1f} kW at half."]
     need = [r["extra_factor_needed"] for r in res["rows"] if r["extra_factor_needed"] is not None]
     if need:
         lines.append(f"Still missing to reach the target: {min(need):.2f} to {max(need):.2f} times the factored UA.")
-    lines.append(ROUGH)
+    lo, hi = rg.LOUVER_RE_RANGE
+    if any(not lo <= r.get("re_louver", lo) <= hi for r in res["rows"]):
+        lines.append("The air speed is outside the range the louver formula was made for.")
+    lines.append(LOUVERED if res["louvered"] else ROUGH)
     return "\n".join(lines)
 
 

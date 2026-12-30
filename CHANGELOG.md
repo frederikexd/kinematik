@@ -35,6 +35,10 @@ all within 10 %. So measure your radiator once and scale from there; treat a rat
 and predicts the heat from half to twice that air flow, and at other temperatures (`suspension/radiator_from_point.py`). This is the
 method that hit its blind test. It warns when your two temperature sensors are too far apart to trust.
 
+**New: louvered fins in the radiator check.** It treated every fin as plain. Choose "Louvered" and give the louver's pitch, length and
+angle, and it uses a published formula made from 91 measured heat exchangers (Chang and Wang, 1997). On a published louvered radiator
+it was within 12 % at 7 of 7 points from the dimensions alone. That is an open check, not a blind test (`benchmarks/louver_measured`).
+
 **The radiator check from dimensions now says it is rough.** It missed its blind test, so don't choose a radiator from it. Its numbers
 are unchanged, and the most heat the air can carry still holds.
 
