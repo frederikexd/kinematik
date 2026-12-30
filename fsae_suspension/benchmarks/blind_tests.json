@@ -326,6 +326,21 @@
    "scored_by": "author"
   },
   {
+   "id": "afa_motor",
+   "title": "Race car's motor temperature after the driver change, from the part before it",
+   "domain": "Cooling",
+   "folder": "fsae_suspension/benchmarks/afa_motor_temperature",
+   "registration": [
+    "REGISTRATION.md",
+    "predictions.json"
+   ],
+   "results": [],
+   "status": "waiting",
+   "verdict": "waiting for the motor temperatures after the driver change to be read",
+   "source": "public endurance log, Formula Student Korea 2023",
+   "scored_by": "author"
+  },
+  {
    "id": "ijht_radiator",
    "title": "FSAE radiator heat rejection",
    "domain": "Cooling",

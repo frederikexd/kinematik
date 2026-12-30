@@ -1,0 +1,55 @@
+{
+ "highest": {
+  "temp_c": 59.04,
+  "low_c": 54.33,
+  "high_c": 63.75
+ },
+ "not_scored": {
+  "highest_before_the_stop_c": 54.5,
+  "straight_line_highest_c": 76.82
+ },
+ "every_3_min": [
+  {
+   "minute": 23.0,
+   "temp_c": 37.89,
+   "low_c": 35.64,
+   "high_c": 40.15
+  },
+  {
+   "minute": 26.0,
+   "temp_c": 45.83,
+   "low_c": 43.11,
+   "high_c": 48.56
+  },
+  {
+   "minute": 29.0,
+   "temp_c": 52.8,
+   "low_c": 48.87,
+   "high_c": 56.74
+  },
+  {
+   "minute": 32.0,
+   "temp_c": 53.35,
+   "low_c": 49.6,
+   "high_c": 57.09
+  },
+  {
+   "minute": 35.0,
+   "temp_c": 56.75,
+   "low_c": 52.53,
+   "high_c": 60.98
+  },
+  {
+   "minute": 38.0,
+   "temp_c": 58.37,
+   "low_c": 53.8,
+   "high_c": 62.93
+  },
+  {
+   "minute": 41.0,
+   "temp_c": 57.1,
+   "low_c": 52.43,
+   "high_c": 61.77
+  }
+ ]
+}
