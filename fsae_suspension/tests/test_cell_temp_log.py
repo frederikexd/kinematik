@@ -80,6 +80,12 @@ def test_the_registered_rule():
     assert afa.verdict(h["low_c"] - 1.0, 0.5, reg) == "miss" == afa.verdict(h["high_c"] + 1.0, 0.95, reg)
 
 
+def test_the_published_result_follows_from_the_registered_rule():
+    reg, r = (json.loads((afa.BENCH / n).read_text(encoding="utf-8")) for n in ("predictions.json", "results.json"))
+    assert afa.verdict(r["measured_highest_c"], r["share_inside"], reg) == r["verdict"] == "partial"
+    assert r["predicted_highest_c"] == reg["highest"]["temp_c"] and r["measured_highest_c"] == 41.0
+
+
 def test_the_panel_predicts_from_an_uploaded_log():
     pytest.importorskip("streamlit")
     from streamlit.testing.v1 import AppTest

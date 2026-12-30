@@ -316,9 +316,12 @@
     "REGISTRATION.md",
     "predictions.json"
    ],
-   "results": [],
-   "status": "waiting",
-   "verdict": "waiting for the temperatures after the driver change to be read",
+   "results": [
+    "RESULTS.md",
+    "results.json"
+   ],
+   "status": "scored",
+   "verdict": "partial: 2.4 °C too low (limit 2 °C), all readings inside the range",
    "source": "public endurance log, Formula Student Korea 2023",
    "scored_by": "author"
   },

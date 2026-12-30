@@ -1,0 +1,11 @@
+{
+ "verdict": "partial",
+ "measured_highest_c": 41.0,
+ "measured_first_c": 33.0,
+ "measured_last_c": 41.0,
+ "predicted_highest_c": 38.57,
+ "share_inside": 1.0,
+ "worst_error_c": -2.92,
+ "readings": 2131,
+ "straight_line_highest_not_scored_c": 38.1
+}

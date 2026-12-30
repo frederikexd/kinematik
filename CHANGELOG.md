@@ -6,8 +6,9 @@
 **New: the rest of a run's battery temperature from its first part.** Upload a log with time, pack current and one cell temperature,
 and the app learns how fast that cell heats up and cools, then predicts it for the rest of the run or a harder second
 driver. No cell data, layout or airflow needed (`suspension/cell_temp_log.py`, Battery cooling tab). In practice on lab drives of one
-cell its range held with air at 10 °C or warmer and a similar load, and it warns outside that. A blind test on a race car's
-endurance log is registered and waits for its result (`benchmarks/afa_battery_temperature`).
+cell its range held with air at 10 °C or warmer and a similar load, and it warns outside that. First blind test, on a race
+car's endurance log: a partial. The hottest cell reached 41 °C, 38.6 °C was predicted, and every reading was inside the range
+(`benchmarks/afa_battery_temperature`).
 
 **Battery temperatures now show what the cells' resistance does to them.** The battery cooling panel and its PDF report also give
 the hottest cell with 40 % more resistance. That input is often a guess, and it can move the temperature by more than a few degrees.

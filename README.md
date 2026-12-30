@@ -64,7 +64,7 @@ Registered on GitHub before the teams' results were seen. The comparison follows
 
 - **What it is.** A free, open-source design checker for Formula Student cars: suspension, aero, brakes, cooling,
   accumulator, chassis, wiring and circuit boards, run before parts are made.
-- **How it is tested.** Predictions go on GitHub before the measurements are read: 26 hits, 17 partials and 29 misses
+- **How it is tested.** Predictions go on GitHub before the measurements are read: 26 hits, 18 partials and 29 misses
   so far, all published. The six Formula Student teams named [above](#what-it-has-found-on-real-cars) shared data for
   checks or blind tests.
 - **Where it stops.** Every test so far was scored by the author, and the suspension has not been checked against an
@@ -90,9 +90,9 @@ Integration tools, where every subsystem's numbers meet:
 ## How it is tested
 
 - **Blind, against measurements.** The prediction and its pass limits are pushed to GitHub before the data are read:
-  26 hits, 17 partials and 29 misses on a 1:5 scale suspension model, 52 wind-tunnel wings, three laboratory radiators
-  and three cars' logged runs.
-  All three cars' runs missed. Counted separately, a brake-disc test passed and a circuit-board chart test missed.
+  26 hits, 18 partials and 29 misses on a 1:5 scale suspension model, 52 wind-tunnel wings, three laboratory radiators
+  and four cars' logged runs.
+  Three of the cars' runs missed and one was a partial. Counted separately, a brake-disc test passed and a circuit-board chart test missed.
   One more, against a team's own load calculator, mostly missed; it is published once the team approves the text.
 - **Against established tools.** Suspension angles within 0.00003° of Adams View and link forces within 0.0009 N. This
   shows the equations are solved right, not that they describe a real car.
@@ -108,7 +108,7 @@ Integration tools, where every subsystem's numbers meet:
 | **Aero** | Comparing wings and floors | 52 wind-tunnel wings, blind: 20 hits, 17 partials, 15 misses | Downforce numbers: the underfloor model hit 0 of 7 blind points |
 | **Brakes** | Forces, pressures, solid rotors | Published examples, Ansys; a pin-vented disc, blind: 16 of 16 points | A curved-vane disc read about half its cooling; an FSAE rotor on track missed until the model was fitted to it |
 | **Cooling** | A radiator at other air speeds, once you've measured one point, or better, two | Published radiators, blind: 18 of 18 points within 8 % on one, 3 of 3 within 10 % on another, and 6 of 6 within 5 % on a third from two measured points; a narrow miss on two before that. Open check on 20 heat exchangers: from two points, within 10 % for 99 % of predictions; from one, up to 39 % off. Open check on a road car while driving: from two road points, 19 of 19 runs within 12 %; from two wind tunnel points, within 16 % | Rating a plain-finned radiator from its dimensions: a blind miss, about half the measured heat transfer (louvered fins, open checks: 24 % too low to 94 % too high on 18 measured heat exchangers). Coolant temperature on track, blind: 28.8 °C predicted, 17.1 °C logged |
-| **Accumulator** | Electrical behaviour | PyBaMM, liionpack, ngspice | Pack temperature reads 56 to 83 % low until calibrated; the current split between parallel cells missed |
+| **Accumulator** | Electrical behaviour | PyBaMM, liionpack, ngspice | Pack temperature from the specs reads 56 to 83 % low until calibrated (from the first part of a race car's log, blind: 2.4 °C low, inside its range); the current split between parallel cells missed |
 | **Chassis** | Early screening | OpenSees, Ansys, Shigley, AISC | No measured frame or bracket |
 | **Electrics** | Board checks, and PE3 and MoTeC M1 harness checks, before power-up | KiCad, Altium, SPICE; one team's harness (PE3) | Trace current limits are optimistic (a blind miss); assembly faults are not visible to it |
 | **Powertrain** | Energy, gearing, comparing setups | FASTSim, GT-SUITE; MathWorks, blind: 28 of 39 metrics | Launch times missed on two cars; no real lap time |

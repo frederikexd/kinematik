@@ -180,7 +180,7 @@ right, not that they describe a real car. Only measurements show that. A longer 
 | Brake thermal | ANSYS VM110: within 1 °F of the exact solution, but missed the manual's graphical targets at one depth and on heat | Blind pin-vented disc: pass, 16 of 16. A curved-vane vented disc (Lotus Elise) read about half. An FSAE rotor on track: fails | Solid and low-pumping discs. The rotor design optimiser uses the on-car coefficient since 2026-12-20; before that it read rotors too cool ([review](../docs/PHYSICS_REVIEW.md)) |
 | Brake hydraulics, pedal box | Hand calculations, Shigley, OpenSees | None | Forces and pressures |
 | Frame, brackets, bolts, welds | ANSYS verification manual, OpenSees, scikit-fem, SfePy, Shigley | None | Early screening, not full structural analysis |
-| Accumulator | ngspice and PyBaMM within 0.005 K | An air-cooled pack: 56 to 83 % low out of the box, within 8 % once calibrated. 54 parallel modules: miss | Electrical behaviour; calibrate before trusting cell temperatures |
+| Accumulator | ngspice and PyBaMM within 0.005 K | An air-cooled pack: 56 to 83 % low out of the box, within 8 % once calibrated. A race car's hottest cell for the second driver from the first driver's log, blind: a partial, 2.4 °C low. 54 parallel modules: miss | Electrical behaviour; calibrate before trusting cell temperatures |
 | PCB traces | IEC and NEC tables | IPC-2152 chart, blind: miss (23 of 68 points) | PCB Doctor's limit for boards without a plane: within 20 % of all 68 points, at most 15 % too much current. Traces typed into the ledger still use IPC-2221 with the IPC-2152 warning |
 | Input checks | Sealed garbage-in benchmark | 77 % of harmful errors caught on two held-out cars | Catching typos before they cost a run |
 
