@@ -33,7 +33,9 @@ all within 10 %. So measure your radiator once and scale from there; treat a rat
 
 **New: measure your radiator once, and get its heat at other air speeds.** A new panel in the Powertrain tab takes one measured point
 and predicts the heat from half to twice that air flow, and at other temperatures (`suspension/radiator_from_point.py`). This is the
-method that hit its blind test. It warns when your two temperature sensors are too far apart to trust.
+method that hit its blind test. **Add a second point if you can:** on 20 measured heat exchangers, two points gave the UA within 10 % for
+99 % of the predictions, one point only for 55 % (89 % within 20 %, 39 % off at worst). Each result comes with its range and a verdict
+against the heat you need. It warns when your two temperature sensors are too far apart to trust.
 
 **New: the radiator check now tells you what to do.** Say whether air can go around the radiator and how sure you are of the air flow, or
 give several air speed readings. It then answers "probably enough", "too close to call: measure first", "probably too small" or "not

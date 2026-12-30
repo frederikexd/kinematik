@@ -1,5 +1,9 @@
 """A radiator measured once: made-up points for the logic, and the published louvered core for the method."""
+import csv
 import json
+import math
+from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
@@ -31,7 +35,7 @@ def test_heat_and_temperature_drop_are_the_same_measurement():
 
 def test_untested_range_changed_coolant_flow_and_poor_sensors_are_said():
     s = rp.summary(rp.predict(P, [499.0, 500.0, 2000.0, 2001.0]))
-    assert s.count("untested: outside") == 2 and "coolant flow differs" not in s and "sensor error" not in s
+    assert s.count("untested: outside") == 2 and "A second one" in s and "coolant flow differs" not in s and "sensor error" not in s
     poor = rp.MeasuredPoint(1000.0, 20.0, 80.0, 25.0, heat_kw=6.0, sensor_error_c=1.0)
     s = rp.summary(rp.predict(poor, [1500.0], coolant_lpm=30.0))
     assert "coolant flow differs" in s and "The sensor error is 2" in s
@@ -52,6 +56,78 @@ def test_impossible_measurements_are_refused(kw):
         rp.predict(P, [])
 
 
+def _second(n):
+    """A made-up second point, at twice the air flow, of a radiator whose UA follows the air flow to the power n."""
+    w = cooling.coolant("water")
+    ua = rp.rated_ua_w_per_k(P) * 2 ** n
+    q = cooling.radiator_heat_w(ua_w_per_k=ua, air_mass_flow_kg_s=2000 / 3600 * rc.air_density_kg_m3(25.0),
+                                coolant_mass_flow_kg_s=20 / 60000 * w.rho_kg_m3, coolant_cp_j_kgk=w.cp_j_kgk,
+                                coolant_in_c=80.0, air_in_c=25.0)["q_w"]
+    return rp.MeasuredPoint(2000.0, 20.0, 80.0, 25.0, heat_kw=q / 1000)
+
+
+def test_a_second_point_gives_the_exponent_and_a_smaller_range():
+    b = _second(0.7)
+    assert rp.air_exponent(P, b) == pytest.approx(0.7, rel=1e-6)
+    one, two = rp.predict(P, [1500.0, 2000.0]), rp.predict(P, [1500.0, 2000.0, 3000.0, 3001.0, 600.0], second=b)
+    assert two["rows"][1]["heat_kw"] == pytest.approx(b.heat_kw, rel=1e-6)
+    for a, c in zip(one["rows"], two["rows"]):
+        assert c["high_kw"] - c["low_kw"] < a["high_kw"] - a["low_kw"]
+        assert a["low_kw"] < a["heat_kw"] < a["high_kw"]
+    assert [r["tested_range"] for r in two["rows"]] == [True, True, True, False, False]
+
+
+def test_two_points_that_cannot_show_the_exponent_are_refused():
+    for bad, msg in ((replace(_second(0.7), air_m3_h=1200.0), "1.5 times apart"),
+                     (replace(_second(0.7), coolant_lpm=30.0), "same coolant flow"),
+                     (_second(0.05), "don't fit one radiator")):
+        with pytest.raises(ValueError, match=msg):
+            rp.predict(P, [1500.0], second=bad)
+
+
+def test_the_verdict_uses_the_range_not_the_middle():
+    row = rp.predict(P, [1500.0])["rows"][0]
+    assert rp.verdict(row, 0.99 * row["low_kw"]).startswith("Enough")
+    assert rp.verdict(row, row["heat_kw"]).startswith("Too close")
+    assert rp.verdict(row, 1.01 * row["high_kw"]).startswith("Not enough")
+    assert rp.verdict(rp.predict(P, [5000.0])["rows"][0], 1.0).startswith("Untested")
+
+
+def test_the_ranges_hold_on_20_measured_heat_exchangers():
+    """The measured air films (j x Re) of 20 published exchangers, with 0, 10 and 25 % of the resistance on the water
+    side at the reference: each range must hold at least 99 % of what was measured."""
+    root = Path(__file__).resolve().parents[1] / "benchmarks"
+    films = {"plain": [(500, 0.01775), (1000, 0.01172), (1500, 0.00936), (2000, 0.00806)]}
+    for path, key in (("louver_measured/two_papers.csv", "re_louver"), ("louver_measured/michigan_louvered.csv", "re"),
+                      ("platefin_measured/surface_46_45T.csv", "re")):
+        with (root / path).open(newline="") as f:
+            for r in csv.DictReader(f):
+                name = (path, *(r.get(k) for k in ("fin_pitch_mm", "fin_height_mm", "depth_mm", "louver_angle_deg")))
+                films.setdefault(name, []).append((float(r[key]), float(r["j_measured"])))
+    assert len(films) == 20
+    one, two, mid = [], [], []
+    for points in films.values():
+        h = sorted((re, j * re) for re, j in points)
+        for share in (0.0, 0.10, 0.25):
+            for i, (r0, h0) in enumerate(h):
+                ua = [(r, 1 / ((1 - share) * h0 / x + share)) for r, x in h]
+                for r, u in ua:
+                    k = r / r0
+                    if k != 1 and rp.TESTED_LOW <= k <= rp.TESTED_HIGH:
+                        ends = [k ** e for e in rp.EXPONENT_RANGE]
+                        one.append(min(ends) * (1 - rp.ONE_POINT_MARGIN) <= u <= max(ends) * (1 + rp.ONE_POINT_MARGIN))
+                        mid.append(abs(cooling.ua_at_flow(1.0, 1.0, k) / u - 1))
+                for r1, u1 in ua[i + 1:]:
+                    if r1 / r0 < rp.MIN_POINT_RATIO:
+                        continue
+                    n = math.log(u1) / math.log(r1 / r0)
+                    two += [abs((r / r0) ** n / u - 1) <= rp.TWO_POINT_MARGIN for r, u in ua if r not in (r0, r1)
+                            and r0 / rp.TWO_POINT_REACH <= r <= r1 * rp.TWO_POINT_REACH]
+    assert sum(one) / len(one) > 0.99 and sum(two) / len(two) > 0.99
+    assert sum(m <= 0.20 for m in mid) / len(mid) == pytest.approx(0.89, abs=0.01)
+    assert sum(m <= 0.10 for m in mid) / len(mid) == pytest.approx(0.55, abs=0.01) and max(mid) < 0.40
+
+
 def test_command_line(tmp_path, capsys):
     f = tmp_path / "point.json"
     f.write_text(json.dumps({"point": dict(air_m3_h=1000, coolant_lpm=20, coolant_in_c=80, air_in_c=25, heat_kw=6),
@@ -65,6 +141,9 @@ def test_app_panel_predicts_and_warns():
     at = AppTest.from_string("from ui import radiator_from_point\nradiator_from_point.render()\n",
                              default_timeout=60).run()
     assert not at.exception and len(at.dataframe[0].value) == 6 and not at.warning
+    assert "against 8 kW" in at.info[0].value
+    at.checkbox(key="rp_two").set_value(True).run()
+    assert not at.exception and not at.error
     at.number_input(key="rp_err").set_value(1.0).run()
     assert "Match the two sensors" in at.warning[0].value
     at.number_input(key="rp_tc").set_value(20.0).run()
