@@ -117,7 +117,8 @@ def render():
             "the heat from effectiveness-NTU. The tube rows are treated as one deep tube. ")
         st.warning("**Rough, don't choose a radiator from this alone.** With plain fins, a blind test on a published "
                    "radiator missed: about half the measured heat transfer on the air side. Louvered fins use a "
-                   "measured formula and were within 12 % on one published radiator, but not in a blind test yet. The most heat the air can carry is an "
+                   "published formula that was up to 94 % too high on some measured radiators. The answer below takes "
+                   "that into account. The most heat the air can carry is an "
                    "energy balance and still holds. If you can measure one point, use the panel above.")
         up = st.file_uploader("Load saved inputs (JSON)", type=["json"], key="rc_upload",
                               help="A file from 'Download these inputs' below, or the --config file of "

@@ -5,6 +5,7 @@ import pytest
 
 from suspension import radiator_check as rc
 from suspension import radiator_decision as rd
+from suspension.radiator_geometry import louver_error_range
 
 LOUVERED = rc.RadiatorDesignPoint(300.0, 250.0, 32.0, 2, 1.6, 30.0, 65.0, 1500.0, 30.0, 8.0, fin_gaps_mm=[8.0],
                                   louver_pitch_mm=1.2, louver_length_mm=6.0, louver_angle_deg=27.0)
@@ -13,8 +14,9 @@ PLAIN = replace(LOUVERED, louver_pitch_mm=None, louver_length_mm=None, louver_an
 
 def test_with_nothing_uncertain_but_the_rating_the_range_is_the_ratings_own():
     r = rd.decide(LOUVERED, air_error=0.0, air_path="sealed")
-    ua = rc.check(LOUVERED)["rows"][0]["ua_w_per_k"]
-    assert r["high_kw"] == pytest.approx(rc.heat_from_ua_w(LOUVERED, 1.2 * ua) / 1000)
+    row = rc.check(LOUVERED)["rows"][0]
+    ua, high = row["ua_w_per_k"], louver_error_range(row["re_louver"], 1.6e-3, 1.2e-3)[1]
+    assert r["high_kw"] == pytest.approx(rc.heat_from_ua_w(LOUVERED, high * ua) / 1000)
     assert rc.heat_from_ua_w(LOUVERED, ua) / 1000 == pytest.approx(rc.check(LOUVERED)["rows"][0]["q_kw"])
     assert r["low_kw"] < rc.check(LOUVERED)["rows"][0]["q_kw"] < r["high_kw"]
 

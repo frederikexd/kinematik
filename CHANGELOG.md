@@ -41,8 +41,9 @@ enough air", with the range and what to find out next (`suspension/radiator_deci
 like one exact number.
 
 **New: louvered fins in the radiator check.** It treated every fin as plain. Choose "Louvered" and give the louver's pitch, length and
-angle, and it uses a published formula made from 91 measured heat exchangers (Chang and Wang, 1997). On a published louvered radiator
-it was within 12 % at 7 of 7 points from the dimensions alone. That is an open check, not a blind test (`benchmarks/louver_measured`).
+angle, and it uses a published formula made from 91 measured heat exchangers (Chang and Wang, 1997). In open checks
+against 218 measured points on 18 published heat exchangers it was between 24 % too low and 94 % too high on the air side: close for a
+1975 car radiator, much too high for widely spaced fins in slow air. The verdict below uses that range (`benchmarks/louver_measured`).
 
 **The radiator check from dimensions now says it is rough.** It missed its blind test, so don't choose a radiator from it. Its numbers
 are unchanged, and the most heat the air can carry still holds.

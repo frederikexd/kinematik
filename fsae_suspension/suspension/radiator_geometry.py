@@ -22,9 +22,9 @@ fin passages leave laminar flow gradually. Checked in the open, not blind, again
 (benchmarks/platefin_measured): 12 of 12 points within 20 %, against 3 of 12 with the laminar film alone.
 Air and water properties follow the temperature (Sutherland's law; Vogel's equation for water viscosity).
 
-Louvered fins (FlatTubeCore.louver) use the measured correlation of Chang and Wang (1997) instead for the air film. In an
-open check on a published louvered radiator it was within 15 % of the measured j at Re 500 to 4000 from the dimensions
-alone (benchmarks/louver_measured); it has no blind test yet.
+Louvered fins (FlatTubeCore.louver) use the measured correlation of Chang and Wang (1997) instead for the air film. In open
+checks on 18 published heat exchangers (218 measured points, benchmarks/louver_measured) it was between 24 % too low and
+94 % too high: worst for widely spaced fins at low air speed. louver_error_range gives that band. No blind test yet.
 
 Plain fins: textbook correlations, not fitted to any radiator: no louvres, no fin-to-tube contact resistance, no fouling,
 no maldistribution of air or water. Written before any team's logged temperatures were received.
@@ -131,6 +131,20 @@ def j_louver(re_lp: float, louver: Louver, *, fin_pitch_m: float, gap_m: float, 
     return (re_lp ** -0.49 * (louver.angle_deg / 90.0) ** 0.27 * (fin_pitch_m / lp) ** -0.14 * (gap_m / lp) ** -0.29
             * (depth_m / lp) ** -0.23 * (louver.length_m / lp) ** 0.68 * (tube_pitch_m / lp) ** -0.28
             * (fin_thickness_m / lp) ** -0.05)
+
+
+def louver_error_range(re_lp: float, fin_pitch_m: float, louver_pitch_m: float) -> tuple[float, float]:
+    """How far the measured j can be from j_louver, as (lowest, highest) shares of it (dimensionless), at a louver-pitch
+    Reynolds number re_lp (dimensionless) and fin and louver pitch (m). Set to hold every one of 218 measured points on 18
+    published heat exchangers (benchmarks/louver_measured): where the fins stand further apart than the louvers are
+    long along the air path, the formula reads much too high at low air speed."""
+    if fin_pitch_m <= louver_pitch_m:
+        return 0.70, 1.35
+    if re_lp < 600.0:
+        return 0.50, 1.15
+    if re_lp < 1000.0:
+        return 0.65, 1.15
+    return 0.75, 1.25
 
 
 def air_props(t_c: float) -> tuple[float, float, float]:

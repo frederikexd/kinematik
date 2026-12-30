@@ -31,6 +31,27 @@ def test_every_measured_point_is_within_12_percent_from_dimensions_alone():
     assert min(abs(_j(replace(CORE, louver=None), re) / j - 1) for re, j in rows) > 0.35     # as plain fins: far off
 
 
+def test_every_published_point_is_inside_the_stated_error_range():
+    with DATA.with_name("two_papers.csv").open(newline="") as f:
+        rows = [{k: v if k == "paper" else float(v) for k, v in r.items()} for r in csv.DictReader(f)]
+    assert len(rows) == 211 and {r["paper"] for r in rows} == {"Kim", "Dong"}
+    errors = []
+    for r in rows:
+        j = rg.j_louver(r["re_louver"], rg.Louver(r["louver_pitch_mm"] / 1e3, r["louver_length_mm"] / 1e3,
+                                                  r["louver_angle_deg"]),
+                        fin_pitch_m=r["fin_pitch_mm"] / 1e3, gap_m=r["fin_height_mm"] / 1e3, depth_m=r["depth_mm"] / 1e3,
+                        tube_pitch_m=r["tube_pitch_mm"] / 1e3, fin_thickness_m=r["fin_thickness_mm"] / 1e3)
+        lo, hi = rg.louver_error_range(r["re_louver"], r["fin_pitch_mm"] / 1e3, r["louver_pitch_mm"] / 1e3)
+        assert lo <= r["j_measured"] / j <= hi
+        errors.append(j / r["j_measured"] - 1)
+    assert min(errors) == pytest.approx(-0.24, abs=0.01) and max(errors) == pytest.approx(0.94, abs=0.01)
+    with DATA.open(newline="") as f:
+        for r in csv.DictReader(f):
+            re = float(r["re"])
+            lo, hi = rg.louver_error_range(re * 1.73 / 3.9, 2.54e-3, 1.73e-3)
+            assert lo <= float(r["j_measured"]) / _j(CORE, re) <= hi
+
+
 def test_the_formula_by_hand():
     lv = rg.Louver(0.001, 0.001, 90.0)
     ones = dict(fin_pitch_m=0.001, gap_m=0.001, depth_m=0.001, tube_pitch_m=0.001, fin_thickness_m=0.001)

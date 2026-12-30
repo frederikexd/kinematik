@@ -13,18 +13,17 @@ around the core. This module runs the same check over what is uncertain and comp
     no_air    the air cannot carry the target heat, whatever the radiator (an energy balance)
     measure   the target lies inside the range: the estimate cannot decide it
 
-The range on the rating is 20 % either way for louvered fins (the published formula is within 15 % for 89 % of the
-measurements it was made from) and a factor of two either way for plain fins, which missed their blind test by about
-that much. The shares of air for a sealed and an open radiator are assumptions, not measurements. An early check: a test
+The range on the rating holds every one of 218 measured points for louvered fins (radiator_geometry.louver_error_range),
+and is a factor of two either way for plain fins, which missed their blind test by about that much. The shares of air for a sealed and an open radiator are assumptions, not measurements. An early check: a test
 still decides.
 """
 from __future__ import annotations
 
 from dataclasses import replace
 
-from suspension.radiator_check import RadiatorDesignPoint, check, heat_from_ua_w, louvered
+from suspension.radiator_check import RadiatorDesignPoint, check, heat_from_ua_w
+from suspension.radiator_geometry import louver_error_range
 
-UA_RANGE_LOUVERED = (0.8, 1.2)           # share of the rated UA
 UA_RANGE_PLAIN = (0.5, 2.0)              # share of the plain-fin UA, without the model factor
 AIR_PATHS = {"sealed": (0.95, 1.0), "open": (0.5, 1.0)}     # share of the air that goes through the core, assumed
 
@@ -41,10 +40,16 @@ def face_speed(readings_m_s: list) -> tuple[float, float]:
     return mean, max(0.05, 0.5 * (max(readings_m_s) - min(readings_m_s)) / mean)
 
 
-def _heats(dp: RadiatorDesignPoint, air_m3_h: float, ua_share: float) -> list:
-    """Heat (W) for each fin gap at an air flow (m³/h), with the rated UA times ua_share (dimensionless)."""
+def _heats(dp: RadiatorDesignPoint, air_m3_h: float, end: int | None) -> list:
+    """Heat (W) for each fin gap at an air flow (m³/h): as rated for None, or at the low (0) or high (1) end of the
+    rating's own range."""
     at = replace(dp, air_m3_h=air_m3_h, model_factor=1.0)
-    return [heat_from_ua_w(at, r["ua_w_per_k"] * ua_share) for r in check(at)["rows"]]
+    out = []
+    for r in check(at)["rows"]:
+        share = (1.0 if end is None else UA_RANGE_PLAIN[end] if dp.louver_pitch_mm is None else
+                 louver_error_range(r["re_louver"], dp.fin_pitch_mm / 1e3, dp.louver_pitch_mm / 1e3)[end])
+        out.append(heat_from_ua_w(at, r["ua_w_per_k"] * share))
+    return out
 
 
 def decide(dp: RadiatorDesignPoint, *, air_error: float = 0.2, air_path: str = "open") -> dict:
@@ -55,10 +60,9 @@ def decide(dp: RadiatorDesignPoint, *, air_error: float = 0.2, air_path: str = "
         raise ValueError("the air flow's uncertainty must be a share from 0 to below 1")
     if air_path not in AIR_PATHS:
         raise ValueError(f"air_path must be one of: {', '.join(AIR_PATHS)}")
-    ua_lo, ua_hi = UA_RANGE_LOUVERED if louvered(dp) else UA_RANGE_PLAIN
     share_lo, share_hi = AIR_PATHS[air_path]
     air_lo, air_hi = dp.air_m3_h * (1 - air_error) * share_lo, dp.air_m3_h * (1 + air_error) * share_hi
-    low, high = min(_heats(dp, air_lo, ua_lo)), max(_heats(dp, air_hi, ua_hi))
+    low, high = min(_heats(dp, air_lo, 0)), max(_heats(dp, air_hi, 1))
     limit = check(replace(dp, air_m3_h=air_hi))["air_limit_kw"]
     target = dp.target_kw * 1000.0
     if limit * 1000.0 < target:
@@ -69,8 +73,8 @@ def decide(dp: RadiatorDesignPoint, *, air_error: float = 0.2, air_path: str = "
         verdict = "short"
     else:
         verdict = "measure"
-    air_only = max(_heats(dp, air_hi, 1.0)) - min(_heats(dp, air_lo, 1.0))
-    ua_only = max(_heats(dp, dp.air_m3_h, ua_hi)) - min(_heats(dp, dp.air_m3_h, ua_lo))
+    air_only = max(_heats(dp, air_hi, None)) - min(_heats(dp, air_lo, None))
+    ua_only = max(_heats(dp, dp.air_m3_h, 1)) - min(_heats(dp, dp.air_m3_h, 0))
     return dict(verdict=verdict, low_kw=low / 1000.0, high_kw=high / 1000.0, target_kw=dp.target_kw,
                 air_limit_kw=limit, biggest="air" if air_only >= ua_only else "fins")
 

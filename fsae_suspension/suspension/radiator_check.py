@@ -162,9 +162,10 @@ ROUGH = ("Rough, not for choosing a radiator: rating one from its dimensions mis
          "radiator_from_point instead.")
 
 
-LOUVERED = ("Louvered fins, from a published formula: within 15 % for 89 % of the measurements it was made from, and on one "
-            "other published radiator in an open check. Not blind tested yet, and all the air must go through the core. "
-            "One measured point is still better: use radiator_from_point.")
+LOUVERED = ("Louvered fins, from a published formula. Against 218 measured points on 18 published heat exchangers it was "
+            "between 24 % too low and 94 % too high on the air side; worst for widely spaced fins in slow air. "
+            "radiator_decision gives the range for your radiator. Not blind tested, and all the air must go through "
+            "the core. One measured point is better: use radiator_from_point.")
 
 
 def summary(res: dict) -> str:
