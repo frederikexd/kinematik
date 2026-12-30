@@ -272,6 +272,21 @@
    "scored_by": "author"
   },
   {
+   "id": "michigan_louvered",
+   "title": "Louvered car radiator at other air flows, from one measured point",
+   "domain": "Cooling",
+   "folder": "fsae_suspension/benchmarks/published_michigan_louvered",
+   "registration": [
+    "REGISTRATION.md",
+    "predictions.json"
+   ],
+   "results": [],
+   "status": "waiting",
+   "verdict": "waiting for the louvered core's curve to be read (Figure 2)",
+   "source": "Yang and Clark, University of Michigan, 1975",
+   "scored_by": "author"
+  },
+  {
    "id": "ijht_radiator",
    "title": "FSAE radiator heat rejection",
    "domain": "Cooling",

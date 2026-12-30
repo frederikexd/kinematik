@@ -29,7 +29,8 @@ so far the author, every time.
 | [PCB trace current, IPC-2152 1-oz internal chart](fsae_suspension/benchmarks/published_ipc2152_jouppi) | Electrical | scored | miss (23 of 68 points) | `4f5d8c0` 2026-12-17 23:43 | `42c3a8a` 2026-12-18 00:16 | ok | author |
 | [Brake disc convection, pin-vented disc spinning in still air](fsae_suspension/benchmarks/published_cranfield_pin_disc) | Brakes | scored | KinematiK pass, 16 of 16; a fitted vented-disc model 0 of 16 | `96d4310` 2026-12-19 20:27 | `17b6a3d` 2026-12-19 20:32 | ok | author |
 | [Suspension bench travel](fsae_suspension/benchmarks/published_polito_bench) | Suspension kinematics | not scored | not scorable as registered: no registered point could be read | `1344611` 2026-12-18 00:34 | `6b1f00a` 2026-12-18 00:42 | ok | author |
-| [Plain-finned car radiator, air-side heat transfer](fsae_suspension/benchmarks/published_michigan_radiator) | Cooling | scored | miss: about half the measured heat transfer, 4 of 4 points | `efc340d` 2026-12-30 06:20 | `8aef914` 2026-12-30 06:21 | ok | author |
+| [Plain-finned car radiator, air-side heat transfer](fsae_suspension/benchmarks/published_michigan_radiator) | Cooling | scored | miss: about half the measured heat transfer, 4 of 4 points | `efc340d` 2026-12-30 06:20 | `45adf99` 2026-12-30 06:24 | ok | author |
+| [Louvered car radiator at other air flows, from one measured point](fsae_suspension/benchmarks/published_michigan_louvered) | Cooling | waiting for data | waiting for the louvered core's curve to be read (Figure 2) | `cdc43a3` 2026-12-30 06:28 |  | ok | author |
 | [FSAE radiator heat rejection](fsae_suspension/benchmarks/published_ijht_fsae_radiator) | Cooling | not scored | not scorable: the paper lacks the core geometry | `13f496b` 2026-12-19 20:38 | `3013042` 2026-12-19 21:06 | ok | author |
 | [Microchannel radiator heat rejection](fsae_suspension/benchmarks/published_unt_microchannel_radiator) | Cooling | not scored | not scorable: no measured heat rejection | `0ef389e` 2026-12-19 21:06 | `80337a9` 2026-12-19 21:14 | ok | author |
 | [Vented disc still-air cooling chart (Lotus Elise disc)](fsae_suspension/benchmarks/published_cranfield_fingered_hub) | Brakes | listed apart | miss, about half the measured convection | `f9e8e26` 2026-12-19 19:53 | `46ff404` 2026-12-19 20:20 | ok | author |
@@ -60,6 +61,7 @@ so far the author, every time.
 - **Brake disc convection, pin-vented disc spinning in still air** (Mingozzi et al., Cranfield 2023): 7 checksums verified.
 - **Suspension bench travel** (PoliTO thesis bench): 1 checksum verified.
 - **Plain-finned car radiator, air-side heat transfer** (Yang and Clark, University of Michigan, 1975): 3 checksums verified.
+- **Louvered car radiator at other air flows, from one measured point** (Yang and Clark, University of Michigan, 1975): 4 checksums verified.
 - **FSAE radiator heat rejection** (IJHT FSAE radiator paper): 5 checksums verified.
 - **Microchannel radiator heat rejection** (UNT thesis): 5 checksums verified.
 - **Vented disc still-air cooling chart (Lotus Elise disc)** (Tirovic et al., Cranfield 2020): listed apart: the paper's text had been read before the prediction; the chart itself was not; 3 checksums verified.

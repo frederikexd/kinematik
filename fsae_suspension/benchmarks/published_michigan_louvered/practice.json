@@ -1,0 +1,7 @@
+{
+ "about": "Open practice, not a test: dry overall heat transfer U read from the same paper's Figures 6 (plain fins) and 4 (perforated fins) before the louvered core was registered.",
+ "u_w_m2k": {
+  "plain": {"500": 53.5, "1000": 70.3, "1500": 83.1, "2000": 92.8},
+  "perforated": {"500": 44.1, "1000": 58.6, "1500": 69.8, "2000": 78.7}
+ }
+}
