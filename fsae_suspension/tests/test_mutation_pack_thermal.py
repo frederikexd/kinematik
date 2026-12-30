@@ -123,7 +123,9 @@ def _oracle(layout, fans, air, k, t, cur, T0=None, laps=1):
         t, cur = np.concatenate(ts), np.concatenate(cs)
     pos = layout.positions_mm()
     h = air.h_field(pos, fans)
-    if air.enable_wake_warming and h.max() > air.h_floor + 1e-9:
+    cfm = air.duct_cfm or sum(max(f.cfm, 0.0) for f in fans)
+    carries = 1.1644 * 1007.0 * cfm * 0.000471947443 if air.mode == "duct" and air.enable_wake_warming else 0.0
+    if not carries and air.enable_wake_warming and h.max() > air.h_floor + 1e-9:
         off = np.clip((h.max() - h) / h.max(), 0, 1) * max(air.wake_warm_per_cell_c, 0.0) * 6.0
     else:
         off = np.zeros(n)
@@ -150,7 +152,18 @@ def _oracle(layout, fans, air, k, t, cur, T0=None, laps=1):
                 for a, b in neigh:
                     qc[a] += k * (T[b] - T[a])
                     qc[b] -= k * (T[b] - T[a])
-                T = T + (q + h * A * (Tair - T) + qc) * dt / Cc
+                out = h * A * (T - Tair)
+                if carries:                                # follow the air from column to column
+                    t_in = layout.ambient_c
+                    for c in range(C):
+                        ids = [r * C + c for r in range(R)]
+                        G = sum(h[i] * A for i in ids)
+                        t_out = T[ids].mean() + (t_in - T[ids].mean()) * math.exp(-G / carries)
+                        for i in ids:
+                            mean_diff = (1 - math.exp(-G / carries)) * carries / G
+                            out[i] = h[i] * A * mean_diff * (T[i] - t_in)
+                        t_in = t_out
+                T = T + (q - out + qc) * dt / Cc
         hist.append(T.copy())
         peak = np.maximum(peak, T)
         tw[(T >= cell.temp_warn_c) & np.isnan(tw)] = t[s]
@@ -274,7 +287,7 @@ def test_inputs_that_cannot_run_and_the_stability_cap():
     assert m.warnings == ["earlier", "x"]
 
 
-def test_the_wake_offset_and_the_neighbours():
+def test_the_wake_offset():
     m = pt.PackThermalModel(pt.PackLayout(rows=2, cols=3), airflow=pt.AirflowParams(wake_warm_per_cell_c=0.5))
     h = np.array([8.0, 20.0, 40.0, 10.0, 30.0, 8.0])
     assert m._wake_air_offset(h) == pytest.approx(np.clip((40.0 - h) / 40.0, 0, 1) * 3.0)
@@ -284,8 +297,6 @@ def test_the_wake_offset_and_the_neighbours():
     neg = pt.PackThermalModel(airflow=pt.AirflowParams(wake_warm_per_cell_c=-1.0))
     assert neg._wake_air_offset(h).tolist() == [0.0] * 6
     assert m._wake_air_offset("junk").tolist() == [0.0] * 6
-    assert m._neighbours() == [(0, 1), (0, 3), (1, 2), (1, 4), (2, 5), (3, 4), (4, 5)]
-    assert pt.PackThermalModel(pt.PackLayout(rows=1, cols=1))._neighbours() == []
 
 
 def test_the_lap_driver(monkeypatch):
@@ -642,3 +653,45 @@ def test_cooling_band_defaults_and_a_failed_run():
     assert replace(pt.AirflowParams()).h_scale == 1.0
     bad = pt.cooling_band(lay, [0.0], [1.0])
     assert math.isnan(bad["peak_c"]) and math.isnan(bad["peak_low_c"]) and not bad["result"].ok
+
+
+@pytest.mark.parametrize("rows, cols, cfm", [(4, 12, 20.0), (12, 4, 20.0), (3, 8, 2.0), (6, 6, 150.0)])
+def test_the_air_leaves_with_all_the_heat(rows, cols, cfm):
+    """Settled pack: a linear system written here gives every temperature, and the air carries away what the cells make."""
+    cell = pt.CellParams(pitch_mm=27.0, r_tempco_per_c=0.0, mass_kg=0.005)
+    lay = pt.PackLayout(rows=rows, cols=cols, series=rows * cols, parallel=1, cell=cell, ambient_c=35.0)
+    air = pt.AirflowParams(duct_cfm=cfm)
+    amps, k = 8.0, 0.35
+    r = pt.PackThermalModel(lay, airflow=air, k_cell_cell=k).simulate(np.arange(0.0, 4000.0, 50.0), np.full(80, amps))
+    heat = amps ** 2 * cell.r_internal_ohm                                     # W per cell
+    flow = 1.1644 * 1007.0 * cfm * 0.000471947443                              # W/K
+    h = air.h_field(lay.positions_mm(), [])[:cols]
+    g = h * cell.surface_area_m2 * rows                                        # W/K, one column of cells
+    # unknowns: column temperatures, then the air in front of each column and behind the last
+    a, b = np.zeros((2 * cols + 1, 2 * cols + 1)), np.zeros(2 * cols + 1)
+    for c in range(cols):
+        a[c, cols + c + 1], a[c, cols + c], b[c] = flow, -flow, heat * rows
+        for other in (c - 1, c + 1):
+            if 0 <= other < cols:
+                a[c, c] += k * rows
+                a[c, other] -= k * rows
+        keep = math.exp(-g[c] / flow)
+        a[cols + c, cols + c + 1], a[cols + c, cols + c], a[cols + c, c] = 1.0, -keep, keep - 1.0
+    a[2 * cols, cols], b[2 * cols] = 1.0, 35.0
+    x = np.linalg.solve(a, b)
+    assert r.final_temp_c.reshape(rows, cols) == pytest.approx(np.tile(x[:cols], (rows, 1)), abs=1e-3)
+    assert flow * (x[-1] - 35.0) == pytest.approx(heat * rows * cols, rel=1e-9)
+    if cfm <= 20.0:                                    # little air: the hot end is where it leaves
+        assert np.argmax(r.final_temp_c.reshape(rows, cols)[0]) >= cols // 2
+
+
+def test_when_the_air_does_not_warm_up():
+    lay = pt.PackLayout(rows=3, cols=8, cell=pt.CellParams(pitch_mm=27.0))
+    def capacity(layout=lay, fans=(), **kw):
+        return pt.PackThermalModel(layout, fans, pt.AirflowParams(**kw))._duct_heat_capacity_w_k()
+    want = 1.1644 * 1007.0 * 40.0 * 0.000471947443
+    assert capacity(duct_cfm=40.0) == pytest.approx(want)
+    assert capacity(fans=[pt.Fan(0, 0, cfm=30.0), pt.Fan(0, 0, cfm=10.0), pt.Fan(0, 0, cfm=-5.0)]) == pytest.approx(want)
+    assert capacity() == capacity(mode="proxy", duct_cfm=40.0) == capacity(duct_cfm=40.0, enable_wake_warming=False) == 0.0
+    touching = pt.PackLayout(rows=3, cols=8, cell=pt.CellParams(pitch_mm=21.0))
+    assert capacity(touching, duct_cfm=40.0) == 0.0

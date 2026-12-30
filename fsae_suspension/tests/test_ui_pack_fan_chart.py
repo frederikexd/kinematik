@@ -50,3 +50,11 @@ def test_an_entered_curve_keeps_its_corners():
     line = _lines(chart.airflow_figure(LAYOUT, CURVE))["Fan, in 35 °C air"]
     for q in (20.0, 40.0, 60.0, 80.0):
         assert q in line.x and line.y[list(line.x).index(q)] == CURVE.pressure_pa(q)
+
+
+def test_a_fan_behind_an_opening_with_the_chosen_cell():
+    from suspension.cell_library import duct_air
+    air, behind = duct_air("Sony/Murata US18650VTC6"), FAN.through_opening(20.0)
+    fig, r = chart.airflow_figure(LAYOUT, behind, free_cfm=100.0, opening_cm2=20.0, air=air), pf.pack_airflow(LAYOUT, behind, air)
+    assert list(_lines(fig)) == ["Fan, in 35 °C air, through 20 cm²", "Pack"] and _marks(fig) == [(r.cfm, r.pressure_pa)]
+    assert f"{r.cfm:.0f} of the fan's 100 cfm" in fig.layout.title.text and fig.layout.xaxis.range[1] == pytest.approx(102.0)

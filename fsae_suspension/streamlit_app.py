@@ -10025,8 +10025,8 @@ for _ck, _cem, _clab in _cats_nonempty:
 
 @st.cache_data(show_spinner=False, max_entries=8)
 def _pcm_cooling_band(rows, cols, series, par, ambient_c, pitch_mm, ducted, cfm, peak_a, cell_name="", r_dc_ohm=0.0,
-                      r_link_ohm=0.0):
-    """The PCM tab's pack run at nominal, 1.2x and 0.8x cooling (three runs, so cached on the inputs)."""
+                      r_link_ohm=0.0, stint_s=1500.0):
+    """The PCM tab's pack run over the stint at nominal, 1.2x and 0.8x cooling (three runs, so cached on the inputs)."""
     from suspension import cell_library as _cl
     if cell_name in _cl.CELL_LIBRARY:
         cell, _ = _cl.cell_params(cell_name, r_dc_ohm=r_dc_ohm or None, pitch_mm=pitch_mm)
@@ -10035,10 +10035,10 @@ def _pcm_cooling_band(rows, cols, series, par, ambient_c, pitch_mm, ducted, cfm,
         cell.pitch_mm = pitch_mm
     layout = pack_mod.PackLayout(rows=rows, cols=cols, series=series, parallel=par, cell=cell, ambient_c=ambient_c,
                                  r_interconnect_ohm=r_link_ohm)
-    t = np.linspace(0, 120, 800)
+    t = np.arange(0.0, stint_s + 0.25, 0.5)
     cur = 0.4 * peak_a + peak_a * np.clip(np.sin(2 * np.pi * t / 8), 0, 1)
-    air = pack_mod.AirflowParams(mode="duct", duct_cfm=cfm) if ducted else pack_mod.AirflowParams()
-    return pack_mod.cooling_band(layout, t, cur, airflow=air, n_laps=3)
+    air = _cl.duct_air(cell_name, cfm) if ducted else pack_mod.AirflowParams()
+    return pack_mod.cooling_band(layout, t, cur, airflow=air)
 
 
 def _tab_should_run(feature: str, seeds=()) -> bool:
@@ -34523,9 +34523,18 @@ with tab_tractive:
                   _fan_cfm = _fc[0].number_input("Fan rated airflow (cfm, each)", 1.0, 1000.0, 100.0, key="pcm_fan_cfm")
                   _fan_pa = unum(_fc[1], "Fan highest static pressure (Pa)", 1.0, 2000.0, 150.0, 'Pa', key="pcm_fan_pa")
                   _fan_n = _fc[2].number_input("Fans side by side", 1, 20, 1, key="pcm_fan_n")
-          _ch_n, _ch_w = 0, 0.0
+          _ch_n, _ch_w, _across, _open_cm2 = 0, 0.0, 0, 0.0
           if _ducted:
               _oc = st.columns(4)
+              _across = _oc[2].number_input(
+                  "Cells side by side across the air (0 = square pack)", 0, 400, 0, key="pcm_across",
+                  help="How many cells the air meets side by side. The rest of the cells stand behind them. If the air "
+                       "comes in from two sides, count both sides, and if cells are stacked in layers, count every layer.")
+              if _from_fan:
+                  _open_cm2 = _oc[3].number_input(
+                      "Smallest opening (cm², 0 = left out)", 0.0, 5000.0, 0.0, key="pcm_open_cm2",
+                      help="The area all the air has to pass: the inlet holes together, or the slot in front of the "
+                           "fans if that is smaller. A small opening can cost more air than the cells do.")
               _ch_n = _oc[0].number_input(
                   "Open channels in the pack", 0, 20, 0, key="pcm_ch_n",
                   help="Empty channels along the airflow, beside or between the cell blocks. Air takes them instead of "
@@ -34542,8 +34551,8 @@ with tab_tractive:
 
           _ncells = int(_series) * int(_par)
           # square-ish packaging grid for the n cells
-          _rows = max(int(round(_ncells ** 0.5)), 1)
-          _cols = max(int(round(_ncells / _rows)), 1)
+          _rows = min(int(_across), _ncells) or max(int(round(_ncells ** 0.5)), 1)
+          _cols = max(-(-_ncells // _rows) if _across else int(round(_ncells / _rows)), 1)
           try:
               _cell = pack_mod.default_cell_params()
               _cell.pitch_mm = float(_pitch)
@@ -34554,16 +34563,19 @@ with tab_tractive:
                   from suspension import pack_fan as _pf
                   from suspension.provenance import graded as _graded
                   _gap = _pf.Bypass(float(_ch_w), int(_ch_n)) if _ch_n else None
+                  _air = _cl.duct_air(_cell_name)
                   if _from_fan and not _fan_ok:
                       raise ValueError("correct the fan curve above first")
                   if _from_fan:
                       _fan = _pf.PackFan(float(_fan_cfm), float(_fan_pa), points=_fan_pts, count=int(_fan_n),
                                          air_c=float(_ambient))
-                      _flow = _pf.pack_airflow(_layout, _fan, bypass=_gap)
-                      _total, _cfm, _share_c = _flow.cfm + _flow.bypass_cfm, _flow.cfm, _flow.share
+                      _free, _bare_fan = float(_fan.curve()[0][-1]), _fan
+                      _fan = _fan.through_opening(float(_open_cm2))
+                      _flow = _pf.pack_airflow(_layout, _fan, _air, bypass=_gap)
+                      _total, _cfm, _share_c = _flow.cfm + _flow.bypass_cfm, _flow.cfm, _flow.cfm / max(_free, 1e-9)
                   else:
                       _total = _cfm
-                      _cfm = _pf.cells_share_cfm(_total, _layout, _gap) if _gap else _cfm
+                      _cfm = _pf.cells_share_cfm(_total, _layout, _gap, _air) if _gap else _cfm
                   if _cfm > 0 and (_from_fan or _gap):
                       _am = st.columns(2)
                       _am[0].metric("Air between the cells", _graded(round(_cfm), "estimate", "cfm", digits=3),
@@ -34573,7 +34585,8 @@ with tab_tractive:
                                         _graded(round(_total) - round(_cfm), "estimate", "cfm", digits=3))
                       if _from_fan:
                           from ui import pack_fan_chart as _pfc
-                          _pfc.render(_layout, _fan, _gap)
+                          _pfc.render(_layout, _fan, _gap, free_cfm=_free, opening_cm2=float(_open_cm2),
+                                      air=_air)
                   if _from_fan and _cfm > 0:
                       st.caption("The cells get " + _graded(_cfm, "estimate", "cfm", digits=3, limited_by="fan curve")
                                  + ", " + _graded(round(100.0 * _share_c), "estimate", "%", digits=3) + " of the fans' "
@@ -34581,6 +34594,7 @@ with tab_tractive:
                                  + ("the fan curve you entered. " if _fan_pts else "a straight line between the fan's "
                                     "two datasheet numbers. A real fan's curve bends away from that line, so use the full "
                                     "curve if you have it. ")
+                                 + ("" if _open_cm2 else "The inlet holes are left out. ")
                                  + "Filters, grilles and bends are not included, so expect less. Measured airflow is "
                                  "better.")
                   if _gap and _total > 0:
@@ -34594,7 +34608,8 @@ with tab_tractive:
               _cur = 0.4 * _peakA + _peakA * np.clip(np.sin(2 * np.pi * _t / 8), 0, 1)
               _band = _pcm_cooling_band(_rows, _cols, int(_series), int(_par), float(_ambient),
                                         float(_pitch), _ducted, float(_cfm), float(_peakA), _cell_name, _r_meas,
-                                        _r_link)
+                                        _r_link, float(_stint))
+              _band_lo, *_, _band_hi = sorted(_band[_k] for _k in ("peak_low_c", "peak_c", "peak_high_c"))
               _spec = _cl.CELL_LIBRARY.get(_cell_name)
               _defaults = (_cl.cell_params(_cell_name, r_dc_ohm=_r_meas or None)[1] if _spec
                            else ["every cell property (generic 21700)"])
@@ -34603,17 +34618,26 @@ with tab_tractive:
                              + ", ".join(_defaults) + ".")
               _res = _band["result"]
               from suspension.provenance import graded as _graded
-              st.metric("Hottest cell after 3 laps, before the wax takes any heat (design to this)",
-                        _graded(_band["peak_high_c"], "estimate", "°C", digits=3, limited_by="cooling correlation"),
-                        help="Cooling from benchmarked correlations at 0.8x, the conservative end of their scatter. "
+              if _from_fan:
+                  from suspension import pack_report as _prep
+                  from ui import pack_report as _prep_ui
+                  _used = (_cl.cell_params(_cell_name, r_dc_ohm=_r_meas or None)[0] if _spec else _cell).r_internal_ohm
+                  _prep_run = _prep.PackRun(
+                      "", _layout, _bare_fan, _air, _cell_name, round(1000.0 * _used, 3), float(_peakA), float(_stint),
+                      float(_band_hi), float(_open_cm2), _gap)
+              st.metric("Hottest cell in the stint, before the wax takes any heat (design to this)",
+                        _graded(_band_hi, "estimate", "°C", digits=3, limited_by="cooling correlation"),
+                        help="Cooling from benchmarked correlations, at the end of their scatter that comes out hottest. "
                              "Not validated against a measured pack: use it to compare layouts and as a "
                              "pre-validation flag, not as a sign-off temperature. The wax results below start from this "
                              "run and show how long the wax holds the cells at its melting point instead.")
               st.caption("Nominal " + _graded(_band["peak_c"], "estimate", "°C", digits=3) + "; range for cooling "
                          "at 1.2x to 0.8x (the correlations' own scatter against measurements): "
-                         + _graded(_band["peak_low_c"], "estimate", "°C", digits=3) + " to "
-                         + _graded(_band["peak_high_c"], "estimate", "°C", digits=3) + ". A ranking and "
+                         + _graded(_band_lo, "estimate", "°C", digits=3) + " to "
+                         + _graded(_band_hi, "estimate", "°C", digits=3) + ". A ranking and "
                          "pre-validation figure, not a sign-off number: confirm with a measured pack.")
+              if _from_fan and _cfm > 0:
+                  _prep_ui.render(_prep_run)
               _share = _layout.cell_current_share()
               _icell = float(np.max(_cur)) * (float(np.max(_share)) if _share is not None
                                               else 1.0 / max(int(_par), 1))

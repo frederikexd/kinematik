@@ -3,6 +3,20 @@
 
 ## Unreleased
 
+**Battery cooling: your own pack shape and openings, and warmer cells at the air's outlet.**
+
+- New in the battery cooling panel: **cells side by side across the air** (it used to assume a roughly square pack) and the
+  **smallest opening** all the air has to pass, such as the inlet holes together (`PackFan.through_opening`).
+- **Corrected, run it again if you used it:** the air now warms up as it passes the cells, by an energy balance on the airflow. Before,
+  the air rose by 0.9 °C at most, so the last cells of a long pack came out too cool, by 7 to 13 °C in one 648-cell example.
+- **Corrected:** the airflow now uses the diameter and length of the cell you choose. It always used a 21 x 70 mm cell before.
+- The panel now runs for the stint you enter instead of 6 minutes, because a large pack is still heating up by then.
+
+- New: **a report of the layouts you tried.** Save each one under a name in the panel, write your own conclusion, and download a PDF
+  with the results, the inputs and the pressure chart side by side (`suspension/pack_report.py`).
+
+These are estimates. The new parts match separate calculations of the same formulas, not a measured pack.
+
 **New: choose your competition.** The sidebar now asks for it: Formula SAE, Formula Student (Germany) or Formula Student UK. The
 checks and points follow that 2027 rulebook, and results name it (`suspension/rulebook.py`). Formula SAE stays the default, so
 nothing changes until you choose. The choice is saved with your project, and Express follows the competition you name in your

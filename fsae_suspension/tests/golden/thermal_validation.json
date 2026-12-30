@@ -148,12 +148,12 @@
   "",
   "",
   {
-   "r": "# KinematiK measured validation: pack\n\n**PASS: within the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 100% | 9.0 K | 9.0 K | 0.0 K | pass |\n| T_1_2 | 100% | 8.0 K | 8.0 K | 0.0 K | pass |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n"
+   "r": "# KinematiK measured validation: pack\n\n**PASS: within the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 100% | 9.0 K | 9.0 K | 0.0 K | pass |\n| T_1_2 | 100% | 8.7 K | 8.7 K | 0.0 K | pass |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n"
   }
  ],
  "cli.pack.stdout": [
   1,
-  "# KinematiK measured validation: pack\n\n**MISS: outside the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 3% | 14.4 K | 9.0 K | 5.4 K | MISS |\n| T_1_2 | 3% | 12.8 K | 8.0 K | 4.8 K | MISS |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n\n",
+  "# KinematiK measured validation: pack\n\n**MISS: outside the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 3% | 14.5 K | 9.0 K | 5.4 K | MISS |\n| T_1_2 | 3% | 13.9 K | 8.7 K | 5.2 K | MISS |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n\n",
   "",
   {}
  ],
@@ -253,22 +253,22 @@
    {
     "max_error_k": 0.0,
     "pass": true,
-    "peak_rise_measured_k": 161.73515102582343,
-    "peak_rise_model_k": 161.73515102582343,
+    "peak_rise_measured_k": 191.3848083089374,
+    "peak_rise_model_k": 191.3848083089374,
     "share_in_band": 1.0,
     "thermocouple": "T_0_1"
    },
    {
     "max_error_k": 0.0,
     "pass": true,
-    "peak_rise_measured_k": 185.08495171311077,
-    "peak_rise_model_k": 185.08495171311077,
+    "peak_rise_measured_k": 195.21323976226452,
+    "peak_rise_model_k": 195.21323976226452,
     "share_in_band": 1.0,
     "thermocouple": "T_1_0"
    }
   ]
  },
- "pack.gen.duct.md": "# KinematiK measured validation: pack\n\n**PASS: within the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_1 | 100% | 161.7 K | 161.7 K | 0.0 K | pass |\n| T_1_0 | 100% | 185.1 K | 185.1 K | 0.0 K | pass |\n\nLeft at a generic value (not datasheet or measured): every cell property (generic 21700). A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
+ "pack.gen.duct.md": "# KinematiK measured validation: pack\n\n**PASS: within the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_1 | 100% | 191.4 K | 191.4 K | 0.0 K | pass |\n| T_1_0 | 100% | 195.2 K | 195.2 K | 0.0 K | pass |\n\nLeft at a generic value (not datasheet or measured): every cell property (generic 21700). A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
  "pack.gen.extra_cols": {
   "ambient_c": 20.0,
   "defaults_used": [
@@ -413,24 +413,24 @@
   "passed": false,
   "thermocouples": [
    {
-    "max_error_k": 4.503756077800073,
+    "max_error_k": 4.515978182527078,
     "pass": false,
-    "peak_rise_measured_k": 4.503756077800073,
-    "peak_rise_model_k": 9.007512155600146,
+    "peak_rise_measured_k": 4.515978182527078,
+    "peak_rise_model_k": 9.031956365054157,
     "share_in_band": 0.03333333333333333,
     "thermocouple": "T_0_0"
    },
    {
-    "max_error_k": 4.011632957806867,
+    "max_error_k": 4.355579144824102,
     "pass": false,
-    "peak_rise_measured_k": 4.011632957806867,
-    "peak_rise_model_k": 8.023265915613734,
+    "peak_rise_measured_k": 4.355579144824102,
+    "peak_rise_model_k": 8.711158289648203,
     "share_in_band": 0.03333333333333333,
     "thermocouple": "T_1_2"
    }
   ]
  },
- "pack.lib.cool.md": "# KinematiK measured validation: pack\n\n**MISS: outside the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 3% | 4.5 K | 9.0 K | 4.5 K | MISS |\n| T_1_2 | 3% | 4.0 K | 8.0 K | 4.0 K | MISS |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
+ "pack.lib.cool.md": "# KinematiK measured validation: pack\n\n**MISS: outside the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 3% | 4.5 K | 9.0 K | 4.5 K | MISS |\n| T_1_2 | 3% | 4.4 K | 8.7 K | 4.4 K | MISS |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
  "pack.lib.h11": {
   "ambient_c": 25.0,
   "defaults_used": [
@@ -440,24 +440,24 @@
   "passed": true,
   "thermocouples": [
    {
-    "max_error_k": 0.3091495942329914,
+    "max_error_k": 0.2892161297357063,
     "pass": true,
-    "peak_rise_measured_k": 8.776300092077364,
-    "peak_rise_model_k": 9.007512155600146,
+    "peak_rise_measured_k": 8.814318022596886,
+    "peak_rise_model_k": 9.031956365054157,
     "share_in_band": 1.0,
     "thermocouple": "T_0_0"
    },
    {
-    "max_error_k": 0.3600823100314159,
+    "max_error_k": 0.24358263724047902,
     "pass": true,
-    "peak_rise_measured_k": 7.742526226372547,
-    "peak_rise_model_k": 8.023265915613734,
+    "peak_rise_measured_k": 8.527102550336274,
+    "peak_rise_model_k": 8.711158289648203,
     "share_in_band": 1.0,
     "thermocouple": "T_1_2"
    }
   ]
  },
- "pack.lib.h11.md": "# KinematiK measured validation: pack\n\n**PASS: within the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 100% | 8.8 K | 9.0 K | 0.3 K | pass |\n| T_1_2 | 100% | 7.7 K | 8.0 K | 0.4 K | pass |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
+ "pack.lib.h11.md": "# KinematiK measured validation: pack\n\n**PASS: within the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 100% | 8.8 K | 9.0 K | 0.3 K | pass |\n| T_1_2 | 100% | 8.5 K | 8.7 K | 0.2 K | pass |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
  "pack.lib.h16": {
   "ambient_c": 25.0,
   "defaults_used": [
@@ -467,24 +467,24 @@
   "passed": false,
   "thermocouples": [
    {
-    "max_error_k": 1.640341121594755,
+    "max_error_k": 1.5166437641458508,
     "pass": false,
-    "peak_rise_measured_k": 7.756041270159798,
-    "peak_rise_model_k": 9.007512155600146,
-    "share_in_band": 0.03333333333333333,
+    "peak_rise_measured_k": 7.87073521095013,
+    "peak_rise_model_k": 9.031956365054157,
+    "share_in_band": 0.06666666666666667,
     "thermocouple": "T_0_0"
    },
    {
-    "max_error_k": 1.8395089556647868,
+    "max_error_k": 1.1848896172996248,
     "pass": false,
-    "peak_rise_measured_k": 6.555330039363447,
-    "peak_rise_model_k": 8.023265915613734,
+    "peak_rise_measured_k": 7.8067990879241975,
+    "peak_rise_model_k": 8.711158289648203,
     "share_in_band": 0.06666666666666667,
     "thermocouple": "T_1_2"
    }
   ]
  },
- "pack.lib.h16.md": "# KinematiK measured validation: pack\n\n**MISS: outside the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 3% | 7.8 K | 9.0 K | 1.6 K | MISS |\n| T_1_2 | 7% | 6.6 K | 8.0 K | 1.8 K | MISS |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
+ "pack.lib.h16.md": "# KinematiK measured validation: pack\n\n**MISS: outside the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 7% | 7.9 K | 9.0 K | 1.5 K | MISS |\n| T_1_2 | 7% | 7.8 K | 8.7 K | 1.2 K | MISS |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
  "pack.lib.hot": {
   "ambient_c": 25.0,
   "defaults_used": [
@@ -494,24 +494,24 @@
   "passed": false,
   "thermocouples": [
    {
-    "max_error_k": 5.404507293360091,
+    "max_error_k": 5.419173819032494,
     "pass": false,
-    "peak_rise_measured_k": 14.412019448960237,
-    "peak_rise_model_k": 9.007512155600146,
+    "peak_rise_measured_k": 14.45113018408665,
+    "peak_rise_model_k": 9.031956365054157,
     "share_in_band": 0.03333333333333333,
     "thermocouple": "T_0_0"
    },
    {
-    "max_error_k": 4.813959549368242,
+    "max_error_k": 5.2266949737889234,
     "pass": false,
-    "peak_rise_measured_k": 12.837225464981977,
-    "peak_rise_model_k": 8.023265915613734,
+    "peak_rise_measured_k": 13.937853263437127,
+    "peak_rise_model_k": 8.711158289648203,
     "share_in_band": 0.03333333333333333,
     "thermocouple": "T_1_2"
    }
   ]
  },
- "pack.lib.hot.md": "# KinematiK measured validation: pack\n\n**MISS: outside the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 3% | 14.4 K | 9.0 K | 5.4 K | MISS |\n| T_1_2 | 3% | 12.8 K | 8.0 K | 4.8 K | MISS |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
+ "pack.lib.hot.md": "# KinematiK measured validation: pack\n\n**MISS: outside the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 3% | 14.5 K | 9.0 K | 5.4 K | MISS |\n| T_1_2 | 3% | 13.9 K | 8.7 K | 5.2 K | MISS |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
  "pack.lib.inlet": {
   "ambient_c": 21.0,
   "defaults_used": [
@@ -523,22 +523,22 @@
    {
     "max_error_k": 0.0,
     "pass": true,
-    "peak_rise_measured_k": 9.043067868519913,
-    "peak_rise_model_k": 9.043067868519913,
+    "peak_rise_measured_k": 9.06808419051438,
+    "peak_rise_model_k": 9.06808419051438,
     "share_in_band": 1.0,
     "thermocouple": "T_0_0"
    },
    {
     "max_error_k": 0.0,
     "pass": true,
-    "peak_rise_measured_k": 8.055336128936574,
-    "peak_rise_model_k": 8.055336128936574,
+    "peak_rise_measured_k": 8.746002922806799,
+    "peak_rise_model_k": 8.746002922806799,
     "share_in_band": 1.0,
     "thermocouple": "T_1_2"
    }
   ]
  },
- "pack.lib.inlet.md": "# KinematiK measured validation: pack\n\n**PASS: within the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 100% | 9.0 K | 9.0 K | 0.0 K | pass |\n| T_1_2 | 100% | 8.1 K | 8.1 K | 0.0 K | pass |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
+ "pack.lib.inlet.md": "# KinematiK measured validation: pack\n\n**PASS: within the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 100% | 9.1 K | 9.1 K | 0.0 K | pass |\n| T_1_2 | 100% | 8.7 K | 8.7 K | 0.0 K | pass |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
  "pack.lib.match": {
   "ambient_c": 25.0,
   "defaults_used": [
@@ -550,22 +550,22 @@
    {
     "max_error_k": 0.0,
     "pass": true,
-    "peak_rise_measured_k": 9.007512155600146,
-    "peak_rise_model_k": 9.007512155600146,
+    "peak_rise_measured_k": 9.031956365054157,
+    "peak_rise_model_k": 9.031956365054157,
     "share_in_band": 1.0,
     "thermocouple": "T_0_0"
    },
    {
     "max_error_k": 0.0,
     "pass": true,
-    "peak_rise_measured_k": 8.023265915613734,
-    "peak_rise_model_k": 8.023265915613734,
+    "peak_rise_measured_k": 8.711158289648203,
+    "peak_rise_model_k": 8.711158289648203,
     "share_in_band": 1.0,
     "thermocouple": "T_1_2"
    }
   ]
  },
- "pack.lib.match.md": "# KinematiK measured validation: pack\n\n**PASS: within the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 100% | 9.0 K | 9.0 K | 0.0 K | pass |\n| T_1_2 | 100% | 8.0 K | 8.0 K | 0.0 K | pass |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
+ "pack.lib.match.md": "# KinematiK measured validation: pack\n\n**PASS: within the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 100% | 9.0 K | 9.0 K | 0.0 K | pass |\n| T_1_2 | 100% | 8.7 K | 8.7 K | 0.0 K | pass |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
  "pack.lib.offset": {
   "ambient_c": 25.0,
   "defaults_used": [
@@ -575,24 +575,24 @@
   "passed": false,
   "thermocouples": [
    {
-    "max_error_k": 1.5000000000000036,
+    "max_error_k": 1.5,
     "pass": false,
-    "peak_rise_measured_k": 10.507512155600146,
-    "peak_rise_model_k": 9.007512155600146,
+    "peak_rise_measured_k": 10.531956365054157,
+    "peak_rise_model_k": 9.031956365054157,
     "share_in_band": 0.0,
     "thermocouple": "T_0_0"
    },
    {
     "max_error_k": 1.5000000000000036,
     "pass": false,
-    "peak_rise_measured_k": 9.523265915613734,
-    "peak_rise_model_k": 8.023265915613734,
+    "peak_rise_measured_k": 10.211158289648203,
+    "peak_rise_model_k": 8.711158289648203,
     "share_in_band": 0.0,
     "thermocouple": "T_1_2"
    }
   ]
  },
- "pack.lib.offset.md": "# KinematiK measured validation: pack\n\n**MISS: outside the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 0% | 10.5 K | 9.0 K | 1.5 K | MISS |\n| T_1_2 | 0% | 9.5 K | 8.0 K | 1.5 K | MISS |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
+ "pack.lib.offset.md": "# KinematiK measured validation: pack\n\n**MISS: outside the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 0% | 10.5 K | 9.0 K | 1.5 K | MISS |\n| T_1_2 | 0% | 10.2 K | 8.7 K | 1.5 K | MISS |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
  "pack.lib.offset3": {
   "ambient_c": 25.0,
   "defaults_used": [
@@ -604,22 +604,22 @@
    {
     "max_error_k": 3.0000000000000036,
     "pass": false,
-    "peak_rise_measured_k": 12.007512155600146,
-    "peak_rise_model_k": 9.007512155600146,
+    "peak_rise_measured_k": 12.031956365054157,
+    "peak_rise_model_k": 9.031956365054157,
     "share_in_band": 0.0,
     "thermocouple": "T_0_0"
    },
    {
     "max_error_k": 3.0000000000000036,
     "pass": false,
-    "peak_rise_measured_k": 11.023265915613734,
-    "peak_rise_model_k": 8.023265915613734,
+    "peak_rise_measured_k": 11.711158289648203,
+    "peak_rise_model_k": 8.711158289648203,
     "share_in_band": 0.0,
     "thermocouple": "T_1_2"
    }
   ]
  },
- "pack.lib.offset3.md": "# KinematiK measured validation: pack\n\n**MISS: outside the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 0% | 12.0 K | 9.0 K | 3.0 K | MISS |\n| T_1_2 | 0% | 11.0 K | 8.0 K | 3.0 K | MISS |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
+ "pack.lib.offset3.md": "# KinematiK measured validation: pack\n\n**MISS: outside the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 0% | 12.0 K | 9.0 K | 3.0 K | MISS |\n| T_1_2 | 0% | 11.7 K | 8.7 K | 3.0 K | MISS |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
  "pack.lib.r": {
   "ambient_c": 25.0,
   "defaults_used": [
@@ -631,22 +631,22 @@
    {
     "max_error_k": 0.0,
     "pass": true,
-    "peak_rise_measured_k": 11.216465931055602,
-    "peak_rise_model_k": 11.216465931055602,
+    "peak_rise_measured_k": 11.276063896136293,
+    "peak_rise_model_k": 11.276063896136293,
     "share_in_band": 1.0,
     "thermocouple": "T_0_0"
    },
    {
     "max_error_k": 0.0,
     "pass": true,
-    "peak_rise_measured_k": 10.01524400582818,
-    "peak_rise_model_k": 10.01524400582818,
+    "peak_rise_measured_k": 10.875388236633896,
+    "peak_rise_model_k": 10.875388236633896,
     "share_in_band": 1.0,
     "thermocouple": "T_1_2"
    }
   ]
  },
- "pack.lib.r.md": "# KinematiK measured validation: pack\n\n**PASS: within the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 100% | 11.2 K | 11.2 K | 0.0 K | pass |\n| T_1_2 | 100% | 10.0 K | 10.0 K | 0.0 K | pass |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
+ "pack.lib.r.md": "# KinematiK measured validation: pack\n\n**PASS: within the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 100% | 11.3 K | 11.3 K | 0.0 K | pass |\n| T_1_2 | 100% | 10.9 K | 10.9 K | 0.0 K | pass |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
  "pack.lib.share87": {
   "ambient_c": 25.0,
   "defaults_used": [
@@ -658,22 +658,22 @@
    {
     "max_error_k": 5.0,
     "pass": false,
-    "peak_rise_measured_k": 9.007512155600146,
-    "peak_rise_model_k": 9.007512155600146,
+    "peak_rise_measured_k": 9.031956365054157,
+    "peak_rise_model_k": 9.031956365054157,
     "share_in_band": 0.8666666666666667,
     "thermocouple": "T_0_0"
    },
    {
     "max_error_k": 5.0,
     "pass": false,
-    "peak_rise_measured_k": 8.023265915613734,
-    "peak_rise_model_k": 8.023265915613734,
+    "peak_rise_measured_k": 8.711158289648203,
+    "peak_rise_model_k": 8.711158289648203,
     "share_in_band": 0.8666666666666667,
     "thermocouple": "T_1_2"
    }
   ]
  },
- "pack.lib.share87.md": "# KinematiK measured validation: pack\n\n**MISS: outside the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 87% | 9.0 K | 9.0 K | 5.0 K | MISS |\n| T_1_2 | 87% | 8.0 K | 8.0 K | 5.0 K | MISS |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
+ "pack.lib.share87.md": "# KinematiK measured validation: pack\n\n**MISS: outside the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 87% | 9.0 K | 9.0 K | 5.0 K | MISS |\n| T_1_2 | 87% | 8.7 K | 8.7 K | 5.0 K | MISS |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
  "pack.lib.share90": {
   "ambient_c": 25.0,
   "defaults_used": [
@@ -685,22 +685,22 @@
    {
     "max_error_k": 5.0,
     "pass": true,
-    "peak_rise_measured_k": 9.007512155600146,
-    "peak_rise_model_k": 9.007512155600146,
+    "peak_rise_measured_k": 9.031956365054157,
+    "peak_rise_model_k": 9.031956365054157,
     "share_in_band": 0.9,
     "thermocouple": "T_0_0"
    },
    {
     "max_error_k": 5.0,
     "pass": true,
-    "peak_rise_measured_k": 8.023265915613734,
-    "peak_rise_model_k": 8.023265915613734,
+    "peak_rise_measured_k": 8.711158289648203,
+    "peak_rise_model_k": 8.711158289648203,
     "share_in_band": 0.9,
     "thermocouple": "T_1_2"
    }
   ]
  },
- "pack.lib.share90.md": "# KinematiK measured validation: pack\n\n**PASS: within the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 90% | 9.0 K | 9.0 K | 5.0 K | pass |\n| T_1_2 | 90% | 8.0 K | 8.0 K | 5.0 K | pass |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
+ "pack.lib.share90.md": "# KinematiK measured validation: pack\n\n**PASS: within the registered limits**\n\n| Thermocouple | Points in ±20 % band | Peak rise measured | Peak rise model | Max error | Result |\n|---|---|---|---|---|---|\n| T_0_0 | 90% | 9.0 K | 9.0 K | 5.0 K | pass |\n| T_1_2 | 90% | 8.7 K | 8.7 K | 5.0 K | pass |\n\nLeft at a generic value (not datasheet or measured): specific heat. A miss may come from these inputs rather than the model.\n\nLimits (fixed before the data): 90% of points in the ±20 % cooling band (pack); peak or steady rise within 15% or 2 K.\n",
  "pack.nocfg": [
   {
    "message": "'ambient_c'",

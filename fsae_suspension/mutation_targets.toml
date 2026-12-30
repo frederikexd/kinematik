@@ -429,6 +429,7 @@ name = "pack_fan"
 files = ["suspension/pack_fan.py"]
 tests = [
     "tests/test_pack_fan.py",
+    "tests/test_pack_report.py",
 ]
 deselect = []
 

@@ -19,7 +19,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, replace
 
-from .pack_thermal import CellParams, default_cell_params
+from .pack_thermal import AirflowParams, CellParams, default_cell_params
 
 
 @dataclass(frozen=True)
@@ -79,3 +79,11 @@ def cell_params(name: str, *, r_dc_ohm: float | None = None, pitch_mm: float | N
                 surface_area_m2=spec.surface_area_m2,
                 pitch_mm=pitch_mm if pitch_mm is not None else base.pitch_mm)
     return p, used
+
+
+def duct_air(name: str, duct_cfm: float = 0.0) -> AirflowParams:
+    """The airflow settings for `duct_cfm` (cfm) through a pack of this library cell: its diameter and length (mm) set
+    the gaps the air has. Any other name gets the generic 21700's 21 x 70 mm."""
+    air = AirflowParams(mode="duct", duct_cfm=duct_cfm)
+    spec = CELL_LIBRARY.get(name)
+    return air if spec is None else replace(air, cell_diameter_mm=spec.diameter_mm, cell_length_mm=spec.length_mm)

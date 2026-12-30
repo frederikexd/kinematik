@@ -41,3 +41,12 @@ def test_measured_values_override():
 def test_unknown_cell_raises():
     with pytest.raises(KeyError):
         cl.cell_params("not a cell")
+
+
+def test_the_duct_gets_the_size_of_the_chosen_cell():
+    from suspension.cell_library import CELL_LIBRARY, duct_air
+    for name, spec in CELL_LIBRARY.items():
+        a = duct_air(name, 30.0)
+        assert (a.mode, a.duct_cfm, a.cell_diameter_mm, a.cell_length_mm) == ("duct", 30.0, spec.diameter_mm, spec.length_mm)
+    g = duct_air("Generic 21700 (defaults)")
+    assert (g.duct_cfm, g.cell_diameter_mm, g.cell_length_mm) == (0.0, 21.0, 70.0)

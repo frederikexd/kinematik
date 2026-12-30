@@ -18,16 +18,19 @@ BG, INK, MUTED, GRID = "#0e1117", "#efefef", "#9c9c9c", "#2a2d33"
 FAN, CLOSED, OPEN = "#338ced", "#efefef", "#e76624"
 
 
-def airflow_figure(layout, fan, bypass=None):
+def airflow_figure(layout, fan, bypass=None, free_cfm=None, opening_cm2=0.0, air=None):
     """Plotly figure of static pressure (Pa) against total airflow (cfm): the fan, the pack with its open channels
-    closed and, with a `bypass`, the pack as it is. The marks are the airflows the pack gets."""
+    closed and, with a `bypass`, the pack as it is. The marks are the airflows the pack gets. For fans behind an opening
+    (`PackFan.through_opening`), `free_cfm` is their airflow with nothing in front of them and `opening_cm2` its area. `air` carries the
+    cell's diameter and length."""
     import plotly.graph_objects as go
-    closed = _pf.pack_airflow(layout, fan)
+    closed = _pf.pack_airflow(layout, fan, air)
     is_open = bypass is not None and bypass.count > 0 and bypass.width_mm > 0
-    free = float(fan.curve()[0][-1])
+    end = float(fan.curve()[0][-1])
+    free = free_cfm or end
     top = 1.05 * float(np.max(fan.curve()[1]))
-    flow = np.union1d(np.linspace(0.0, free, 121), fan.curve()[0])            # keeps the corners of an entered curve
-    pack = np.array([_pf.pack_pressure_pa(q, layout) for q in flow])
+    flow = np.union1d(np.linspace(0.0, end, 121), fan.curve()[0])            # keeps the corners of an entered curve
+    pack = np.array([_pf.pack_pressure_pa(q, layout, air) for q in flow])
     fig = go.Figure()
 
     def line(x, y, name, colour):
@@ -41,14 +44,14 @@ def airflow_figure(layout, fan, bypass=None):
                            standoff=8, ax=0, ay=ay, bgcolor=BG, borderpad=4,
                            font=dict(color=INK, size=14))
 
-    line(flow, [fan.pressure_pa(q) for q in flow], f"Fan, in {fan.air_c:g} °C air", FAN)
+    line(flow, [fan.pressure_pa(q) for q in flow], f"Fan, in {fan.air_c:g} °C air" + (f", through {opening_cm2:g} cm²" if opening_cm2 else ""), FAN)
     line(flow, pack, "Pack, open channels closed off" if is_open else "Pack", CLOSED)
     cells, title = closed.cfm, f"{round(closed.cfm)} of the fan's {round(free)} cfm goes between the cells"
     if is_open:
-        r = _pf.pack_airflow(layout, fan, bypass=bypass)
+        r = _pf.pack_airflow(layout, fan, air, bypass=bypass)
         total = r.cfm + r.bypass_cfm
         channels = f"{bypass.count} open {bypass.width_mm:g} mm channel" + ("s" if bypass.count > 1 else "")
-        line(flow + [_pf.bypass_cfm(p, layout, bypass) for p in pack], pack, "Pack, " + channels, OPEN)
+        line(flow + [_pf.bypass_cfm(p, layout, bypass, air) for p in pack], pack, "Pack, " + channels, OPEN)
         # below the crossing there is room between the two curves, unless it sits near the axis
         mark(total, r.pressure_pa, f"<b>{round(total)} cfm</b> from the fan:<br>{round(r.cfm)} between the cells, "
                                    f"{round(total) - round(r.cfm)} around them", OPEN,
@@ -68,9 +71,10 @@ def airflow_figure(layout, fan, bypass=None):
     return fig
 
 
-def render(layout, fan, bypass=None, key: str = "pcm_fan_chart") -> None:
+def render(layout, fan, bypass=None, key: str = "pcm_fan_chart", free_cfm=None, opening_cm2=0.0,
+           air=None) -> None:
     """Draw the chart in the app. The camera button saves it as a picture."""
     import streamlit as st
-    st.plotly_chart(airflow_figure(layout, fan, bypass), width="stretch", key=key, theme=None,
+    st.plotly_chart(airflow_figure(layout, fan, bypass, free_cfm, opening_cm2, air), width="stretch", key=key, theme=None,
                     config={"displaylogo": False,
                             "toImageButtonOptions": {"filename": "kinematik_battery_airflow", "scale": 2}})

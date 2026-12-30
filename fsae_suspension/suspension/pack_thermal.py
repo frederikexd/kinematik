@@ -256,6 +256,8 @@ class AirflowParams:
     h_peak: float = 75.0               # W/(m²·K) directly in a ~120 cfm draught
     ref_cfm: float = 120.0             # cfm that produces h_peak at the fan face
     # cross-cell shadowing: a cell downstream of many cooled cells gets warmer air
+    #  In duct mode with airflow each row warms the air for the rows behind it, by an energy balance on that airflow.
+    #  `wake_warm_per_cell_c` is the fan-draught mode's guess, and is not used there.
     enable_wake_warming: bool = True
     wake_warm_per_cell_c: float = 0.15  # air temp rise per upstream cell it passed, °C
     calibrated: bool = False            # set True only with measured airflow map
@@ -344,6 +346,9 @@ class AirflowParams:
         except Exception:
             return np.full(n, float(self.h_floor))
 
+
+#: Heat a cubic metre of air takes up per degree, J/(m³·K): 1.1644 kg/m³ and 1007 J/(kg·K) at 30 °C, 1 atm (CoolProp).
+AIR_RHO_CP_J_M3K = 1.1644 * 1007.0
 
 #: The mean Nu of a bank of N rows over that of a deep bank (N >= 20), Re_max > 1000, N = 1..20: Zukauskas' 1972
 #: curve as digitized in the open-source `ht` library (MIT). Round 1 used Incropera Table 7.6's nine points with
@@ -561,19 +566,6 @@ class PackThermalModel:
         if m and m not in self.warnings:
             self.warnings.append(m)
 
-    # ---- neighbour index list for the grid (4-connected) ---------------- #
-    def _neighbours(self) -> list[tuple[int, int]]:
-        R, C = self.layout.rows, self.layout.cols
-        pairs = []
-        for r in range(R):
-            for c in range(C):
-                i = r * C + c
-                if c + 1 < C:
-                    pairs.append((i, i + 1))          # right
-                if r + 1 < R:
-                    pairs.append((i, i + C))          # down
-        return pairs
-
     # ---- the run -------------------------------------------------------- #
     def simulate(self,
                  time_s: np.ndarray,
@@ -624,7 +616,8 @@ class PackThermalModel:
                 self._warn(f"Cell pitch {cell.pitch_mm:g} mm is under 1.25 x the {self.airflow.cell_diameter_mm:g} mm "
                            "can: the tube-bank correlation behind the duct mode was fitted to wider gaps, so its "
                            "cooling here is an extrapolation.")
-            if self.airflow.enable_wake_warming:
+            flow_w_k = self._duct_heat_capacity_w_k()
+            if flow_w_k <= 0.0 and self.airflow.enable_wake_warming:
                 air_offset = self._wake_air_offset(h_cell)             # (n,)
             else:
                 air_offset = np.zeros(n)
@@ -636,11 +629,12 @@ class PackThermalModel:
             # per-cell capacitance C = m·cp (J/K)
             C_cell = max(cell.mass_kg * cell.cp, 1e-6)
             A_surf = max(cell.surface_area_m2, 1e-9)
-            neigh = self._neighbours()
 
             T0 = float(init_temp_c) if init_temp_c is not None else lay.ambient_c
             T = np.full(n, T0)
             T_air = lay.ambient_c + air_offset
+            if flow_w_k > 0.0:
+                inlet_of_row, g_cell = self._duct_rows(h_cell, A_surf, flow_w_k)
 
             n_t = t_in.size
             temp_hist = np.empty((n_t, n))
@@ -703,14 +697,20 @@ class PackThermalModel:
                         # small, and only meaningful when calibrated.
                         q = q + I_cell * (T + 273.15) * cell.dudt_v_per_k
                     # convection to (locally warmed) air
-                    q_conv = h_cell * A_surf * (T_air - T)
+                    if flow_w_k > 0.0:
+                        #  each row's cells meet the air as the rows before it left it
+                        row_t = T.reshape(R, C).mean(axis=0) - lay.ambient_c
+                        q_conv = g_cell * (np.tile(lay.ambient_c + inlet_of_row @ row_t, R) - T)
+                    else:
+                        q_conv = h_cell * A_surf * (T_air - T)
                     # conduction across the grid
-                    q_cond = np.zeros(n)
-                    for (a, b) in neigh:
-                        flow = self.k_cc * (T[b] - T[a])
-                        q_cond[a] += flow
-                        q_cond[b] -= flow
-                    dT = (q + q_conv + q_cond) * (dt / C_cell)
+                    grid, q_cond = T.reshape(R, C), np.zeros((R, C))
+                    along, across = self.k_cc * np.diff(grid, axis=1), self.k_cc * np.diff(grid, axis=0)
+                    q_cond[:, :-1] += along
+                    q_cond[:, 1:] -= along
+                    q_cond[:-1] += across
+                    q_cond[1:] -= across
+                    dT = (q + q_conv + q_cond.ravel()) * (dt / C_cell)
                     T = T + dT
                 # record at macro step
                 T = np.nan_to_num(T, nan=T0)  # pragma: no mutate (finite inputs keep T finite)
@@ -743,6 +743,32 @@ class PackThermalModel:
         except Exception as exc:
             return PackThermalResult.failed(
                 R, C, self.warnings + [f"pack thermal run crashed: {exc!r}"])
+
+    # ---- the air warming up along a duct -------------------------------- #
+    def _duct_heat_capacity_w_k(self) -> float:
+        """Heat the duct's air takes up per degree, W/K; 0 when this run has no duct flow or leaves it out."""
+        air = self.airflow
+        if air.mode != "duct" or not air.enable_wake_warming:
+            return 0.0
+        cfm = air.duct_cfm if air.duct_cfm > 0 else sum(max(float(f.cfm), 0.0) for f in self.fans)
+        if self.layout.cell.pitch_mm <= air.cell_diameter_mm:
+            return 0.0                                       # the cells touch: still air
+        return cfm * 0.000471947443 * AIR_RHO_CP_J_M3K
+
+    def _duct_rows(self, h_cell: np.ndarray, area_m2: float, flow_w_k: float) -> tuple[np.ndarray, np.ndarray]:
+        """For air passing the grid's columns one after another: the matrix that turns each column's mean cell
+        temperature rise into the air's rise (°C) in front of every column, and each cell's conductance (W/K) to that
+        air. A column with conductance G warms the air by 1 - exp(-G / flow) of the difference, so the air never gets
+        warmer than the cells it passed."""
+        n_rows, n_cols = self.layout.rows, self.layout.cols
+        g = (h_cell * area_m2).reshape(n_rows, n_cols)
+        g_col = g.sum(axis=0)
+        taken = -np.expm1(-g_col / flow_w_k)
+        inlet = np.zeros((n_cols, n_cols))
+        for k in range(1, n_cols):
+            inlet[k] = (1.0 - taken[k - 1]) * inlet[k - 1]
+            inlet[k, k - 1] = taken[k - 1]
+        return inlet, (g * (taken * flow_w_k / g_col)).ravel()
 
     # ---- airflow wake warming (downstream cells get pre-warmed air) ----- #
     def _wake_air_offset(self, h_cell: np.ndarray) -> np.ndarray:

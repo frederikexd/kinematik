@@ -22,8 +22,9 @@ Every path sees the same pressure, so a channel can take most of the air, and on
 Use the result as `AirflowParams.duct_cfm`, or call `airflow_from_fan`. If you have measured the airflow in the duct,
 use that instead: it beats any of this.
 
-Honest scope: correlations and a datasheet curve, not a measured pack. Grilles, filters, bends and busbars in the
-airstream add pressure that is not here unless `duct_loss_k` includes it, so the real airflow is lower. A fan's curve
+Honest scope: correlations and a datasheet curve, not a measured pack. Inlet holes and slots
+count through `PackFan.through_opening`. Grilles, filters, bends and busbars in the airstream add pressure that is not
+here unless `duct_loss_k` includes it, so the real airflow is lower. A fan's curve
 is printed for air at 20 °C: warm air is thinner and gets less pressure, so set `PackFan.air_c`. Benchmark:
 docs/ACCUMULATOR_HARNESS_BENCHMARK_PLAN.md, addenda 5 and 6.
 """
@@ -43,6 +44,7 @@ AIR_RHO_KG_M3 = 1.1644                 # air at 30 °C, 1 atm (CoolProp), kg/m³
 DUCT_LOSS_K = 1.5                      # sharp-edged inlet (0.5) + the outlet's lost speed (1.0), on the face speed
 RE_CHARTED = (300.0, 40000.0)          # gap-speed Reynolds range of the friction table
 PITCH_CHARTED = 1.25                   # tightest pitch over diameter on Zukauskas' charts (unitless)
+OPENING_FLOW_FACTOR = 0.6              # share of a sharp-edged hole the air really fills (unitless)
 FAN_AIR_C = 20.0                       # air temperature a fan's datasheet curve is for (1.2 kg/m³), °C
 RE_LAMINAR = 2300.0                    # an open channel's flow is taken as laminar up to this Reynolds number
 
@@ -100,6 +102,14 @@ def bank_friction(re: float, pitch_over_d: float, staggered: bool = False) -> fl
     return f * max(PITCH_CHARTED / pitch_over_d, 1.0) ** 2
 
 
+def opening_pressure_pa(cfm, area_cm2: float):
+    """Pressure (Pa) an airflow in cfm loses in an opening of `area_cm2` (cm²): 0.5·ρ·(Q / (0.6·A))². 0.6 is the usual
+    flow factor of a sharp-edged hole. 0 cm² leaves the opening out."""
+    if area_cm2 <= 0:
+        return 0.0 * cfm
+    return 0.5 * AIR_RHO_KG_M3 * (cfm * CFM_TO_M3S / (OPENING_FLOW_FACTOR * area_cm2 * 1e-4)) ** 2
+
+
 @dataclass
 class PackFan:
     """A fan from its datasheet: `free_cfm` with nothing in front of it, `stall_pa` with the outlet blocked. With only
@@ -123,6 +133,23 @@ class PackFan:
         """Static pressure (Pa) the fans give together at an airflow in cfm; 0 past the end of the curve."""
         q, p = self.curve()
         return float(np.interp(cfm, q, p, right=0.0))
+
+    def through_opening(self, area_cm2: float) -> PackFan:
+        """These fans behind an opening of `area_cm2` (cm², all its holes together) that all their air passes: inlet
+        holes, or the slot in front of the fans. `opening_pressure_pa` comes off the pressure at every airflow. 0 cm²
+        leaves the opening out."""
+        q, p = self.curve()
+        if area_cm2 <= 0 or p[0] <= 0:
+            return self
+        flow = np.union1d(np.linspace(0.0, float(q[-1]), 401), q)  # pragma: no mutate (steps along the curve)
+        left = np.interp(flow, q, p) - opening_pressure_pa(flow, area_cm2)
+        if np.any(left <= 0.0):                               # up to the first airflow they cannot push through it
+            end = int(np.argmax(left <= 0.0))
+            last = flow[end - 1] + (flow[end] - flow[end - 1]) * left[end - 1] / (left[end - 1] - left[end])
+            flow, left = np.append(flow[:end], last), np.append(left[:end], 0.0)
+        thin = (FAN_AIR_C + 273.15) / (self.air_c + 273.15)   # curve() applies it, so it is taken out here
+        return replace(self, free_cfm=float(flow[-1]), stall_pa=float(left[0]) / thin, count=1,
+                       points=tuple((float(a), float(b) / thin) for a, b in zip(flow, left)))
 
 
 def parse_curve(text: str, flow_unit: str = "cfm", pressure_unit: str = "Pa") -> tuple[tuple[float, float], ...]:

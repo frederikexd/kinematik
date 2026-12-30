@@ -321,3 +321,30 @@ def test_short_cells_make_the_channels_shorter_too():
     r = pf.pack_airflow(layout, FAN, short, bypass=gap)
     assert r.bypass_cfm == pf.bypass_cfm(r.pressure_pa, layout, gap, short)
     assert FAN.pressure_pa(r.cfm + r.bypass_cfm) == pytest.approx(r.pressure_pa, rel=1e-6)
+
+
+@pytest.mark.parametrize("area", [5.0, 20.0, 60.0])
+@pytest.mark.parametrize("fan", [FAN, pf.PackFan(1.0, 1.0, points=((0, 400), (30, 300), (60, 90), (70, 0)), count=2, air_c=35.0)])
+def test_an_opening_against_an_independent_root_finder(fan, area):
+    lay = _pack(rows=12, cols=9)
+    def spare(q):
+        v = q * 0.000471947443 / (0.6 * area / 1e4)
+        return fan.pressure_pa(q) - 0.5 * 1.1644 * v * v - pf.pack_pressure_pa(q, lay)
+    want = brentq(spare, 1e-6, float(fan.curve()[0][-1]))
+    r = pf.pack_airflow(lay, fan.through_opening(area))
+    assert r.cfm == pytest.approx(want, rel=1e-3)
+    assert r.cfm < pf.pack_airflow(lay, fan).cfm and not r.warnings
+
+
+def test_openings_at_the_edges():
+    behind = FAN.through_opening(20.0)
+    assert FAN.through_opening(0.0) is FAN and behind.count == 1
+    assert behind.stall_pa == pytest.approx(150.0) and behind.free_cfm == behind.curve()[0][-1] < 100.0
+    assert behind.pressure_pa(behind.free_cfm) == 0.0
+    assert pf.pack_airflow(_pack(), FAN.through_opening(1e6)).cfm == pytest.approx(pf.pack_airflow(_pack(), FAN).cfm, rel=1e-4)
+    dead = pf.PackFan(50.0, 0.0)
+    assert dead.through_opening(20.0) is dead
+    early = pf.PackFan(1.0, 1.0, points=((0, 400), (30, 380)))                 # the curve ends before the opening stops it
+    cut = early.through_opening(200.0)
+    assert cut.free_cfm == 30.0 and 370.0 < cut.pressure_pa(30.0) < 380.0
+    assert any("stops before the pack does" in w for w in pf.pack_airflow(_pack(), cut).warnings)
