@@ -176,7 +176,7 @@ _GLOSSARY = [
     ("RESILIENT / TEMPERED / KNIFE_EDGE", "Yield ≥ 95 % / ≥ 80 % / below "
      "80 %."),
     ("W (worst case)", "First-order worst corner of the tolerance box. "
-     "W ≤ 1 guarantees every build passes (to first order)."),
+     "W ≤ 1 means every build inside it passes, as far as a first-order estimate can tell."),
     ("Anti-dive / anti-squat", "Share of pitch load carried by the links "
      "instead of the springs under braking / drive."),
     ("Motion ratio", "Damper travel per unit wheel travel. Roll stiffness "

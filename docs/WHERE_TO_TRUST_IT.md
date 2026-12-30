@@ -36,6 +36,8 @@ joints. A built frame is softer than its model.
 | Area | Evidence |
 |---|---|
 | Coolant temperature over a run | Blind on one team's run: two misses, the peak 11.6 K too hot (the safe side). The motor's stored heat can now be modelled, but not yet tested blind |
+| Radiator from its dimensions | Plain fins missed blind: the air side 38 to 49 % too low. Louvered fins were 24 % too low to 94 % too high against 18 published heat exchangers. Use it only to rule out clear cases |
+| Radiator at other air flows, from one measured or supplier-tested point | Blind on a published louvered radiator: 3 of 3 points within 10 %, at half to twice the measured air flow. Not yet tested on a car |
 | Radiator heat rejection from a rating | Against two measured radiators: worst miss 11.4 %. A fixed rating is on the unsafe side at low air speed, so use the flow-scaled rating |
 | Brake rotor cooling | Blind on a pin-vented disc: within 17 % at all 16 points. On a curved-vane disc, about half the measured convection, so temperatures read high (the safe side). An FSAE rotor on track misses. Give a vented rotor its wetted area ([case study](case-studies/vented-rotor-misses.md)). The rotor design optimiser in `brakes.py` read rotors too cool until 2026-12-20; it now uses the on-car coefficient ([review](PHYSICS_REVIEW.md)) |
 | Pack temperature | 56 to 83 % low out of the box against a measured pack; within 8 % once calibrated to the cell. Calibrate first |

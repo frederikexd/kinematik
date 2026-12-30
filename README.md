@@ -55,7 +55,8 @@ Registered on GitHub before the teams' results were seen. The comparison follows
   ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)).
 - **Knights Racing Formula SAE (University of Central Florida).** Brake rotor temperatures over a session on its new
   rotors ([registration](fsae_suspension/benchmarks/team_brake_rotor/REGISTRATION.md)).
-- **Two teams not named here.** The heat their radiators give off, one on a bench
+- **Two teams not named here.** The heat their radiators give off, one on a bench, where the result is in and waits
+  for the team's approval of the text
   ([registration](fsae_suspension/benchmarks/team_radiator_bench/REGISTRATION.md)) and one on the car
   ([registration](fsae_suspension/benchmarks/team_radiator_car/REGISTRATION.md)).
 
@@ -63,7 +64,7 @@ Registered on GitHub before the teams' results were seen. The comparison follows
 
 - **What it is.** A free, open-source design checker for Formula Student cars: suspension, aero, brakes, cooling,
   accumulator, chassis, wiring and circuit boards, run before parts are made.
-- **How it is tested.** Predictions go on GitHub before the measurements are read: 22 hits, 17 partials and 25 misses
+- **How it is tested.** Predictions go on GitHub before the measurements are read: 25 hits, 17 partials and 29 misses
   so far, all published. The six Formula Student teams named [above](#what-it-has-found-on-real-cars) shared data for
   checks or blind tests.
 - **Where it stops.** Every test so far was scored by the author, and the suspension has not been checked against an
@@ -89,12 +90,13 @@ Integration tools, where every subsystem's numbers meet:
 ## How it is tested
 
 - **Blind, against measurements.** The prediction and its pass limits are pushed to GitHub before the data are read:
-  22 hits, 17 partials and 25 misses on a 1:5 scale suspension model, 52 wind-tunnel wings and three cars' logged runs.
+  25 hits, 17 partials and 29 misses on a 1:5 scale suspension model, 52 wind-tunnel wings, two wind-tunnel radiators
+  and three cars' logged runs.
   All three cars' runs missed. Counted separately, a brake-disc test passed and a circuit-board chart test missed.
   One more, against a team's own load calculator, mostly missed; it is published once the team approves the text.
 - **Against established tools.** Suspension angles within 0.00003° of Adams View and link forces within 0.0009 N. This
   shows the equations are solved right, not that they describe a real car.
-- **Check it yourself.** [BLIND_TESTS.md](BLIND_TESTS.md) lists all 24 registered tests, including five waiting for data,
+- **Check it yourself.** [BLIND_TESTS.md](BLIND_TESTS.md) lists all 28 registered tests, including the ones still waiting,
   and `python fsae_suspension/scripts/verify_blind_tests.py` checks each against the git history on a full clone. Every
   test so far was scored by the author.
 

@@ -5738,8 +5738,8 @@ _BRIEF_SIMPLE = {
     "ev": "This is where you choose the electric motor and check the battery "
           "energy will actually last a whole race.",
     "accum": "The battery pack is the heaviest, most rule-checked part of an "
-             "electric car. This helps you build one that is legal, safe and "
-             "doesn't overheat.",
+             "electric car. This checks yours against the rules and shows where "
+             "it may overheat. It doesn't replace testing the real pack.",
     "brakes": "This makes sure the car can stop hard without the rear wheels "
               "locking first (which spins the car) and without the discs "
               "overheating.",
@@ -6155,8 +6155,8 @@ _BRIEF_GOAL_FEATURES = {
     # ------------------------------------------------------------------ #
     ("aero_size", "aero"): [
         "Wing sizing: enter span, chord and section profile; the tool computes "
-        "Cl, Cd and downforce at your target speed from a validated panel-method "
-        "solver — directionally correct in seconds.",
+        "Cl, Cd and downforce at your target speed from a panel-method solver "
+        "checked against theory — for comparing shapes, not for final numbers.",
         "Diffuser geometry (length, angle, width) is sized against ground-effect "
         "theory with a blockage correction for the undertray — you get a "
         "predicted Cl_floor contribution before any CFD.",
@@ -6352,11 +6352,11 @@ _BRIEF_GOAL_FEATURES = {
         "your contactor, precharge resistor and inverter capacitance and verifies "
         "the precharge completes within the rules-specified time.",
         "Isolation resistance gate: a simulated insulation resistance check "
-        "confirms the IMD would clear at your specified HV bus voltage — "
+        "estimates whether the IMD would clear at your specified HV bus voltage — "
         "catching wiring topology errors before the first power-on.",
-        "AIR sequencing is validated against the FSAE-EV required order of "
-        "operations so the scrutineering 'press the button' test has a known-"
-        "good outcome before the car is wired.",
+        "AIR sequencing is compared with the FSAE-EV required order of "
+        "operations, so an order mistake shows up before the car is wired. "
+        "The real test at scrutineering still decides.",
         "HV interlock loop continuity is checked across your declared connector "
         "map — any open segment is flagged with the connector reference.",
         "Tractive system activation sequence is stepped through in the UI so "
@@ -6498,7 +6498,7 @@ _BRIEF_GOAL_FEATURES = {
     ("br_bias", "brakes"): [
         "Bias bar position is swept from full-front to full-rear and lock-up "
         "order (front-first vs rear-first) is shown as a function of deceleration "
-        "level — you can read off the safe range before driving.",
+        "level — you can read off where the fronts lock first, for your tyre data.",
         "Hydraulic line pressure at each caliper is computed from your master "
         "cylinder bore, pedal ratio and bias bar position — the numbers the "
         "driver will feel are explicit.",
@@ -6866,7 +6866,7 @@ _BRIEF_GOAL_FEATURES = {
         "can never be first to fail, judged against a sealed Fuse Charter "
         "before you build the loom.",
         "Prices each credible failure chain and names the cheapest fix that "
-        "restores a safe, rules-legal failure order.",
+        "puts the failure order right in the model. Confirm it with a test.",
     ],
     ("aero_pre", "proof"): [
         "Ranks which aero uncertainty to retire next per hour of effort, so a "
@@ -7425,8 +7425,8 @@ _BRIEF_TOOL_FEATURES = {
     ],
     "brakes": [
         "The bias sweep shows lock-up order as a function of deceleration, so "
-        "you can read the safe bias range for your tyre data before the car "
-        "runs.",
+        "you can read off where the fronts lock first, for your tyre data. "
+        "Confirm it on the car.",
         "Hydraulic sizing covers master cylinders, calipers and pedal effort "
         "in the same model as the bias.",
         "The rotor thermal model integrates temperature over a full endurance "
@@ -7869,8 +7869,8 @@ _FREETEXT_KEYWORDS: list[tuple[list[str], str, str]] = [
     (["lock", "lock up", "lock-up", "bias", "rear lock"],
      "brakes",
      "Your note mentions lock-up — the bias sweep shows lock-up order as a "
-     "function of deceleration level; you can read off the safe bias range "
-     "for your tyre data before the car runs."),
+     "function of deceleration level; you can read off where the fronts lock "
+     "first, for your tyre data. Confirm it on the car."),
     (["overheat", "rotor", "thermal", "fade", "temperature"],
      "brakes",
      "Your note mentions rotor heat or fade — the rotor thermal model "

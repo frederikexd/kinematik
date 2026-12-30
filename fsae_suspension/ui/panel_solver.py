@@ -307,7 +307,7 @@ def render(st, default_area_m2: float = 1.0,
         st.markdown(
             '<p class="hint">Horseshoe vortex-lattice solve over the mean '
             'camber surface extracted from your STL, with image vortices for '
-            'ground effect. Validated on a rectangular AR = 8 wing: C_L '
+            'ground effect. Checked against theory on a rectangular AR = 8 wing: C_L '
             'within 6% of lifting-line theory, span efficiency e = 1.004, '
             'grid-converged under 0.5%. <b>Inviscid and attached</b> — no '
             'stall, no separation, no profile drag. The drag reported is '
@@ -504,7 +504,7 @@ def render(st, default_area_m2: float = 1.0,
         n_chord = int(st.columns([1, 2])[0].number_input(
             "Chordwise panels", 4, 16, int(DEFAULT_CHORDWISE), 2,
             key="vlm_chord",
-            help="Panels along the chord. 6 is validated; raising it beyond "
+            help="Panels along the chord. 6 is the checked setting; raising it beyond "
                  "8 rarely changes the answer on a thin FSAE section."))
     else:
         band = c2[2].selectbox("Mesh size limit", list(_PANEL_BANDS),
@@ -1170,7 +1170,7 @@ def render(st, default_area_m2: float = 1.0,
                 "absolute number.\n"
                 "- Ground effect is modelled by image vortices reflected "
                 "through z = 0 — the road position in your STL matters.\n"
-                "- Validated on a rectangular AR = 8 wing: C_L within 6% of "
+                "- Checked against theory on a rectangular AR = 8 wing: C_L within 6% of "
                 "lifting-line theory, span efficiency e = 1.004.")
         else:
             st.markdown(

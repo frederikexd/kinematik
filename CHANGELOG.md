@@ -48,6 +48,10 @@ against 218 measured points on 18 published heat exchangers it was between 24 % 
 **The radiator check from dimensions now says it is rough.** It missed its blind test, so don't choose a radiator from it. Its numbers
 are unchanged, and the most heat the air can carry still holds.
 
+**Wording that promised too much.** The app no longer says "safe", "validated" or "guarantees" where the result is an estimate or a check
+against theory: brake bias, wing sizing, battery pack, AIR sequence, fuse order and InverseGenesis' worst case. The README counts now
+include the two radiator tests, the miss as well as the hit.
+
 **New: choose your competition.** The sidebar now asks for it: Formula SAE, Formula Student (Germany) or Formula Student UK. The
 checks and points follow that 2027 rulebook, and results name it (`suspension/rulebook.py`). Formula SAE stays the default, so
 nothing changes until you choose. The choice is saved with your project, and Express follows the competition you name in your
