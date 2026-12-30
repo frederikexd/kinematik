@@ -348,3 +348,16 @@ def test_openings_at_the_edges():
     cut = early.through_opening(200.0)
     assert cut.free_cfm == 30.0 and 370.0 < cut.pressure_pa(30.0) < 380.0
     assert any("stops before the pack does" in w for w in pf.pack_airflow(_pack(), cut).warnings)
+
+
+def test_openings_and_fans_too_small_to_matter_still_count():
+    assert pf.opening_pressure_pa(0.0, 0.0) == 0.0 and pf.opening_pressure_pa(3.0, 0.5) == pytest.approx(
+        0.5 * 1.1644 * (3.0 * 0.000471947443 / (0.6 * 0.5e-4)) ** 2)
+    assert FAN.through_opening(0.5).free_cfm < 5.0
+    weak = pf.PackFan(50.0, 0.8, air_c=35.0)
+    assert weak.through_opening(20.0).free_cfm < 40.0
+    warm = pf.PackFan(1.0, 1.0, points=((0, 400), (60, 0)), air_c=35.0).through_opening(20.0)
+    assert warm.stall_pa == pytest.approx(400.0)
+    # a curve that ends with half a pascal to spare is not cut short
+    end = 0.5 + pf.opening_pressure_pa(30.0, 200.0)
+    assert pf.PackFan(1.0, 1.0, points=((0, 400), (30, end))).through_opening(200.0).free_cfm == 30.0

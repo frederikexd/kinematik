@@ -617,7 +617,8 @@ class PackThermalModel:
                            "can: the tube-bank correlation behind the duct mode was fitted to wider gaps, so its "
                            "cooling here is an extrapolation.")
             flow_w_k = self._duct_heat_capacity_w_k()
-            if flow_w_k <= 0.0 and self.airflow.enable_wake_warming:
+            ducted = flow_w_k > 0.0
+            if self.airflow.enable_wake_warming and not ducted:
                 air_offset = self._wake_air_offset(h_cell)             # (n,)
             else:
                 air_offset = np.zeros(n)
@@ -633,7 +634,7 @@ class PackThermalModel:
             T0 = float(init_temp_c) if init_temp_c is not None else lay.ambient_c
             T = np.full(n, T0)
             T_air = lay.ambient_c + air_offset
-            if flow_w_k > 0.0:
+            if ducted:
                 inlet_of_row, g_cell = self._duct_rows(h_cell, A_surf, flow_w_k)
 
             n_t = t_in.size
@@ -697,7 +698,7 @@ class PackThermalModel:
                         # small, and only meaningful when calibrated.
                         q = q + I_cell * (T + 273.15) * cell.dudt_v_per_k
                     # convection to (locally warmed) air
-                    if flow_w_k > 0.0:
+                    if ducted:
                         #  each row's cells meet the air as the rows before it left it
                         row_t = T.reshape(R, C).mean(axis=0) - lay.ambient_c
                         q_conv = g_cell * (np.tile(lay.ambient_c + inlet_of_row @ row_t, R) - T)
@@ -705,8 +706,8 @@ class PackThermalModel:
                         q_conv = h_cell * A_surf * (T_air - T)
                     # conduction across the grid
                     grid, q_cond = T.reshape(R, C), np.zeros((R, C))
-                    along, across = self.k_cc * np.diff(grid, axis=1), self.k_cc * np.diff(grid, axis=0)
-                    q_cond[:, :-1] += along
+                    along, across = self.k_cc * np.diff(grid), self.k_cc * np.diff(grid, axis=0)
+                    q_cond[:, :-1] = along
                     q_cond[:, 1:] -= along
                     q_cond[:-1] += across
                     q_cond[1:] -= across

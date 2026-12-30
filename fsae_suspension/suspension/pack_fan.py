@@ -143,8 +143,9 @@ class PackFan:
             return self
         flow = np.union1d(np.linspace(0.0, float(q[-1]), 401), q)  # pragma: no mutate (steps along the curve)
         left = np.interp(flow, q, p) - opening_pressure_pa(flow, area_cm2)
-        if np.any(left <= 0.0):                               # up to the first airflow they cannot push through it
-            end = int(np.argmax(left <= 0.0))
+        stops = np.flatnonzero(left <= 0.0)                   # up to the first airflow they cannot push through it
+        if stops.size:
+            end = int(stops[0])
             last = flow[end - 1] + (flow[end] - flow[end - 1]) * left[end - 1] / (left[end - 1] - left[end])
             flow, left = np.append(flow[:end], last), np.append(left[:end], 0.0)
         thin = (FAN_AIR_C + 273.15) / (self.air_c + 273.15)   # curve() applies it, so it is taken out here

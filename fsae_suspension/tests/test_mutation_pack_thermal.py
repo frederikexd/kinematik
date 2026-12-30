@@ -655,7 +655,7 @@ def test_cooling_band_defaults_and_a_failed_run():
     assert math.isnan(bad["peak_c"]) and math.isnan(bad["peak_low_c"]) and not bad["result"].ok
 
 
-@pytest.mark.parametrize("rows, cols, cfm", [(4, 12, 20.0), (12, 4, 20.0), (3, 8, 2.0), (6, 6, 150.0)])
+@pytest.mark.parametrize("rows, cols, cfm", [(4, 12, 20.0), (12, 4, 20.0), (3, 8, 2.0), (6, 6, 150.0), (1, 2, 0.8)])
 def test_the_air_leaves_with_all_the_heat(rows, cols, cfm):
     """Settled pack: a linear system written here gives every temperature, and the air carries away what the cells make."""
     cell = pt.CellParams(pitch_mm=27.0, r_tempco_per_c=0.0, mass_kg=0.005)
@@ -681,7 +681,7 @@ def test_the_air_leaves_with_all_the_heat(rows, cols, cfm):
     x = np.linalg.solve(a, b)
     assert r.final_temp_c.reshape(rows, cols) == pytest.approx(np.tile(x[:cols], (rows, 1)), abs=1e-3)
     assert flow * (x[-1] - 35.0) == pytest.approx(heat * rows * cols, rel=1e-9)
-    if cfm <= 20.0:                                    # little air: the hot end is where it leaves
+    if cfm <= 20.0 and cols > 2:                       # little air: the hot end is where it leaves
         assert np.argmax(r.final_temp_c.reshape(rows, cols)[0]) >= cols // 2
 
 
@@ -690,7 +690,7 @@ def test_when_the_air_does_not_warm_up():
     def capacity(layout=lay, fans=(), **kw):
         return pt.PackThermalModel(layout, fans, pt.AirflowParams(**kw))._duct_heat_capacity_w_k()
     want = 1.1644 * 1007.0 * 40.0 * 0.000471947443
-    assert capacity(duct_cfm=40.0) == pytest.approx(want)
+    assert capacity(duct_cfm=40.0) == pytest.approx(want) and capacity(duct_cfm=0.4) == pytest.approx(want / 100.0)
     assert capacity(fans=[pt.Fan(0, 0, cfm=30.0), pt.Fan(0, 0, cfm=10.0), pt.Fan(0, 0, cfm=-5.0)]) == pytest.approx(want)
     assert capacity() == capacity(mode="proxy", duct_cfm=40.0) == capacity(duct_cfm=40.0, enable_wake_warming=False) == 0.0
     touching = pt.PackLayout(rows=3, cols=8, cell=pt.CellParams(pitch_mm=21.0))
