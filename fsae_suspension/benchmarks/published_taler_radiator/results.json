@@ -1,0 +1,71 @@
+{
+ "verdict": "hit",
+ "points": [
+  {
+   "run": 19,
+   "measured_kw": 9.612,
+   "predicted_kw": 10.075,
+   "low_kw": 9.573,
+   "high_kw": 10.521,
+   "error": 0.0482,
+   "error_heat_unchanged_not_scored": 0.2527,
+   "verdict": "hit",
+   "water_out_c": 56.74
+  },
+  {
+   "run": 47,
+   "measured_kw": 12.72,
+   "predicted_kw": 12.564,
+   "low_kw": 11.823,
+   "high_kw": 13.239,
+   "error": -0.0123,
+   "error_heat_unchanged_not_scored": -0.1089,
+   "verdict": "hit",
+   "water_out_c": 49.58
+  },
+  {
+   "run": 27,
+   "measured_kw": 10.97,
+   "predicted_kw": 11.126,
+   "low_kw": 10.624,
+   "high_kw": 11.563,
+   "error": 0.0142,
+   "error_heat_unchanged_not_scored": 0.2581,
+   "verdict": "hit",
+   "water_out_c": 58.95
+  },
+  {
+   "run": 52,
+   "measured_kw": 15.042,
+   "predicted_kw": 14.949,
+   "low_kw": 14.119,
+   "high_kw": 15.696,
+   "error": -0.0062,
+   "error_heat_unchanged_not_scored": -0.1257,
+   "verdict": "hit",
+   "water_out_c": 52.85
+  },
+  {
+   "run": 35,
+   "measured_kw": 11.63,
+   "predicted_kw": 11.592,
+   "low_kw": 11.087,
+   "high_kw": 12.027,
+   "error": -0.0033,
+   "error_heat_unchanged_not_scored": 0.2601,
+   "verdict": "hit",
+   "water_out_c": 60.14
+  },
+  {
+   "run": 57,
+   "measured_kw": 16.3,
+   "predicted_kw": 15.937,
+   "low_kw": 15.079,
+   "high_kw": 16.704,
+   "error": -0.0223,
+   "error_heat_unchanged_not_scored": -0.1536,
+   "verdict": "hit",
+   "water_out_c": 54.56
+  }
+ ]
+}

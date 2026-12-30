@@ -3,6 +3,10 @@
 
 ## Unreleased
 
+**First blind test of the two-point radiator method: a hit.** From a published car radiator's heat at two measured air speeds,
+KinematiK predicted it at two others: 6 of 6 runs within 5 %, all inside the range it reports. One radiator in a laboratory, with
+air up to 2.2 m/s, not a car on track (`benchmarks/published_taler_radiator`).
+
 ## 1.10.0 (2026-12-30)
 
 **New: one spur gear stage** (`suspension/spur_gear.py`, from Python only for now). For a motor torque and speed it gives the

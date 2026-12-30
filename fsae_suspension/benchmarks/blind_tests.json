@@ -298,9 +298,12 @@
     "REGISTRATION.md",
     "predictions.json"
    ],
-   "results": [],
-   "status": "waiting",
-   "verdict": "waiting for the scored runs' outlet temperatures to be read (Table 1)",
+   "results": [
+    "RESULTS.md",
+    "results.json"
+   ],
+   "status": "scored",
+   "verdict": "hit: 6 of 6 runs inside its own range, from two measured points",
    "source": "D. Taler, Archives of Thermodynamics, 2012",
    "scored_by": "author"
   },
