@@ -1,0 +1,12 @@
+{
+ "verdict": "hit",
+ "measured_highest_c": 57.5,
+ "predicted_highest_c": 59.04,
+ "share_inside": 1.0,
+ "share_inside_with_the_first_5_min_not_scored": 0.815,
+ "worst_error_c": 4.39,
+ "average_error_c": 1.56,
+ "readings": 1569,
+ "highest_before_the_stop_c": 54.5,
+ "straight_line_highest_c": 76.82
+}

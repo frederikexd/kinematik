@@ -21502,6 +21502,12 @@ with tab_ev:
       st.error(f"Radiator design check failed to render: {_rc_err}")
     if _ice_mode:
       raise _PowertrainModeSkip
+    # --- Motor (or cell) temperature for the rest of a run, from its first part (ui/cell_temp_log.py). --- #
+    try:
+      from ui import cell_temp_log as _mt_ui
+      _mt_ui.render("motor_log", motor_first=True)
+    except Exception as _mt_err:          # noqa: BLE001 — a broken panel must not kill the tab
+      st.error(f"Temperature from a log failed to render: {_mt_err}")
     st.markdown(
         '<p class="hint" style="margin:0 0 6px;">Pick the <b>motor architecture</b> and '
         'size the pack. KinematiK runs the same lap on each option, with each one '

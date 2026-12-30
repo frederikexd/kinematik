@@ -52,6 +52,13 @@ def test_a_harder_second_part_is_hotter_and_outside_the_limits_it_warns():
     assert any("10 °C" in w for w in ctl.run(t, i, c - 30.0, 1200.0)["warnings"])
 
 
+def test_a_long_stop_is_warned_about():
+    t, i, c = _log()
+    late = np.where(t > 1200.0, t + 200.0, t)
+    assert any("gap of 3 min" in w for w in ctl.run(late, i, c, 1200.0)["warnings"])
+    assert not any("gap" in w for w in ctl.run(t, i, c, 1200.0)["warnings"])
+
+
 def test_a_part_that_hardly_warms_up_is_refused():
     t, i, c = _log(heat=2e-7)
     with pytest.raises(ValueError, match="rose only"):

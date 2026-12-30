@@ -3,6 +3,11 @@
 
 ## Unreleased
 
+**The temperature-from-a-log tool now also does motors, after a blind hit.** From the first driver's part of a race car's log it
+predicted the motor's highest temperature for the second driver: 59.0 °C, and 57.5 °C was measured. A straight line gave
+76.8 °C. It was up to 15 °C too low in the first minutes after the stop, so the app now warns when the log has a gap
+(`benchmarks/afa_motor_temperature`).
+
 **New: the rest of a run's battery temperature from its first part.** Upload a log with time, pack current and one cell temperature,
 and the app learns how fast that cell heats up and cools, then predicts it for the rest of the run or a harder second
 driver. No cell data, layout or airflow needed (`suspension/cell_temp_log.py`, Battery cooling tab). In practice on lab drives of one

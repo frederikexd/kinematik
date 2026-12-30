@@ -4,7 +4,7 @@
 #  Open source. Original author: Frederik Thio, creator of KinematiK.
 # ============================================================================
 """
-The rest of a run's battery temperature, from its first part.
+The rest of a run's battery or motor temperature, from its first part.
 
 Log the pack current and one cell temperature (such as the hottest) for the first part of a run. This fits how fast that cell
 heats up for its current and how fast it cools, and predicts it for any current after that: the rest of the run, a second
@@ -14,7 +14,12 @@ driver, a harder stint. No cell type, layout, fan or resistance is needed, becau
 
 The heating (°C per A² per second) and the start temperature are least-squares fits for each cooling time tau, and every tau
 that fits the log about as well as the best one counts. The prediction is the middle of what they give and the range holds all
-of them, because the single best fit of a short log often shows no cooling at all and then predicts too hot. Current gaps (a driver change with the logger off) count as no current.
+of them, because the single best fit of a short log often shows no cooling at all and then predicts too hot.
+Current gaps (a driver change with the logger off) count as no current.
+
+The same works for a motor, with its own current (or its torque: only the shape matters) and temperature. Blind on one race
+car's endurance (benchmarks/afa_motor_temperature) it was 1.5 °C high for the second driver, but up to 15 °C low in the first
+minutes after the stop, where the motor cooled slower than while driving.
 
 What it does not know: anything the first part did not show. The heating is constant, so it goes wrong when the cells start
 cold (their resistance falls a lot as they warm) or run nearly empty, and it assumes the same airflow throughout. In practice
@@ -34,6 +39,7 @@ SENSOR_C = 0.05                                       # and this much more, °C
 MARGIN_C, MARGIN_SHARE = 0.5, 0.15                    # added to the range: °C, and share of the rise (dimensionless)
 MIN_RISE_C = 3.0                                      # the first part must heat up at least this much, °C
 LONGEST_GAP_S = 2.0                                   # a longer gap in the log counts as no current, s
+LONG_STOP_S = 60.0                                    # report warns about a gap longer than this, s
 LOAD_RATIO = (0.5, 2.0)                               # mean squared current, predicted over fitted part, where the range held
 COLDEST_AIR_C = 10.0                                  # and the coldest air where it held, °C
 
@@ -163,8 +169,12 @@ def run(time_s, current_a, temp_c, split_s: float, *, air_c: float | None = None
     if f.air_c < COLDEST_AIR_C:
         warnings.append(f"Below {COLDEST_AIR_C:g} °C the cells' resistance changes too much for this method, and the range was "
                         "often wrong.")
+    stops = float(np.max(np.diff(t)))
+    if stops > LONG_STOP_S:
+        warnings.append(f"The log has a gap of {stops / 60:.0f} min. Do not trust the first 5 minutes after it: with the car stopped, things "
+                        "cool differently than while driving.")
     if air_c is None:
-        warnings.append("The air is taken as warm as the cell at the start. Enter its temperature if the pack started warmer.")
+        warnings.append("The air is taken as warm as the first temperature. Enter its temperature if the car started warm.")
     k = np.flatnonzero(after)
     out.update(split_s=float(split_s), fit=f, load=load, warnings=warnings, highest=float(out["temp_c"][k].max()),
                highest_low=float(out["low_c"][k].max()), highest_high=float(out["high_c"][k].max()))
@@ -179,7 +189,7 @@ def run(time_s, current_a, temp_c, split_s: float, *, air_c: float | None = None
 def report(r: dict) -> str:
     """The result of `run` in a few lines: temperatures in °C, times in minutes."""
     f = r["fit"]
-    lines = [f"First {r['split_s'] / 60:.0f} min: the cell warmed up by {f.rise_c:.1f} °C, and the fit is {f.misfit_c:.1f} °C off on average.",
+    lines = [f"First {r['split_s'] / 60:.0f} min: it warmed up by {f.rise_c:.1f} °C, and the fit is {f.misfit_c:.1f} °C off on average.",
              f"After that, highest temperature: {r['highest']:.0f} °C, range {r['highest_low']:.0f} to {r['highest_high']:.0f} °C."]
     if "measured_highest" in r:
         lines.append(f"Your log's highest after that: {r['measured_highest']:.1f} °C. The prediction did not use it. "
