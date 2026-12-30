@@ -290,6 +290,21 @@
    "scored_by": "author"
   },
   {
+   "id": "taler_radiator",
+   "title": "Car radiator at two other air speeds, from two measured points",
+   "domain": "Cooling",
+   "folder": "fsae_suspension/benchmarks/published_taler_radiator",
+   "registration": [
+    "REGISTRATION.md",
+    "predictions.json"
+   ],
+   "results": [],
+   "status": "waiting",
+   "verdict": "waiting for the scored runs' outlet temperatures to be read (Table 1)",
+   "source": "D. Taler, Archives of Thermodynamics, 2012",
+   "scored_by": "author"
+  },
+  {
    "id": "ijht_radiator",
    "title": "FSAE radiator heat rejection",
    "domain": "Cooling",
