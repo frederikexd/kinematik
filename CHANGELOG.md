@@ -3,6 +3,8 @@
 
 ## Unreleased
 
+## 1.10.0 (2026-12-30)
+
 **New: one spur gear stage** (`suspension/spur_gear.py`, from Python only for now). For a motor torque and speed it gives the
 bending stress at the root of both gears' teeth, the contact stress between them, the life of the ball bearings and the
 fatigue safety of a shaft that bends and turns. The bending factor is calculated from the tooth shape instead of read from
