@@ -21,6 +21,11 @@
 
 These are estimates. The new parts match separate calculations of the same formulas, not a measured pack.
 
+**Corrected: a radiator's heat at higher air speeds.** The heat from the core geometry treated the air between the fins as laminar at any
+speed, which read too low once the flow turns turbulent (above a Reynolds number of about 1,000). It now blends in the standard
+turbulent correlation (`suspension/radiator_geometry.py`). On a published measured fin surface, 12 of 12 points are within 20 %,
+against 3 of 12 before. This is an open check, not a blind test. Low air speeds are unchanged; run it again if yours are higher.
+
 **New: choose your competition.** The sidebar now asks for it: Formula SAE, Formula Student (Germany) or Formula Student UK. The
 checks and points follow that 2027 rulebook, and results name it (`suspension/rulebook.py`). Formula SAE stays the default, so
 nothing changes until you choose. The choice is saved with your project, and Express follows the competition you name in your

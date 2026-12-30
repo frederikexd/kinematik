@@ -78,7 +78,7 @@ def test_summary_and_command_line(tmp_path, capsys):
     assert "UA needed for 8 kW: 333 W/K." in s
     assert "Plain fins: 4.7 to 4.9 kW. Times 1.4: 6.1 to 6.3 kW." in s
     assert "17.1 kW at full flow, 8.5 kW at half." in s
-    assert "Still missing to reach the target: 1.40 to 1.47 times the factored UA." in s
+    assert "Still missing to reach the target: 1.39 to 1.46 times the factored UA." in s
     cfg = tmp_path / "radiator.json"
     cfg.write_text(json.dumps(MADE_UP))
     assert rc.main(["--config", str(cfg)]) == 0

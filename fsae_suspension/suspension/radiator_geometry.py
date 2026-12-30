@@ -16,7 +16,10 @@ long, the air restarting at each row). The UA is the two film resistances and th
 Both films use the mean Nusselt number for simultaneously developing laminar flow (Stephan 1959, parallel plates,
 constant wall temperature), with its fully developed limit taken from the passage's own aspect ratio (Shah & London
 1978, rectangular ducts). Its entry limit, 0.67 (Re Pr Dh/L)^0.5 Pr^-0.17, is the flat-plate boundary layer, so a
-short fin row is rated as a plate and a long one as a duct. Above Re 2300 the water film uses Gnielinski.
+short fin row is rated as a plate and a long one as a duct. Above Re 2300 the water film uses Gnielinski. The air film
+adds Gnielinski's turbulent value to the laminar one from Re 1000 up, blended as (laminar^3 + turbulent^3)^(1/3), since
+fin passages leave laminar flow gradually. Checked in the open, not blind, against a published plate-fin surface
+(benchmarks/platefin_measured): 12 of 12 points within 20 %, against 3 of 12 with the laminar film alone.
 Air and water properties follow the temperature (Sutherland's law; Vogel's equation for water viscosity).
 
 Textbook correlations, not fitted to any radiator: no louvres, no fin-to-tube contact resistance, no fouling,
@@ -92,6 +95,16 @@ def nu_gnielinski(re: float, pr: float) -> float:
     return (f / 8.0) * (re - 1000.0) * pr / (1.0 + 12.7 * math.sqrt(f / 8.0) * (pr ** (2.0 / 3.0) - 1.0))
 
 
+def nu_air(re: float, pr: float, dh_m: float, length_m: float, aspect: float) -> float:
+    """Mean Nusselt number (dimensionless) of a fin passage length_m (m) long, hydraulic diameter dh_m (m), at a
+    Reynolds and Prandtl number (dimensionless): the developing laminar value, blended with Gnielinski's turbulent
+    one above Re 1000, where that correlation starts from zero."""
+    lam = nu_developing(re, pr, dh_m, length_m, aspect)
+    if re <= 1000.0:
+        return lam
+    return (lam ** 3 + nu_gnielinski(re, pr) ** 3) ** (1.0 / 3.0)
+
+
 def air_props(t_c: float) -> tuple[float, float, float]:
     """Air viscosity (Pa·s), conductivity (W/m·K) and Prandtl number (dimensionless) at t_c (°C), at 1 atm."""
     t = t_c + 273.15
@@ -134,7 +147,7 @@ def ua_from_geometry(core: FlatTubeCore, air_mass_flow_kg_s: float, water_mass_f
 
     mu_a, k_a, pr_a = air_props(air_c)
     re_a = air_mass_flow_kg_s / a_free * dh / mu_a
-    h_a = nu_developing(re_a, pr_a, dh, length, aspect) * k_a / dh
+    h_a = nu_air(re_a, pr_a, dh, length, aspect) * k_a / dh
     a_air = lanes * restarts * 2.0 * (w + h_p) * length
     # Primary surface: the channel faces the passages touch. The rest (fin walls, any separators) is fin, conducting
     # from the channel on each side towards the middle of the gap.
