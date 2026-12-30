@@ -41,6 +41,7 @@ _LOUVERS = {
     "louver_length_mm": ("rc_ll", "Louver length, across the gap (mm)", 1.0, 20.0, 5.0, 0.1),
     "louver_angle_deg": ("rc_la", "Louver angle (degrees)", 5.0, 45.0, 27.0, 1.0),
 }
+_PATHS = {"open": "Yes, or not sure", "sealed": "No, it is sealed"}
 _FINS_KEY, _FINS = "rc_fins", ("Plain", "Louvered")
 _AIR_SPEED = ("rc_air_v", "Air speed through the core (m/s)", 0.1, 50.0, 5.0, 0.1)
 _GAPS_KEY, _COOL_KEY, _AIR_MODE_KEY = "rc_gaps", "rc_cool", "rc_air_mode"
@@ -96,6 +97,7 @@ def render():
 
     from suspension import cooling
     from suspension import radiator_check as rc
+    from suspension import radiator_decision as rd
 
     ss = st.session_state
     for key, _label, _lo, _hi, default, _step in list(_NUMBERS.values()) + list(_LOUVERS.values()) + [_AIR_SPEED]:
@@ -148,6 +150,7 @@ def render():
         lpm, t_cool, target = num(c2, "coolant_lpm"), num(c3, "coolant_in_c"), num(c1, "target_kw")
 
         st.markdown("**Air side**")
+        spread = None
         mode = st.radio("Air flow given as", _AIR_MODES, key=_AIR_MODE_KEY, horizontal=True)
         c1, c2, c3 = st.columns(3)
         if mode == _AIR_MODES[0]:
@@ -156,8 +159,23 @@ def render():
             key, label, lo, hi, _default, step = _AIR_SPEED
             v = c1.number_input(label, min_value=lo, max_value=hi, step=step, key=key,
                                 help="The mean speed of the air through the core face, not the car's speed.")
+            readings = c3.text_input("Or several readings over the core (m/s)", key="rc_readings",
+                                     help="Such as 4.8, 5.5, 5.1, 4.2. Their mean is used, and their spread shows how "
+                                          "sure you can be. One reading in the center is often too high.")
+            if readings.strip():
+                try:
+                    v, spread = rd.face_speed([float(x) for x in readings.replace(";", ",").split(",") if x.strip()])
+                except ValueError:
+                    st.error("The readings must be positive numbers in m/s, separated by commas.")
+                    return
             air = v * h * w / 1e6 * 3600.0
         t_air = num(c2, "air_in_c")
+        c1, c2 = st.columns(2)
+        path = c1.radio("Can air go around the radiator?", list(_PATHS), key="rc_path", horizontal=True,
+                        format_func=_PATHS.get)
+        air_err = c2.slider("How sure are you of the air flow? (± %)", 5, 50, 20, 5, key="rc_air_err",
+                            disabled=spread is not None,
+                            help="About 10 if you measured it at several places, 30 to 50 if it is a guess or a fan rating.")
 
         st.markdown("**Assumptions: change them if you know your radiator's**")
         c1, c2, c3 = st.columns(3)
@@ -177,6 +195,8 @@ def render():
         except ValueError as e:
             st.error(f"Could not run the check: {e}")
             return
+        found = rd.decide(dp, air_error=air_err / 100.0 if spread is None else spread, air_path=path)
+        {"enough": st.success, "measure": st.info}.get(found["verdict"], st.error)(rd.message(found))
         st.text(rc.summary(res))
         st.dataframe(_table(res), hide_index=True)
         cfg = {f: getattr(dp, f) for f in dp.__dataclass_fields__}

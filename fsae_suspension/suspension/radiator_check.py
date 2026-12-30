@@ -89,6 +89,13 @@ def _heat_w(ua: float, m_air: float, m_cool: float, cp: float, dp: RadiatorDesig
                                    coolant_cp_j_kgk=cp, coolant_in_c=dp.coolant_in_c, air_in_c=dp.air_in_c)["q_w"]
 
 
+def heat_from_ua_w(dp: RadiatorDesignPoint, ua_w_per_k: float) -> float:
+    """The heat (W) at dp for a UA in W/K."""
+    cool = cooling.coolant(dp.coolant_key)
+    return _heat_w(ua_w_per_k, dp.air_m3_h / 3600.0 * air_density_kg_m3(dp.air_in_c),
+                   dp.coolant_lpm / 60000.0 * cool.rho_kg_m3, cool.cp_j_kgk, dp)
+
+
 def ua_needed_w_per_k(target_w: float, m_air: float, m_cool: float, cp: float, dp: RadiatorDesignPoint) -> float | None:
     """The UA (W/K) that rejects target_w at the design point, by bisection on the heat; None when even an infinite
     UA cannot (the air or the coolant cannot carry that much)."""
