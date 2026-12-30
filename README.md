@@ -96,7 +96,7 @@ Integration tools, where every subsystem's numbers meet:
   One more, against a team's own load calculator, mostly missed; it is published once the team approves the text.
 - **Against established tools.** Suspension angles within 0.00003° of Adams View and link forces within 0.0009 N. This
   shows the equations are solved right, not that they describe a real car.
-- **Check it yourself.** [BLIND_TESTS.md](BLIND_TESTS.md) lists all 29 registered tests, including the ones still waiting,
+- **Check it yourself.** [BLIND_TESTS.md](BLIND_TESTS.md) lists all 30 registered tests, including the ones still waiting,
   and `python fsae_suspension/scripts/verify_blind_tests.py` checks each against the git history on a full clone. Every
   test so far was scored by the author.
 

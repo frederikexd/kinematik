@@ -308,6 +308,21 @@
    "scored_by": "author"
   },
   {
+   "id": "afa_battery",
+   "title": "Race car's hottest battery cell after the driver change, from the part before it",
+   "domain": "Battery",
+   "folder": "fsae_suspension/benchmarks/afa_battery_temperature",
+   "registration": [
+    "REGISTRATION.md",
+    "predictions.json"
+   ],
+   "results": [],
+   "status": "waiting",
+   "verdict": "waiting for the temperatures after the driver change to be read",
+   "source": "public endurance log, Formula Student Korea 2023",
+   "scored_by": "author"
+  },
+  {
    "id": "ijht_radiator",
    "title": "FSAE radiator heat rejection",
    "domain": "Cooling",

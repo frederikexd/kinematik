@@ -3,6 +3,15 @@
 
 ## Unreleased
 
+**New: the rest of a run's battery temperature from its first part.** Upload a log with time, pack current and one cell temperature,
+and the app learns how fast that cell heats up and cools, then predicts it for the rest of the run or a harder second
+driver. No cell data, layout or airflow needed (`suspension/cell_temp_log.py`, Battery cooling tab). In practice on lab drives of one
+cell its range held with air at 10 °C or warmer and a similar load, and it warns outside that. A blind test on a race car's
+endurance log is registered and waits for its result (`benchmarks/afa_battery_temperature`).
+
+**Battery temperatures now show what the cells' resistance does to them.** The battery cooling panel and its PDF report also give
+the hottest cell with 40 % more resistance. That input is often a guess, and it can move the temperature by more than a few degrees.
+
 **New: a radiator's pressure drop for your CFD.** From the core's size, plain or louvered, a new panel in the Powertrain tab gives the
 pressure drop, the two numbers for a porous zone, and the most air the car's speed can push through (`suspension/radiator_air.py`).
 In an open check, all 190 measured points on 15 published louvered cores are between 0.7 and 1.4 times the result, the range it

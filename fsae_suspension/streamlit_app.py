@@ -10025,14 +10025,16 @@ for _ck, _cem, _clab in _cats_nonempty:
 
 @st.cache_data(show_spinner=False, max_entries=8)
 def _pcm_cooling_band(rows, cols, series, par, ambient_c, pitch_mm, ducted, cfm, peak_a, cell_name="", r_dc_ohm=0.0,
-                      r_link_ohm=0.0, stint_s=1500.0):
-    """The PCM tab's pack run over the stint at nominal, 1.2x and 0.8x cooling (three runs, so cached on the inputs)."""
+                      r_link_ohm=0.0, stint_s=1500.0, r_scale=1.0):
+    """The PCM tab's pack run over the stint at nominal, 1.2x and 0.8x cooling (three runs, so cached on the inputs). r_scale
+    multiplies the cells' resistance."""
     from suspension import cell_library as _cl
     if cell_name in _cl.CELL_LIBRARY:
         cell, _ = _cl.cell_params(cell_name, r_dc_ohm=r_dc_ohm or None, pitch_mm=pitch_mm)
     else:
         cell = pack_mod.default_cell_params()
         cell.pitch_mm = pitch_mm
+    cell.r_internal_ohm *= r_scale
     layout = pack_mod.PackLayout(rows=rows, cols=cols, series=series, parallel=par, cell=cell, ambient_c=ambient_c,
                                  r_interconnect_ohm=r_link_ohm)
     from suspension.pack_report import stint_load
@@ -34622,6 +34624,11 @@ with tab_tractive:
                                         float(_pitch), _ducted, float(_cfm), float(_peakA), _cell_name, _r_meas,
                                         _r_link, float(_stint))
               _band_lo, *_, _band_hi = sorted(_band[_k] for _k in ("peak_low_c", "peak_c", "peak_high_c"))
+              from suspension.pack_report import MORE_RESISTANCE as _more_r, resistance_note as _more_r_note
+              _band_r = _pcm_cooling_band(_rows, _cols, int(_series), int(_par), float(_ambient),
+                                          float(_pitch), _ducted, float(_cfm), float(_peakA), _cell_name, _r_meas,
+                                          _r_link, float(_stint), _more_r)
+              _hot_r = max(_band_r[_k] for _k in ("peak_low_c", "peak_c", "peak_high_c"))
               _spec = _cl.CELL_LIBRARY.get(_cell_name)
               _defaults = (_cl.cell_params(_cell_name, r_dc_ohm=_r_meas or None)[1] if _spec
                            else ["every cell property (generic 21700)"])
@@ -34636,7 +34643,7 @@ with tab_tractive:
                   _used = (_cl.cell_params(_cell_name, r_dc_ohm=_r_meas or None)[0] if _spec else _cell).r_internal_ohm
                   _prep_run = _prep.PackRun(
                       "", _layout, _bare_fan, _air, _cell_name, round(1000.0 * _used, 3), float(_peakA), float(_stint),
-                      float(_band_hi), float(_open_cm2), _gap)
+                      float(_band_hi), float(_open_cm2), _gap, hottest_more_r_c=float(_hot_r))
               st.metric("Hottest cell in the stint, before the wax takes any heat (design to this)",
                         _graded(_band_hi, "estimate", "°C", digits=3, limited_by="cooling correlation"),
                         help="Cooling from benchmarked correlations, at the end of their scatter that comes out hottest. "
@@ -34648,6 +34655,7 @@ with tab_tractive:
                          + _graded(_band_lo, "estimate", "°C", digits=3) + " to "
                          + _graded(_band_hi, "estimate", "°C", digits=3) + ". A ranking and "
                          "pre-validation figure, not a sign-off number: confirm with a measured pack.")
+              st.caption(_more_r_note(_hot_r))
               if _from_fan and _cfm > 0:
                   _prep_ui.render(_prep_run)
                   from ui import fan_gap as _fan_gap_ui
@@ -34709,6 +34717,11 @@ with tab_tractive:
                              "confirm absolute °C in Ansys.")
           except Exception as _e:
               st.error(f"PCM model couldn't run: {_e}")
+          try:
+              from ui import cell_temp_log as _ctl_ui
+              _ctl_ui.render()
+          except Exception as _ctl_err:     # noqa: BLE001 — a broken panel must not kill the tab
+              st.error(f"Temperature from a log failed to render: {_ctl_err}")
 
 
 

@@ -31,7 +31,8 @@ so far the author, every time.
 | [Suspension bench travel](fsae_suspension/benchmarks/published_polito_bench) | Suspension kinematics | not scored | not scorable as registered: no registered point could be read | `1344611` 2026-12-18 00:34 | `6b1f00a` 2026-12-18 00:42 | ok | author |
 | [Plain-finned car radiator, air-side heat transfer](fsae_suspension/benchmarks/published_michigan_radiator) | Cooling | scored | miss: about half the measured heat transfer, 4 of 4 points | `efc340d` 2026-12-30 06:20 | `45adf99` 2026-12-30 06:24 | ok | author |
 | [Louvered car radiator at other air flows, from one measured point](fsae_suspension/benchmarks/published_michigan_louvered) | Cooling | scored | hit: 3 of 3 points, from one measured point | `bb07942` 2026-12-30 06:30 | `580a19e` 2026-12-30 06:32 | ok | author |
-| [Car radiator at two other air speeds, from two measured points](fsae_suspension/benchmarks/published_taler_radiator) | Cooling | scored | hit: 6 of 6 runs inside its own range, from two measured points | `663d5d6` 2026-12-30 14:34 | `e186f18` 2026-12-30 14:37 | ok | author |
+| [Car radiator at two other air speeds, from two measured points](fsae_suspension/benchmarks/published_taler_radiator) | Cooling | scored | hit: 6 of 6 runs inside its own range, from two measured points | `663d5d6` 2026-12-30 14:34 | `0b6daf8` 2026-12-30 14:41 | ok | author |
+| [Race car's hottest battery cell after the driver change, from the part before it](fsae_suspension/benchmarks/afa_battery_temperature) | Battery | waiting for data | waiting for the temperatures after the driver change to be read | `84b8446` 2026-12-30 15:39 |  | ok | author |
 | [FSAE radiator heat rejection](fsae_suspension/benchmarks/published_ijht_fsae_radiator) | Cooling | not scored | not scorable: the paper lacks the core geometry | `13f496b` 2026-12-19 20:38 | `3013042` 2026-12-19 21:06 | ok | author |
 | [Microchannel radiator heat rejection](fsae_suspension/benchmarks/published_unt_microchannel_radiator) | Cooling | not scored | not scorable: no measured heat rejection | `0ef389e` 2026-12-19 21:06 | `80337a9` 2026-12-19 21:14 | ok | author |
 | [Vented disc still-air cooling chart (Lotus Elise disc)](fsae_suspension/benchmarks/published_cranfield_fingered_hub) | Brakes | listed apart | miss, about half the measured convection | `f9e8e26` 2026-12-19 19:53 | `46ff404` 2026-12-19 20:20 | ok | author |
@@ -64,6 +65,7 @@ so far the author, every time.
 - **Plain-finned car radiator, air-side heat transfer** (Yang and Clark, University of Michigan, 1975): 3 checksums verified.
 - **Louvered car radiator at other air flows, from one measured point** (Yang and Clark, University of Michigan, 1975): 4 checksums verified.
 - **Car radiator at two other air speeds, from two measured points** (D. Taler, Archives of Thermodynamics, 2012): 5 checksums verified.
+- **Race car's hottest battery cell after the driver change, from the part before it** (public endurance log, Formula Student Korea 2023): 3 checksums verified.
 - **FSAE radiator heat rejection** (IJHT FSAE radiator paper): 5 checksums verified.
 - **Microchannel radiator heat rejection** (UNT thesis): 5 checksums verified.
 - **Vented disc still-air cooling chart (Lotus Elise disc)** (Tirovic et al., Cranfield 2020): listed apart: the paper's text had been read before the prediction; the chart itself was not; 3 checksums verified.

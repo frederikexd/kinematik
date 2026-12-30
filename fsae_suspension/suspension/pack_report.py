@@ -19,6 +19,7 @@ from . import pack_fan as pf
 from .pack_thermal import AirflowParams, PackLayout
 
 CURRENT_RMS_OF_PEAK = math.sqrt(0.41 + 0.8 / math.pi)     # RMS over the peak entered, for 0.4 + max(sin, 0) (unitless)
+MORE_RESISTANCE = 1.4                 # the report also shows the hottest cell at this many times the resistance (dimensionless)
 CHART = "pack-airflow"
 COLOURS = ("#2e9e5b", "#d9822b", "#7a4fbf", "#c0392b", "#1a8fa8", "#8a6d1f")
 
@@ -37,6 +38,7 @@ class PackRun:
     hottest_c: float                     # hottest cell in the stint, °C
     opening_cm2: float = 0.0             # cm², 0 = left out
     bypass: pf.Bypass | None = None
+    hottest_more_r_c: float | None = None   # hottest cell with MORE_RESISTANCE times the resistance, °C
 
     def airflow(self) -> pf.PackAirflow:
         """What the fans move between the cells (cfm), with the opening and the open channels."""
@@ -57,6 +59,12 @@ def stint_load(peak_a: float, stint_s: float) -> tuple[np.ndarray, np.ndarray]:
     """(time in s, pack current in A) of the battery cooling panel's load: 8 s pulses from 0.4 to 1.4 times `peak_a`."""
     t = np.arange(0.0, stint_s + 0.25, 0.5)
     return t, 0.4 * peak_a + peak_a * np.clip(np.sin(2 * np.pi * t / 8), 0, 1)
+
+
+def resistance_note(hottest_c: float) -> str:
+    """The panel's line about the cells' resistance, with the hottest cell (°C) at MORE_RESISTANCE times it."""
+    return (f"If the cells' resistance is {100 * (MORE_RESISTANCE - 1):.0f} % higher than entered, the hottest cell reaches "
+            f"{hottest_c:.0f} °C. Measure the resistance, or use a temperature log of your own pack in the panel below.")
 
 
 def _m3min(cfm: float) -> str:
@@ -84,6 +92,11 @@ def report_markdown(runs: list[PackRun], *, date: str, made_for: str = "", made_
         out.append(f"| {_clean(r.name)} | {_m3min(f.cfm)} ({f.cfm:.0f} cfm) | {100.0 * f.cfm / free:.0f} % | "
                    f"{r.hottest_c:.0f} °C |")
     out.append("")
+    if all(r.hottest_more_r_c is not None for r in runs):
+        out += [f"**The temperatures depend strongly on the cells' resistance.** If it is {100 * (MORE_RESISTANCE - 1):.0f} % higher "
+                "than entered, the hottest cell reaches "
+                + ", ".join((f"{_clean(r.name)}: " if len(runs) > 1 else "") + f"{r.hottest_more_r_c:.0f} °C" for r in runs)
+                + ". Measured resistance or a temperature log of your own pack makes this much better.", ""]
     if conclusion.strip():
         out += ["## Conclusion", *(ln.strip() for ln in conclusion.strip().splitlines()), ""]
     out += [f"![Each layout gets the airflow at its dot. Pressure of the cells and the openings together.](kinematik-fig:{CHART})",

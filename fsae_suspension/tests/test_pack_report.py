@@ -54,6 +54,14 @@ def test_the_words():
     assert "- Lid: Cell pitch 20 mm is under" in pr.report_markdown([tight], date="today")
 
 
+def test_the_report_says_how_much_the_resistance_matters():
+    a, b = _run(), _run("Side")
+    assert "% higher" not in pr.report_markdown([a, b], date="today")
+    a.hottest_more_r_c, b.hottest_more_r_c = 61.4, 58.0
+    assert "40 % higher than entered, the hottest cell reaches Lid: 61 °C, Side: 58 °C." in pr.report_markdown([a, b], date="today")
+    assert "reaches 61 °C." in pr.report_markdown([a], date="today") and "40 % higher" in pr.resistance_note(61.4)
+
+
 def test_the_pdf():
     pytest.importorskip("reportlab")
     assert pr.report_pdf([_run(), _run("Side", 36, 18)], date="today", conclusion="a < b & c").startswith(b"%PDF")
