@@ -21486,6 +21486,12 @@ with tab_ev:
       _rp_ui.render()
     except Exception as _rp_err:          # noqa: BLE001 — a broken panel must not kill the tab
       st.error(f"Radiator from one point failed to render: {_rp_err}")
+    # --- A radiator's pressure drop on the air side, for CFD (ui/radiator_air.py): EV and ICE alike. --- #
+    try:
+      from ui import radiator_air as _ra_ui
+      _ra_ui.render()
+    except Exception as _ra_err:          # noqa: BLE001 — a broken panel must not kill the tab
+      st.error(f"Radiator pressure drop failed to render: {_ra_err}")
     # --- Radiator design check from core size at a design point (ui/radiator_check.py): EV and ICE alike. --- #
     try:
       from ui import radiator_check as _rc_ui

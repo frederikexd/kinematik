@@ -3,6 +3,11 @@
 
 ## Unreleased
 
+**New: a radiator's pressure drop for your CFD.** From the core's size, plain or louvered, a new panel in the Powertrain tab gives the
+pressure drop, the two numbers for a porous zone, and the most air the car's speed can push through (`suspension/radiator_air.py`).
+In an open check, all 190 measured points on 15 published louvered cores are between 0.7 and 1.4 times the result, the range it
+reports. A supplier's measured curve is better if you have one.
+
 **The two-point radiator method checked on a car while driving.** An open check, not a blind test, against a published study of a
 Ford Falcon on a road at 42 to 100 km/h. From two road points, 17 of 19 runs were within 10 % and the worst 11 % off. From two wind
 tunnel points, 15 of 19 and 15 %. It was mostly too high; uneven air explains only a small part of that. The report now

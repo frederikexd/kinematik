@@ -19,8 +19,8 @@ def render():
     with st.expander("🌡️ Measured your radiator? Predict it at other air speeds", expanded=False):
         st.caption("The best way to use KinematiK for a radiator: no dimensions needed, and a supplier's tested figure "
                    "counts as a measurement. **Two points are much better than one:** on 20 measured heat exchangers, "
-                   "two points gave the UA within 10 % for 99 % of the predictions, one point only for 55 %. Not tested "
-                   "on a car yet.")
+                   "two points gave the UA within 10 % for 99 % of the predictions, one point only for 55 %. On a "
+                   "road car it read up to 15 % too high. Not tested on a Formula Student car yet.")
         st.markdown("**Your measurement**")
         c1, c2, c3 = st.columns(3)
         air = c1.number_input("Air flow through the core (m³/h)", 1.0, 50000.0, 1000.0, 50.0, key="rp_air",
