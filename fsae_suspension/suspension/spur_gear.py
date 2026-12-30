@@ -3,7 +3,7 @@
 #  Created by Frederik Thio. Copyright (c) 2026 Frederik Thio.
 #  Open source. Original author: Frederik Thio, creator of KinematiK.
 # ============================================================================
-"""One spur gear stage: tooth bending, tooth contact, shaft and bearing screens.
+"""One spur gear stage, or one planetary stage: tooth bending, tooth contact, shaft and bearing screens.
 
 Follows the AGMA method as Shigley sets it out (chapter 14), for standard external spur gears at 20 degrees
 without profile shift. The bending geometry factor J is not read from a chart: it is calculated from the tooth a
@@ -137,9 +137,9 @@ def life_factors(cycles: float) -> tuple[float, float]:
     return min(1.3558 * n ** -0.0178, 1.0), min(1.4488 * n ** -0.023, 1.0)
 
 
-def bearing_life_hours(load_n: float, c_kn: float, rpm: float) -> float:
-    """Basic rating life L10 of a ball bearing in hours (ISO 281) for a radial load in N."""
-    return (1000.0 * c_kn / load_n) ** 3 * 1e6 / (60.0 * rpm)
+def bearing_life_hours(load_n: float, c_kn: float, rpm: float, roller: bool = False) -> float:
+    """Basic rating life L10 in hours (ISO 281) for a radial load in N, of a ball or a roller bearing."""
+    return (1000.0 * c_kn / load_n) ** (10.0 / 3.0 if roller else 3.0) * 1e6 / (60.0 * rpm)
 
 
 def shaft_safety(bending_nm: float, torque_nm: float, d_mm: float, se_mpa: float, sut_mpa: float, kf: float = 1.0,
@@ -152,3 +152,62 @@ def shaft_safety(bending_nm: float, torque_nm: float, d_mm: float, se_mpa: float
     alternating = kf * 1000.0 * abs(bending_nm) / z
     mean = math.sqrt(3.0) * kfs * 1000.0 * abs(torque_nm) / (2.0 * z)
     return 1.0 / (alternating / se_mpa + mean / sut_mpa)
+
+
+@dataclass(frozen=True)
+class PlanetaryStage:
+    """Sun driven, ring held, carrier turning the output. Lengths in mm; ``sharing`` is the load on the busiest
+    planet over an equal share (1.2 is an estimate for three planets and a sun that is free to center itself)."""
+    module_mm: float
+    z_sun: int
+    z_planet: int
+    face_mm: float
+    planets: int = 3
+    sharing: float = 1.2
+    qv: float = 10.0
+    overload: float = 1.25
+
+    def __post_init__(self):
+        if (self.z_sun + self.z_ring) % self.planets:
+            raise ValueError("The planets don't fit at equal angles: sun plus ring teeth must divide by their number.")
+        if self.planet_gap_mm <= 0.0:
+            raise ValueError("Neighboring planets touch each other.")
+
+    @property
+    def z_ring(self) -> int:
+        """Number of ring gear teeth (dimensionless)."""
+        return self.z_sun + 2 * self.z_planet
+
+    @property
+    def ratio(self) -> float:
+        """Sun turns for one turn of the carrier (dimensionless)."""
+        return 1.0 + self.z_ring / self.z_sun
+
+    @property
+    def carrier_radius_mm(self) -> float:
+        """Distance from the center to each planet pin in mm."""
+        return 0.5 * self.module_mm * (self.z_sun + self.z_planet)
+
+    @property
+    def planet_gap_mm(self) -> float:
+        """Space between the tips of two neighboring planets in mm."""
+        return 2.0 * self.carrier_radius_mm * math.sin(math.pi / self.planets) - self.module_mm * (self.z_planet + 2)
+
+
+def planetary_stresses(p: PlanetaryStage, torque_nm: float, sun_rpm: float) -> dict:
+    """Stresses (MPa), pin load (N) and speeds (rev/min) for a sun torque in N*m, on the busiest planet.
+
+    Each planet tooth is bent both ways in one turn, so compare ``bending_planet_mpa`` with 0.7 of the allowable
+    stress. The ring's tooth bending is not calculated; an internal tooth is thicker at its root than the planet's.
+    """
+    mesh = GearStage(p.module_mm, p.z_sun, p.z_planet, p.face_mm, p.qv, p.overload)
+    past_carrier = sun_rpm * (1.0 - 1.0 / p.ratio)
+    r = tooth_stresses(mesh, torque_nm / p.planets * p.sharing, past_carrier)
+    # same load on the ring side, on a hollow flank: I = cos sin / 2 * u / (u - 1), on the planet's diameter
+    u = p.z_ring / p.z_planet
+    i_ring = math.cos(PHI) * math.sin(PHI) / 2.0 * u / (u - 1.0)
+    ring = r["contact_mpa"] * math.sqrt(p.z_sun * r["I"] / (p.z_planet * i_ring))
+    return {"Ft_N": r["Ft_N"], "bending_sun_mpa": r["bending_pinion_mpa"], "bending_planet_mpa": r["bending_gear_mpa"],
+            "contact_sun_mpa": r["contact_mpa"], "contact_ring_mpa": ring, "pin_load_N": 2.0 * r["Ft_N"],
+            "planet_rpm": past_carrier * p.z_sun / p.z_planet, "carrier_rpm": sun_rpm / p.ratio,
+            "carrier_torque_Nm": torque_nm * p.ratio, "ring_torque_Nm": torque_nm * (p.ratio - 1.0)}

@@ -5,8 +5,9 @@ import numpy as np
 import pytest
 
 from suspension.power_draw import gear_radial_force_n, gear_tangential_force_n
-from suspension.spur_gear import (GearStage, bearing_life_hours, bending_factor_j, dynamic_factor, fillet_points,
-                                  life_factors, load_distribution_factor, shaft_safety, tooth_stresses)
+from suspension.spur_gear import (GearStage, PlanetaryStage, bearing_life_hours, bending_factor_j, dynamic_factor, fillet_points,
+                                  life_factors, load_distribution_factor, planetary_stresses, shaft_safety,
+                                  tooth_stresses)
 
 PSI = 145.038
 LBF_IN = 0.1129848
@@ -86,3 +87,37 @@ def test_geometry_and_limits():
         GearStage(2.5, 16, 86, 28.0)
     with pytest.raises(ValueError, match="positive"):
         GearStage(2.5, 19, 86, 0.0)
+
+
+def test_planetary_geometry_and_balance():
+    p = PlanetaryStage(2.0, 19, 23, 24.0)
+    r = planetary_stresses(p, 100.0, 5730.0)
+    assert (p.z_ring, p.carrier_radius_mm) == (65, 42.0)
+    assert p.ratio == pytest.approx(84 / 19)
+    assert p.planet_gap_mm == pytest.approx(42 * math.sqrt(3) - 50)
+    assert r["carrier_torque_Nm"] == pytest.approx(100.0 + r["ring_torque_Nm"])
+    # with equal sharing, the three pins at the carrier radius give the carrier's torque
+    assert 3 * r["pin_load_N"] / p.sharing * p.carrier_radius_mm / 1000 == pytest.approx(r["carrier_torque_Nm"])
+    # Willis: planet speed from the ring side, which stands still
+    assert r["planet_rpm"] == pytest.approx(r["carrier_rpm"] * 65 / 23)
+    assert r["carrier_rpm"] == pytest.approx(5730 * 19 / 84)
+
+
+def test_planetary_stresses_follow_from_one_mesh():
+    p = PlanetaryStage(2.0, 19, 23, 24.0)
+    r = planetary_stresses(p, 100.0, 5730.0)
+    one = tooth_stresses(GearStage(2.0, 19, 23, 24.0), 40.0, 5730.0 * 65 / 84)
+    assert r["bending_sun_mpa"] == pytest.approx(one["bending_pinion_mpa"])
+    assert r["bending_planet_mpa"] == pytest.approx(one["bending_gear_mpa"])
+    assert r["contact_sun_mpa"] == pytest.approx(one["contact_mpa"])
+    # Hertz: stress goes with the square root of the relative curvature of the two flanks
+    outside, inside = 1 / 19 + 1 / 23, 1 / 23 - 1 / 65
+    assert r["contact_ring_mpa"] / r["contact_sun_mpa"] == pytest.approx(math.sqrt(inside / outside))
+
+
+def test_planetary_limits_and_roller_life():
+    with pytest.raises(ValueError, match="equal angles"):
+        PlanetaryStage(2.0, 19, 24, 24.0)
+    with pytest.raises(ValueError, match="touch"):
+        PlanetaryStage(2.0, 19, 41, 24.0, planets=4)
+    assert bearing_life_hours(1000.0, 10.0, 100.0, roller=True) == pytest.approx(10 ** (10 / 3) * 1e6 / 6000)

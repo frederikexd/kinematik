@@ -10,6 +10,11 @@ a chart. Compared with Shigley's worked examples: contact stress within 0.5 %, b
 shaft safety the same. A separate 2D finite element check of one design gave 2 % more bending stress in the pinion and
 13 % more in the gear. Oil, heat, scuffing, noise, profile shift and shaft deflection are not included.
 
+**New: one planetary stage** in the same file (`PlanetaryStage`, `planetary_stresses`): sun driven, ring held, carrier as the output.
+It checks that the planets fit at equal angles without touching, and gives the ratio, the torques on ring and carrier, the
+stresses at sun, planets and ring, the load on each planet pin and the planets' speed. How unevenly the planets share the load
+is an input (1.2 by default, an estimate). Bending of the ring's teeth is not calculated. Bearing life now also covers rollers.
+
 **Battery cooling: your own pack shape and openings, and warmer cells at the air's outlet.**
 
 - New in the battery cooling panel: **cells side by side across the air** (it used to assume a roughly square pack) and the
