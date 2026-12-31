@@ -229,3 +229,9 @@ def test_the_modules_own_self_test_passes(capsys):
     import runpy
     runpy.run_module("suspension.fit_forecast", run_name="__main__")
     assert "self-test OK" in capsys.readouterr().out
+
+
+def test_a_neighbor_without_a_position_is_reported_as_not_checked():
+    fit = ff.slot_fit(REP, (300, 250, 200), (0, 0, 0), {"Motor": {"size": [10, 10, 10]}})
+    texts = [i["text"] for i in ff.solidworks_forecast(REP, fit)]
+    assert any(t.startswith("Not checked against “Motor”") for t in texts)
