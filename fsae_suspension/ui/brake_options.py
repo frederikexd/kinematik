@@ -34,9 +34,11 @@ def heat_split(diameter_mm: float, material_key: str, key: str = "_bo") -> float
         cp = c3.number_input("Pad specific heat (J/kgK)", 100.0, 3000.0, 900.0, 10.0, key=key + "_cp")
         area_cm2 = c4.number_input("Pad contact area, all pads (cm²)", 2.0, 400.0, 36.0, 1.0, key=key + "_a",
                                    help="Both pads on one rotor added together.")
-        basis = st.radio("Rotor area to use", [SWEPT_RING, PAD_AREA], horizontal=True, key=key + "_basis",
-                         help="Published versions of this formula differ. The swept ring gives the rotor more heat, so "
-                         "hotter temperatures: the safe side.")
+        basis = st.radio("Rotor area to use", [PAD_AREA, SWEPT_RING], horizontal=True, key=key + "_basis",
+                         format_func=lambda b: f"{b} (recommended)" if b == PAD_AREA else b,
+                         help="Heat crosses only where the pads touch the rotor, so the pad contact area is recommended for "
+                         "both. The full swept ring puts nearly all the heat in the rotor. It reads hotter, so use it if "
+                         "you want the cautious side.")
         e_r = _bt.effusivity(mat.k_w_mK, mat.rho_kg_m3, mat.cp_j_kgK)
         e_p = _bt.effusivity(k, rho, cp)
         pad_m2 = area_cm2 / 1e4
@@ -47,6 +49,9 @@ def heat_split(diameter_mm: float, material_key: str, key: str = "_bo") -> float
         m1, m2 = st.columns(2)
         m1.metric("Rotor share, full swept ring (%)", round(100.0 * shares[SWEPT_RING], 1))
         m2.metric("Rotor share, pad contact area for both (%)", round(100.0 * shares[PAD_AREA], 1))
+        if shares[PAD_AREA] < _bt.BrakeThermalParams().heat_to_rotor:
+            st.caption("With the pad contact area this rotor reads cooler than with the default, and the pads take more heat. "
+                       "Check it against a measured rotor temperature before you rely on it.")
         if st.checkbox("Use this split in this view", value=False, key=key + "_use"):
             st.caption("Used for the single stop, the lap power, the fade test and the optimiser below. Run the lap sim "
                        "again to update the average power.")

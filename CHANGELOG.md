@@ -3,6 +3,11 @@
 
 ## Unreleased
 
+**Brake heat split: the pad contact area is now the recommended choice.** The optional heat split between rotor and pads can use two
+rotor areas. It now starts with the pad contact area for both, because heat crosses only where they touch. That puts 64 to 90 % of
+the heat into a 220 mm rotor with three typical pads, instead of 96 to 99 % with the full swept ring. It reads cooler, and the
+panel says so. The default stays a fixed 90 %, and none of this has been checked against a measurement.
+
 **Blind test on a team's bench: a miss, and what came from it.** From the radiator's size alone, KinematiK predicted 1.35 to 2.7 times
 the heat UMA Racing Team measured. It is why the app now starts from measured points and calls a rating from size a rough one
 ([case study](docs/case-studies/uma-radiator-bench-miss.md)).

@@ -390,7 +390,8 @@ def heat_partition_rotor(*, rotor_effusivity: float, rotor_area_m2: float,
 
     rotor_area_m2: the rotor's rubbed area, both faces; pad_area_m2: the pads' contact area, all pads on the rotor.
     Which rotor area belongs here changes the answer a lot: on a 220 mm rotor the full swept ring gives 96 to 99 % for
-    three typical pads, the pad contact area on both sides 64 to 90 %. Neither has been checked against a measurement.
+    three typical pads, the pad contact area on both sides 64 to 90 %. The app recommends the pad contact area for both,
+    because heat crosses only where they touch. Neither has been checked against a measurement.
     It splits the heat between rotor and pads only: heat to the caliper, hub and air during the stop is not in it.
     An option for BrakeThermalParams.heat_to_rotor, not its default (0.90)."""
     if rotor_effusivity <= 0 or pad_effusivity <= 0 or rotor_area_m2 <= 0 or pad_area_m2 <= 0:

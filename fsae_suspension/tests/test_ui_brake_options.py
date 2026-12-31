@@ -35,9 +35,21 @@ def test_the_heat_split_is_off_until_switched_on():
     assert got["Rotor share, full swept ring (%)"] == pytest.approx(100 * want, abs=0.06)
     assert got["Rotor share, pad contact area for both (%)"] == pytest.approx(100 * same, abs=0.06)
     at.checkbox(key="_bo_use").check().run()
+    assert at.session_state["got"] == pytest.approx(same)       # recommended, so chosen first
+    at.radio(key="_bo_basis").set_value("Full swept ring").run()
     assert at.session_state["got"] == pytest.approx(want)
-    at.radio(key="_bo_basis").set_value("Pad contact area for both").run()
-    assert at.session_state["got"] == pytest.approx(same)
+
+
+def test_a_split_that_reads_cooler_than_the_default_says_so():
+    def said(at):
+        return any("reads cooler than with the default" in c.value for c in at.caption)
+    at = _panel("bo.heat_split(220.0, 'grey_cast_iron')")
+    share = _metrics(at)["Rotor share, pad contact area for both (%)"]
+    assert said(at) == (share < 90.0)
+    at.number_input(key="_bo_k").set_value(40.0).run()          # a sintered pad takes more of the heat
+    assert _metrics(at)["Rotor share, pad contact area for both (%)"] < 90.0 and said(at)
+    at.number_input(key="_bo_k").set_value(0.5).run()
+    assert _metrics(at)["Rotor share, pad contact area for both (%)"] > 90.0 and not said(at)
 
 
 def test_a_thin_rotor_does_not_need_a_surface_layer():
