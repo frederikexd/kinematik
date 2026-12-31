@@ -51,3 +51,54 @@ class Shell:
     mb_disclaimer_banner: Callable
     #: one-line coordinate convention for exports
     kk_frame_tag: Callable
+    #: metric card with a label, a value and its unit
+    metric: Callable
+    #: the project store of this session
+    get_store: Callable
+    #: the store the whole team shares
+    get_shared_store: Callable
+    #: save the store, and say so when that fails
+    save_store: Callable
+    #: write a decision to the project log
+    log_decision_now: Callable
+    #: the shop and process library of a subsystem
+    render_process_library: Callable
+    #: slider that follows the unit switch
+    uslider: Callable
+    #: the CAD upload of a subsystem
+    subsystem_cad_import: Callable
+
+
+@dataclass(frozen=True)
+class CadLibrary:
+    """The team's CAD library, by name (functions, unitless unless noted). Saving and loading stays in streamlit_app.py."""
+    #: container for the part tools; hidden when they are switched off
+    part_tools_slot: Callable
+    #: put new library files on the car, take deleted ones off
+    lib_autosync: Callable
+    #: line the drawn car up with the CAD on it
+    lib_snap_overrides: Callable
+    #: download button that keeps the file bytes out of the session
+    cad_download: Callable
+    #: rerun the app
+    do_rerun: Callable
+    #: take a library file off the car
+    lib_eject_cad: Callable
+    #: put a library file on the car
+    lib_inject_cad: Callable
+    #: which library files are on the car
+    lib_injected_ids: Callable
+    #: is it a SolidWorks file?
+    lib_is_sld: Callable
+    #: can this file be drawn?
+    lib_parseable: Callable
+    #: which part of the car a file stands for
+    lib_slot_for: Callable
+    #: size and position of a slot on the car (mm)
+    cad_slot_target: Callable
+    #: the drawn car as boxes (mm)
+    fitfc_car_boxes: Callable
+    #: the files in a store
+    store_cad_files: Callable
+    #: the subsystems that have files in a store
+    store_cad_subsystems: Callable

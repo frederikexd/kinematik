@@ -238,10 +238,8 @@ def _table_with(mock, *columns):
 # --------------------------------------------------------------------------- #
 #  Registration — an unreachable view is not a feature
 # --------------------------------------------------------------------------- #
-@pytest.mark.parametrize("app_path", _APPS, ids=["root"])
-def test_view_is_registered_in_the_aero_feature_menu(app_path):
-    with open(app_path, encoding="utf-8") as fh:
-        src = fh.read()
+def test_view_is_registered_in_the_aero_feature_menu():
+    src = pathlib.Path(_ROOT, "ui", "aero.py").read_text(encoding="utf-8")
     menu = src.split('feature_menu("aerodynamics"', 1)[1][:1200]
     assert '"ANSYS run-log consolidation"' in menu, (
         "the view exists but is not offered in the Aerodynamics tool menu")
@@ -264,10 +262,11 @@ def test_the_shell_delegates_and_does_not_keep_a_copy():
     view lives outside it; the risk that remains is someone pasting the body
     back in beside the delegation.
     """
+    tab = pathlib.Path(_ROOT, "ui", "aero.py").read_text(encoding="utf-8")
     src = pathlib.Path(_ROOT, "streamlit_app.py").read_text(encoding="utf-8")
-    assert "from ui import run_log" in src, (
-        "the shell no longer delegates to ui/run_log.py")
-    assert "_rl_missing" not in src, (
+    assert "from ui import run_log" in tab, (
+        "the Aero tab no longer delegates to ui/run_log.py")
+    assert "_rl_missing" not in src + tab, (
         "run-log view internals are back in streamlit_app.py - the extraction "
         "has been partially reverted, so the shell and ui/run_log.py can now "
         "drift apart")

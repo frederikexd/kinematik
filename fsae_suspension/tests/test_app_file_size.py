@@ -8,7 +8,7 @@ from pathlib import Path
 _ROOT = Path(__file__).resolve().parents[1]
 
 #: Most lines streamlit_app.py may have. Lower it after moving something out. Never raise it.
-LIMIT = 29_850
+LIMIT = 23_850
 #: Lines it may stay under the limit before the limit has to come down too.
 SLACK = 400
 

@@ -3,9 +3,10 @@
 
 ## Unreleased
 
-**Cleaner code: the app file is about 6,100 lines shorter and can't grow back.** The words of the mission briefing moved out of
-`streamlit_app.py` into `suspension/briefing_text.py`, and the Brakes tab into `ui/`, with one file per tool. A test now fails
-when the app file gets longer. Nothing changes in the app: every brake screen was compared before and after.
+**Cleaner code: the app file is about 12,100 lines shorter and can't grow back.** The words of the mission briefing moved out
+of `streamlit_app.py` into `suspension/briefing_text.py`, and the Car, Aero, Powertrain and Brakes tabs and the lap time
+section into `ui/`, with one file per tool. A test now fails when the app file gets longer. Nothing changes in the app: every
+screen that moved was compared before and after.
 
 **Brake heat split: the pad contact area is now the recommended choice.** The optional heat split between rotor and pads can use two
 rotor areas. It now starts with the pad contact area for both, because heat crosses only where they touch. That puts 64 to 90 % of

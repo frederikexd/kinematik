@@ -186,12 +186,11 @@ def test_downloaded_inputs_are_the_command_line_config():
 
 
 def test_the_panel_shows_for_ice_cars_too():
-    """The ICE switch skips the EV body by raising _PowertrainModeSkip; a radiator check is as much an engine
-    team's question, so the panel must be drawn before that raise, inside the same tab."""
+    """The ICE switch leaves the tab before the electric panels; a radiator check is as much an engine team's question,
+    so the panel must be drawn before that."""
     import pathlib
-    src = (pathlib.Path(__file__).resolve().parents[1] / "streamlit_app.py").read_text(encoding="utf-8")
-    tab = src.index("with tab_ev:")
-    panel = src.index("_rc_ui.render()", tab)
-    skip = src.index("raise _PowertrainModeSkip", tab)
-    assert tab < panel < skip
+    src = (pathlib.Path(__file__).resolve().parents[1] / "ui" / "powertrain.py").read_text(encoding="utf-8")
+    panel = src.index("_rc_ui.render()")
+    skip = src.index("    if _ice_mode:\n      return\n")
+    assert panel < skip < src.index("ev_powertrain.render(app, veh)")
     assert src.count("_rc_ui.render()") == 1
