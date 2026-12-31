@@ -3,6 +3,9 @@
 
 ## Unreleased
 
+**Ready for newer Streamlit versions.** All buttons, tables and charts use the new width setting instead of one Streamlit is
+about to remove, so an update can't break them. KinematiK now needs Streamlit 1.51 or newer.
+
 **Cleaner code: the app file is about 12,100 lines shorter and can't grow back.** The words of the mission briefing moved out
 of `streamlit_app.py` into `suspension/briefing_text.py`, and the Car, Aero, Powertrain and Brakes tabs and the lap time
 section into `ui/`, with one file per tool. A test now fails when the app file gets longer. Nothing changes in the app: every

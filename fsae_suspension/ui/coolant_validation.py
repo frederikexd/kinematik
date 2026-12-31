@@ -63,7 +63,7 @@ def render():
         report = cv.render(res)
         st.markdown(report)
         fig = go.Figure(cv.coolant_figure(res))
-        st.plotly_chart(fig, use_container_width=True, key="cv_chart")
+        st.plotly_chart(fig, width='stretch', key="cv_chart")
         st.download_button("Download the report (.md)", report, file_name="coolant_run.md", key="cv_report")
         st.download_button("Download the chart (.html)", fig.to_html(include_plotlyjs=private_mode.plotly_js_mode()),
                            file_name="coolant_run.html", mime="text/html", key="cv_html")

@@ -103,7 +103,7 @@ def render(record: CalculationRecord | None = None,
         import pandas as pd
         rows = [{"Output": o.name, "Value": o.value, "Provenance": o.tag_text(),
                  "Source": o.source or "—"} for o in record.outputs]
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(rows), width='stretch', hide_index=True)
 
     # ---- build the PDF --------------------------------------------------
     if st.button("Generate PDF", type="primary", key="rep_gen"):

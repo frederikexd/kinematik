@@ -161,7 +161,7 @@ def render():
             "rationale": d.get("rationale", ""),
         })
     edited = st.data_editor(
-        editor_rows, num_rows="dynamic", use_container_width=True,
+        editor_rows, num_rows="dynamic", width='stretch',
         hide_index=True, key="ph_editor",
         column_config={
             "quantity": st.column_config.SelectboxColumn(
@@ -226,7 +226,7 @@ def render():
             "verdict": f"{icon} {f.verdict}",
             "note": note,
         })
-    st.dataframe(rows, use_container_width=True, hide_index=True)
+    st.dataframe(rows, width='stretch', hide_index=True)
 
     # ---------------- 4 · the two-cars detector -----------------------------
     two = [q for q in audit.quantity_coverage if q.contradictory]
@@ -274,7 +274,7 @@ def render():
                 "phantom": f"{g.phantom:.4g} {g.unit}",
                 "over-defence vs charter": f"{g.gap:+.3g} {g.unit}",
             })
-        st.dataframe(grows, use_container_width=True, hide_index=True)
+        st.dataframe(grows, width='stretch', hide_index=True)
 
     # ---------------- 7 · honest blind spots --------------------------------
     if audit.unaudited_consumers:

@@ -316,7 +316,7 @@ def _show_result(st, np, res):
     # ---------------- 4 · the front ----------------------------------------
     st.markdown("#### The screening front")
     fig = _draw_front(res)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
 
     # ---------------- 5 · the scorecard, vetoes and receipts ---------------
     st.markdown("#### Scorecard")

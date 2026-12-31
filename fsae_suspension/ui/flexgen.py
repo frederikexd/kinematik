@@ -249,8 +249,8 @@ def render():
     _sweep_fig = _fig_sweep(spring, blade)
     _blade_fig = _fig_blade(blade, full)
     if _sweep_fig is not None and _blade_fig is not None:
-        st.pyplot(_sweep_fig, use_container_width=True)
-        st.pyplot(_blade_fig, use_container_width=True)
+        st.pyplot(_sweep_fig, width='stretch')
+        st.pyplot(_blade_fig, width='stretch')
     else:
         st.caption(
             "📉 Plots are unavailable in this deployment (matplotlib is not "
@@ -290,7 +290,7 @@ def render():
         st.dataframe(pd.DataFrame(
             C, index=["u_axial", "u_travel", "rot"],
             columns=["F_axial [N]", "F_travel [N]", "M [N·mm]"]).style.format(
-                "{:.3e}"), use_container_width=True)
+                "{:.3e}"), width='stretch')
         st.caption("C = J·H⁻¹·Jᵀ at the solved operating point — mm/N, "
                    "mm/N·mm, rad/N. Symmetric by construction; compare with "
                    "the rigid solver's zero and the linear flex.py value to "

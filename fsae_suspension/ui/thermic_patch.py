@@ -268,7 +268,7 @@ def render():
                     "Fy lost (N)": round(float(lost[i, cj]), 0),
                 })
             if flat:
-                st.dataframe(pd.DataFrame(flat), use_container_width=True,
+                st.dataframe(pd.DataFrame(flat), width='stretch',
                              hide_index=True)
             else:
                 st.success("No instant lost meaningful lateral force to heat — "

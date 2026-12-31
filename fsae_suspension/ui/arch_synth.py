@@ -146,7 +146,7 @@ def render(base_hp: Hardpoints | None = None):
             "scrub_mm": "⚙️Scrub(mm)", "feasible": "OK",
         }
         df = df.rename(columns=rename)
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, width='stretch', hide_index=True)
 
     # scatter: the actual trade surface
     try:
@@ -164,7 +164,7 @@ def render(base_hp: Hardpoints | None = None):
             yaxis_title="~Est. points — parametric",
             title="Pareto front (lower-left dominated; up-left preferred)",
             height=440, margin=dict(l=10, r=10, t=40, b=10))
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
     except Exception as e:
         st.caption(f"(plot unavailable: {e})")
 

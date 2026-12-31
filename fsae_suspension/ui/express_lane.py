@@ -78,8 +78,8 @@ def render(*, key_prefix: str = "kk_express", on_complete=None,
 
         c1, c2 = st.columns([1.5, 1.0])
         go = c1.button("⚡ Run it and build my files", type="primary",
-                       use_container_width=True, key=f"{key_prefix}_go")
-        if c2.button("Clear", use_container_width=True,
+                       width='stretch', key=f"{key_prefix}_go")
+        if c2.button("Clear", width='stretch',
                      key=f"{key_prefix}_clear"):
             for k in ("kk_express_run", "kk_express_zip", "kk_express_tools"):
                 ss.pop(k, None)
@@ -184,7 +184,7 @@ def _draw(st, ss, run):
             f"⬇️ Your bundle ({len(run.artifacts) + 2} files, "
             f"{len(blob) / 1024:.0f} kB)",
             blob, "kinematik_express.zip", "application/zip",
-            type="primary", use_container_width=True,
+            type="primary", width='stretch',
             key="kk_express_dl")
         st.caption("Start with `README.md` — it names every assumption the "
                    "run made and which tab to open to take each file past "
@@ -233,7 +233,7 @@ def _draw(st, ss, run):
                 st.markdown(f"- **{title}**{cost} — {reason}")
             c1, c2 = st.columns(2)
             if c1.button("⏱️ Re-run with a 5-minute budget",
-                         use_container_width=True, key="kk_express_more"):
+                         width='stretch', key="kk_express_more"):
                 _rerun_bigger(st, ss, ask.text, 300.0)
                 st.rerun()
             c2.caption("Or add a duration to your sentence — 'I have five "

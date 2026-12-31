@@ -631,7 +631,7 @@ def _throttle_view(app, _ing, _tr):
                                     data=_content, file_name=_fn,
                                     mime=_mime,
                                     key=f"fco_dl_{_i}",
-                                    use_container_width=True)
+                                    width='stretch')
                             st.caption(
                                 "Start with the **setup sheet** if you're "
                                 "meshing it, or the **Fluent journal** to "

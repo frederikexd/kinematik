@@ -162,7 +162,7 @@ def _render_channels():
         )
         _sc1, _sc2 = st.columns([1, 2])
         if _sc1.button("Load the sample plan", key="daq_load_sample",
-                       use_container_width=True):
+                       width='stretch'):
             from suspension import daq_sample as _dsam
             ss["daq_sensors"] = _dsam.sample_sensors()
             ss["daq_bridge"] = _dsam.sample_bridge()
@@ -186,7 +186,7 @@ def _render_channels():
                             key="daq_add_pick")
     with c2:
         if st.button("Add catalog sensor", key="daq_add_cat",
-                     use_container_width=True) and pick != "—":
+                     width='stretch') and pick != "—":
             new = dp.catalog(pick)
             n = sum(1 for s in sensors if s.key.startswith(pick))
             if n:
@@ -196,7 +196,7 @@ def _render_channels():
             st.rerun()
     with c3:
         if st.button("Add blank channel", key="daq_add_blank",
-                     use_container_width=True):
+                     width='stretch'):
             sensors.append(dp.SensorSpec(key=f"channel_{len(sensors)+1}",
                                          name=f"New channel {len(sensors)+1}"))
             st.rerun()
@@ -256,7 +256,7 @@ def _render_channels():
         df = df[[c for c in cols if c in df.columns]]
 
         edited = st.data_editor(
-            df, use_container_width=True, hide_index=True, num_rows="fixed",
+            df, width='stretch', hide_index=True, num_rows="fixed",
             key="daq_editor",
             column_config={
                 "output": st.column_config.SelectboxColumn(
@@ -385,7 +385,7 @@ def _render_budgets():
                             ("∞" if lat != lat or lat == float("inf")
                              else round(lat * 1000, 3)),
                     })
-                st.dataframe(pd.DataFrame(rows), use_container_width=True,
+                st.dataframe(pd.DataFrame(rows), width='stretch',
                              hide_index=True)
             except Exception as e:
                 st.caption(f"(table unavailable: {e})")
@@ -518,7 +518,7 @@ def _render_bridge():
             base = pd.DataFrame(columns=["name", "bits", "unit", "scale",
                                          "offset", "rate_hz", "critical"])
         edited = st.data_editor(base, num_rows="dynamic",
-                                use_container_width=True, hide_index=True,
+                                width='stretch', hide_index=True,
                                 key="daq_sig_editor")
         if st.button("Save signal list", key="daq_sig_save", type="primary"):
             sigs = []
@@ -570,7 +570,7 @@ def _render_bridge():
                 "CAN ID": f"0x{m.can_id:03X}", "DLC": m.dlc,
                 "Rate (Hz)": m.rate_hz,
                 "Signals": ", ".join(m.signals)} for m in bridge.messages]),
-                use_container_width=True, hide_index=True)
+                width='stretch', hide_index=True)
         except Exception as e:
             st.caption(f"(frame table unavailable: {e})")
 

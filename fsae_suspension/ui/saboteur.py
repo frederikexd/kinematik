@@ -128,7 +128,7 @@ def render():
                 **({"fakes a PASS": "✔" if f.fakes_pass else ""}
                    if pass_band is not None else {}),
             })
-        st.dataframe(rows, use_container_width=True, hide_index=True)
+        st.dataframe(rows, width='stretch', hide_index=True)
 
     # ---------------- 3 · the sealed pre-flight sheet -----------------------
     st.markdown("### 🪤 Pre-flight sheet — the checksums to record with "

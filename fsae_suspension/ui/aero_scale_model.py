@@ -356,7 +356,7 @@ def render(app, _aero_area):
                         {k: (f"{v:.3f}" if isinstance(v, float) and v is not None else v)
                          for k, v in p.items()}
                         for p in st.session_state["sm_manual_points"]]
-                    st.dataframe(_pts_display, use_container_width=True)
+                    st.dataframe(_pts_display, width='stretch')
                     if st.button("🗑 Clear all manual points", key="sm_man_clear"):
                         st.session_state["sm_manual_points"] = []
                         st.rerun()
@@ -384,7 +384,7 @@ def render(app, _aero_area):
                                 f"{_pt.aero_balance_front:.3f}"
                                 if _pt.aero_balance_front is not None else "—"),
                         })
-                    st.dataframe(_rows, use_container_width=True)
+                    st.dataframe(_rows, width='stretch')
 
                 # Store in session state so other tabs (e.g. Validation) can use it
                 st.session_state["sm_physical_aero_map"] = _phys_map

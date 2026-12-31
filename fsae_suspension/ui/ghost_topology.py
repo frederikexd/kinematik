@@ -274,12 +274,12 @@ def render():
                          "FoS": (f"{mg.get('fos', float('nan')):.2f}"
                                  if mg else "—"),
                          "mode": mg.get("mode", "—")})
-        st.dataframe(rows, use_container_width=True, hide_index=True)
+        st.dataframe(rows, width='stretch', hide_index=True)
 
     with tab_table:
         st.dataframe([g.summary() | {"warnings": "; ".join(g.warnings)}
                       for g in audit.instants],
-                     use_container_width=True, hide_index=True)
+                     width='stretch', hide_index=True)
 
     st.caption(f"{len(audit.instants)} instants · {audit.n_solves} compliance "
                f"solves · {audit.n_cache_hits} cache hits — the time-scale "

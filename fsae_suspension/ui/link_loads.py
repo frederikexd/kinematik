@@ -120,7 +120,7 @@ def render(front_kin, rear_kin, vp, rear_is_own: bool = True):
         for axle in ("front", "rear"):
             st.caption(axle.title() + " corner")
             _head(st, "Link loads, Table 1, " + axle + " corner: N in the link per 1 kN at the tyre")
-            st.dataframe(_table1_frame(ll, tabs[axle], links), hide_index=True, use_container_width=True)
+            st.dataframe(_table1_frame(ll, tabs[axle], links), hide_index=True, width='stretch')
             if tabs[axle]["_model"] == "wishbone-pushrod":
                 st.caption("The pushrod sits on a wishbone, so how that wishbone's load splits between its two legs "
                            "along the pivot axis can't be found from statics alone. It's taken as the split with the "
@@ -182,7 +182,7 @@ def render(front_kin, rear_kin, vp, rear_is_own: bool = True):
             st.caption(axle.title() + " corner (right-hand side)")
             _head(st, "Link loads, Table 2, " + axle + " corner (right-hand side): N in the link at steady g"
                   + (", change from static" if delta else ""))
-            st.dataframe(_table2_frame(t2[axle], links, delta), hide_index=True, use_container_width=True)
+            st.dataframe(_table2_frame(t2[axle], links, delta), hide_index=True, width='stretch')
         st.caption("Lateral: outer wheel in a left turn (force inboard), inner wheel in a right turn (force outboard), "
                    "each tyre's lateral force = g × its load. Braking: fore-aft transfer m·a·h/L added, brake force "
                    "split by the bias, at the contact patch (brakes on the upright) or wheel centre (inboard). "

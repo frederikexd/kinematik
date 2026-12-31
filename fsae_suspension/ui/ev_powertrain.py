@@ -488,7 +488,7 @@ def _power_and_rpm(app, _def_peak_pw, _def_peak_tq, _def_redline, _def_wheel_r):
             label_visibility="collapsed",
             key="pti_myth_input")
         _mb_check = _mb_col2.button(
-            "Check it \u2192", key="pti_myth_btn", use_container_width=True)
+            "Check it \u2192", key="pti_myth_btn", width='stretch')
 
         _vcfg_mb = {
             "myth":    dict(label="\u274c Myth",    bg="#1f1214", border="#5a2422",

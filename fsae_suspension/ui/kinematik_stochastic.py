@@ -317,7 +317,7 @@ def render():
                 "Δ p5": float(res.p05[i]),
                 "Δ p95": float(res.p95[i]),
                 "fail %": float(res.fail_frac_per_metric[i] * 100.0)})
-        st.dataframe(rows, use_container_width=True)
+        st.dataframe(rows, width='stretch')
 
     with tab_attr:
         st.caption("First-order variance share of the yield-killing metric "
@@ -435,7 +435,7 @@ def render():
                             "after shims Δ": float(rx.delta_after[i]),
                             "inside band": bool(abs(rx.delta_after[i])
                                                 <= rx.bands[i])})
-                    st.dataframe(rows, use_container_width=True)
+                    st.dataframe(rows, width='stretch')
                     if rx.unreachable:
                         st.error("Unreachable with these adjusters: "
                                  + ", ".join(ks._METRIC_LABELS[m]

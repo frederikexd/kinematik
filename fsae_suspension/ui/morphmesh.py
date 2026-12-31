@@ -473,7 +473,7 @@ def _show_results(st, np, res, dom, member, corner, kind):
             "exposure": f"{cse.weight * 100:.0f}%",
             "instants": cse.n_instants,
             "window (ms)": f"{cse.t_lo_s * 1000:.0f}–{cse.t_hi_s * 1000:.0f}",
-        } for cse in res.fan.cases], use_container_width=True, hide_index=True)
+        } for cse in res.fan.cases], width='stretch', hide_index=True)
         if res.fan.span_deg > 1.0:
             st.caption(f"Fan span {res.fan.span_deg:.0f}° — a single static "
                        "load arrow would have missed "
@@ -494,7 +494,7 @@ def _show_results(st, np, res, dom, member, corner, kind):
         "viol bulk": f"{r.audit.get('viol_frac', 0.0) * 100:.1f}%",
         "viol HAZ": f"{r.audit.get('viol_haz_frac', 0.0) * 100:.1f}%",
         "verdict": "✅ signed" if r.accepted else "❌ REJECTED",
-    } for i, r in enumerate(res.rounds)], use_container_width=True,
+    } for i, r in enumerate(res.rounds)], width='stretch',
         hide_index=True)
 
     for f in res.findings:

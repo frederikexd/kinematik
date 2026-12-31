@@ -233,15 +233,15 @@ def render(app, lib, _cad_store):
             with _v1:
                 st.plotly_chart(_ortho("x_mm", "z_mm", "x — rear (mm)",
                                        "z — up (mm)", "Side view (x–z)"),
-                                use_container_width=True, key="ses_side")
+                                width='stretch', key="ses_side")
             with _v2:
                 st.plotly_chart(_ortho("x_mm", "y_mm", "x — rear (mm)",
                                        "y — right (mm)", "Top view (x–y)"),
-                                use_container_width=True, key="ses_top")
+                                width='stretch', key="ses_top")
             with _v3:
                 st.plotly_chart(_ortho("y_mm", "z_mm", "y — right (mm)",
                                        "z — up (mm)", "Front view (y–z)"),
-                                use_container_width=True, key="ses_front")
+                                width='stretch', key="ses_front")
 
             st.caption("Use each plot's camera icon to save the view as PNG. "
                        "Hover any dot for exact coordinates.")
@@ -269,7 +269,7 @@ def render(app, lib, _cad_store):
             _edited_tbl = st.data_editor(
                 _tbl_df,
                 hide_index=True,
-                use_container_width=True,
+                width='stretch',
                 key="ses_coord_editor",
                 column_config={
                     "component": st.column_config.TextColumn(

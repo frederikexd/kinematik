@@ -105,7 +105,7 @@ def render():
                         "cost $": round(e.replace_cost_usd),
                         "days": e.downtime_days,
                     })
-                st.dataframe(rows, use_container_width=True, hide_index=True)
+                st.dataframe(rows, width='stretch', hide_index=True)
                 b1, b2 = st.columns(2)
                 b1.metric("Expected bill if the hit lands",
                           f"${a.expected_cost_usd:,.0f}",
@@ -167,7 +167,7 @@ def render():
                 "grade": st.column_config.SelectboxColumn(options=grades),
                 "severity": st.column_config.SelectboxColumn(options=sevs),
             },
-            num_rows="dynamic", use_container_width=True, hide_index=True,
+            num_rows="dynamic", width='stretch', hide_index=True,
             key=f"fbx_editor_{pk}")
         if st.button("💾 Save path", key=f"fbx_save_{pk}", type="primary"):
             try:

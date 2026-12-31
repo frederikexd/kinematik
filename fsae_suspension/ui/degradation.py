@@ -145,7 +145,7 @@ def render(base_hp: Hardpoints | None = None, vehicle=None):
                           yaxis_title="drift from cold nominal (deg)",
                           height=380, margin=dict(l=10, r=10, t=30, b=10),
                           title="Alignment drift across the run")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
     except Exception as e:
         st.caption(f"(plot unavailable: {e})")
 
@@ -179,7 +179,7 @@ def render(base_hp: Hardpoints | None = None, vehicle=None):
             })
             st.dataframe(df[["Hardpoint", "Sens (°/mm)", "Thermal shift (mm)",
                              "Move @1mm (°)", "Build"]],
-                         use_container_width=True, hide_index=True)
+                         width='stretch', hide_index=True)
             crit = ", ".join(r["point"] for r in tm.critical_points(2))
             st.success(f"**Tightest tolerance needed at:** {crit} "
                        "(highest leverage on Lap-15 wheel angle).", icon="🎯")

@@ -108,7 +108,7 @@ def render(ledger: IntegrationLedger | None = None,
                 "Δ points": round(v.points_delta[ev], 1),
             })
         df = pd.DataFrame(rows)
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, width='stretch', hide_index=True)
     except Exception as e:
         st.caption(f"(table unavailable: {e})")
 

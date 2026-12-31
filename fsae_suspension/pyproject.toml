@@ -20,7 +20,7 @@ keywords = ["fsae", "formula-student", "suspension", "kinematics", "vehicle-dyna
 
 # Core: imported at package-init time; the app will not start without these.
 dependencies = [
-    "streamlit>=1.49,<2",
+    "streamlit>=1.51,<2",
     "numpy>=2.0",
     "scipy>=1.11",
     "plotly>=5.18",
