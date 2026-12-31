@@ -59,6 +59,15 @@ def test_a_long_stop_is_warned_about():
     assert not any("gap" in w for w in ctl.run(t, i, c, 1200.0)["warnings"])
 
 
+def test_the_result_can_be_shared_without_temperatures():
+    t, i, c = _log()
+    r = ctl.run(t, i, c, 1200.0, air_c=28.0)
+    text = ctl.check_share(r, "motor")
+    assert "a motor's highest temperature" in text and "first 20 min" in text and "°C" in text and "times the heating load" in text
+    assert f"{c.max():.1f}" not in text and f"{r['highest']:.1f}" not in text
+    assert ctl.check_share(ctl.run(t, i, c, 1200.0, harder=1.1), "motor") is None
+
+
 def test_a_part_that_hardly_warms_up_is_refused():
     t, i, c = _log(heat=2e-7)
     with pytest.raises(ValueError, match="rose only"):

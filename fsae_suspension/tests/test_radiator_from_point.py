@@ -150,6 +150,28 @@ def test_app_panel_predicts_and_warns():
     assert "Could not predict" in at.error[0].value
 
 
+def test_a_point_it_was_not_given_is_checked_and_can_be_shared_without_its_values():
+    second, truth = _second(0.6), rp.predict(P, [1500.0], second=_second(0.6))["rows"][0]["heat_kw"]
+    other = replace(P, air_m3_h=1500.0, heat_kw=truth / 1.04)
+    c = rp.check(P, other, second)
+    assert c["error_percent"] == pytest.approx(4.0) and c["inside"] and not c["notes"]
+    text = rp.check_share(c)
+    assert "4.0 % too high, inside the range" in text and "two measured points" in text and "Not a registered blind test" in text
+    assert not any(v in text for v in ("1500", "1000", f"{truth:.2f}", f"{other.heat_kw:.2f}", "80", "kW"))
+    far = rp.check(P, replace(P, air_m3_h=1050.0, heat_kw=12.0))
+    assert not far["inside"] and "easy check" in far["notes"][0] and "outside the range" in rp.check_lines(far)
+    assert any("sensor" in n for n in rp.check(P, replace(other, sensor_error_c=1.0), second)["notes"])
+    with pytest.raises(ValueError, match="same coolant"):
+        rp.check(P, replace(other, coolant_key="glycol50"))
+
+
+def test_the_panel_checks_a_measured_point():
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_string("from ui import radiator_from_point\nradiator_from_point.render()\n", default_timeout=60).run()
+    at.checkbox(key="rp_check").set_value(True).run()
+    assert not at.exception and not at.error and "You measured" in at.text[0].value and "Checked by" in at.code[0].value
+
+
 def test_the_rough_check_says_so():
     dp = rc.RadiatorDesignPoint(300.0, 250.0, 32.0, 2, 1.6, 30.0, 65.0, 1500.0, 30.0, 8.0)
     assert rc.summary(rc.check(dp)).endswith(rc.ROUGH)

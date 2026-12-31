@@ -3,6 +3,11 @@
 
 ## Unreleased
 
+**New: check a prediction on your own measurement, and share only how close it was.** In the radiator-from-points panel you can enter a
+point the prediction did not get, and in the temperature-from-a-log panel the rest of your log is compared by itself. Both
+give a short text to copy with the error only, no temperatures, currents, flows or sizes. Nothing is sent by itself. Every
+registered test so far was scored by the author, so results from others are welcome, also when it was off.
+
 **The temperature-from-a-log tool now also does motors, after a blind hit.** From the first driver's part of a race car's log it
 predicted the motor's highest temperature for the second driver: 59.0 °C, and 57.5 °C was measured. A straight line gave
 76.8 °C. It was up to 15 °C too low in the first minutes after the stop, so the app now warns when the log has a gap

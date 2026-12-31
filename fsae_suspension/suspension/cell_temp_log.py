@@ -186,6 +186,21 @@ def run(time_s, current_a, temp_c, split_s: float, *, air_c: float | None = None
     return out
 
 
+def check_share(r: dict, what: str) -> str | None:
+    """How far off the highest temperature after the first part was, as text to share: °C and the share of readings inside the range (%),
+    no temperature or current. what: "battery cell" or "motor". None where the log has no temperatures after the first part."""
+    if "measured_highest" not in r:
+        return None
+    from .self_check import share_text, signed
+    ratio = f"{r['load']:.1f} times the heating load" if r["load"] < 10 else "over 10 times the heating load"
+    notes = [f"the rest of the run had {ratio} of the first part"]
+    if not LOAD_RATIO[0] <= r["load"] <= LOAD_RATIO[1]:
+        notes.append("that is outside the loads the range was checked at")
+    return share_text(f"a {what}'s highest temperature for the rest of a run, from the first {r['split_s'] / 60:.0f} min",
+                      signed(r["highest"] - r["measured_highest"], "°C"), f"{100 * r['inside']:.0f} % of the readings inside the range",
+                      notes=tuple(notes))
+
+
 def report(r: dict) -> str:
     """The result of `run` in a few lines: temperatures in °C, times in minutes."""
     f = r["fit"]

@@ -1,0 +1,24 @@
+name: I checked it on my own measurement
+description: KinematiK predicted something you had measured. Tell us how close it was, also if it was off.
+labels: ["own-check"]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Paste only what your team is fine with sharing. A bad result is as useful as a good one.
+  - type: textarea
+    id: result
+    attributes:
+      label: The text from the app
+      description: The radiator and temperature-from-a-log panels give it. It holds the error only.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything that could explain it (optional)
+  - type: input
+    id: credit
+    attributes:
+      label: How to credit you
+      placeholder: Name, team or handle, or "anonymous"

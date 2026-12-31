@@ -98,7 +98,8 @@ Integration tools, where every subsystem's numbers meet:
   shows the equations are solved right, not that they describe a real car.
 - **Check it yourself.** [BLIND_TESTS.md](BLIND_TESTS.md) lists all 31 registered tests, including the ones still waiting,
   and `python fsae_suspension/scripts/verify_blind_tests.py` checks each against the git history on a full clone. Every
-  test so far was scored by the author.
+  test so far was scored by the author. You can change that: the radiator and temperature-from-a-log panels compare a
+  prediction with your own measurement and give a text to share that holds only the error.
 
 ## How far to trust each part
 

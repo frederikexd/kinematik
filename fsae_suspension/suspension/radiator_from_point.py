@@ -39,6 +39,7 @@ from suspension.radiator_check import air_density_kg_m3
 TESTED_LOW, TESTED_HIGH = 0.5, 2.0       # one point: tested range of the air flow, as a share of the measured one
 EXPONENT_RANGE, ONE_POINT_MARGIN = (0.35, 0.90), 0.07    # UA ~ air flow^n: what 20 measured exchangers span, and scatter
 TWO_POINT_REACH, TWO_POINT_MARGIN = 1.5, 0.10            # two points: tested to 1.5 times beyond them, UA within 10 %
+NEAR = 1.2                                               # a check this close to a given air flow is an easy one
 MIN_POINT_RATIO = 1.5                                    # the two air flows must differ at least this much
 MAX_NTU = 100.0                          # a radiator already rejects all it can; the exchanger series ends above this
 
@@ -156,6 +157,43 @@ def predict(p: MeasuredPoint, air_flows_m3_h: list, *, second: MeasuredPoint | N
     return dict(ua_w_per_k=ua, measured_kw=measured_heat_w(p) / 1000.0, rows=rows,
                 coolant_flow_changed=abs(lpm - p.coolant_lpm) > 1e-9,
                 sensor_error_share=err, points=len(points), air_exponent=n)
+
+
+def check(p: MeasuredPoint, other: MeasuredPoint, second: MeasuredPoint | None = None) -> dict:
+    """The prediction against a point you also measured but did not give to it: predicted and measured heat (kW), the range (kW), the
+    error in percent, whether it is inside the range, and notes. Its own temperatures (°C) and coolant flow (L/min) are used."""
+    if other.coolant_key != p.coolant_key:
+        raise ValueError("the check needs the same coolant as the first point")
+    r = predict(p, [other.air_m3_h], second=second, coolant_in_c=other.coolant_in_c, air_in_c=other.air_in_c,
+                coolant_lpm=other.coolant_lpm)
+    row, kw, notes = r["rows"][0], measured_heat_w(other) / 1000.0, []
+    if kw <= 0:
+        raise ValueError("the measured heat must be positive")
+    if any(max(q.air_m3_h / other.air_m3_h, other.air_m3_h / q.air_m3_h) < NEAR for q in (p, second) if q is not None):
+        notes.append("this air flow is close to a point it was given, so this is an easy check")
+    if not row["tested_range"]:
+        notes.append("this air flow is outside the range the method was checked at")
+    sensor = other.sensor_error_c * other.coolant_lpm / 60000.0 * cooling.coolant(other.coolant_key).rho_kg_m3 \
+        * cooling.coolant(other.coolant_key).cp_j_kgk / (1000.0 * kw)
+    if max(sensor, r["sensor_error_share"]) > 0.10:
+        notes.append("the sensor difference is over 10 % of a measured heat, so the measurement itself is uncertain")
+    return dict(predicted_kw=row["heat_kw"], low_kw=row["low_kw"], high_kw=row["high_kw"], measured_kw=kw, points=r["points"],
+                error_percent=100.0 * (row["heat_kw"] / kw - 1.0), inside=row["low_kw"] <= kw <= row["high_kw"], notes=notes)
+
+
+def check_lines(c: dict) -> str:
+    """The result of `check` for the person who measured it, in kW and %."""
+    from .self_check import signed
+    return "\n".join([f"Predicted {c['predicted_kw']:.2f} kW, range {c['low_kw']:.2f} to {c['high_kw']:.2f} kW. You measured {c['measured_kw']:.2f} kW.",
+                      f"{signed(c['error_percent'], '%').capitalize()}, {'inside' if c['inside'] else 'outside'} the range.",
+                      *(f"Note: {n}." for n in c["notes"])])
+
+
+def check_share(c: dict) -> str:
+    """The same as text to share: only the error (%), no flow, heat or temperature."""
+    from .self_check import share_text, signed
+    return share_text(f"a radiator's heat at another air speed, from {'one measured point' if c['points'] == 1 else 'two measured points'}",
+                      signed(c["error_percent"], "%"), "inside the range" if c["inside"] else "outside the range", notes=tuple(c["notes"]))
 
 
 def verdict(row: dict, target_kw: float) -> str:

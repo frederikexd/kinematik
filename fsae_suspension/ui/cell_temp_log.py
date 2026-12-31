@@ -7,6 +7,18 @@
 from __future__ import annotations
 
 
+def share(text: str):
+    """The result of a team's own check, ready to copy (suspension/self_check.py). Nothing is sent from here."""
+    import streamlit as st
+
+    from suspension.self_check import ISSUES
+
+    st.markdown("**Want to help? Share how close it was, also if it was off.** This text has no temperatures, currents, flows or sizes in it:")
+    st.code(text, language=None)
+    st.caption(f"Nothing is sent by itself. Copy it, check it with your team, and post it as [an issue on GitHub]({ISSUES}), which is "
+               "public, or send it to Frederik Thio on LinkedIn.")
+
+
 def render(key: str = "ctl", motor_first: bool = False):
     """The 'temperature from your log' panel: a log in, the temperature after its first part out. It is in two tabs, so `key` keeps
     their inputs apart."""
@@ -41,6 +53,9 @@ def render(key: str = "ctl", motor_first: bool = False):
             st.error(f"Could not calculate it: {e}")
             return
         st.text(text)
+        shared = ctl.check_share(r, "motor" if motor else "battery cell")
+        if shared:
+            share(shared)
         step = max(r["seconds"].size // 600, 1)
         st.line_chart({"Minutes": r["seconds"][::step] / 60.0, "Prediction": r["temp_c"][::step], "Lowest": r["low_c"][::step],
                        "Highest": r["high_c"][::step]}, x="Minutes", y=["Prediction", "Lowest", "Highest"],
