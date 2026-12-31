@@ -6,6 +6,7 @@
 #  `render()` entry point, imported lazily by the shell. When an old tab is
 #  touched for any other reason, it moves here. Target: no file over 3,000
 #  lines within two seasons.
+#  tests/test_app_file_size.py keeps the app file from growing again.
 #
 #  Rules for modules in this package:
 #    * `render()` is the only public surface the shell calls.

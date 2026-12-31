@@ -3,6 +3,10 @@
 
 ## Unreleased
 
+**Cleaner code: the app file is about 2,900 lines shorter and can't grow back.** The words of the mission briefing moved out of
+`streamlit_app.py` into `suspension/briefing_text.py`, unchanged, and a test now fails when the app file gets longer. Nothing
+changes in the app.
+
 **Brake heat split: the pad contact area is now the recommended choice.** The optional heat split between rotor and pads can use two
 rotor areas. It now starts with the pad contact area for both, because heat crosses only where they touch. That puts 64 to 90 % of
 the heat into a 220 mm rotor with three typical pads, instead of 96 to 99 % with the full swept ring. It reads cooler, and the

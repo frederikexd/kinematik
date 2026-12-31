@@ -35,13 +35,14 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from suspension.brief_coverage import briefing_source  # noqa: E402
+
 _APP = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                     "streamlit_app.py")
 
 
 def _load_app_tree():
-    with open(_APP, encoding="utf-8") as f:
-        src = f.read()
+    src = briefing_source(_APP)        # the words (suspension/briefing_text.py) and the logic (the app file)
     return src, ast.parse(src)
 
 

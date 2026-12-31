@@ -65,11 +65,11 @@ from collections.abc import Sequence
 __all__ = [
     "BriefingTables", "CoverageGap", "CoverageReport", "FeaturePlan",
     "audit", "resolve_feature_lines", "effective_role_goals",
-    "reachable_tools", "extract_tables", "load_tables_from_app",
+    "reachable_tools", "extract_tables", "load_tables_from_app", "briefing_source",
     "GAP_KINDS", "PROFICIENCIES", "distinctive_tokens",
 ]
 
-#: The table names the briefing is assembled from, in the app module.
+#: The table names the briefing is assembled from: _TAB_META in the app module, the rest in briefing_text.py.
 _TABLE_NAMES = (
     "_TAB_META", "_BRIEF_TOOLS", "_BRIEF_SIMPLE", "_BRIEF_TOOL_FEATURES",
     "_BRIEF_GOAL_FEATURES", "_ROLE_GOALS", "_VERIFY_GOALS", "_BRIEF_PURPOSES",
@@ -155,8 +155,9 @@ def extract_tables(source: str) -> BriefingTables:
     )
 
 
-def load_tables_from_app(path: str | None = None) -> BriefingTables:
-    """Extract the tables from streamlit_app.py (repo root by default)."""
+def briefing_source(path: str | None = None) -> str:
+    """Source text of everything the briefing is built from: the words in suspension/briefing_text.py, then the app file
+    (repo root by default). Text only (unitless)."""
     if path is None:
         here = os.path.dirname(os.path.abspath(__file__))
         for candidate in (os.path.join(os.path.dirname(here), "streamlit_app.py"),
@@ -166,8 +167,17 @@ def load_tables_from_app(path: str | None = None) -> BriefingTables:
                 break
     if not path or not os.path.exists(path):
         raise FileNotFoundError("could not locate streamlit_app.py")
-    with open(path, encoding="utf-8") as fh:
-        return extract_tables(fh.read())
+    words = os.path.join(os.path.dirname(os.path.abspath(__file__)), "briefing_text.py")
+    out = []
+    for name in (words, path):
+        with open(name, encoding="utf-8") as fh:
+            out.append(fh.read())
+    return "\n".join(out)
+
+
+def load_tables_from_app(path: str | None = None) -> BriefingTables:
+    """Extract the tables from the app file (repo root by default) and briefing_text.py."""
+    return extract_tables(briefing_source(path))
 
 
 # --------------------------------------------------------------------------- #

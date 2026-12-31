@@ -426,19 +426,17 @@ def test_extract_tables_survives_a_module_without_them():
     assert t.tab_meta == {} and t.tool_ids == set()
 
 
-@pytest.mark.parametrize("app_path", _APPS, ids=["root"])
-def test_both_app_copies_carry_identical_briefing_tables(app_path, tables):
-    """
-    The two streamlit_app.py copies drift. A coverage fix applied to one and not
-    the other is a fix half the users never get.
-    """
-    other = extract_tables(open(app_path, encoding="utf-8").read())
-    assert other.tab_meta == tables.tab_meta
-    assert other.tool_features == tables.tool_features
-    assert other.goal_features == tables.goal_features
-    assert other.role_goals == tables.role_goals
-    assert other.verify_goals == tables.verify_goals
-    assert other.freetext == tables.freetext
+def test_the_app_builds_the_briefing_from_the_same_tables(tables):
+    """The words have one home. The tables this check reads are the ones the app imports, and none of them has crept
+    back into streamlit_app.py, where a second copy would drift."""
+    from suspension import briefing_text as words
+    assert tables.tools == words._BRIEF_TOOLS and tables.simple == words._BRIEF_SIMPLE
+    assert tables.tool_features == words._BRIEF_TOOL_FEATURES and tables.goal_features == words._BRIEF_GOAL_FEATURES
+    assert tables.freetext == words._FREETEXT_KEYWORDS and tables.verify_goals == words._VERIFY_GOALS
+    assert effective_role_goals(tables) == words._ROLE_GOALS
+    app_only = extract_tables(open(_APPS[0], encoding="utf-8").read())
+    assert app_only.tab_meta and not (app_only.tools or app_only.tool_features or app_only.goal_features
+                                      or app_only.role_goals or app_only.freetext)
 
 
 # --------------------------------------------------------------------------- #

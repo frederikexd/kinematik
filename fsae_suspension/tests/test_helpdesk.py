@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 from suspension import helpdesk as h
+from suspension.brief_coverage import briefing_source
 
 APP = (Path(__file__).resolve().parent.parent / "streamlit_app.py").read_text(encoding="utf-8")
 CTX = {"car_basics": "280 kg · CG 300 mm · 47 % front", "springs": "springs 35.0 / 35.0 N/mm",
@@ -168,7 +169,7 @@ def _app_tables():
     import ast
     want = {"_TAB_META", "_BRIEF_SIMPLE", "_BRIEF_TOOLS", "_ROLE_GOALS", "_ROLE_LABELS"}
     found = {}
-    for node in ast.parse(APP).body:
+    for node in ast.parse(briefing_source()).body:
         if isinstance(node, ast.Assign) and len(node.targets) == 1 and getattr(node.targets[0], "id", None) in want:
             found[node.targets[0].id] = ast.literal_eval(node.value)
     assert set(found) == want
