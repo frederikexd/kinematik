@@ -10,8 +10,8 @@
   "nonmanifold_edges": 0,
   "open_edges": 0,
   "pca_mm": [
-   109.99999999999997,
-   69.99999999999999,
+   110.0,
+   70.0,
    30.0
   ],
   "solidity": 1.0,
@@ -60,6 +60,9 @@
     325.0
    ]
   ],
+  "unchecked_neighbors": [
+   "Broken"
+  ],
   "unit_suspect": false
  },
  "fit_origin": {
@@ -102,6 +105,9 @@
     "Broken",
     345.0
    ]
+  ],
+  "unchecked_neighbors": [
+   "Broken"
   ],
   "unit_suspect": false
  },

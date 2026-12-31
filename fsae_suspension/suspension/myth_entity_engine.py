@@ -836,6 +836,7 @@ class MythAuthor:
 
     def __init__(self, client=None, local_path: str = _LOCAL_RULES_PATH):
         self.local_path = local_path
+        self._no_copy = None             # why an unreadable rules file could not be copied
         self.client = client
         self.backend = "memory"
         if client is not None:
@@ -950,6 +951,8 @@ class MythAuthor:
     # -- local JSON write (durable, offline, mirrors the SQL shapes) -------- #
     def _write_local(self, src_new, tgt_new, rel):
         data = self._read_local()
+        if self._no_copy is not None:            # writing now would erase the team's own rules
+            raise OSError(f"{self.local_path} cannot be read or copied, so nothing was saved: {self._no_copy}")
         by_slug = {e["slug"]: e for e in data["entities"]}
         for ent in (src_new, tgt_new):
             if ent:
@@ -971,8 +974,9 @@ class MythAuthor:
                 d.setdefault("entities", [])
                 d.setdefault("relationships", [])
                 return d
-            except Exception:
-                pass
+            except Exception as exc:
+                from .unreadable_files import keep_copy
+                self._no_copy = None if keep_copy(self.local_path) else exc
         return {"entities": [], "relationships": []}
 
     def load_user_rules(self) -> LocalKnowledge:

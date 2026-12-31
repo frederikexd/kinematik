@@ -200,13 +200,16 @@ def spring_rate_from_bench_log(csv_bytes: bytes,
         deflection_in_mm = hdr_mm
 
     xs, ys = [], []
+    skipped = 0
     for r in data:
         try:                                        # a short row, or a cell that is no number: skipped
             fval = float(r[f_idx])
             dval = float(r[d_idx])
-        except Exception:
+        except (TypeError, ValueError, IndexError):
+            skipped += any(str(c).strip() for c in r)               # an empty line is not a lost measurement
             continue
         if not (math.isfinite(fval) and math.isfinite(dval)):       # "1e999", "nan": not a measurement
+            skipped += 1
             continue
         if force_in_kgf:
             fval *= 9.80665
@@ -221,6 +224,11 @@ def spring_rate_from_bench_log(csv_bytes: bytes,
                                 "The bench log has no row with a usable force and deflection.",
                                 subsystems=["brakes"]))
         return BenchFit(0.0, 0.0, 0.0, 0, False, findings)
+    if skipped:
+        findings.append(Finding(
+            "throttle-bench-fit", Severity.INFO,
+            f"{skipped} row(s) in the bench log had no usable force or deflection and were left out of the fit.",
+            subsystems=["brakes"]))
     if n < min_points:
         findings.append(Finding(
             "throttle-bench-fit", Severity.WARN,

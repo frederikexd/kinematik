@@ -259,8 +259,10 @@ class GGVGenerator:
                         "model has saturated. The lateral-grip number here is an "
                         "upper bound / artifact — reduce CG height, soften the bar, "
                         "or treat this point as 'lifting a wheel', not as real grip.")
-            except Exception:
-                pass
+            except Exception as exc:
+                if not any("lateral_load_transfer" in w for w in self.warnings):      # that one already says more
+                    self._warn(f"Could not check for a lifted inner wheel ({exc!r}); treat the lateral grip as an "
+                               "upper bound.")
             return float(lo)
         except Exception:
             self._warn("Lateral-g bisection failed at a speed; used 0 there.")

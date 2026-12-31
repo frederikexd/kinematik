@@ -161,7 +161,8 @@ def test_the_failed_result_and_the_readouts():
     s = broken.summary()
     assert s["ok"] is True and s["min_mu_scale"] == 1.0 and s["worst"] == {"ok": True}
     broken.T_core = None
-    assert broken.summary() == {"ok": True}
+    s = broken.summary()
+    assert s["ok"] is True and set(s) == {"ok", "warnings"} and "No summary of this run" in s["warnings"][-1]
 
 
 def test_the_verdict_sentence():

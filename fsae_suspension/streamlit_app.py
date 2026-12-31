@@ -5370,8 +5370,9 @@ def _render_brief_questionnaire(roles):
     #  click away for the member who is out of time. Engine lives in
     #  suspension/express.py; this shell only calls render() (ui/ rules).
     try:
+        from suspension.live_geometry import hardpoints_from_session
         from ui import express_lane as _express_mod
-        _express_mod.render(hardpoints=st.session_state.get("hardpoints"))
+        _express_mod.render(hardpoints=hardpoints_from_session(st.session_state)[0])
     except Exception as _exp_err:                            # noqa: BLE001
         st.caption(f"(express lane unavailable: {_exp_err})")
 

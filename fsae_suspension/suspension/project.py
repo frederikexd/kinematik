@@ -218,6 +218,14 @@ class JSONFileBackend:
         # expected_version is accepted for interface parity with the Supabase
         # backends but not enforced here: this backend is the single-user local
         # file (laptop/tests), where the store in memory is the only editor.
+        # A file that could not be loaded is copied first, or this save would erase what is still in it.
+        if os.path.exists(self.path):
+            try:
+                self.read()
+            except (OSError, ValueError) as exc:
+                from .unreadable_files import keep_copy
+                if keep_copy(self.path) is None:
+                    raise OSError(f"{self.path} cannot be read or copied, so nothing was saved over it") from exc
         with open(self.path, "w") as f:
             json.dump(payload, f, indent=2)
 

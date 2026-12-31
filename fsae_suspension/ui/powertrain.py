@@ -27,7 +27,7 @@ def render(app, veh):
     if _ice_mode:
       try:
         from ui import ice_powertrain as _ice_mod
-        _ice_mod.render()
+        _ice_mod.render(app)
       except Exception as _ice_err:           # noqa: BLE001 — a broken panel must not kill the tab
         st.error(f"ICE powertrain failed to render: {_ice_err}")
     _subsystem_cad_import("powertrain", key_prefix="ev")       # engine or motor CAD: both car types

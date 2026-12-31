@@ -120,8 +120,8 @@ def render(app, lib, _cad_store):
                                          .from_dict(st.session_state.ledger)
                                          .mass_rollup().get("total_kg", 0)
                                          or 220.0)
-                    except Exception:
-                        pass
+                    except Exception as _me:
+                        st.caption(f"The car's mass could not be read from the ledger ({_me}); 220 kg is used.")
                     st.session_state["fitfc_result"] = dict(
                         file=_cfp.name, slot=_slot, had_nbx=bool(_nbx),
                         container=_rslot.get("container"),

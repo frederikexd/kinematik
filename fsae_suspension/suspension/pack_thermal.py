@@ -215,6 +215,14 @@ class PackLayout:
         return self.cols * self.cell.pitch_mm, self.rows * self.cell.pitch_mm
 
 
+def _fan_is_usable(f) -> bool:
+    """True when the fan's position (mm), airflow (cfm) and throw (mm) are all finite numbers."""
+    try:
+        return all(math.isfinite(float(v)) for v in (f.x_mm, f.y_mm, f.cfm, f.throw_mm))
+    except (TypeError, ValueError, AttributeError):
+        return False
+
+
 # --------------------------------------------------------------------------- #
 #  Fans + airflow map: the lever the user optimises
 # --------------------------------------------------------------------------- #
@@ -607,6 +615,10 @@ class PackThermalModel:
 
             positions = lay.positions_mm()
             h_cell = self.airflow.h_field(positions, self.fans)        # (n,)
+            bad = sum(not _fan_is_usable(f) for f in self.fans or [])
+            if bad:
+                self._warn(f"{bad} fan(s) have a position, airflow or throw that is not a number, so they cool "
+                           "nothing in this run.")
             if self.fans and self.airflow.mode != "duct":
                 self._warn("Fan-draught airflow map: a geometric estimate, not benchmarked. Against three "
                            "tube-bank correlations for air pushed through a pack it was off by up to 95 % and "

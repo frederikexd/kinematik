@@ -392,31 +392,9 @@ def _explain_result(st, ss, res, man):
 
 
 def _hardpoints_from_session(ss):
-    """The live hardpoint set, else the KinematiK default corner.
-
-    The Kinematics editor stores its geometry under ``hp`` (a dict of lists);
-    an applied InverseGenesis result lives under ``hardpoints`` (an object).
-    Both are read — reading only ``hardpoints`` silently ran every tab
-    session on the default corner.
-    """
-    import numpy as np
-    from suspension.kinematics import Hardpoints
-    raw = ss.get("hardpoints")
-    if isinstance(raw, Hardpoints):
-        return raw, "applied InverseGenesis geometry"
-    for key, note in (("hardpoints", "live hardpoints"),
-                      ("hp", "live hardpoints from the Kinematics tab")):
-        raw = ss.get(key)
-        if isinstance(raw, dict) and raw:
-            try:
-                kw = {k: (np.asarray(v, float) if isinstance(v, (list, tuple))
-                          else v) for k, v in raw.items()
-                      if k in Hardpoints.__dataclass_fields__}
-                return Hardpoints(**kw), note
-            except Exception:           # noqa: BLE001
-                pass
-    return Hardpoints.default(), \
-        "default FSAE front corner (no live hardpoints set)"
+    """The live geometry (mm) and where it came from (suspension/live_geometry.py)."""
+    from suspension.live_geometry import hardpoints_from_session
+    return hardpoints_from_session(ss)
 
 
 _POINT_ROWS = ("upper_front_inner", "upper_rear_inner", "lower_front_inner",
@@ -1011,7 +989,8 @@ def _results_panel(st, pd, np, ss, run):
     if res.ok and st.button("Apply the generated geometry to the live "
                             "hardpoints", key="ig_apply"):
         ss["hardpoints"] = whp
-        st.success("Applied — every tab now consumes the generated corner.")
+        st.success("Applied. The generative and topology tabs now use the generated corner. The Kinematics tab "
+                   "keeps its own points.")
 
 
 def render():

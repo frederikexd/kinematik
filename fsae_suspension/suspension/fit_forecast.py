@@ -162,8 +162,14 @@ def _iter_instances(neighbor_boxes: dict | None):
             try:
                 yield (nm, _vec(b["centre"]),
                        _vec(b["size"]) / 2.0)
-            except Exception:
+            except (KeyError, TypeError, ValueError):     # named by _unreadable_neighbors
                 continue
+
+
+def _unreadable_neighbors(neighbor_boxes: dict | None) -> list[str]:
+    """Names of the bodies with at least one box (centre and size in mm) that _iter_instances had to skip."""
+    return [nm for nm, bx in (neighbor_boxes or {}).items()
+            if len(list(_iter_instances({nm: bx}))) < (len(bx) if isinstance(bx, (list, tuple)) else 1)]
 
 
 def resolve_slot(dummy_name: str | None, instance_boxes: dict | None,
@@ -280,6 +286,7 @@ def slot_fit(rep: dict, slot_env, slot_centre, neighbor_boxes: dict | None = Non
         tightest_neighbors=clear[:5],          # (name, gap mm), closest first
         interferences=interf,                  # (name, overlap cm³)
         contained_in=contained,                # nesting, by design — no penalty
+        unchecked_neighbors=[n for n in _unreadable_neighbors(neighbor_boxes) if n not in exclude],
     )
 
 
@@ -316,6 +323,10 @@ def solidworks_forecast(rep: dict, fit: dict) -> list[dict]:
             "orientation — assembles, but with almost no tolerance stack "
             "margin. One weld distortion or bracket shim and it touches.")))
 
+    if fit.get("unchecked_neighbors"):
+        out.append(dict(severity="warn", text=(
+            "Not checked against " + ", ".join(f"“{n}”" for n in fit["unchecked_neighbors"][:4])
+            + ": the size or position of that body could not be read.")))
     for nm, cc in fit.get("interferences", [])[:4]:
         out.append(dict(severity="stop", text=(
             f"Interference Detection: expect a hit against “{nm}” "

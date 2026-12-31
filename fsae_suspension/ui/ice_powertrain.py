@@ -25,7 +25,8 @@ def _ratios(text: str) -> tuple:
     return tuple(float(x) for x in text.replace(";", ",").split(",") if x.strip())
 
 
-def render():
+def render(app=None):
+    """Draw the combustion screen. `app` (ui/shell.py) saves the ledger with the project; torque in Nm, power in kW."""
     import numpy as np
     import pandas as pd
     import streamlit as st
@@ -270,5 +271,16 @@ def render():
         st.caption("Writes the engine's peak torque and power to the powertrain interface and the lap-mean coolant "
                    "heat to cooling, marked as estimates.")
         if st.button("Publish to the Integration ledger", key="ice_publish"):
-            ice.publish_to_ledger(ss.get("ledger"), eng, fr)
-            st.success("Published.")
+            from suspension.interfaces import IntegrationLedger
+            raw = ss.get("ledger")
+            led = IntegrationLedger.from_dict(raw) if isinstance(raw, dict) else raw
+            ice.publish_to_ledger(led, eng, fr)
+            row = led.get("powertrain") if led is not None else None
+            if row is None or row.peak_torque_nm != eng.peak()["torque_nm"]:
+                st.error("Not published: the Integration ledger could not take these numbers.")
+            else:
+                if app is not None:
+                    app.publish_ledger(led.as_dict())
+                else:
+                    ss["ledger"] = led.as_dict()
+                st.success("Published.")

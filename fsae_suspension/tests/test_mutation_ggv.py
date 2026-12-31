@@ -131,7 +131,7 @@ def test_broken_load_transfer_and_grip_are_clamped():
             return super().lateral_load_transfer(g)
     late = ggv.GGVGenerator(LateFail(), GP)
     assert late._max_lateral_g_at_speed(10.0) == pytest.approx(_lat(Car(), 10.0, GP), abs=1e-10)
-    assert late.warnings == []
+    assert len(late.warnings) == 1 and "lifted inner wheel" in late.warnings[0]
 
 
 def test_the_longitudinal_friction_ratio():

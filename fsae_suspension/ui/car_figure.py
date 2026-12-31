@@ -132,6 +132,9 @@ def render(app, lib, kin, _topo_labels, _car_slot, _highlight, _part_overrides, 
               if _fp is not None:
                   st.session_state["_car3d_fig_memo"] = {"fp": _fp,
                                                          "fig": _fig_car}
+          if getattr(_fig_car, "_skipped_parts", None):
+              st.warning("Not drawn, because their data could not be read: "
+                         + ", ".join(_fig_car._skipped_parts))
           # Stash the actual drawn part boxes so the CAD form (which runs before
           # this build on the next rerun) can fit a part to its REAL placeholder,
           # not just the rough anchor. Read from the prior run; refreshes on redraw.
@@ -170,8 +173,8 @@ def render(app, lib, kin, _topo_labels, _car_slot, _highlight, _part_overrides, 
                           "⚓ Mount points need a chassis body to anchor to — "
                           "turn the “Bodywork (spaceframe + hoops)” layer on, "
                           "or put a chassis CAD on the car, and they'll appear.")
-              except Exception:
-                  pass
+              except Exception as _mnt_err:
+                  st.caption(f"⚓ The aero mount points could not be drawn: {_mnt_err}")
 
           # ---- Assembly Completion Index (Master Assembly engine) --------- #
           # Volume-weighted share of the car's boundary volume occupied by

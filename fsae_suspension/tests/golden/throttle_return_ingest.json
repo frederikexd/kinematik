@@ -404,6 +404,15 @@
 "findings": [
 {
 "check": "throttle-bench-fit",
+"severity": "info",
+"message": "5 row(s) in the bench log had no usable force or deflection and were left out of the fit.",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+},
+{
+"check": "throttle-bench-fit",
 "severity": "ok",
 "message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
 "subsystems": [
@@ -542,6 +551,15 @@
 "findings": [
 {
 "check": "throttle-bench-fit",
+"severity": "info",
+"message": "1 row(s) in the bench log had no usable force or deflection and were left out of the fit.",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+},
+{
+"check": "throttle-bench-fit",
 "severity": "ok",
 "message": "Spring rate 10 N/m (0.01 N/mm) fitted from 3 measured points, R²=1.0000. This is the real part's rate — feed it straight into the redundancy check; no retyping.",
 "subsystems": [
@@ -660,6 +678,15 @@
 "n_points": 3,
 "is_trustworthy": true,
 "findings": [
+{
+"check": "throttle-bench-fit",
+"severity": "info",
+"message": "1 row(s) in the bench log had no usable force or deflection and were left out of the fit.",
+"subsystems": [
+"brakes"
+],
+"detail": {}
+},
 {
 "check": "throttle-bench-fit",
 "severity": "ok",

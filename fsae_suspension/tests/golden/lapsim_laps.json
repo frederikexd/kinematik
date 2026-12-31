@@ -50421,6 +50421,7 @@
     40.0
    ],
    "warnings": [
+    "The vehicle's mass could not be read ('NoneType' object has no attribute 'mass'); this lap used 200 kg.",
     "Cornering grip returned a non-physical value at some corner; substituted 1.2 g there."
    ]
   },
@@ -50430,6 +50431,7 @@
    "lat_g": [],
    "speed": [],
    "warnings": [
+    "The vehicle's mass could not be read ('NoneType' object has no attribute 'mass'); this lap used 200 kg.",
     "Cornering grip returned a non-physical value at some corner; substituted 1.2 g there."
    ]
   },
@@ -50459,6 +50461,7 @@
     70.0
    ],
    "warnings": [
+    "The vehicle's mass could not be read ('NoneType' object has no attribute 'mass'); this lap used 200 kg.",
     "Cornering grip returned a non-physical value at some corner; substituted 1.2 g there."
    ]
   },
@@ -51097,6 +51100,7 @@
     "top_speed": 28.872011754325865,
     "track_name": "custom",
     "warnings": [
+     "The vehicle's mass could not be read ('NoneType' object has no attribute 'mass'); this lap used 200 kg.",
      "Cornering grip returned a non-physical value at some corner; substituted 1.2 g there."
     ]
    },
@@ -51779,6 +51783,7 @@
     "top_speed": 31.88709959990113,
     "track_name": "hair",
     "warnings": [
+     "The vehicle's mass could not be read ('NoneType' object has no attribute 'mass'); this lap used 200 kg.",
      "Cornering grip returned a non-physical value at some corner; substituted 1.2 g there."
     ]
    },
@@ -52001,6 +52006,7 @@
     "top_speed": 10.359054010864119,
     "track_name": "Skidpad (timed circle)",
     "warnings": [
+     "The vehicle's mass could not be read ('NoneType' object has no attribute 'mass'); this lap used 200 kg.",
      "Cornering grip returned a non-physical value at some corner; substituted 1.2 g there."
     ]
    }

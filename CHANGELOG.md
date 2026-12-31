@@ -3,6 +3,18 @@
 
 ## Unreleased
 
+**Six screens now use the suspension you drew.** GhostTopology, KinematiK Stochastic, MorphMesh, OmniCore, Phantom Envelope and
+SimulForge, and the express lane, ignored the points from the Kinematics tab and always ran on the default corner. The six
+screens did show "default FSAE front corner", but nothing said why. If you had changed your geometry, their results will change.
+
+**The combustion Publish button works.** It said "Published." but nothing reached the Integration ledger. Now the engine's
+torque, power and coolant heat are saved with the project, and it says so when they are not.
+
+**Fewer errors disappear.** The transient model, the lap simulations, the g-g-V envelope, the pack temperatures, the fit forecast,
+the PCB report, the throttle bench log and the 3D car now name what they could not read, instead of quietly using a default or
+leaving it out. A project, team rules or process library file that cannot be read is copied before anything is saved over it.
+A test keeps the number of silent errors from growing.
+
 **Ready for newer Streamlit versions.** All buttons, tables and charts use the new width setting instead of one Streamlit is
 about to remove, so an update can't break them. KinematiK now needs Streamlit 1.51 or newer.
 

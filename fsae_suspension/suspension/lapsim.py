@@ -198,12 +198,16 @@ class LapSimulator:
         self.veh = veh
         self.p = params or LapSimParams()
         # keep mass consistent with the vehicle model if it carries one
+        self._setup_warnings: list[str] = []        # found here, repeated in every result
         try:
             m = float(veh.p.mass)
             if np.isfinite(m):
                 self.p.mass = m
-        except Exception:
-            pass
+            else:
+                raise ValueError("not a finite number")
+        except Exception as exc:
+            self._setup_warnings.append(f"The vehicle's mass could not be read ({exc}); this lap used "
+                                        f"{self.p.mass:.0f} kg.")
         self.ds = max(float(ds), 0.25)      # spatial step, m (clamped sane)
         self.warnings: list[str] = []
         self._mu_cache: dict[int, float] = {}
@@ -377,7 +381,7 @@ class LapSimulator:
             closed lap so the start-of-lap speed is consistent);
           - integrate dt = ds / v_avg over the lap.
         """
-        self.warnings = []
+        self.warnings = list(self._setup_warnings)
         self._mu_cache.clear()
         try:
             samples = self._discretise(track)

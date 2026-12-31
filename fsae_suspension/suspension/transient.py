@@ -161,6 +161,8 @@ class TransientParams:
     dt: float = 1.0e-3                  # base step, s (millisecond)
     substeps: int = 1                   # extra RK4 sub-steps per logged step
     u_min: float = 0.3                  # m/s floor to avoid divide-by-zero
+    # What from_vehicle could not read off the car, one line each: repeated in the result's warnings
+    notes: list[str] = field(default_factory=list, compare=False)
     # Hard physical clamps (catch nonsense, not tuning)
     V_MAX: float = 65.0
 
@@ -215,7 +217,9 @@ class TransientParams:
             tp.cg_height = float(vp.cg_height) / 1000.0
             tp.weight_dist_front = float(vp.weight_dist_front)
             tp.g = float(getattr(vp, "g", 9.81))
-        except Exception:
+        except Exception as exc:
+            tp.notes.append(f"The vehicle's mass or dimensions could not all be read ({exc}); typical FSAE values "
+                            "fill the gaps.")
             return tp
         # Motion ratios from real rocker geometry when available.
         try:
@@ -224,15 +228,18 @@ class TransientParams:
                 tp.motion_ratio_front = float(mf)
             if np.isfinite(mr) and mr > 0:
                 tp.motion_ratio_rear = float(mr)
-        except Exception:
-            pass
+        except Exception as exc:
+            tp.notes.append(f"The motion ratios could not be solved ({exc}); {tp.motion_ratio_front:.2f} front and "
+                            f"{tp.motion_ratio_rear:.2f} rear were used.")
         # Wheel rates: k_wheel = k_spring * MR² when spring-rate mode is on.
         try:
-            if getattr(vp, "use_spring_rates", False):  # pragma: no mutate (a missing flag raises into the except: same as False)
+            if getattr(vp, "use_spring_rates", False):
                 tp.k_wheel_front = float(vp.spring_rate_front) * 1000.0 * tp.motion_ratio_front ** 2
                 tp.k_wheel_rear = float(vp.spring_rate_rear) * 1000.0 * tp.motion_ratio_rear ** 2
-        except Exception:
-            pass
+        except Exception as exc:
+            tp.notes.append(f"The spring rates could not be read ({exc}); wheel rates of "
+                            f"{tp.k_wheel_front / 1000.0:.0f} N/mm front and {tp.k_wheel_rear / 1000.0:.0f} N/mm rear "
+                            "were used.")
         # Solved roll-centre heights (m) as the roll moment arm reference.
         #
         # WEIGHTED AT THE CG's STATION, not a plain mean. The roll axis is the
@@ -256,8 +263,9 @@ class TransientParams:
                 tp.roll_axis_height = (rc_f * wd_f + rc_r * (1.0 - wd_f)) / 1000.0
             elif ok_f or ok_r:
                 tp.roll_axis_height = float(rc_f if ok_f else rc_r) / 1000.0
-        except Exception:
-            pass
+        except Exception as exc:
+            tp.notes.append(f"The roll centers could not be solved ({exc}); a roll axis height of "
+                            f"{tp.roll_axis_height * 1000.0:.0f} mm was used.")
         return tp
 
 
@@ -798,7 +806,7 @@ class TransientSolver:
         base step (dt); `substeps` adds internal RK4 sub-steps for stiffness
         without bloating the trace.
         """
-        self.warnings = []
+        self.warnings = list(self.p.notes)
         self._peak_cache.clear()
         driver = driver or DriverInput()
         road = road or RoadInput()

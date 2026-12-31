@@ -939,11 +939,12 @@ def _job_pcb(ctx: Ctx) -> list[Artifact]:
     # land in the same board model, so this job is written once.
     board = pd.parse_board(ctx.data.extras["board_file"])
     nets = getattr(board, "nets", {}) or {}
-    rows, findings = [], []
+    rows, findings, failed = [], [], []
     for nid in sorted(nets)[:200]:
         try:
             res = pd.analyze_net(board, nid)
         except Exception:                                    # noqa: BLE001
+            failed.append(str(nets.get(nid, "") or nid))     # named in the report
             continue
         rows.append((nid, str(nets.get(nid, "")),
                      float(res.get("current_a", math.nan)),
@@ -963,6 +964,9 @@ def _job_pcb(ctx: Ctx) -> list[Artifact]:
         f"**{len(tight)} nets carry a trace narrower than the current "
         f"needs.**" if tight else "No net is narrower than its current "
         "requires, on the currents this analysis could assign.",
+        *([f"\n**Not checked: {len(failed)} nets this analysis could not work out** "
+           f"({', '.join(failed[:10])}{', ...' if len(failed) > 10 else ''})."] if failed else []),
+        *([f"\n**Only the first 200 of {len(nets)} nets were checked.**"] if len(nets) > 200 else []),
         "",
         "| net | name | current (A) | min width (mm) | required (mm) | "
         "verdict |",

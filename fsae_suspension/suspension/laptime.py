@@ -268,6 +268,14 @@ _FALLBACK_LAT_G = 1.4
 _LAT_TABLE_V = (0.1,) + tuple(1.0 + 2.0 * i for i in range(24))
 
 
+def _aero_grip_warning(veh) -> str:
+    """The sentence for a lap whose downforce grip (g) came from the simple scale, "" when it came from the tire model."""
+    if not getattr(veh, "_kx_lat_limit_scaled", False):
+        return ""
+    return ("the tire model gave no cornering limit with downforce at some speeds, so grip was scaled with load "
+            "there: a few percent optimistic at speed")
+
+
 def _lat_limit_at_speed(veh: VehicleDynamics, pt, v: float,
                         max_lat_g: float) -> float:
     """Peak lateral g available at speed v, with aero downforce included.
@@ -309,15 +317,20 @@ def _lat_limit_at_speed(veh: VehicleDynamics, pt, v: float,
             gen = GGVGenerator(veh, gp)
             vs = list(_LAT_TABLE_V)
             ls = []
+            exact = True
             for vv in vs:
                 out = float(gen._max_lateral_g_at_speed(vv))
-                ls.append(out if math.isfinite(out) and out > 0 else _linear(vv))
+                good = math.isfinite(out) and out > 0
+                exact = exact and good
+                ls.append(out if good else _linear(vv))
         except Exception:
             vs = list(_LAT_TABLE_V)
             ls = [_linear(vv) for vv in vs]
+            exact = False
         table = (vs, ls, round(float(max_lat_g), 9))
         try:
             veh._kx_lat_limit_table = table
+            veh._kx_lat_limit_scaled = not exact
         except Exception:
             pass
 
@@ -685,6 +698,7 @@ def simulate_lap(veh: VehicleDynamics, track: Track,
         warning = ""
         if grip_is_fallback:
             warning = "grip fell back to the default lateral-g value — verify tire/geometry"
+        warning = warning or _aero_grip_warning(veh)
         return LapResult(
             lap_time_s=float(t),
             avg_speed_ms=float(dist / t),          # t > 0 on a track with length

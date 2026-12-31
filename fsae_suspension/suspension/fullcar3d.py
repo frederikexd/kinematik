@@ -1021,6 +1021,7 @@ def _fc_overrides(s):
             _hl_set = None
     else:
         _hl_set = {highlight_subsystem}
+    s._skipped_parts = []
     s._apply_ov, s._is_hidden, s._ov, s._part_boxes, s._part_pieces = _apply_ov, _is_hidden, _ov, _part_boxes, _part_pieces
     vars(s).update({k: v for k, v in locals().items() if k in ('_hl_set',)})
 
@@ -1725,6 +1726,12 @@ def _fc_floor(s):
             hoverinfo="skip", name="Ground", showlegend=False))
 
 
+def _custom_part_name(cp) -> str:
+    """The name to show for a dropped part, whatever state its data is in (no units)."""
+    name = cp.get("name") if isinstance(cp, dict) else None
+    return str(name or "Custom part")
+
+
 def _fc_custom_parts(s):
     """build_full_car_figure, continued: 9) custom parts: user-dropped bodies in real millimetres."""
     _def_target, custom_parts, mesh, seg = s._def_target, s.custom_parts, s.mesh, s.seg
@@ -1819,8 +1826,9 @@ def _fc_custom_parts(s):
                      (0,4),(1,5),(2,6),(3,7)]
                 for a, b in E:
                     seg(v[a], v[b], col, w=3, subsys=sub)
-        except Exception:
-            # A malformed custom part must never take down the whole car view.
+        except Exception as exc:
+            # A malformed custom part must never take down the whole car view: it is left out, and named.
+            s._skipped_parts.append(f"{_custom_part_name(cp)} ({exc})")
             continue
 
 
@@ -1924,6 +1932,7 @@ def _fc_camera(s):
     # area" tool can size a replacement to the ACTUAL placeholder box a part
     # occupies, not just the rough anchor. Same object.__setattr__ approach as
     # the centroids above, to bypass plotly's Figure.__setattr__ guard.
+    object.__setattr__(fig, "_skipped_parts", list(s._skipped_parts))
     object.__setattr__(fig, "_part_boxes", {
         nm: dict(
             centre=[float((lo[i] + hi[i]) / 2.0) for i in range(3)],

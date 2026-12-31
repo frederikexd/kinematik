@@ -57,20 +57,9 @@ _VERDICT_BLURB = {
 
 
 def _hardpoints_from_session(ss):
-    """The live hardpoint set if the kinematics tab has one, else the default."""
-    import numpy as np
-    from suspension.kinematics import Hardpoints
-    raw = ss.get("hardpoints")
-    if isinstance(raw, Hardpoints):
-        return raw, "live hardpoints from the Kinematics tab"
-    if isinstance(raw, dict):
-        try:
-            kw = {k: (np.asarray(v, float) if isinstance(v, (list, tuple)) else v)
-                  for k, v in raw.items()}
-            return Hardpoints(**kw), "live hardpoints from the Kinematics tab"
-        except Exception:
-            pass
-    return Hardpoints.default(), "default FSAE front corner (no live hardpoints set)"
+    """The live geometry (mm) and where it came from (suspension/live_geometry.py)."""
+    from suspension.live_geometry import hardpoints_from_session
+    return hardpoints_from_session(ss)
 
 
 def render():

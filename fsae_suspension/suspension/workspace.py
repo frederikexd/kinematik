@@ -161,6 +161,14 @@ class LocalWorkspaceBackend:
             pass
         return None
 
+    def _readable(self) -> bool:
+        """True when the file on disk is a project this app can load (one JSON object)."""
+        try:
+            with open(self.path) as f:
+                return isinstance(json.load(f), dict)
+        except (OSError, ValueError):
+            return False
+
     def write(self, payload: dict, expected_version=None):
         assert_payload_scoped(payload, self.workspace_id)
         # Same optimistic contract as the Supabase backend so behaviour doesn't
@@ -171,6 +179,10 @@ class LocalWorkspaceBackend:
         current = self.read_version()
         if current is not None and str(current) != str(expected_version):
             raise StaleWriteError(mine=expected_version, theirs=current)
+        if current is None and os.path.exists(self.path) and not self._readable():
+            from .unreadable_files import keep_copy
+            if keep_copy(self.path) is None:
+                raise OSError(f"{self.path} cannot be read or copied, so nothing was saved over it")
         os.makedirs(self.dir, exist_ok=True)
         body = dict(payload)
         body["workspace_id"] = self.workspace_id

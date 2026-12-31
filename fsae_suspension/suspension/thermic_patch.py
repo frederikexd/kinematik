@@ -198,8 +198,8 @@ class ThermicResult:
                 calibrated=bool(self.calibrated),
             )
             s["worst"] = self.worst_instant()
-        except Exception:
-            pass
+        except (ValueError, TypeError, IndexError, AttributeError) as exc:      # a history with no usable sample
+            s["warnings"] = [*self.warnings, f"No summary of this run: {exc}"]
         return s
 
 

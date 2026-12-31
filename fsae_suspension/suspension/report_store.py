@@ -54,9 +54,12 @@ save it didn't perform. No supabase/google imports at module load — all lazy.
 
 from __future__ import annotations
 
+import logging
 import os
 import datetime as _dt
 from dataclasses import dataclass, asdict
+
+_log = logging.getLogger(__name__)
 
 
 DEFAULT_BUCKET = "kinematik-reports"
@@ -291,11 +294,15 @@ def serialize_reports(reports) -> list:
 
 
 def deserialize_reports(raw) -> list:
+    """Stored rows back to ReportRecords. Fields this version does not know are ignored, so a report saved by a newer
+    version stays in the list (sizes in bytes)."""
+    known = ReportRecord.__dataclass_fields__
     out = []
     for r in raw or []:
         try:
-            out.append(ReportRecord(**r) if isinstance(r, dict) else r)
-        except Exception:
-            # tolerate rows persisted by an older schema — skip rather than crash
+            out.append(ReportRecord(**{k: v for k, v in r.items() if k in known}) if isinstance(r, dict) else r)
+        except TypeError as exc:
+            # a row without an id, title or author: skipped rather than crash, and named in the log
+            _log.warning("a stored report could not be read and was left out: %s", exc)
             continue
     return out

@@ -1082,8 +1082,8 @@ def _spec_sheet(app, _arch_best_label, _def_hv_v, _def_peak_tq, _pack_kwh, _powe
                         _fan2, _k2,
                         heat_to_reject_w=float(st.session_state.get("_pti_heat_w", 2000.0)),
                         air_delta_t_c=float(st.session_state.get("pti_airdt", 20)))
-                except Exception:
-                    pass
+                except Exception as _ce:
+                    st.warning(f"No cooling rows were added: the fan operating point could not be worked out ({_ce}).")
                 _new_rows = pti_mod.dfmea_rows_from_analysis(
                     sprocket=_sd_obj, cooling=_cool_obj,
                     output_torque_nm=st.session_state.get("_pti_out_torque"),

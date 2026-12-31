@@ -48,6 +48,8 @@ from __future__ import annotations
 import os
 import datetime as _dt
 
+from .unreadable_files import keep_copy
+
 
 class _LazyPandas:
     """Import pandas on first attribute access, not at module import.
@@ -401,6 +403,7 @@ def load_library(xlsx_path=None, csv_path=None, seed_if_missing=True):
     xlsx_path = xlsx_path or default_xlsx_path()
     csv_path = csv_path or default_csv_path()
 
+    kept = True
     if os.path.exists(xlsx_path):
         try:
             df = _normalise(pd.read_excel(xlsx_path, sheet_name="ProcessLibrary"))
@@ -410,16 +413,16 @@ def load_library(xlsx_path=None, csv_path=None, seed_if_missing=True):
                 df = _normalise(pd.read_excel(xlsx_path))
                 return _apply_seed_links(df)
             except Exception:
-                pass
+                kept = keep_copy(xlsx_path) is not None
     if os.path.exists(csv_path):
         try:
             df = _normalise(pd.read_csv(csv_path))
             return _apply_seed_links(df)
         except Exception:
-            pass
+            kept = keep_copy(csv_path) is not None and kept
 
     df = seed_dataframe()
-    if seed_if_missing:
+    if seed_if_missing and kept:            # never seed over a team's file that has no copy
         write_library(df, xlsx_path, csv_path)
     return _normalise(df)
 
