@@ -424,3 +424,18 @@ def test_more_edges():
     res["realism_ic1"] = ff.realism_score(REP, _fit(interferences=[("A", 1.0)]))
     res["realism_ic_half"] = ff.realism_score(REP, _fit(interferences=[("A", 0.5)]))
     check("fit_forecast_edges", res)
+
+
+def test_a_neighbor_that_was_not_checked_is_named():
+    ok = dict(centre=[0, 400, 0], size=[10, 10, 10])
+    nb = {"Fine": ok, "Pair": [ok, ok], "No centre": dict(size=[1, 1, 1]), "Half": [ok, dict(centre=[0, 0, 0])],
+          "Text": dict(centre=[0, 0, 0], size="big"), "None": None}
+    assert ff._unreadable_neighbors(nb) == ["No centre", "Half", "Text", "None"]
+    assert ff._unreadable_neighbors(None) == []
+    fit = ff.slot_fit(REP, (40, 100, 60), (0.0, 0.0, 0.0), nb, exclude=("Half",))
+    assert fit["unchecked_neighbors"] == ["No centre", "Text", "None"]
+    fit = _fit(unchecked_neighbors=["A", "B", "C", "D", "E"])
+    quiet = ff.solidworks_forecast(REP, _fit())
+    extra = [x for x in ff.solidworks_forecast(REP, fit) if x not in quiet]
+    assert extra == [{"severity": "warn", "text": "Not checked against “A”, “B”, “C”, “D”: the size or position of that "
+                      "body could not be read."}]

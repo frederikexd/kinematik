@@ -785,3 +785,30 @@ def test_characterized_inputs_and_limits():
     res["saturated"] = {k: [{kk: s.algebraic(0.2, yy, d, tr.RoadInput())[kk] for kk in ("Fx", "Fy")} for yy in (y, yp)]
                         for k, d in hard.items()}
     check("transient_inputs", res)
+
+
+def test_what_the_vehicle_could_not_give_is_named():
+    def broken(*_a):
+        raise ValueError("no solution")
+    v = _veh()
+    v.motion_ratios = v.roll_center_height = broken
+    v.p.spring_rate_front = "stiff"
+    tp = P.from_vehicle(v)
+    assert tp.notes == [
+        "The motion ratios could not be solved (no solution); 1.00 front and 1.00 rear were used.",
+        "The spring rates could not be read (could not convert string to float: 'stiff'); wheel rates of 35 N/mm front "
+        "and 35 N/mm rear were used.",
+        "The roll centers could not be solved (no solution); a roll axis height of 50 mm was used."]
+    assert tr.TransientSolver(v).p.notes == tp.notes
+    off = _veh()
+    del off.p.use_spring_rates
+    tp = P.from_vehicle(off)
+    assert tp.notes == [] and (tp.k_wheel_front, tp.k_wheel_rear) == (35000.0, 35000.0)
+    v = _veh(mass=None)
+    note = P.from_vehicle(v).notes
+    assert len(note) == 1 and note[0].startswith("The vehicle's mass or dimensions could not all be read (float()")
+    assert note[0].endswith("); typical FSAE values fill the gaps.")
+    solver = tr.TransientSolver(_veh())
+    solver.p.notes = ["said once"]
+    assert solver.run(t_end=0.002).warnings[0] == "said once" and solver.p.notes == ["said once"]
+    assert P(notes=["a"]) == P()

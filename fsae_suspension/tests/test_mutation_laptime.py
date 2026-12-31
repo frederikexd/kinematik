@@ -761,3 +761,28 @@ def test_acceleration_staged_start_times_from_the_line():
     assert staged.distance_m == 75.0
     assert staged.avg_speed_ms == pytest.approx(75.0 / staged.lap_time_s, rel=1e-12)
     assert staged.s[-1] == pytest.approx(75.3, abs=1e-9)
+
+
+def test_a_lap_on_the_simple_downforce_scale_says_so(monkeypatch):
+    import suspension.ggv as ggv
+    said = ("the tire model gave no cornering limit with downforce at some speeds, so grip was scaled with load there: a few "
+            "percent optimistic at speed")
+
+    def lap(value):
+        class Some:
+            def __init__(self, veh, gp):
+                pass
+
+            def _max_lateral_g_at_speed(self, v):
+                return value(v)
+        monkeypatch.setattr(ggv, "GGVGenerator", Some)
+        car = _car()
+        del car._kx_lat_limit_table
+        out = lt.simulate_lap(car, lt.default_autocross(), lt.Powertrain())
+        assert out.ok
+        return car._kx_lat_limit_scaled, out.warning
+    assert lap(lambda v: 1.5) == (False, "")
+    assert lap(lambda v: math.nan if v == 5.0 else 1.5) == (True, said)       # one speed is enough
+    assert lap(lambda v: math.nan if v > 46.0 else 1.5) == (True, said)
+    assert lap(lambda v: 1 / 0) == (True, said)
+    assert lt._aero_grip_warning(NS()) == ""

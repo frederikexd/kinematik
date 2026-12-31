@@ -488,3 +488,13 @@ def test_characterized_edges():
     tiny = ls.LapSimulator(_car(), ls.LapSimParams(V_MIN=1e-10, V_MAX=1e-10), ds=1e300)
     res["inf"] = tiny.simulate(T("far", [S(1e300)], closed=False))
     check("lapsim_edges", res)
+
+
+def test_a_mass_that_cannot_be_read_is_named():
+    said = "The vehicle's mass could not be read ({}); this lap used 200 kg."
+    for mass, why in ((math.nan, "not a finite number"), ("heavy", "could not convert string to float: 'heavy'")):
+        car = _car()
+        car.p.mass = mass
+        sim = ls.LapSimulator(car, params=ls.LapSimParams(mass=200.0))
+        assert sim._setup_warnings == [said.format(why)] and sim.p.mass == 200.0
+    assert ls.LapSimulator(_car())._setup_warnings == []

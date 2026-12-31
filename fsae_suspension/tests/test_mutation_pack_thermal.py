@@ -695,3 +695,15 @@ def test_when_the_air_does_not_warm_up():
     assert capacity() == capacity(mode="proxy", duct_cfm=40.0) == capacity(duct_cfm=40.0, enable_wake_warming=False) == 0.0
     touching = pt.PackLayout(rows=3, cols=8, cell=pt.CellParams(pitch_mm=21.0))
     assert capacity(touching, duct_cfm=40.0) == 0.0
+
+
+def test_a_fan_that_is_not_a_number_is_named():
+    fan = lambda **k: NS(**{**dict(x_mm=10.0, y_mm=10.0, cfm=20.0, throw_mm=40.0), **k})
+    assert pt._fan_is_usable(fan()) is True
+    for bad in (fan(x_mm=None), fan(y_mm="a"), fan(cfm=math.nan), fan(throw_mm=math.inf), object()):
+        assert pt._fan_is_usable(bad) is False
+    lay = pt.PackLayout(rows=1, cols=2)
+    said = " fan(s) have a position, airflow or throw that is not a number, so they cool nothing in this run."
+    for fans, n in (([fan()], 0), ([fan(), fan(x_mm=None)], 1), ([fan(y_mm=None), fan(cfm=None)], 2)):
+        w = pt.PackThermalModel(lay, fans, PROXY).simulate([0.0, 1.0], [0.0, 0.0]).warnings
+        assert [x for x in w if "fan(s)" in x] == ([f"{n}{said}"] if n else [])
