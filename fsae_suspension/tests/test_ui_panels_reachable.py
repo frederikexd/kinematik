@@ -39,14 +39,31 @@ _APP = _ROOT / "streamlit_app.py"
 UNWIRED: dict[str, str] = {}
 
 
+#: Files in ui/ that are not a screen: what the screens share.
+SHARED = {"shell"}
+
+
 def _modules():
-    return {p.stem for p in _UI.glob("*.py") if p.stem != "__init__"}
+    return {p.stem for p in _UI.glob("*.py") if p.stem != "__init__"} - SHARED
+
+
+def _imports(path):
+    src = path.read_text(encoding="utf-8")
+    return (set(re.findall(r"from ui import (\w+)", src))
+            | set(re.findall(r"from ui\.(\w+) import", src))) - SHARED
 
 
 def _wired():
-    src = _APP.read_text(encoding="utf-8")
-    return (set(re.findall(r"from ui import (\w+)", src))
-            | set(re.findall(r"from ui\.(\w+) import", src)))
+    """Every panel the app can open: the ones it imports itself, and the ones those panels open in turn (the Brakes
+    tab opens a file per tool)."""
+    seen, todo = set(), _imports(_APP)
+    while todo:
+        name = todo.pop()
+        seen.add(name)
+        path = _UI / f"{name}.py"
+        if path.exists():
+            todo |= _imports(path) - seen
+    return seen
 
 
 def test_no_new_unreachable_panels():

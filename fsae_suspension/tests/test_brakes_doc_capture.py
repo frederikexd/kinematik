@@ -13,7 +13,7 @@ trace. It happens whenever a Brakes view computes results but does not stash the
 into session_state under the keys the Documentation branch reads back -- which is
 exactly what the Packaging & travel view did when it was first added.
 
-Three properties are checked, all by reading streamlit_app.py as text so no
+Three properties are checked, all by reading ui/brake_packaging.py and ui/brake_report.py as text so no
 Streamlit runtime is needed (Streamlit is an app dependency, not a test one):
 
   1. every `pbx_doc_*` slot the report READS is actually WRITTEN by a _capture()
@@ -33,29 +33,28 @@ import pytest
 
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_APP = os.path.join(_ROOT, "streamlit_app.py")
 
 
-@pytest.fixture(scope="module")
-def app_src():
-    if not os.path.exists(_APP):
-        pytest.skip("streamlit_app.py not present in this checkout")
-    with open(_APP, encoding="utf-8") as fh:
+def _ui(name):
+    with open(os.path.join(_ROOT, "ui", name), encoding="utf-8") as fh:
         return fh.read()
 
 
 @pytest.fixture(scope="module")
-def packaging_view(app_src):
-    a = app_src.index("def _render_pedal_packaging(")
-    b = app_src.index("def _render_rotor_thermal(")
-    return app_src[a:b]
+def report_src():
+    return _ui("brake_report.py")
 
 
 @pytest.fixture(scope="module")
-def doc_branch(app_src):
-    a = app_src.index('_pk = st.session_state.get("pbx_doc_stack")')
-    b = app_src.index('publish_doc_sections("brakes", _bx)', a)
-    return app_src[a:b]
+def packaging_view():
+    return _ui("brake_packaging.py")
+
+
+@pytest.fixture(scope="module")
+def doc_branch(report_src):
+    a = report_src.index('_pk = st.session_state.get("pbx_doc_stack")')
+    b = report_src.index('publish_doc_sections("brakes", _bx)', a)
+    return report_src[a:b]
 
 
 def _written_keys(view_src):
@@ -135,10 +134,10 @@ def test_activity_is_not_relogged_on_every_rerun(packaging_view):
         "capture must skip re-logging when the detail is unchanged")
 
 
-def test_empty_report_explains_itself(app_src):
-    a = app_src.index('_pk = st.session_state.get("pbx_doc_stack")')
-    b = app_src.index('publish_doc_sections("brakes", _bx)', a)
-    tail = app_src[a:b + 200]
+def test_empty_report_explains_itself(report_src):
+    a = report_src.index('_pk = st.session_state.get("pbx_doc_stack")')
+    b = report_src.index('publish_doc_sections("brakes", _bx)', a)
+    tail = report_src[a:b + 200]
     assert "if not _bx:" in tail, (
         "An empty brakes report must say which views to open rather than "
         "publishing a silent empty list.")
