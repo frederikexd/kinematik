@@ -116,60 +116,7 @@ def render():
                      + "; ".join(tr.warnings[:3]))
             return
 
-    # ---------------- 3 · the verdict --------------------------------------
-    w = tr.worst_instant()
-    breached = bool(w.get("ok") and w.get("dFy_frac", 0.0) >= 0.03)
-    if breached:
-        badge = "🔴" if w["dFy_frac"] >= 0.10 else "🟠"
-        st.markdown(f"## {badge} Thermal grip window breached — {man_label}")
-    else:
-        st.markdown(f"## 🟢 Core stayed in the window — {man_label}")
-    st.caption(th.verdict_sentence(tr))
-
-    if not tr.calibrated:
-        st.info("⚠️ UNCALIBRATED channel: the ladder's masses, conductances and "
-                "the grip-vs-temperature law are representative FSAE-class "
-                "placeholders, not measured on your tyre. Trust the SHAPE and "
-                "the setup-to-setup DELTA, not the absolute temperature. Supply "
-                "temperature-swept tyre data to calibrate.")
-
-    s = tr.summary()
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Peak surface flash", f"{s['peak_surface_c']:.0f} °C",
-              help="Hottest the thin surface skin reaches — the flash heat that "
-                   "blisters and grains, felt before the core notices.")
-    m2.metric("Peak core temp", f"{s['peak_core_c']:.0f} °C",
-              delta=f"{s['peak_core_c'] - t_opt:+.0f} °C vs optimum",
-              delta_color="inverse",
-              help="The grip-determining band. Its distance from T_opt sets the "
-                   "grip multiplier.")
-    m3.metric("Min grip factor D", f"{s['min_mu_scale']:.2f}×",
-              help="Lowest Pacejka peak-grip multiplier over the whole event. "
-                   "1.00× is full grip; lower is thermal degradation.")
-    m4.metric("Worst lateral-force loss", f"{s['max_dFy_frac']*100:.0f} %",
-              delta=(f"{w.get('Fy_lost_N', 0.0):.0f} N at "
-                     f"{w.get('t_s', 0.0)*1e3:.0f} ms" if breached else "in window"),
-              delta_color="inverse" if breached else "off",
-              help="Fraction of available lateral force lost to heat at the "
-                   "worst instant, and the corner/time it happens.")
-
-    # One inline provenance signal on the headline numbers themselves, in the
-    # shared grade vocabulary, so a reader sees their epistemic status without
-    # reading the banner above. Calibrated flips this from uncalibrated to a
-    # modelled ±10% grade automatically.
-    try:
-        from suspension.provenance import confidence_note as _conf
-        _conf(st, "modelled", calibrated=bool(tr.calibrated),
-              extra=("3-node radial thermal ladder along the transient — a "
-                     "closed-form surrogate, not a 3D FEA heat solve"),
-              calibrate_with=("one TTC temperature-swept tyre run (or a single "
-                              "pyrometer trace across a stint) to replace the "
-                              "representative ladder params with yours"))
-    except Exception:
-        pass
-
-    # publish a compact summary for any cross-tab consumer / handover
-    ss["thermic_last"] = {"maneuver": man_label, **s}
+    _verdict_cards(man_label, ss, t_opt, tr)
 
     # ---------------- 4 · the traces ---------------------------------------
     ci = _CORNERS.index(corner_view)
@@ -275,3 +222,64 @@ def render():
                            "the core stayed in the window all event.")
         except Exception as e:      # noqa: BLE001 — a table must never kill the tab
             st.caption(f"(instant table unavailable: {e})")
+
+
+def _verdict_cards(man_label, ss, t_opt, tr):
+    """The verdict: temperature in C, grip lost in N."""
+    import streamlit as st
+    from suspension import thermic_patch as th
+
+    # ---------------- 3 · the verdict --------------------------------------
+    w = tr.worst_instant()
+    breached = bool(w.get("ok") and w.get("dFy_frac", 0.0) >= 0.03)
+    if breached:
+        badge = "🔴" if w["dFy_frac"] >= 0.10 else "🟠"
+        st.markdown(f"## {badge} Thermal grip window breached — {man_label}")
+    else:
+        st.markdown(f"## 🟢 Core stayed in the window — {man_label}")
+    st.caption(th.verdict_sentence(tr))
+
+    if not tr.calibrated:
+        st.info("⚠️ UNCALIBRATED channel: the ladder's masses, conductances and "
+                "the grip-vs-temperature law are representative FSAE-class "
+                "placeholders, not measured on your tyre. Trust the SHAPE and "
+                "the setup-to-setup DELTA, not the absolute temperature. Supply "
+                "temperature-swept tyre data to calibrate.")
+
+    s = tr.summary()
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Peak surface flash", f"{s['peak_surface_c']:.0f} °C",
+              help="Hottest the thin surface skin reaches — the flash heat that "
+                   "blisters and grains, felt before the core notices.")
+    m2.metric("Peak core temp", f"{s['peak_core_c']:.0f} °C",
+              delta=f"{s['peak_core_c'] - t_opt:+.0f} °C vs optimum",
+              delta_color="inverse",
+              help="The grip-determining band. Its distance from T_opt sets the "
+                   "grip multiplier.")
+    m3.metric("Min grip factor D", f"{s['min_mu_scale']:.2f}×",
+              help="Lowest Pacejka peak-grip multiplier over the whole event. "
+                   "1.00× is full grip; lower is thermal degradation.")
+    m4.metric("Worst lateral-force loss", f"{s['max_dFy_frac']*100:.0f} %",
+              delta=(f"{w.get('Fy_lost_N', 0.0):.0f} N at "
+                     f"{w.get('t_s', 0.0)*1e3:.0f} ms" if breached else "in window"),
+              delta_color="inverse" if breached else "off",
+              help="Fraction of available lateral force lost to heat at the "
+                   "worst instant, and the corner/time it happens.")
+
+    # One inline provenance signal on the headline numbers themselves, in the
+    # shared grade vocabulary, so a reader sees their epistemic status without
+    # reading the banner above. Calibrated flips this from uncalibrated to a
+    # modelled ±10% grade automatically.
+    try:
+        from suspension.provenance import confidence_note as _conf
+        _conf(st, "modelled", calibrated=bool(tr.calibrated),
+              extra=("3-node radial thermal ladder along the transient — a "
+                     "closed-form surrogate, not a 3D FEA heat solve"),
+              calibrate_with=("one TTC temperature-swept tyre run (or a single "
+                              "pyrometer trace across a stint) to replace the "
+                              "representative ladder params with yours"))
+    except Exception:
+        pass
+
+    # publish a compact summary for any cross-tab consumer / handover
+    ss["thermic_last"] = {"maneuver": man_label, **s}

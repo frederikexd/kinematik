@@ -13,11 +13,183 @@ def render(app, _aero_forces, _aero_area, _aero_ride, _aero_yaw, _aero_v):
     """Draw the view: reference area in m^2, ride height in mm, yaw in deg, speed in km/h. `_aero_forces` is the tab's force
     function (N)."""
     import numpy as np
-    import plotly.graph_objects as go
     import streamlit as st
     from suspension import rulebook as _rulebook
     from suspension import units as units_mod
     unum, umetric, record_activity = app.unum, app.umetric, app.record_activity
+
+    _MOUNT_PLAYBOOK = _mount_playbook()
+    _mlc = st.columns(4)
+    _uSpd = units_mod.label("km/h")
+    _m_v = _mlc[0].number_input(
+        f"Design speed ({_uSpd})", 40.0, 140.0, value=max(_aero_v, 100.0),
+        step=5.0, key="aero_mnt_v",
+        help="Size the mounts at the fastest thing the car does — the "
+             "endurance straight — not the average corner.")
+    _m_gust = _mlc[1].slider(
+        "Gust / transient factor", 1.0, 2.5, 1.5, 0.1, key="aero_mnt_gust",
+        help="Real cars see gusts, wake hits, kerb strikes and pitch "
+             "transients above the steady CFD number. 1.5 is a common "
+             "student-team choice.")
+    _m_fos = _mlc[2].slider(
+        "Safety factor on hardware", 1.0, 4.0, 2.0, 0.25, key="aero_mnt_fos",
+        help="Applied on top of the gust factor when sizing the fastener/"
+             "bond. Bonded joints usually get more than bolted ones.")
+    _m_el = _mlc[3].selectbox(
+        "Element to size", list(_MOUNT_PLAYBOOK.keys()), key="aero_mnt_el")
+    _m_pd = _MOUNT_PLAYBOOK[_m_el]
+    _m_n = st.slider(
+        "Mount points on this element", 2, 12, int(_m_pd["mounts"]), 1,
+        key="aero_mnt_n",
+        help="Discrete attachment points sharing the load. Assumed evenly "
+             "shared — a real bracket layout won't be perfectly even, which "
+             "is part of what the safety factor covers.")
+
+    _m_df, _m_dr, *_ = _aero_forces(_aero_ride, _aero_yaw, _m_v / 3.6,
+                                    _aero_area)
+    _m_share = float(_m_pd["share"])
+    _el_down = _m_df * _m_share * _m_gust          # N, design vertical
+    _el_drag = _m_dr * _m_share * _m_gust          # N, design longitudinal
+    _per_v = _el_down / _m_n
+    _per_d = _el_drag / _m_n
+    _per_res = float(np.hypot(_per_v, _per_d))
+    # rulebook push-test: 200 N at any point (Formula Student: on a 15 x 15 cm patch), so one mount can get all of it
+    _per_rule = 200.0
+    _per_gov = max(_per_res, _per_rule)
+    _gov_src = ("aero load @ speed" if _per_res >= _per_rule
+                else "rules push-test")
+
+    _mm = st.columns(4)
+    umetric(_mm[0], f"{_m_el} carries", _el_down, "N",
+            delta=f"{_m_share*100:.0f}% of car × gust {_m_gust:g}",
+            help="Design vertical load on the whole element at the design "
+                 "speed, including the gust factor.")
+    umetric(_mm[1], "Per-mount resultant", _per_res, "N",
+            help="Vertical + drag combined at one attachment point, "
+                 "evenly shared.")
+    umetric(_mm[2], "Rules test per mount", _per_rule, "N",
+            help="The 200 N inspection push can land right at one mount.")
+    umetric(_mm[3], "Governing design load", _per_gov * _m_fos, "N",
+            delta=f"{_gov_src} × FOS {_m_fos:g}",
+            help="What each fastener/bond must carry: the larger of the "
+                 "aero load and the rules test, times your safety factor.")
+
+    # ---------------- 3) attachment method sizer ----------------------- #
+    st.markdown("##### Will the hardware carry it?")
+    _need = _per_gov * _m_fos  # N per mount, incl. FOS
+    # Reference single-shear capacities, grade 8.8, through the thread
+    # (0.6 × 800 MPa on the tensile stress area) — deliberately simple.
+    _BOLT_CAP = {"M5": 6800.0, "M6": 9650.0, "M8": 17600.0}
+    # Reference pull-out/bearing of the *soft side* — the actual weak links.
+    _WEAK_CAP = {
+        "Rivnut (Al, in 1.5 mm tube wall)": 900.0,
+        "Rivnut (steel, in 1.5 mm tube wall)": 1800.0,
+        "Potted insert in sandwich panel": 1500.0,
+        "Quick-release pin (8 mm, double shear)": 12000.0,
+    }
+    _hc = st.columns([1.1, 1])
+    with _hc[0]:
+        _rows = []
+        for _bn, _bc in _BOLT_CAP.items():
+            _rows.append((f"{_bn} bolt, single shear (8.8)", _bc))
+        _rows += list(_WEAK_CAP.items())
+        for _hn, _hcapn in _rows:
+            _ut = (_need / _hcapn) if _hcapn else 9.9
+            _ok = _ut <= 1.0
+            _col = "#5ad17a" if _ut <= 0.5 else ("#ffd93b" if _ok
+                                                 else "#ff6b6b")
+            _lbl = ("OK" if _ut <= 0.5 else
+                    ("marginal" if _ok else "undersized"))
+            st.markdown(
+                f'<div style="display:flex;justify-content:space-between;'
+                f'align-items:center;background:#10171e;border:1px solid '
+                f'#242f3a;border-radius:8px;padding:.4rem .7rem;'
+                f'margin:.18rem 0;">'
+                f'<span style="font-size:.8rem;color:#c4cdd6;">{_hn}</span>'
+                f'<span style="font-family:monospace;font-size:.76rem;'
+                f'color:{_col};">{_ut*100:.0f}% used · {_lbl}</span></div>',
+                unsafe_allow_html=True)
+        st.caption(
+            "Reference capacities for orientation, not certification — the "
+            "bolt is almost never the weak link. What fails on student cars "
+            "is the rivnut spinning/pulling out of a thin tube wall, the "
+            "laminate crushing in bearing around an un-bushed hole, or an "
+            "insert tearing out of a sandwich core. Size THOSE, pot inserts "
+            "properly, and put large washers or bonded doublers behind "
+            "composite panels.")
+    with _hc[1]:
+        st.markdown("**Bonded joint instead of (or with) bolts?**")
+        _adh = unum(st, "Adhesive design allowable (MPa)", 0.2, 5.0, 1.5, 'MPa', step=0.1, key="aero_mnt_adh", help="Datasheet lap-shear for structural epoxies/methacrylates "
+                 "is 10–25 MPa, but peel sensitivity, surface prep, "
+                 "temperature and fatigue knock the usable design value "
+                 "down to ~1–2 MPa. Never design a bond to the datasheet "
+                 "number.")
+        _area_mm2 = _need / _adh   # N / (N/mm²) = mm²
+        _side = float(np.sqrt(_area_mm2))
+        st.metric("Bond area needed per mount", f"{_area_mm2:,.0f} mm²",
+                  delta=f"≈ {_side:.0f} × {_side:.0f} mm pad")
+        st.markdown(
+            '<p class="hint" style="font-size:.78rem;">Bond design rules of '
+            'thumb: load the adhesive in <b>shear, never peel</b>; abrade + '
+            'solvent-wipe both faces; control the bond-line to ~0.2–0.5 mm; '
+            'and back every bonded aero mount up with a mechanical fastener '
+            'or safety wire — scrutineers (and physics) like redundancy.</p>',
+            unsafe_allow_html=True)
+
+    # ---------------- copy-paste status update ------------------------- #
+    with st.expander("📋 Copy-paste update for the team channel",
+                     expanded=False):
+        _upd = (
+            f"Aero mounting plan — {_m_el}\n"
+            f"• Mounts to: {_m_pd['to']}\n"
+            f"• Hardware: {_m_pd['hw']}\n"
+            f"• Design load: {_el_down:.0f} N downforce on the element at "
+            f"{_m_v:.0f} km/h (incl. ×{_m_gust:g} gust), shared over "
+            f"{_m_n} mounts → {_per_res:.0f} N per mount "
+            f"({_per_gov*_m_fos:.0f} N with FOS {_m_fos:g}).\n"
+            f"• Governing case: {_gov_src}.\n"
+            f"• Rules check ({_rulebook.current().title}): {_rulebook.current().wing_push_short}.\n"
+            + ("• Nose stack-up: nose-cone skin (cover) over the honeycomb "
+               "impact attenuator → anti-intrusion plate → front bulkhead. "
+               "Wing brackets route around the IA to the bulkhead; nothing "
+               "mounts to the IA and the nose carries no wing load.\n"
+               if _m_el == "Front wing" else "")
+            + f"Source: KinematiK → Aerodynamics → Mounting & bonding designer.")
+        st.code(_upd, language=None)
+        st.caption("Paste this in the channel — it's the update, the "
+                   "numbers, and where they came from, in one block.")
+
+    # ---------------- see it on the car -------------------------------- #
+    if st.button("⚓ Show these mount points on the 3D car",
+                 key="aero_mnt_show3d",
+                 help="Turns on the mount-point layer in the 3D MODEL tab: "
+                      "gold diamonds at each attachment, dotted load-path "
+                      "lines into the chassis. The element and mount count "
+                      "you chose here are emphasised there."):
+        st.session_state["car3d_aeromounts_req"] = True
+        st.session_state["car3d_aeromounts_on"] = True
+        st.success(
+            f"Mount overlay is ON. Open the **🏎️ 3D Model** tab — "
+            f"{_m_el} is highlighted with your {_m_n} mount points; the "
+            "dotted lines show the load path into the chassis. Toggle it "
+            "any time under Layers → “⚓ Aero mount points”.")
+
+    try:
+        record_activity(
+            "aerodynamics", "calculation",
+            f"Sized {_m_el} mounting: {_per_res:.0f} N/mount at "
+            f"{_m_v:.0f} km/h over {_m_n} mounts (gov: {_gov_src}, "
+            f"FOS {_m_fos:g})")
+    except Exception:
+        pass
+
+
+def _mount_playbook():
+    """The usual ways to mount each aero part, with bolt sizes in mm and loads in N."""
+    import numpy as np
+    import plotly.graph_objects as go
+    import streamlit as st
+    from suspension import rulebook as _rulebook
 
     st.markdown(
         '<p class="hint">Where — and how — the aero package <b>attaches to the '
@@ -194,166 +366,4 @@ def render(app, _aero_forces, _aero_area, _aero_ride, _aero_yaw, _aero_v):
 
     # ---------------- 2) mount-load calculator ------------------------- #
     st.markdown("##### What your mounts actually have to carry")
-    _mlc = st.columns(4)
-    _uSpd = units_mod.label("km/h")
-    _m_v = _mlc[0].number_input(
-        f"Design speed ({_uSpd})", 40.0, 140.0, value=max(_aero_v, 100.0),
-        step=5.0, key="aero_mnt_v",
-        help="Size the mounts at the fastest thing the car does — the "
-             "endurance straight — not the average corner.")
-    _m_gust = _mlc[1].slider(
-        "Gust / transient factor", 1.0, 2.5, 1.5, 0.1, key="aero_mnt_gust",
-        help="Real cars see gusts, wake hits, kerb strikes and pitch "
-             "transients above the steady CFD number. 1.5 is a common "
-             "student-team choice.")
-    _m_fos = _mlc[2].slider(
-        "Safety factor on hardware", 1.0, 4.0, 2.0, 0.25, key="aero_mnt_fos",
-        help="Applied on top of the gust factor when sizing the fastener/"
-             "bond. Bonded joints usually get more than bolted ones.")
-    _m_el = _mlc[3].selectbox(
-        "Element to size", list(_MOUNT_PLAYBOOK.keys()), key="aero_mnt_el")
-    _m_pd = _MOUNT_PLAYBOOK[_m_el]
-    _m_n = st.slider(
-        "Mount points on this element", 2, 12, int(_m_pd["mounts"]), 1,
-        key="aero_mnt_n",
-        help="Discrete attachment points sharing the load. Assumed evenly "
-             "shared — a real bracket layout won't be perfectly even, which "
-             "is part of what the safety factor covers.")
-
-    _m_df, _m_dr, *_ = _aero_forces(_aero_ride, _aero_yaw, _m_v / 3.6,
-                                    _aero_area)
-    _m_share = float(_m_pd["share"])
-    _el_down = _m_df * _m_share * _m_gust          # N, design vertical
-    _el_drag = _m_dr * _m_share * _m_gust          # N, design longitudinal
-    _per_v = _el_down / _m_n
-    _per_d = _el_drag / _m_n
-    _per_res = float(np.hypot(_per_v, _per_d))
-    # rulebook push-test: 200 N at any point (Formula Student: on a 15 x 15 cm patch), so one mount can get all of it
-    _per_rule = 200.0
-    _per_gov = max(_per_res, _per_rule)
-    _gov_src = ("aero load @ speed" if _per_res >= _per_rule
-                else "rules push-test")
-
-    _mm = st.columns(4)
-    umetric(_mm[0], f"{_m_el} carries", _el_down, "N",
-            delta=f"{_m_share*100:.0f}% of car × gust {_m_gust:g}",
-            help="Design vertical load on the whole element at the design "
-                 "speed, including the gust factor.")
-    umetric(_mm[1], "Per-mount resultant", _per_res, "N",
-            help="Vertical + drag combined at one attachment point, "
-                 "evenly shared.")
-    umetric(_mm[2], "Rules test per mount", _per_rule, "N",
-            help="The 200 N inspection push can land right at one mount.")
-    umetric(_mm[3], "Governing design load", _per_gov * _m_fos, "N",
-            delta=f"{_gov_src} × FOS {_m_fos:g}",
-            help="What each fastener/bond must carry: the larger of the "
-                 "aero load and the rules test, times your safety factor.")
-
-    # ---------------- 3) attachment method sizer ----------------------- #
-    st.markdown("##### Will the hardware carry it?")
-    _need = _per_gov * _m_fos  # N per mount, incl. FOS
-    # Reference single-shear capacities, grade 8.8, through the thread
-    # (0.6 × 800 MPa on the tensile stress area) — deliberately simple.
-    _BOLT_CAP = {"M5": 6800.0, "M6": 9650.0, "M8": 17600.0}
-    # Reference pull-out/bearing of the *soft side* — the actual weak links.
-    _WEAK_CAP = {
-        "Rivnut (Al, in 1.5 mm tube wall)": 900.0,
-        "Rivnut (steel, in 1.5 mm tube wall)": 1800.0,
-        "Potted insert in sandwich panel": 1500.0,
-        "Quick-release pin (8 mm, double shear)": 12000.0,
-    }
-    _hc = st.columns([1.1, 1])
-    with _hc[0]:
-        _rows = []
-        for _bn, _bc in _BOLT_CAP.items():
-            _rows.append((f"{_bn} bolt, single shear (8.8)", _bc))
-        _rows += list(_WEAK_CAP.items())
-        for _hn, _hcapn in _rows:
-            _ut = (_need / _hcapn) if _hcapn else 9.9
-            _ok = _ut <= 1.0
-            _col = "#5ad17a" if _ut <= 0.5 else ("#ffd93b" if _ok
-                                                 else "#ff6b6b")
-            _lbl = ("OK" if _ut <= 0.5 else
-                    ("marginal" if _ok else "undersized"))
-            st.markdown(
-                f'<div style="display:flex;justify-content:space-between;'
-                f'align-items:center;background:#10171e;border:1px solid '
-                f'#242f3a;border-radius:8px;padding:.4rem .7rem;'
-                f'margin:.18rem 0;">'
-                f'<span style="font-size:.8rem;color:#c4cdd6;">{_hn}</span>'
-                f'<span style="font-family:monospace;font-size:.76rem;'
-                f'color:{_col};">{_ut*100:.0f}% used · {_lbl}</span></div>',
-                unsafe_allow_html=True)
-        st.caption(
-            "Reference capacities for orientation, not certification — the "
-            "bolt is almost never the weak link. What fails on student cars "
-            "is the rivnut spinning/pulling out of a thin tube wall, the "
-            "laminate crushing in bearing around an un-bushed hole, or an "
-            "insert tearing out of a sandwich core. Size THOSE, pot inserts "
-            "properly, and put large washers or bonded doublers behind "
-            "composite panels.")
-    with _hc[1]:
-        st.markdown("**Bonded joint instead of (or with) bolts?**")
-        _adh = unum(st, "Adhesive design allowable (MPa)", 0.2, 5.0, 1.5, 'MPa', step=0.1, key="aero_mnt_adh", help="Datasheet lap-shear for structural epoxies/methacrylates "
-                 "is 10–25 MPa, but peel sensitivity, surface prep, "
-                 "temperature and fatigue knock the usable design value "
-                 "down to ~1–2 MPa. Never design a bond to the datasheet "
-                 "number.")
-        _area_mm2 = _need / _adh   # N / (N/mm²) = mm²
-        _side = float(np.sqrt(_area_mm2))
-        st.metric("Bond area needed per mount", f"{_area_mm2:,.0f} mm²",
-                  delta=f"≈ {_side:.0f} × {_side:.0f} mm pad")
-        st.markdown(
-            '<p class="hint" style="font-size:.78rem;">Bond design rules of '
-            'thumb: load the adhesive in <b>shear, never peel</b>; abrade + '
-            'solvent-wipe both faces; control the bond-line to ~0.2–0.5 mm; '
-            'and back every bonded aero mount up with a mechanical fastener '
-            'or safety wire — scrutineers (and physics) like redundancy.</p>',
-            unsafe_allow_html=True)
-
-    # ---------------- copy-paste status update ------------------------- #
-    with st.expander("📋 Copy-paste update for the team channel",
-                     expanded=False):
-        _upd = (
-            f"Aero mounting plan — {_m_el}\n"
-            f"• Mounts to: {_m_pd['to']}\n"
-            f"• Hardware: {_m_pd['hw']}\n"
-            f"• Design load: {_el_down:.0f} N downforce on the element at "
-            f"{_m_v:.0f} km/h (incl. ×{_m_gust:g} gust), shared over "
-            f"{_m_n} mounts → {_per_res:.0f} N per mount "
-            f"({_per_gov*_m_fos:.0f} N with FOS {_m_fos:g}).\n"
-            f"• Governing case: {_gov_src}.\n"
-            f"• Rules check ({_rulebook.current().title}): {_rulebook.current().wing_push_short}.\n"
-            + ("• Nose stack-up: nose-cone skin (cover) over the honeycomb "
-               "impact attenuator → anti-intrusion plate → front bulkhead. "
-               "Wing brackets route around the IA to the bulkhead; nothing "
-               "mounts to the IA and the nose carries no wing load.\n"
-               if _m_el == "Front wing" else "")
-            + f"Source: KinematiK → Aerodynamics → Mounting & bonding designer.")
-        st.code(_upd, language=None)
-        st.caption("Paste this in the channel — it's the update, the "
-                   "numbers, and where they came from, in one block.")
-
-    # ---------------- see it on the car -------------------------------- #
-    if st.button("⚓ Show these mount points on the 3D car",
-                 key="aero_mnt_show3d",
-                 help="Turns on the mount-point layer in the 3D MODEL tab: "
-                      "gold diamonds at each attachment, dotted load-path "
-                      "lines into the chassis. The element and mount count "
-                      "you chose here are emphasised there."):
-        st.session_state["car3d_aeromounts_req"] = True
-        st.session_state["car3d_aeromounts_on"] = True
-        st.success(
-            f"Mount overlay is ON. Open the **🏎️ 3D Model** tab — "
-            f"{_m_el} is highlighted with your {_m_n} mount points; the "
-            "dotted lines show the load path into the chassis. Toggle it "
-            "any time under Layers → “⚓ Aero mount points”.")
-
-    try:
-        record_activity(
-            "aerodynamics", "calculation",
-            f"Sized {_m_el} mounting: {_per_res:.0f} N/mount at "
-            f"{_m_v:.0f} km/h over {_m_n} mounts (gov: {_gov_src}, "
-            f"FOS {_m_fos:g})")
-    except Exception:
-        pass
+    return _MOUNT_PLAYBOOK

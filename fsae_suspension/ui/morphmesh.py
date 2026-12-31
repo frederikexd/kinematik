@@ -149,12 +149,7 @@ def _draw_morph(res, dom):
 
 
 def render():
-    import numpy as np
     import streamlit as st
-    from suspension import ghost_topology as gt
-    from suspension import morphmesh as mmx
-    from suspension import transient as tr
-    from suspension.compliance import CompliantCorner
     from suspension import units as _units
 
     ss = st.session_state
@@ -215,6 +210,16 @@ def render():
         n_samples = st.slider("Audited instants", 8, 32, 14, key="mmx_n",
                               help="How many instants of the event feed the "
                                    "load fan. Load extremes always included.")
+
+    return _plate_and_run(_len_input, _stress_input, corner, hp, man_label, member, n_samples, ss)
+
+
+def _plate_and_run(_len_input, _stress_input, corner, hp, man_label, member, n_samples, ss):
+    """The plate the shape grows in, the loads from the run and the shape itself: sizes in mm, stress in MPa."""
+    import numpy as np
+    import streamlit as st
+    from suspension import ghost_topology as gt, morphmesh as mmx, transient as tr, units as _units
+    from suspension.compliance import CompliantCorner
 
     # ---------------- 2 · the plate domain ---------------------------------
     with st.expander("The plate the shape grows inside", expanded=False):

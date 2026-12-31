@@ -53,149 +53,7 @@ def _throttle_view(app, _ing, _tr):
     from suspension import units as units_mod
     unum, _mb_disclaimer_banner = app.unum, app.mb_disclaimer_banner
 
-    # Brief imperial read-out under a metric field so US members can read
-    # the numbers, WITHOUT converting the inputs (spring specs stay in
-    # mm / N·m / N·mm — unambiguous and matching datasheets — so the
-    # safety calc never round-trips through a unit conversion).
-    def _imp(container, metric_val, unit, fmt="{:.2f}"):
-        try:
-            if units_mod.is_us():
-                _iv = units_mod.from_metric(float(metric_val), unit)
-                container.caption(
-                    f"≈ {fmt.format(_iv)} {units_mod.label(unit)}")
-        except Exception:
-            pass
-
-    st.markdown(
-        '<p class="hint">FSAE requires <b>two</b> return springs, '
-        'arranged so the throttle still returns to <b>closed</b> if '
-        '<i>any one component fails</i> — including one spring coming '
-        'unhooked. Sensors (TPS/APPS) do <b>not</b> count. This view '
-        'models the <b>net closing torque</b> across pedal travel with '
-        'every single spring removed in turn: it passes only if the car '
-        'still shuts the throttle on one spring, with margin over '
-        'friction and cable drag.</p>', unsafe_allow_html=True)
-    if units_mod.is_us():
-        st.caption("You're in US/Imperial — spring specs stay in mm / "
-                   "N·mm / N·m (how spring datasheets read), with the "
-                   "imperial equivalent shown under each field.")
-
-    # ---- "We don't know k" — get it honestly -------------------
-    with st.expander("Don't know the spring constant? Get it here "
-                     "(bench log, single measurement, or coil geometry)",
-                     expanded=False):
-        st.markdown(
-            '<p class="hint" style="margin:-2px 0 8px;">Three honest ways. '
-            'A <b>bench log</b> is best — upload the CSV and the rate is '
-            'fitted from the real part, no retyping, with the R² so you '
-            'can see how linear it actually is.</p>',
-            unsafe_allow_html=True)
-
-        # Boundary-breaker: fit k straight from a measured force/deflection
-        # log, so the number the redundancy check uses IS the real spring's
-        # rate, not something a human transcribed off the bench.
-        _blog = st.file_uploader(
-            "Bench log CSV (force + deflection columns)",
-            type=["csv", "tsv", "txt"], key="tr_bench_log",
-            help="Columns like 'force_N' and 'deflection_mm'. Hang several "
-                 "known loads, record deflection at each. The rate is "
-                 "least-squares fitted from the data.")
-        _bcol = st.columns(2)
-        _kgf = _bcol[0].checkbox(
-            "force column is mass in kgf", value=False, key="tr_bench_kgf",
-            help="Tick if you logged hung MASS (kg) rather than force (N).")
-        _bcol[1].download_button(
-            "⬇ Template CSV", key="tr_bench_template",
-            data=("deflection_mm,force_N\n0,0\n10,5\n20,10\n30,15\n"
-                  "40,20\n50,25\n"),
-            file_name="throttle_spring_bench_log_template.csv",
-            mime="text/csv",
-            help="Fill in your measured deflection at each hung load, then "
-                 "upload it above.")
-        if _blog is not None:
-            try:
-                _fit = _ing.spring_rate_from_bench_log(
-                    _blog.getvalue(), force_in_kgf=_kgf)
-                for _ff in _fit.findings:
-                    _sev = {"ok": st.success, "warning": st.warning,
-                            "fail": st.error,
-                            "missing": st.info}.get(_ff.severity.value,
-                                                    st.info)
-                    _sev(_ff.message)
-                if _fit.is_trustworthy:
-                    st.session_state["tr_k_measured"] = _fit.k_N_per_m
-                    st.caption(
-                        f"Using fitted k = {_fit.k_N_per_m:.0f} N/m "
-                        f"(R²={_fit.r_squared:.4f}, {_fit.n_points} pts). "
-                        "The spring inputs below are pre-filled from this.")
-                else:
-                    st.caption("Fit not trustworthy — not feeding it "
-                               "forward. Fix the log or use another method.")
-            except Exception as _fe:
-                st.warning(f"Couldn't read the bench log: {_fe}")
-
-        st.markdown("---")
-        _kc = st.columns(2)
-        with _kc[0]:
-            st.markdown("**Single measurement:** one known load & travel")
-            _bf = unum(st, "Load hung (N)", 1.0, 500.0, 19.6, 'N', step=1.0, key="tr_bench_F", help="A labelled gym plate or a luggage "
-                                       "scale pulled to a mark.")
-            _imp(st, _bf, "N", "{:.1f}")
-            _bx = unum(st, "Deflection (mm)", 1.0, 300.0, 35.0, 'mm', step=1.0, key="tr_bench_x")
-            _imp(st, _bx, "mm", "{:.2f}")
-            try:
-                _kb = _tr.k_from_deflection(_bf, _bx / 1000.0)
-                st.success(f"k = {_kb:.0f} N/m  (= {_kb/1000:.2f} N/mm)")
-                # A single point is weaker than a fitted log; only seed the
-                # default if a trustworthy log hasn't already set it.
-                st.session_state.setdefault("tr_k_measured", _kb)
-            except Exception as _ke:
-                st.warning(str(_ke))
-        with _kc[1]:
-            st.markdown("**Coil geometry** (datasheet or measure)")
-            _wd = unum(st, "Wire dia d (mm)", 0.2, 6.0, 1.2, 'mm', step=0.1, key="tr_wire_d")
-            _imp(st, _wd, "mm", "{:.3f}")
-            _cd = unum(st, "Mean coil dia D (mm)", 2.0, 40.0, 9.0, 'mm', step=0.5, key="tr_coil_D", help="Mean = outer dia − wire dia.")
-            _imp(st, _cd, "mm", "{:.3f}")
-            _na = st.number_input("Active coils Na", 1.0, 40.0, 6.0,
-                                  step=0.5, key="tr_active_n",
-                                  help="Total turns minus the dead end "
-                                       "coils (~2 for squared/ground ends).")
-            _wm = st.selectbox("Wire material",
-                               list(_tr.WIRE_SHEAR_MODULUS_PA.keys()),
-                               key="tr_wire_mat")
-            try:
-                _kg = _tr.k_compression_spring(
-                    _wd / 1000.0, _cd / 1000.0, _na, material=_wm)
-                st.info(f"k = {_kg:.0f} N/m  (= {_kg/1000:.2f} N/mm)")
-            except Exception as _ge:
-                st.warning(str(_ge))
-
-    st.markdown("##### Return springs on the pedal")
-    st.markdown(
-        '<p class="hint" style="margin:-2px 0 8px;">Both springs are '
-        'checked as entered — the tool never assumes the backup matches '
-        'the primary, because the whole point is surviving the loss of '
-        '<i>either specific</i> spring. If your two springs really are the '
-        'same part, use <b>Copy primary → backup</b> to fill it fast, then '
-        'confirm the backup\'s arm/preload (they often differ even with an '
-        'identical spring). If a rate is a guess, leave <i>measured k?</i> '
-        'unticked.</p>', unsafe_allow_html=True)
-
-    # Convenience only, NOT an assumption: this copies the primary's values
-    # into the backup's input keys, then the backup is still shown and still
-    # checked as its own spring. Nothing is cloned behind the user's back.
-    if st.button("⧉ Copy primary → backup",
-                 key="tr_copy_primary",
-                 help="Pre-fill the backup with the primary's numbers so "
-                      "you can tweak from there. The backup is still shown "
-                      "and checked on its own values — this only saves "
-                      "typing, it does not assume they match."):
-        for _fld in ("k", "arm", "pre", "trav", "meas"):
-            _src = st.session_state.get(f"tr_{_fld}_primary")
-            if _src is not None:
-                st.session_state[f"tr_{_fld}_backup"] = _src
-        st.rerun()
+    _imp = _spring_inputs(app, _ing, _tr)
 
     _k_seed = float(st.session_state.get("tr_k_measured", 500.0))
     _springs = []
@@ -229,52 +87,7 @@ def _throttle_view(app, _ing, _tr):
             travel_stretch_m=_strav / 1000.0,
             is_estimate=not _smeas))
 
-    st.markdown("##### What fights the return (be generous)")
-    _rc = st.columns(4)
-    _fr = unum(_rc[0], "pivot friction (N·m)", 0.0, 5.0, 0.10, 'N·m', step=0.02, key="tr_fric", help="Worst-case Coulomb friction / stiction "
-                                   "at the pivot and linkage.")
-    _imp(_rc[0], _fr, "N·m", "{:.3f}")
-    _cdg = unum(_rc[1], "cable/rod drag (N·m)", 0.0, 5.0, 0.05, 'N·m', step=0.02, key="tr_cable")
-    _imp(_rc[1], _cdg, "N·m", "{:.3f}")
-    _sd = unum(_rc[2], "sensor detent (N·m)", 0.0, 5.0, 0.02, 'N·m', step=0.02, key="tr_sensor", help="Any return-fighting torque from the "
-                                   "TPS/APPS body. Sensors are not springs.")
-    _imp(_rc[2], _sd, "N·m", "{:.3f}")
-    _mt = _rc[3].number_input("margin target", 0.25, 4.0, 1.0, step=0.25,
-                              key="tr_margin",
-                              help="Required net closing authority over "
-                                   "resistance in the worst single-failure "
-                                   "case. 1.0 = clears resistance with 100% "
-                                   "margin on the surviving spring.")
-    _res = _tr.ReturnResistance(friction_Nm=_fr, cable_drag_Nm=_cdg,
-                                sensor_detent_Nm=_sd)
-
-    _rr = _tr.check_return_redundancy(_springs, _res, margin_target=_mt)
-
-    # Make the live result available to the cross-discipline mythbuster,
-    # so a claim like "the springs are identical, backup's fine" is checked
-    # against THESE numbers, not just physics.
-    st.session_state["throttle_return_result"] = _rr
-
-    # Frictionless framing: if the user hasn't entered their OWN numbers
-    # yet (both springs still estimates, no bench-fitted rate), don't shout
-    # a red FAIL at them on example data — say plainly it's provisional and
-    # what to do. A FAIL should mean YOUR car fails, not "you haven't
-    # started". The computation is unchanged; only the framing adapts.
-    _on_example_data = (
-        _rr.is_estimate
-        and st.session_state.get("tr_k_measured") is None)
-    if _on_example_data:
-        st.info(
-            f"▶ Provisional (example numbers): would be **{_rr.verdict}** — "
-            f"worst single-failure case {_rr.worst_case}, margin "
-            f"{_rr.worst_margin:.2f}. Enter your springs (or drop a bench "
-            f"log above) to check your actual throttle. Nothing here is "
-            f"your car yet.")
-    else:
-        _vcol = {"PASS": st.success, "TIGHT": st.warning,
-                 "FAIL": st.error, "INVALID": st.error}[_rr.verdict]
-        _vcol(f"{_rr.verdict} — worst single-failure case: {_rr.worst_case} "
-              f"(margin {_rr.worst_margin:.2f} over resistance)")
+    _fr, _res, _rr, _sd = _friction_inputs(app, _imp, _springs, _tr)
 
     # Table of every case
     try:
@@ -318,127 +131,8 @@ def _throttle_view(app, _ing, _tr):
     with st.expander("Return time & snap (transient) — how fast does it "
                      "actually close, with one spring gone?",
                      expanded=False):
-        st.markdown(
-            '<p class="hint" style="margin:-2px 0 8px;">The table above is '
-            'a torque balance (does it close). This spins the throttle\'s '
-            'rotating <b>inertia</b> against the spring to time the '
-            '<b>snap-shut</b> — and catches a return that stalls on '
-            'stiction partway. Inertia is the unknown here, like the '
-            'spring rate was; estimate it from geometry or type a measured '
-            'value. Result is flagged as an estimate until the inertia '
-            'is real.</p>', unsafe_allow_html=True)
-
-        _ic = st.columns(4)
-        _plate_m = _ic[0].number_input(
-            "throttle plate mass (g)", 1.0, 200.0, 25.0, step=1.0,
-            key="snap_plate_m",
-            help="Mass of the throttle plate/flap.") / 1000.0
-        _imp(_ic[0], _plate_m * 1000.0, "g_mass", "{:.2f}")
-        _plate_r = unum(_ic[1], "plate half-width (mm)", 2.0, 60.0, 20.0, 'mm', step=1.0, key="snap_plate_r", help="Half the plate width (rotation radius).") / 1000.0
-        _imp(_ic[1], _plate_r * 1000.0, "mm", "{:.2f}")
-        _refl_m = _ic[2].number_input(
-            "cable+pedal mass (g)", 0.0, 1000.0, 0.0, step=10.0,
-            key="snap_refl_m",
-            help="Optional: pedal/cable mass reflected to the shaft.") / 1000.0
-        _imp(_ic[2], _refl_m * 1000.0, "g_mass", "{:.2f}")
-        _refl_a = unum(_ic[3], "at arm (mm)", 0.0, 200.0, 0.0, 'mm', step=5.0, key="snap_refl_a", help="Lever arm for that reflected mass.") / 1000.0
-        _imp(_ic[3], _refl_a * 1000.0, "mm", "{:.2f}")
-        _theta_open = st.number_input(
-            "throttle travel, closed→open (deg)", 10.0, 120.0, 90.0,
-            step=5.0, key="snap_theta_open")
-
-        _inertia = _tr.estimate_throttle_inertia(
-            plate_mass_kg=_plate_m, plate_radius_m=_plate_r,
-            cable_pedal_mass_kg=_refl_m, pedal_arm_m=_refl_a)
-        st.caption(f"Estimated rotating inertia ≈ {_inertia.I_kgm2:.2e} "
-                   f"kg·m² (geometry estimate — replace with CAD "
-                   f"mass-properties or a spin-down test to trust the ms).")
-
-        # Advanced physics: cable slack/backlash, nonlinear cam, aero.
-        # All default OFF, so the simple model is unchanged unless used.
-        _snap_model = None
-        with st.expander("Advanced: cable slack/backlash · nonlinear cam · "
-                         "aero load on the plate", expanded=False):
-            _ac = st.columns(2)
-            _lash_deg = _ac[0].number_input(
-                "cable backlash / dead band (deg)", 0.0, 45.0, 0.0,
-                step=1.0, key="snap_lash_deg",
-                help="Plate travel at the start of the return where the "
-                     "spring is taking up cable/linkage slack and isn't "
-                     "yet acting on the plate.")
-            _lash_frac = _ac[1].number_input(
-                "spring fraction reaching plate in that band", 0.0, 1.0,
-                0.0, step=0.1, key="snap_lash_frac",
-                help="0 = spring fully disconnected through the slack "
-                     "(plate unsprung there); 1 = no effect.")
-            st.markdown("**Nonlinear cam profile** (plate angle → torque "
-                        "multiplier; leave default for a linear mechanism)")
-            _cam_on = st.checkbox("use a cam profile", value=False,
-                                  key="snap_cam_on")
-            _cam_profile = None
-            if _cam_on:
-                _cc = st.columns(3)
-                _m_closed = _cc[0].number_input(
-                    "mult @ closed (0°)", 0.1, 3.0, 0.7, step=0.1,
-                    key="snap_cam_closed")
-                _m_mid = _cc[1].number_input(
-                    "mult @ mid", 0.1, 3.0, 1.0, step=0.1,
-                    key="snap_cam_mid")
-                _m_open = _cc[2].number_input(
-                    "mult @ open", 0.1, 3.0, 1.3, step=0.1,
-                    key="snap_cam_open")
-                _cam_profile = [(0.0, _m_closed),
-                                (_theta_open / 2.0, _m_mid),
-                                (_theta_open, _m_open)]
-            st.markdown("**Aero load on the plate** (needs a real "
-                        "coefficient — defaults to zero and is flagged)")
-            _aec = st.columns(4)
-            _intake_v = unum(_aec[0], "intake speed (m/s)", 0.0, 120.0, 0.0, 'm/s', step=5.0, key="snap_intake_v", help="Airflow speed past the plate. If you set this but "
-                     "leave the coefficient at 0, aero is treated as zero "
-                     "and flagged — no invented number.")
-            _aero_coeff = _aec[1].number_input(
-                "aero torque coeff", 0.0, 10.0, 0.0, step=0.1,
-                key="snap_aero_coeff",
-                help="From a flow bench or CFD. 0 = aero off.")
-            _plate_A = unum(_aec[2], "plate area (cm²)", 0.0, 50.0, 0.0, 'cm²', step=0.5, key="snap_plate_A") / 1e4
-            _aero_opens = _aec[3].checkbox(
-                "aero opens plate", value=True, key="snap_aero_opens",
-                help="Airflow tends to hold the plate OPEN (the dangerous "
-                     "case) rather than help it close.")
-            if (_lash_deg > 0 or _cam_profile is not None
-                    or _intake_v > 0):
-                _snap_model = _tr.SnapModel(
-                    backlash_deg=_lash_deg,
-                    backlash_spring_frac=_lash_frac,
-                    cam_profile=_cam_profile,
-                    aero_torque_coeff=_aero_coeff,
-                    aero_opens_plate=_aero_opens,
-                    intake_speed_ms=_intake_v,
-                    plate_area_m2=_plate_A,
-                    plate_radius_m=_plate_r)
-
-        _snaps = _tr.simulate_return_snap_single_failures(
-            _springs, _inertia, _res, theta_open_deg=_theta_open,
-            model=_snap_model)
-        try:
-            import pandas as _pd2
-            _sd = _pd2.DataFrame([{
-                "case": _lbl,
-                "returns?": "yes" if _sr.returns else "NO — HANGS",
-                "return time": (f"{_sr.return_time_s*1000:.0f} ms"
-                                if _sr.returns
-                                else f"stalls @ {_sr.hung_at_deg:.0f}°"),
-                "peak speed (rad/s)": round(_sr.peak_speed_rad_s, 1),
-            } for _lbl, _sr in _snaps.items()])
-            st.dataframe(_sd, width='stretch', hide_index=True)
-        except Exception:
-            for _lbl, _sr in _snaps.items():
-                _t = (f"{_sr.return_time_s*1000:.0f} ms" if _sr.returns
-                      else f"HANGS @ {_sr.hung_at_deg:.0f}°")
-                st.write(f"{_lbl}: {_t}")
-
-        # surface the worst single-failure case's finding
-        _sf = {k: v for k, v in _snaps.items() if k.startswith("without")}
+        _inertia, _plate_A, _plate_r, _sf, _theta_open = _snap_shut_inputs(app, _imp, _res, _sd, _springs,
+            _tr)
         if _sf:
             _worst = max(_sf.values(),
                          key=lambda s: (0 if s.returns else 1,
@@ -704,44 +398,387 @@ def _throttle_view(app, _ing, _tr):
                 if _c.label == _worst_label:
                     _worst = _c
                     break
-            if _worst is not None:
-                _spring_name = _worst_label
-                if isinstance(_worst_label, str) and \
-                        _worst_label.startswith("without '"):
-                    _spring_name = _worst_label[len("without '"):-1]
-                # net_closed/net_open already = spring closing torque
-                # minus drag at each end of travel; show the WORSE end so
-                # the number matches the verdict (a spring can clear drag
-                # at the closed stop but not wide open, or vice versa).
-                _drag = _res.total_Nm
-                _worst_net = min(_worst.net_closed_Nm, _worst.net_open_Nm)
-                _survivor = _worst_net + _drag
-                with st.expander("See the check"):
-                    st.markdown(
-                        f"The toughest case is **if the {_spring_name} "
-                        f"spring fails**. At the hardest point in the "
-                        f"throttle's travel, the spring left has to shut "
-                        f"it against the friction and cable drag:")
-                    _b1, _b2, _b3 = st.columns(3)
-                    _b1.metric("surviving spring pushes",
-                               f"{_survivor:.2f} N·m")
-                    _b2.metric("has to beat (drag)",
-                               f"{_drag:.2f} N·m")
-                    _closes = _worst_net > 0
-                    _b3.metric("spare force",
-                               f"{_worst_net:+.2f} N·m",
-                               "closes" if _closes else "won't close",
-                               delta_color="normal" if _closes
-                               else "inverse")
-                    if units_mod.is_us():
-                        _cv = lambda v: units_mod.from_metric(v, "N·m")
-                        _b1.caption(f"≈ {_cv(_survivor):.2f} lbf·ft")
-                        _b2.caption(f"≈ {_cv(_drag):.2f} lbf·ft")
-                        _b3.caption(f"≈ {_cv(_worst_net):+.2f} lbf·ft")
-                    st.caption("Computed live from the springs you entered "
-                               "above — no AI, just the numbers.")
+            _worst_case_plot(_res, _worst, _worst_label)
         except Exception as _me:
             st.warning(f"Couldn't run the myth-buster: {_me}")
+
+
+def _friction_inputs(app, _imp, _springs, _tr):
+    """What works against the springs (N*m), and the check. Returns the result."""
+    import streamlit as st
+    unum = app.unum
+
+    st.markdown("##### What fights the return (be generous)")
+    _rc = st.columns(4)
+    _fr = unum(_rc[0], "pivot friction (N·m)", 0.0, 5.0, 0.10, 'N·m', step=0.02, key="tr_fric", help="Worst-case Coulomb friction / stiction "
+                                   "at the pivot and linkage.")
+    _imp(_rc[0], _fr, "N·m", "{:.3f}")
+    _cdg = unum(_rc[1], "cable/rod drag (N·m)", 0.0, 5.0, 0.05, 'N·m', step=0.02, key="tr_cable")
+    _imp(_rc[1], _cdg, "N·m", "{:.3f}")
+    _sd = unum(_rc[2], "sensor detent (N·m)", 0.0, 5.0, 0.02, 'N·m', step=0.02, key="tr_sensor", help="Any return-fighting torque from the "
+                                   "TPS/APPS body. Sensors are not springs.")
+    _imp(_rc[2], _sd, "N·m", "{:.3f}")
+    _mt = _rc[3].number_input("margin target", 0.25, 4.0, 1.0, step=0.25,
+                              key="tr_margin",
+                              help="Required net closing authority over "
+                                   "resistance in the worst single-failure "
+                                   "case. 1.0 = clears resistance with 100% "
+                                   "margin on the surviving spring.")
+    _res = _tr.ReturnResistance(friction_Nm=_fr, cable_drag_Nm=_cdg,
+                                sensor_detent_Nm=_sd)
+
+    _rr = _tr.check_return_redundancy(_springs, _res, margin_target=_mt)
+
+    # Make the live result available to the cross-discipline mythbuster,
+    # so a claim like "the springs are identical, backup's fine" is checked
+    # against THESE numbers, not just physics.
+    st.session_state["throttle_return_result"] = _rr
+
+    # Frictionless framing: if the user hasn't entered their OWN numbers
+    # yet (both springs still estimates, no bench-fitted rate), don't shout
+    # a red FAIL at them on example data — say plainly it's provisional and
+    # what to do. A FAIL should mean YOUR car fails, not "you haven't
+    # started". The computation is unchanged; only the framing adapts.
+    _on_example_data = (
+        _rr.is_estimate
+        and st.session_state.get("tr_k_measured") is None)
+    if _on_example_data:
+        st.info(
+            f"▶ Provisional (example numbers): would be **{_rr.verdict}** — "
+            f"worst single-failure case {_rr.worst_case}, margin "
+            f"{_rr.worst_margin:.2f}. Enter your springs (or drop a bench "
+            f"log above) to check your actual throttle. Nothing here is "
+            f"your car yet.")
+    else:
+        _vcol = {"PASS": st.success, "TIGHT": st.warning,
+                 "FAIL": st.error, "INVALID": st.error}[_rr.verdict]
+        _vcol(f"{_rr.verdict} — worst single-failure case: {_rr.worst_case} "
+              f"(margin {_rr.worst_margin:.2f} over resistance)")
+    return _fr, _res, _rr, _sd
+
+
+def _worst_case_plot(_res, _worst, _worst_label):
+    """The torque that is left with one spring gone (N*m)."""
+    import streamlit as st
+    from suspension import units as units_mod
+
+    if _worst is not None:
+        _spring_name = _worst_label
+        if isinstance(_worst_label, str) and \
+                _worst_label.startswith("without '"):
+            _spring_name = _worst_label[len("without '"):-1]
+        # net_closed/net_open already = spring closing torque
+        # minus drag at each end of travel; show the WORSE end so
+        # the number matches the verdict (a spring can clear drag
+        # at the closed stop but not wide open, or vice versa).
+        _drag = _res.total_Nm
+        _worst_net = min(_worst.net_closed_Nm, _worst.net_open_Nm)
+        _survivor = _worst_net + _drag
+        with st.expander("See the check"):
+            st.markdown(
+                f"The toughest case is **if the {_spring_name} "
+                f"spring fails**. At the hardest point in the "
+                f"throttle's travel, the spring left has to shut "
+                f"it against the friction and cable drag:")
+            _b1, _b2, _b3 = st.columns(3)
+            _b1.metric("surviving spring pushes",
+                       f"{_survivor:.2f} N·m")
+            _b2.metric("has to beat (drag)",
+                       f"{_drag:.2f} N·m")
+            _closes = _worst_net > 0
+            _b3.metric("spare force",
+                       f"{_worst_net:+.2f} N·m",
+                       "closes" if _closes else "won't close",
+                       delta_color="normal" if _closes
+                       else "inverse")
+            if units_mod.is_us():
+                _cv = lambda v: units_mod.from_metric(v, "N·m")
+                _b1.caption(f"≈ {_cv(_survivor):.2f} lbf·ft")
+                _b2.caption(f"≈ {_cv(_drag):.2f} lbf·ft")
+                _b3.caption(f"≈ {_cv(_worst_net):+.2f} lbf·ft")
+            st.caption("Computed live from the springs you entered "
+                       "above — no AI, just the numbers.")
+
+
+def _snap_shut_inputs(app, _imp, _res, _sd, _springs, _tr):
+    """The inertia and size of the throttle plate (kg*m^2, mm) and how it opens (deg). Returns what was entered."""
+    import streamlit as st
+    unum = app.unum
+
+    st.markdown(
+        '<p class="hint" style="margin:-2px 0 8px;">The table above is '
+        'a torque balance (does it close). This spins the throttle\'s '
+        'rotating <b>inertia</b> against the spring to time the '
+        '<b>snap-shut</b> — and catches a return that stalls on '
+        'stiction partway. Inertia is the unknown here, like the '
+        'spring rate was; estimate it from geometry or type a measured '
+        'value. Result is flagged as an estimate until the inertia '
+        'is real.</p>', unsafe_allow_html=True)
+
+    _ic = st.columns(4)
+    _plate_m = _ic[0].number_input(
+        "throttle plate mass (g)", 1.0, 200.0, 25.0, step=1.0,
+        key="snap_plate_m",
+        help="Mass of the throttle plate/flap.") / 1000.0
+    _imp(_ic[0], _plate_m * 1000.0, "g_mass", "{:.2f}")
+    _plate_r = unum(_ic[1], "plate half-width (mm)", 2.0, 60.0, 20.0, 'mm', step=1.0, key="snap_plate_r", help="Half the plate width (rotation radius).") / 1000.0
+    _imp(_ic[1], _plate_r * 1000.0, "mm", "{:.2f}")
+    _refl_m = _ic[2].number_input(
+        "cable+pedal mass (g)", 0.0, 1000.0, 0.0, step=10.0,
+        key="snap_refl_m",
+        help="Optional: pedal/cable mass reflected to the shaft.") / 1000.0
+    _imp(_ic[2], _refl_m * 1000.0, "g_mass", "{:.2f}")
+    _refl_a = unum(_ic[3], "at arm (mm)", 0.0, 200.0, 0.0, 'mm', step=5.0, key="snap_refl_a", help="Lever arm for that reflected mass.") / 1000.0
+    _imp(_ic[3], _refl_a * 1000.0, "mm", "{:.2f}")
+    _theta_open = st.number_input(
+        "throttle travel, closed→open (deg)", 10.0, 120.0, 90.0,
+        step=5.0, key="snap_theta_open")
+
+    _inertia = _tr.estimate_throttle_inertia(
+        plate_mass_kg=_plate_m, plate_radius_m=_plate_r,
+        cable_pedal_mass_kg=_refl_m, pedal_arm_m=_refl_a)
+    st.caption(f"Estimated rotating inertia ≈ {_inertia.I_kgm2:.2e} "
+               f"kg·m² (geometry estimate — replace with CAD "
+               f"mass-properties or a spin-down test to trust the ms).")
+
+    # Advanced physics: cable slack/backlash, nonlinear cam, aero.
+    # All default OFF, so the simple model is unchanged unless used.
+    _snap_model = None
+    with st.expander("Advanced: cable slack/backlash · nonlinear cam · "
+                     "aero load on the plate", expanded=False):
+        _ac = st.columns(2)
+        _lash_deg = _ac[0].number_input(
+            "cable backlash / dead band (deg)", 0.0, 45.0, 0.0,
+            step=1.0, key="snap_lash_deg",
+            help="Plate travel at the start of the return where the "
+                 "spring is taking up cable/linkage slack and isn't "
+                 "yet acting on the plate.")
+        _lash_frac = _ac[1].number_input(
+            "spring fraction reaching plate in that band", 0.0, 1.0,
+            0.0, step=0.1, key="snap_lash_frac",
+            help="0 = spring fully disconnected through the slack "
+                 "(plate unsprung there); 1 = no effect.")
+        st.markdown("**Nonlinear cam profile** (plate angle → torque "
+                    "multiplier; leave default for a linear mechanism)")
+        _cam_on = st.checkbox("use a cam profile", value=False,
+                              key="snap_cam_on")
+        _cam_profile = None
+        if _cam_on:
+            _cc = st.columns(3)
+            _m_closed = _cc[0].number_input(
+                "mult @ closed (0°)", 0.1, 3.0, 0.7, step=0.1,
+                key="snap_cam_closed")
+            _m_mid = _cc[1].number_input(
+                "mult @ mid", 0.1, 3.0, 1.0, step=0.1,
+                key="snap_cam_mid")
+            _m_open = _cc[2].number_input(
+                "mult @ open", 0.1, 3.0, 1.3, step=0.1,
+                key="snap_cam_open")
+            _cam_profile = [(0.0, _m_closed),
+                            (_theta_open / 2.0, _m_mid),
+                            (_theta_open, _m_open)]
+        st.markdown("**Aero load on the plate** (needs a real "
+                    "coefficient — defaults to zero and is flagged)")
+        _aec = st.columns(4)
+        _intake_v = unum(_aec[0], "intake speed (m/s)", 0.0, 120.0, 0.0, 'm/s', step=5.0, key="snap_intake_v", help="Airflow speed past the plate. If you set this but "
+                 "leave the coefficient at 0, aero is treated as zero "
+                 "and flagged — no invented number.")
+        _aero_coeff = _aec[1].number_input(
+            "aero torque coeff", 0.0, 10.0, 0.0, step=0.1,
+            key="snap_aero_coeff",
+            help="From a flow bench or CFD. 0 = aero off.")
+        _plate_A = unum(_aec[2], "plate area (cm²)", 0.0, 50.0, 0.0, 'cm²', step=0.5, key="snap_plate_A") / 1e4
+        _aero_opens = _aec[3].checkbox(
+            "aero opens plate", value=True, key="snap_aero_opens",
+            help="Airflow tends to hold the plate OPEN (the dangerous "
+                 "case) rather than help it close.")
+        if (_lash_deg > 0 or _cam_profile is not None
+                or _intake_v > 0):
+            _snap_model = _tr.SnapModel(
+                backlash_deg=_lash_deg,
+                backlash_spring_frac=_lash_frac,
+                cam_profile=_cam_profile,
+                aero_torque_coeff=_aero_coeff,
+                aero_opens_plate=_aero_opens,
+                intake_speed_ms=_intake_v,
+                plate_area_m2=_plate_A,
+                plate_radius_m=_plate_r)
+
+    _snaps = _tr.simulate_return_snap_single_failures(
+        _springs, _inertia, _res, theta_open_deg=_theta_open,
+        model=_snap_model)
+    try:
+        import pandas as _pd2
+        _sd = _pd2.DataFrame([{
+            "case": _lbl,
+            "returns?": "yes" if _sr.returns else "NO — HANGS",
+            "return time": (f"{_sr.return_time_s*1000:.0f} ms"
+                            if _sr.returns
+                            else f"stalls @ {_sr.hung_at_deg:.0f}°"),
+            "peak speed (rad/s)": round(_sr.peak_speed_rad_s, 1),
+        } for _lbl, _sr in _snaps.items()])
+        st.dataframe(_sd, width='stretch', hide_index=True)
+    except Exception:
+        for _lbl, _sr in _snaps.items():
+            _t = (f"{_sr.return_time_s*1000:.0f} ms" if _sr.returns
+                  else f"HANGS @ {_sr.hung_at_deg:.0f}°")
+            st.write(f"{_lbl}: {_t}")
+
+    # surface the worst single-failure case's finding
+    _sf = {k: v for k, v in _snaps.items() if k.startswith("without")}
+    return _inertia, _plate_A, _plate_r, _sf, _theta_open
+
+
+def _spring_inputs(app, _ing, _tr):
+    """The two return springs: rate in N/mm, arm and travel in mm. Returns the imperial read-out helper."""
+    import streamlit as st
+    from suspension import units as units_mod
+    unum = app.unum
+
+    # Brief imperial read-out under a metric field so US members can read
+    # the numbers, WITHOUT converting the inputs (spring specs stay in
+    # mm / N·m / N·mm — unambiguous and matching datasheets — so the
+    # safety calc never round-trips through a unit conversion).
+    def _imp(container, metric_val, unit, fmt="{:.2f}"):
+        try:
+            if units_mod.is_us():
+                _iv = units_mod.from_metric(float(metric_val), unit)
+                container.caption(
+                    f"≈ {fmt.format(_iv)} {units_mod.label(unit)}")
+        except Exception:
+            pass
+
+    st.markdown(
+        '<p class="hint">FSAE requires <b>two</b> return springs, '
+        'arranged so the throttle still returns to <b>closed</b> if '
+        '<i>any one component fails</i> — including one spring coming '
+        'unhooked. Sensors (TPS/APPS) do <b>not</b> count. This view '
+        'models the <b>net closing torque</b> across pedal travel with '
+        'every single spring removed in turn: it passes only if the car '
+        'still shuts the throttle on one spring, with margin over '
+        'friction and cable drag.</p>', unsafe_allow_html=True)
+    if units_mod.is_us():
+        st.caption("You're in US/Imperial — spring specs stay in mm / "
+                   "N·mm / N·m (how spring datasheets read), with the "
+                   "imperial equivalent shown under each field.")
+
+    # ---- "We don't know k" — get it honestly -------------------
+    with st.expander("Don't know the spring constant? Get it here "
+                     "(bench log, single measurement, or coil geometry)",
+                     expanded=False):
+        st.markdown(
+            '<p class="hint" style="margin:-2px 0 8px;">Three honest ways. '
+            'A <b>bench log</b> is best — upload the CSV and the rate is '
+            'fitted from the real part, no retyping, with the R² so you '
+            'can see how linear it actually is.</p>',
+            unsafe_allow_html=True)
+
+        # Boundary-breaker: fit k straight from a measured force/deflection
+        # log, so the number the redundancy check uses IS the real spring's
+        # rate, not something a human transcribed off the bench.
+        _blog = st.file_uploader(
+            "Bench log CSV (force + deflection columns)",
+            type=["csv", "tsv", "txt"], key="tr_bench_log",
+            help="Columns like 'force_N' and 'deflection_mm'. Hang several "
+                 "known loads, record deflection at each. The rate is "
+                 "least-squares fitted from the data.")
+        _bcol = st.columns(2)
+        _kgf = _bcol[0].checkbox(
+            "force column is mass in kgf", value=False, key="tr_bench_kgf",
+            help="Tick if you logged hung MASS (kg) rather than force (N).")
+        _bcol[1].download_button(
+            "⬇ Template CSV", key="tr_bench_template",
+            data=("deflection_mm,force_N\n0,0\n10,5\n20,10\n30,15\n"
+                  "40,20\n50,25\n"),
+            file_name="throttle_spring_bench_log_template.csv",
+            mime="text/csv",
+            help="Fill in your measured deflection at each hung load, then "
+                 "upload it above.")
+        if _blog is not None:
+            try:
+                _fit = _ing.spring_rate_from_bench_log(
+                    _blog.getvalue(), force_in_kgf=_kgf)
+                for _ff in _fit.findings:
+                    _sev = {"ok": st.success, "warning": st.warning,
+                            "fail": st.error,
+                            "missing": st.info}.get(_ff.severity.value,
+                                                    st.info)
+                    _sev(_ff.message)
+                if _fit.is_trustworthy:
+                    st.session_state["tr_k_measured"] = _fit.k_N_per_m
+                    st.caption(
+                        f"Using fitted k = {_fit.k_N_per_m:.0f} N/m "
+                        f"(R²={_fit.r_squared:.4f}, {_fit.n_points} pts). "
+                        "The spring inputs below are pre-filled from this.")
+                else:
+                    st.caption("Fit not trustworthy — not feeding it "
+                               "forward. Fix the log or use another method.")
+            except Exception as _fe:
+                st.warning(f"Couldn't read the bench log: {_fe}")
+
+        st.markdown("---")
+        _kc = st.columns(2)
+        with _kc[0]:
+            st.markdown("**Single measurement:** one known load & travel")
+            _bf = unum(st, "Load hung (N)", 1.0, 500.0, 19.6, 'N', step=1.0, key="tr_bench_F", help="A labelled gym plate or a luggage "
+                                       "scale pulled to a mark.")
+            _imp(st, _bf, "N", "{:.1f}")
+            _bx = unum(st, "Deflection (mm)", 1.0, 300.0, 35.0, 'mm', step=1.0, key="tr_bench_x")
+            _imp(st, _bx, "mm", "{:.2f}")
+            try:
+                _kb = _tr.k_from_deflection(_bf, _bx / 1000.0)
+                st.success(f"k = {_kb:.0f} N/m  (= {_kb/1000:.2f} N/mm)")
+                # A single point is weaker than a fitted log; only seed the
+                # default if a trustworthy log hasn't already set it.
+                st.session_state.setdefault("tr_k_measured", _kb)
+            except Exception as _ke:
+                st.warning(str(_ke))
+        with _kc[1]:
+            st.markdown("**Coil geometry** (datasheet or measure)")
+            _wd = unum(st, "Wire dia d (mm)", 0.2, 6.0, 1.2, 'mm', step=0.1, key="tr_wire_d")
+            _imp(st, _wd, "mm", "{:.3f}")
+            _cd = unum(st, "Mean coil dia D (mm)", 2.0, 40.0, 9.0, 'mm', step=0.5, key="tr_coil_D", help="Mean = outer dia − wire dia.")
+            _imp(st, _cd, "mm", "{:.3f}")
+            _na = st.number_input("Active coils Na", 1.0, 40.0, 6.0,
+                                  step=0.5, key="tr_active_n",
+                                  help="Total turns minus the dead end "
+                                       "coils (~2 for squared/ground ends).")
+            _wm = st.selectbox("Wire material",
+                               list(_tr.WIRE_SHEAR_MODULUS_PA.keys()),
+                               key="tr_wire_mat")
+            try:
+                _kg = _tr.k_compression_spring(
+                    _wd / 1000.0, _cd / 1000.0, _na, material=_wm)
+                st.info(f"k = {_kg:.0f} N/m  (= {_kg/1000:.2f} N/mm)")
+            except Exception as _ge:
+                st.warning(str(_ge))
+
+    st.markdown("##### Return springs on the pedal")
+    st.markdown(
+        '<p class="hint" style="margin:-2px 0 8px;">Both springs are '
+        'checked as entered — the tool never assumes the backup matches '
+        'the primary, because the whole point is surviving the loss of '
+        '<i>either specific</i> spring. If your two springs really are the '
+        'same part, use <b>Copy primary → backup</b> to fill it fast, then '
+        'confirm the backup\'s arm/preload (they often differ even with an '
+        'identical spring). If a rate is a guess, leave <i>measured k?</i> '
+        'unticked.</p>', unsafe_allow_html=True)
+
+    # Convenience only, NOT an assumption: this copies the primary's values
+    # into the backup's input keys, then the backup is still shown and still
+    # checked as its own spring. Nothing is cloned behind the user's back.
+    if st.button("⧉ Copy primary → backup",
+                 key="tr_copy_primary",
+                 help="Pre-fill the backup with the primary's numbers so "
+                      "you can tweak from there. The backup is still shown "
+                      "and checked on its own values — this only saves "
+                      "typing, it does not assume they match."):
+        for _fld in ("k", "arm", "pre", "trav", "meas"):
+            _src = st.session_state.get(f"tr_{_fld}_primary")
+            if _src is not None:
+                st.session_state[f"tr_{_fld}_backup"] = _src
+        st.rerun()
+    return _imp
 
 
 def _pedal_view(app, _ing, _tr):

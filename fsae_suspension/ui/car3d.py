@@ -165,6 +165,17 @@ def render(app, lib, kin, _topo_labels):
     car_part_requests.render(app, lib, _CP_SUBSYS, _open_reqs)
 
 
+    _about_this_view(app)
+    _part_overrides = dict(st.session_state.car3d_overrides)
+
+    from ui import car_figure
+    car_figure.render(app, lib, kin, _topo_labels, _car_slot, _highlight, _part_overrides, _show_aero, _show_body, _show_brakes, _show_cool, _show_el, _show_floor, _show_mounts, _show_pt, _show_tires, _tire_w)
+
+
+def _about_this_view(app):
+    """What the 3D view can and cannot tell (no units)."""
+    import streamlit as st
+
     with st.expander("ⓘ  About this view — and the build-day check it is *not*",
                      expanded=False):
         st.markdown(
@@ -227,7 +238,3 @@ def render(app, lib, kin, _topo_labels):
 
     from ui import car_part_edit
     car_part_edit.render(app, _PART_EDIT, _clear_ov_widgets)
-    _part_overrides = dict(st.session_state.car3d_overrides)
-
-    from ui import car_figure
-    car_figure.render(app, lib, kin, _topo_labels, _car_slot, _highlight, _part_overrides, _show_aero, _show_body, _show_brakes, _show_cool, _show_el, _show_floor, _show_mounts, _show_pt, _show_tires, _tire_w)

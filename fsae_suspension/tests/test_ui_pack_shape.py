@@ -8,15 +8,15 @@ from suspension import pack_fan as pf
 from suspension.cell_library import duct_air
 from suspension.pack_thermal import CellParams, PackLayout
 
-APP = (Path(__file__).resolve().parents[1] / "streamlit_app.py").read_text(encoding="utf-8")
+APP = (Path(__file__).resolve().parents[1] / "ui" / "tractive.py").read_text(encoding="utf-8")
 
 
 def test_the_panel_passes_shape_opening_and_cell_on():
-    panel = APP[APP.index("# ---- PCM COOLING BUFFER"):APP.index("#  DFMEA WORKBENCH")]
+    panel = APP[APP.index("# ---- PCM COOLING BUFFER"):APP.index("def _pcm_cooling_band")]
     for used in ('key="pcm_across"', 'key="pcm_open_cm2"', "_cl.duct_air(_cell_name)", "through_opening(float(_open_cm2))",
                  "_pf.pack_airflow(_layout, _fan, _air, bypass=_gap)", "_r_link, float(_stint))"):
         assert used in panel, used
-    band = APP[APP.index("def _pcm_cooling_band"):APP.index("def _tab_should_run")]
+    band = APP[APP.index("def _pcm_cooling_band"):]
     assert "_cl.duct_air(cell_name, cfm)" in band and "stint_s" in band
 
 

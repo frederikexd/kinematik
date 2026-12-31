@@ -60,11 +60,8 @@ def render(app):
 def _bolt_view(app, _Tf_corner, _Tr_corner, _reff_m):
     """Bolt preload from torque: working stress in MPa, forces in N, torque in N*m, sizes in mm."""
     import numpy as np
-    import plotly.graph_objects as go
     import streamlit as st
     from suspension import bolted_joint as bolt_mod
-    from suspension import interfaces as interfaces_mod
-    from suspension import units as units_mod
     unum = app.unum
     umetric = app.umetric
     uval = app.uval
@@ -202,124 +199,7 @@ def _bolt_view(app, _Tf_corner, _Tr_corner, _reff_m):
         st.error(f"Couldn't analyse the joint: {_ejb}")
 
     if _jr is not None:
-        _proof_frac = _jr.sigma_bolt / max(_jr.sigma_proof, 1e-6)
-        m = st.columns(4)
-        umetric(m[0], "Preload from torque", _jr.F_preload, "N",
-                help="F = T/(K·d). This clamp force is what your Ansys "
-                     "bolt-preload field should be set to.")
-        m[1].metric("Bolt stress vs proof", f"{_proof_frac*100:.0f}%",
-                    delta=f"{(_proof_frac-0.75)*100:+.0f}% vs 75% cap",
-                    delta_color="inverse",
-                    help="Working stress as a fraction of proof. Stay under "
-                         "~75% so the bolt doesn't yield at install + load.")
-        m[2].metric("Joint separation margin",
-                    f"{_jr.separation_safety:.2f}×",
-                    help="External load to gap the joint ÷ load applied. "
-                         ">1 means the clamp stays closed (good fatigue).",
-                    delta=("closed" if not _jr.separated else "GAPPED"),
-                    delta_color=("normal" if not _jr.separated else "inverse"))
-        if _jr.sigma_bearing is not None:
-            m[3].metric("Head bearing vs crush",
-                        f"{_jr.sigma_bearing:.0f}/{_jr.bearing_allow:.0f} MPa",
-                        delta=("OK" if not _jr.bearing_yield else "CRUSHES"),
-                        delta_color=("normal" if not _jr.bearing_yield
-                                     else "inverse"),
-                        help="Bearing pressure under the head/washer vs the "
-                             "base material allowance. A bigger washer or a "
-                             "harder base fixes a crush.")
-
-        # the verdict the team actually needs: a torque spec, or a fix
-        if _jr.separated:
-            st.error(
-                f"✗ Joint SEPARATES at this load: the {uval(_b_extN,'N')} "
-                f"pull-off exceeds the {uval(_jr.F_sep,'N')} gap-opening "
-                "load, so the bolt takes the full raw load and spikes. "
-                "Raise the torque, go up a bolt size, or add bolts — then "
-                "re-check.")
-        elif _proof_frac > 0.75:
-            st.error(
-                f"✗ Over-torqued: at {uval(_b_torque,'N·m')} the bolt sits "
-                f"at {_proof_frac*100:.0f}% of proof before the brake load "
-                "is fully on — it will yield at install. Drop the torque or "
-                "use a higher grade. This is exactly the red ring Ansys "
-                "shows; the fix is here, not in the mesh.")
-        elif _jr.bearing_yield:
-            st.error(
-                f"✗ Head bearing crushes the base: "
-                f"{_jr.sigma_bearing:.0f} MPa > "
-                f"{_jr.bearing_allow:.0f} MPa allowable. Fit a hardened "
-                "steel washer to spread the load (the chassis lead's tip), "
-                "or use a harder base material.")
-        else:
-            _hi_t = _b_torque * (0.75 / max(_proof_frac, 1e-6))
-            st.success(
-                f"✓ Torque spec is sound: at {uval(_b_torque,'N·m')} the "
-                f"preload is {uval(_jr.F_preload,'N')}, the bolt sits at "
-                f"{_proof_frac*100:.0f}% of proof, the joint stays clamped "
-                f"({_jr.separation_safety:.1f}× separation margin) and the "
-                "head doesn't crush the base. You have head-room to "
-                f"~{uval(_hi_t,'N·m')} before hitting the 75% proof cap. "
-                "Set your Ansys bolt-preload to the clamp force above and "
-                "the sim should confirm — not surprise — you.")
-        if _jr.is_estimate:
-            st.info(
-                f"⚠ Prying factor {_jr.prying_factor:.1f} makes this an "
-                "ESTIMATE — the true lever ratio comes from the bracket's "
-                "stiffness/footprint (hand-calc or FEA). The bolt mechanics "
-                "above are exact; only the load amplification is assumed.")
-        if _jr.notes:
-            st.caption(_jr.notes)
-
-        # ---- DECLARE THE TORQUE SPEC INTO THE INTEGRATION LEDGER ---- #
-        #  Mirrors the brake-torque declare in the Hydraulic view: once a
-        #  defensible torque spec exists, push it to the ledger so the rest
-        #  of the car (and the design-review board) sees the clamp force the
-        #  structure must carry and the exact assembly torque + bolt spec —
-        #  the provenance judges ask for, instead of a number in someone's
-        #  head. Only offered when the joint is actually sound.
-        _spec_ok = (not _jr.separated and _proof_frac <= 0.75
-                    and not (_jr.bearing_yield or False))
-        if _spec_ok:
-            _dc = st.columns([3, 2])
-            if _dc[0].button(
-                    "📌 Declare this bolt torque spec in the INTEGRATION "
-                    "ledger", key="brake_bolt_declare",
-                    help="Writes the clamp force into the brakes interface "
-                         "mount load, and records the torque + bolt spec in "
-                         "the rationale so the board and the structures "
-                         "member see the exact number, not a guess."):
-                try:
-                    _led_bb = interfaces_mod.IntegrationLedger.from_dict(
-                        st.session_state.ledger)
-                    _it_bb = (_led_bb.get("brakes")
-                              or interfaces_mod.SubsystemInterface(
-                                  name="brakes"))
-                    _it_bb.mount_load_n = round(_jr.F_preload, 0)
-                    _it_bb.mount_points = int(_n_mount)
-                    _it_bb.mounts_on = "chassis"
-                    _it_bb.is_estimate = bool(_jr.is_estimate)
-                    _spec_txt = (
-                        f"Caliper-mount bolt spec ({_axle_pick.lower()}): "
-                        f"M{_b_dia:.0f} {_b_grade}, K={_b_K:.2f}, "
-                        f"torque {uval(_b_torque,'N·m')} → preload "
-                        f"{uval(_jr.F_preload,'N')}/bolt "
-                        f"({_proof_frac*100:.0f}% of proof), "
-                        f"separation margin {_jr.separation_safety:.1f}×. "
-                        "Set ANSYS bolt-preload to the clamp force above.")
-                    _it_bb.rationale = _spec_txt
-                    _it_bb.updated_by = "brakes"
-                    _led_bb.set(_it_bb)
-                    publish_ledger(_led_bb.as_dict())
-                    st.success(
-                        f"Declared {uval(_jr.F_preload,'N')}/bolt clamp "
-                        f"force over {int(_n_mount)} mount bolts. The "
-                        "structures member now sees the load the chassis "
-                        "must carry, and the torque spec is on record.")
-                    st.rerun()
-                except Exception as _edb:
-                    st.warning(f"Couldn't declare: {_edb}")
-            _dc[1].caption("Keeps the spec out of someone's head and in "
-                           "the shared ledger.")
+        _preload_result(app, _axle_pick, _b_K, _b_dia, _b_extN, _b_grade, _b_torque, _jr, _n_mount)
 
         # torque sweep: stress & separation margin vs assembly torque, so
         # the team SEES the safe torque window instead of guessing inside it
@@ -335,42 +215,177 @@ def _bolt_view(app, _Tf_corner, _Tr_corner, _reff_m):
                 _sepm.append(min(_rr.separation_safety, 10.0))
             except Exception:
                 _sig.append(float("nan")); _sepm.append(float("nan"))
-        _Tdisp = [units_mod.from_metric(t, "N·m") for t in _Tsweep]
-        _uT = units_mod.label("N·m")
-        _fbt = go.Figure()
-        _fbt.add_trace(go.Scatter(
-            x=_Tdisp, y=_sig, name="bolt stress (% of proof)",
-            line=dict(color="#ff9f43", width=3)))
-        _fbt.add_trace(go.Scatter(
-            x=_Tdisp, y=_sepm, name="separation margin (×, capped 10)",
-            line=dict(color="#37e0d0", width=2, dash="dot"), yaxis="y2"))
-        _fbt.add_hline(y=75, line=dict(color="#ff5a52", dash="dash"),
-                       annotation_text="75% proof cap",
-                       annotation_position="top left")
-        _fbt.add_vline(
-            x=units_mod.from_metric(float(_b_torque), "N·m"),
-            line=dict(color="#6f7d8c", dash="dot"),
-            annotation_text="your torque")
-        _fbt.update_layout(
-            title="Bolt stress & separation margin vs assembly torque",
-            xaxis_title=f"assembly torque ({_uT})",
-            yaxis=dict(title="bolt stress (% proof)", color="#ff9f43"),
-            yaxis2=dict(title="separation ×", overlaying="y", side="right",
-                        color="#37e0d0", range=[0, 10]),
-            height=340, paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(0,0,0,0)",
-            font=dict(color="#cdd6df", size=11),
-            margin=dict(l=0, r=0, t=36, b=0),
-            legend=dict(bgcolor="rgba(0,0,0,0)", orientation="h",
-                        y=-0.25))
-        st.plotly_chart(_fbt, width='stretch', key="brake_bolt_sweep")
-        st.markdown(
-            '<p class="hint">The window between "too loose" (low '
-            'separation margin, left) and "yields at install" (crosses the '
-            '75% proof line, right) <b>is</b> your torque spec. Pick the '
-            'middle of it, then verify in Ansys with the preload set to the '
-            'clamp force — the sim should be boring.</p>',
-            unsafe_allow_html=True)
+        _torque_sweep_plot(_Tsweep, _b_torque, _sepm, _sig)
+
+
+def _torque_sweep_plot(_Tsweep, _b_torque, _sepm, _sig):
+    """Bolt stress (MPa) against tightening torque (N*m)."""
+    import plotly.graph_objects as go
+    import streamlit as st
+    from suspension import units as units_mod
+
+    _Tdisp = [units_mod.from_metric(t, "N·m") for t in _Tsweep]
+    _uT = units_mod.label("N·m")
+    _fbt = go.Figure()
+    _fbt.add_trace(go.Scatter(
+        x=_Tdisp, y=_sig, name="bolt stress (% of proof)",
+        line=dict(color="#ff9f43", width=3)))
+    _fbt.add_trace(go.Scatter(
+        x=_Tdisp, y=_sepm, name="separation margin (×, capped 10)",
+        line=dict(color="#37e0d0", width=2, dash="dot"), yaxis="y2"))
+    _fbt.add_hline(y=75, line=dict(color="#ff5a52", dash="dash"),
+                   annotation_text="75% proof cap",
+                   annotation_position="top left")
+    _fbt.add_vline(
+        x=units_mod.from_metric(float(_b_torque), "N·m"),
+        line=dict(color="#6f7d8c", dash="dot"),
+        annotation_text="your torque")
+    _fbt.update_layout(
+        title="Bolt stress & separation margin vs assembly torque",
+        xaxis_title=f"assembly torque ({_uT})",
+        yaxis=dict(title="bolt stress (% proof)", color="#ff9f43"),
+        yaxis2=dict(title="separation ×", overlaying="y", side="right",
+                    color="#37e0d0", range=[0, 10]),
+        height=340, paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#cdd6df", size=11),
+        margin=dict(l=0, r=0, t=36, b=0),
+        legend=dict(bgcolor="rgba(0,0,0,0)", orientation="h",
+                    y=-0.25))
+    st.plotly_chart(_fbt, width='stretch', key="brake_bolt_sweep")
+    st.markdown(
+        '<p class="hint">The window between "too loose" (low '
+        'separation margin, left) and "yields at install" (crosses the '
+        '75% proof line, right) <b>is</b> your torque spec. Pick the '
+        'middle of it, then verify in Ansys with the preload set to the '
+        'clamp force — the sim should be boring.</p>',
+        unsafe_allow_html=True)
+
+
+def _preload_result(app, _axle_pick, _b_K, _b_dia, _b_extN, _b_grade, _b_torque, _jr, _n_mount):
+    """Preload from the torque and what the joint does under load: forces in N, torque in N*m, stress in MPa."""
+    import streamlit as st
+    from suspension import interfaces as interfaces_mod
+    publish_ledger, umetric, uval = app.publish_ledger, app.umetric, app.uval
+
+    _proof_frac = _jr.sigma_bolt / max(_jr.sigma_proof, 1e-6)
+    m = st.columns(4)
+    umetric(m[0], "Preload from torque", _jr.F_preload, "N",
+            help="F = T/(K·d). This clamp force is what your Ansys "
+                 "bolt-preload field should be set to.")
+    m[1].metric("Bolt stress vs proof", f"{_proof_frac*100:.0f}%",
+                delta=f"{(_proof_frac-0.75)*100:+.0f}% vs 75% cap",
+                delta_color="inverse",
+                help="Working stress as a fraction of proof. Stay under "
+                     "~75% so the bolt doesn't yield at install + load.")
+    m[2].metric("Joint separation margin",
+                f"{_jr.separation_safety:.2f}×",
+                help="External load to gap the joint ÷ load applied. "
+                     ">1 means the clamp stays closed (good fatigue).",
+                delta=("closed" if not _jr.separated else "GAPPED"),
+                delta_color=("normal" if not _jr.separated else "inverse"))
+    if _jr.sigma_bearing is not None:
+        m[3].metric("Head bearing vs crush",
+                    f"{_jr.sigma_bearing:.0f}/{_jr.bearing_allow:.0f} MPa",
+                    delta=("OK" if not _jr.bearing_yield else "CRUSHES"),
+                    delta_color=("normal" if not _jr.bearing_yield
+                                 else "inverse"),
+                    help="Bearing pressure under the head/washer vs the "
+                         "base material allowance. A bigger washer or a "
+                         "harder base fixes a crush.")
+
+    # the verdict the team actually needs: a torque spec, or a fix
+    if _jr.separated:
+        st.error(
+            f"✗ Joint SEPARATES at this load: the {uval(_b_extN,'N')} "
+            f"pull-off exceeds the {uval(_jr.F_sep,'N')} gap-opening "
+            "load, so the bolt takes the full raw load and spikes. "
+            "Raise the torque, go up a bolt size, or add bolts — then "
+            "re-check.")
+    elif _proof_frac > 0.75:
+        st.error(
+            f"✗ Over-torqued: at {uval(_b_torque,'N·m')} the bolt sits "
+            f"at {_proof_frac*100:.0f}% of proof before the brake load "
+            "is fully on — it will yield at install. Drop the torque or "
+            "use a higher grade. This is exactly the red ring Ansys "
+            "shows; the fix is here, not in the mesh.")
+    elif _jr.bearing_yield:
+        st.error(
+            f"✗ Head bearing crushes the base: "
+            f"{_jr.sigma_bearing:.0f} MPa > "
+            f"{_jr.bearing_allow:.0f} MPa allowable. Fit a hardened "
+            "steel washer to spread the load (the chassis lead's tip), "
+            "or use a harder base material.")
+    else:
+        _hi_t = _b_torque * (0.75 / max(_proof_frac, 1e-6))
+        st.success(
+            f"✓ Torque spec is sound: at {uval(_b_torque,'N·m')} the "
+            f"preload is {uval(_jr.F_preload,'N')}, the bolt sits at "
+            f"{_proof_frac*100:.0f}% of proof, the joint stays clamped "
+            f"({_jr.separation_safety:.1f}× separation margin) and the "
+            "head doesn't crush the base. You have head-room to "
+            f"~{uval(_hi_t,'N·m')} before hitting the 75% proof cap. "
+            "Set your Ansys bolt-preload to the clamp force above and "
+            "the sim should confirm — not surprise — you.")
+    if _jr.is_estimate:
+        st.info(
+            f"⚠ Prying factor {_jr.prying_factor:.1f} makes this an "
+            "ESTIMATE — the true lever ratio comes from the bracket's "
+            "stiffness/footprint (hand-calc or FEA). The bolt mechanics "
+            "above are exact; only the load amplification is assumed.")
+    if _jr.notes:
+        st.caption(_jr.notes)
+
+    # ---- DECLARE THE TORQUE SPEC INTO THE INTEGRATION LEDGER ---- #
+    #  Mirrors the brake-torque declare in the Hydraulic view: once a
+    #  defensible torque spec exists, push it to the ledger so the rest
+    #  of the car (and the design-review board) sees the clamp force the
+    #  structure must carry and the exact assembly torque + bolt spec —
+    #  the provenance judges ask for, instead of a number in someone's
+    #  head. Only offered when the joint is actually sound.
+    _spec_ok = (not _jr.separated and _proof_frac <= 0.75
+                and not (_jr.bearing_yield or False))
+    if _spec_ok:
+        _dc = st.columns([3, 2])
+        if _dc[0].button(
+                "📌 Declare this bolt torque spec in the INTEGRATION "
+                "ledger", key="brake_bolt_declare",
+                help="Writes the clamp force into the brakes interface "
+                     "mount load, and records the torque + bolt spec in "
+                     "the rationale so the board and the structures "
+                     "member see the exact number, not a guess."):
+            try:
+                _led_bb = interfaces_mod.IntegrationLedger.from_dict(
+                    st.session_state.ledger)
+                _it_bb = (_led_bb.get("brakes")
+                          or interfaces_mod.SubsystemInterface(
+                              name="brakes"))
+                _it_bb.mount_load_n = round(_jr.F_preload, 0)
+                _it_bb.mount_points = int(_n_mount)
+                _it_bb.mounts_on = "chassis"
+                _it_bb.is_estimate = bool(_jr.is_estimate)
+                _spec_txt = (
+                    f"Caliper-mount bolt spec ({_axle_pick.lower()}): "
+                    f"M{_b_dia:.0f} {_b_grade}, K={_b_K:.2f}, "
+                    f"torque {uval(_b_torque,'N·m')} → preload "
+                    f"{uval(_jr.F_preload,'N')}/bolt "
+                    f"({_proof_frac*100:.0f}% of proof), "
+                    f"separation margin {_jr.separation_safety:.1f}×. "
+                    "Set ANSYS bolt-preload to the clamp force above.")
+                _it_bb.rationale = _spec_txt
+                _it_bb.updated_by = "brakes"
+                _led_bb.set(_it_bb)
+                publish_ledger(_led_bb.as_dict())
+                st.success(
+                    f"Declared {uval(_jr.F_preload,'N')}/bolt clamp "
+                    f"force over {int(_n_mount)} mount bolts. The "
+                    "structures member now sees the load the chassis "
+                    "must carry, and the torque spec is on record.")
+                st.rerun()
+            except Exception as _edb:
+                st.warning(f"Couldn't declare: {_edb}")
+        _dc[1].caption("Keeps the spec out of someone's head and in "
+                       "the shared ledger.")
 
 
 def _bracket_view(app, _Tf_corner, _Tr_corner, _reff_m):

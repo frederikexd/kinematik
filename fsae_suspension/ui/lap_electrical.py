@@ -15,7 +15,6 @@ def render(app):
     drivetrain efficiency (both unitless)."""
     import streamlit as st
     from suspension import ev_electrical_check as elec_check_mod
-    from suspension import units as units_mod
     unum, uconv_series, metric, log_decision_now = app.unum, app.uconv_series, app.metric, app.log_decision_now
 
     with st.expander("⚡ Electrical Feasibility Check", expanded=False):
@@ -133,110 +132,7 @@ def render(app):
                   except Exception as _ee2:
                       st.warning(f"Could not read SpeedVsTime: {_ee2}")
 
-              if _elec_result is not None:
-                  if _elec_result.ok:
-                      st.success(_elec_result.summary)
-                  else:
-                      st.error(_elec_result.summary)
-
-                  _cc = st.columns(3)
-                  _fuse_cls = "bad" if _elec_result.fuse_blown else "good"
-                  _cc[0].markdown(
-                      metric("Peak pack current", f"{_elec_result.peak_current_a:.1f}", "A",
-                             _fuse_cls), unsafe_allow_html=True)
-                  _cc[0].markdown(
-                      f'<span class="tag {_fuse_cls}">'
-                      f'{"\U0001f6a8 FUSE LIMIT EXCEEDED" if _elec_result.fuse_blown else "\u2705 Fuse OK"} '
-                      f'(limit {_elec_result.fuse_max_a:.0f} A)</span>',
-                      unsafe_allow_html=True)
-
-                  _cell_cls = "bad" if _elec_result.cell_overcurrent else "good"
-                  _cc[1].markdown(
-                      metric("Peak cell current", f"{_elec_result.peak_cell_current_a:.1f}", "A",
-                             _cell_cls), unsafe_allow_html=True)
-                  _cc[1].markdown(
-                      f'<span class="tag {_cell_cls}">'
-                      f'{"\u26a0\ufe0f CELL OVERCURRENT" if _elec_result.cell_overcurrent else "\u2705 Cell OK"} '
-                      f'(limit {_elec_result.cell_current_limit_a:.1f} A/cell)</span>',
-                      unsafe_allow_html=True)
-
-                  _nrg_cls = "bad" if _elec_result.energy_empty else "good"
-                  _cc[2].markdown(
-                      metric("Lap energy draw", f"{_elec_result.energy_used_kwh:.3f}", "kWh",
-                             _nrg_cls), unsafe_allow_html=True)
-                  _cc[2].markdown(
-                      f'<span class="tag {_nrg_cls}">'
-                      f'{"\U0001f6a8 PACK RUNS DRY" if _elec_result.energy_empty else "\u2705 Energy OK"} '
-                      f'(usable {_elec_result.usable_energy_kwh:.3f} kWh)</span>',
-                      unsafe_allow_html=True)
-
-                  st.write("")
-                  _ceil_kmh = _elec_result.max_safe_speed_ms * 3.6
-                  _ceil_mph = _ceil_kmh / 1.60934
-                  st.markdown(
-                      f'<p class="hint" style="border-left:3px solid '
-                      f'{"#e74c3c" if _elec_result.fuse_blown else "#37e0d0"};'
-                      f'padding-left:10px;">'
-                      f'\u26a1 <b>Fuse-limited speed ceiling:</b> '
-                      f'{_ceil_kmh:.1f} km/h ({_ceil_mph:.1f} mph) continuous. '
-                      f'Above this the {_elec_result.fuse_max_a:.0f} A fuse '
-                      f'({_elec_result.max_safe_power_kw:.1f} kW at '
-                      f'{_elec_params.pack_voltage_v:.0f} V) is the hard constraint — '
-                      f'not the tyres, not the motor.</p>',
-                      unsafe_allow_html=True)
-
-                  st.markdown(f"**Fuse:** {_elec_result.fuse_message}")
-                  st.markdown(f"**Cells:** {_elec_result.cell_message}")
-                  st.markdown(f"**Energy:** {_elec_result.energy_message}")
-                  if _elec_result.warnings:
-                      for _w in _elec_result.warnings:
-                          st.caption(f"\u26a0\ufe0f {_w}")
-                  st.markdown(
-                      f"Average pack current (traction): "
-                      f"**{_elec_result.avg_current_a:.1f} A**")
-
-                  if len(_elec_result.current_profile_a) > 2:
-                      import plotly.graph_objects as _go_ec
-                      _fig_ec = _go_ec.Figure()
-                      _x_ec   = list(range(len(_elec_result.current_profile_a)))
-                      _fig_ec.add_trace(_go_ec.Scatter(
-                          x=_x_ec, y=list(_elec_result.current_profile_a),
-                          name="Pack current (A)",
-                          line=dict(color="#3b7cff", width=2),
-                          fill="tozeroy", fillcolor="rgba(59,124,255,0.10)"))
-                      _fig_ec.add_hline(
-                          y=float(_elec_result.fuse_max_a),
-                          line=dict(color="#e74c3c", dash="dash", width=2),
-                          annotation_text=f"Fuse {_elec_result.fuse_max_a:.0f} A",
-                          annotation_position="top right")
-                      _fig_ec.add_trace(_go_ec.Scatter(
-                          x=_x_ec,
-                          y=uconv_series(list(_elec_result.power_profile_kw), "kW"),
-                          name=units_mod.ulabel("Electrical power (kW)"), yaxis="y2",
-                          line=dict(color="#37e0d0", width=1.5, dash="dot")))
-                      _fig_ec.update_layout(
-                          title="Pack current & electrical power demand along the lap",
-                          xaxis_title="sample (distance proxy)",
-                          yaxis=dict(title="current (A)", color="#3b7cff"),
-                          yaxis2=dict(title=units_mod.ulabel("power (kW)"), overlaying="y",
-                                      side="right", color="#37e0d0"),
-                          height=320,
-                          paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                          font=dict(color="#cdd6df", size=11),
-                          margin=dict(l=0, r=0, t=36, b=0),
-                          legend=dict(bgcolor="rgba(0,0,0,0)"))
-                      st.plotly_chart(_fig_ec, width='stretch', key="elec_current_chart")
-
-                  if st.button("Log electrical check to handover", key="log_elec_check"):
-                      log_decision_now(
-                          "electrics", "Electrical feasibility check",
-                          f"'PASS' if _elec_result.ok else 'FAIL': "
-                          f"peak {_elec_result.peak_current_a:.1f} A / "
-                          f"{_elec_result.fuse_max_a:.0f} A fuse, "
-                          f"{_elec_result.energy_used_kwh:.3f} kWh / "
-                          f"{_elec_result.usable_energy_kwh:.3f} kWh usable. "
-                          f"Ceiling {_elec_result.max_safe_speed_ms * 3.6:.1f} km/h.")
-                      st.success("Logged to handover record.")
+              _electrical_cards(app, _elec_params, _elec_result)
 
           except Exception as _elec_err:
               st.error(f"Could not run the electrical check: {_elec_err}")
@@ -248,3 +144,115 @@ def render(app):
               'the electrical system may not be able to sustain it.</p>',
               unsafe_allow_html=True)
     return _elec_mass, _elec_cda, _elec_crr, _elec_driveff
+
+
+def _electrical_cards(app, _elec_params, _elec_result):
+    """Fuse, pack and cell limits against this lap (V, A, kW)."""
+    import streamlit as st
+    from suspension import units as units_mod
+    log_decision_now, metric, uconv_series = app.log_decision_now, app.metric, app.uconv_series
+
+    if _elec_result is not None:
+        if _elec_result.ok:
+            st.success(_elec_result.summary)
+        else:
+            st.error(_elec_result.summary)
+
+        _cc = st.columns(3)
+        _fuse_cls = "bad" if _elec_result.fuse_blown else "good"
+        _cc[0].markdown(
+            metric("Peak pack current", f"{_elec_result.peak_current_a:.1f}", "A",
+                   _fuse_cls), unsafe_allow_html=True)
+        _cc[0].markdown(
+            f'<span class="tag {_fuse_cls}">'
+            f'{"\U0001f6a8 FUSE LIMIT EXCEEDED" if _elec_result.fuse_blown else "\u2705 Fuse OK"} '
+            f'(limit {_elec_result.fuse_max_a:.0f} A)</span>',
+            unsafe_allow_html=True)
+
+        _cell_cls = "bad" if _elec_result.cell_overcurrent else "good"
+        _cc[1].markdown(
+            metric("Peak cell current", f"{_elec_result.peak_cell_current_a:.1f}", "A",
+                   _cell_cls), unsafe_allow_html=True)
+        _cc[1].markdown(
+            f'<span class="tag {_cell_cls}">'
+            f'{"\u26a0\ufe0f CELL OVERCURRENT" if _elec_result.cell_overcurrent else "\u2705 Cell OK"} '
+            f'(limit {_elec_result.cell_current_limit_a:.1f} A/cell)</span>',
+            unsafe_allow_html=True)
+
+        _nrg_cls = "bad" if _elec_result.energy_empty else "good"
+        _cc[2].markdown(
+            metric("Lap energy draw", f"{_elec_result.energy_used_kwh:.3f}", "kWh",
+                   _nrg_cls), unsafe_allow_html=True)
+        _cc[2].markdown(
+            f'<span class="tag {_nrg_cls}">'
+            f'{"\U0001f6a8 PACK RUNS DRY" if _elec_result.energy_empty else "\u2705 Energy OK"} '
+            f'(usable {_elec_result.usable_energy_kwh:.3f} kWh)</span>',
+            unsafe_allow_html=True)
+
+        st.write("")
+        _ceil_kmh = _elec_result.max_safe_speed_ms * 3.6
+        _ceil_mph = _ceil_kmh / 1.60934
+        st.markdown(
+            f'<p class="hint" style="border-left:3px solid '
+            f'{"#e74c3c" if _elec_result.fuse_blown else "#37e0d0"};'
+            f'padding-left:10px;">'
+            f'\u26a1 <b>Fuse-limited speed ceiling:</b> '
+            f'{_ceil_kmh:.1f} km/h ({_ceil_mph:.1f} mph) continuous. '
+            f'Above this the {_elec_result.fuse_max_a:.0f} A fuse '
+            f'({_elec_result.max_safe_power_kw:.1f} kW at '
+            f'{_elec_params.pack_voltage_v:.0f} V) is the hard constraint — '
+            f'not the tyres, not the motor.</p>',
+            unsafe_allow_html=True)
+
+        st.markdown(f"**Fuse:** {_elec_result.fuse_message}")
+        st.markdown(f"**Cells:** {_elec_result.cell_message}")
+        st.markdown(f"**Energy:** {_elec_result.energy_message}")
+        if _elec_result.warnings:
+            for _w in _elec_result.warnings:
+                st.caption(f"\u26a0\ufe0f {_w}")
+        st.markdown(
+            f"Average pack current (traction): "
+            f"**{_elec_result.avg_current_a:.1f} A**")
+
+        if len(_elec_result.current_profile_a) > 2:
+            import plotly.graph_objects as _go_ec
+            _fig_ec = _go_ec.Figure()
+            _x_ec   = list(range(len(_elec_result.current_profile_a)))
+            _fig_ec.add_trace(_go_ec.Scatter(
+                x=_x_ec, y=list(_elec_result.current_profile_a),
+                name="Pack current (A)",
+                line=dict(color="#3b7cff", width=2),
+                fill="tozeroy", fillcolor="rgba(59,124,255,0.10)"))
+            _fig_ec.add_hline(
+                y=float(_elec_result.fuse_max_a),
+                line=dict(color="#e74c3c", dash="dash", width=2),
+                annotation_text=f"Fuse {_elec_result.fuse_max_a:.0f} A",
+                annotation_position="top right")
+            _fig_ec.add_trace(_go_ec.Scatter(
+                x=_x_ec,
+                y=uconv_series(list(_elec_result.power_profile_kw), "kW"),
+                name=units_mod.ulabel("Electrical power (kW)"), yaxis="y2",
+                line=dict(color="#37e0d0", width=1.5, dash="dot")))
+            _fig_ec.update_layout(
+                title="Pack current & electrical power demand along the lap",
+                xaxis_title="sample (distance proxy)",
+                yaxis=dict(title="current (A)", color="#3b7cff"),
+                yaxis2=dict(title=units_mod.ulabel("power (kW)"), overlaying="y",
+                            side="right", color="#37e0d0"),
+                height=320,
+                paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                font=dict(color="#cdd6df", size=11),
+                margin=dict(l=0, r=0, t=36, b=0),
+                legend=dict(bgcolor="rgba(0,0,0,0)"))
+            st.plotly_chart(_fig_ec, width='stretch', key="elec_current_chart")
+
+        if st.button("Log electrical check to handover", key="log_elec_check"):
+            log_decision_now(
+                "electrics", "Electrical feasibility check",
+                f"'PASS' if _elec_result.ok else 'FAIL': "
+                f"peak {_elec_result.peak_current_a:.1f} A / "
+                f"{_elec_result.fuse_max_a:.0f} A fuse, "
+                f"{_elec_result.energy_used_kwh:.3f} kWh / "
+                f"{_elec_result.usable_energy_kwh:.3f} kWh usable. "
+                f"Ceiling {_elec_result.max_safe_speed_ms * 3.6:.1f} km/h.")
+            st.success("Logged to handover record.")

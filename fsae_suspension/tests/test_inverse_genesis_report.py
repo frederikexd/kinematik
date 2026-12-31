@@ -510,7 +510,7 @@ def test_the_wheel_envelope_line_says_what_the_clearance_is_measured_beyond(tab)
         lines.clear()
         src = (ROOT / "ui" / "inverse_genesis.py").read_text(encoding="utf-8")
         a = src.index("        m = res.winner.envelope_margin_mm")
-        b = src.index("    if res.winner_hp is None:", a)
+        b = src.index("\n\n\n", a)
         import textwrap
         exec(textwrap.dedent(src[a:b]), {"res": NS(winner=NS(envelope_margin_mm=margin),
                                                     wheel_envelope=NS(clearance_mm=gap, rack_travel_mm=27.0)),

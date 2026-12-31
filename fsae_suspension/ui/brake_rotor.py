@@ -14,14 +14,10 @@ def render(app, _bt, _mass, kin):
     """The Brakes ▸ Rotor thermal view. `_bt` is the imported brake_thermal
     module (already verified present by the caller), `_mass` the live car mass,
     `kin` the current kinematics object for the optional lap-sim coupling."""
-    import plotly.graph_objects as go
     import streamlit as st
-    from suspension import analytics as _axn
     from suspension import lapsim as lapsim_mod
-    from suspension import mem_utils as _mem
     from suspension import units as units_mod
     from suspension.dynamics import VehicleDynamics, VehicleParams
-    from ui.shell import AMBER, CYAN, DIM, RED, PLOT_LAYOUT
     unum = app.unum
     umetric = app.umetric
     uval = app.uval
@@ -145,6 +141,18 @@ def render(app, _bt, _mass, kin):
         except Exception as _le:
             st.warning(f"Couldn't run the lap sim ({_le}). Type the average power "
                        "instead.")
+    _lap_heat_trace(app, _bt, _mass, _pad_share, _rotor_share, _tk_air, _tk_area, _tk_bias, _tk_dia, _tk_pwr,
+        _tk_th, _tk_v0, _tk_vent)
+
+
+def _lap_heat_trace(app, _bt, _mass, _pad_share, _rotor_share, _tk_air, _tk_area, _tk_bias, _tk_dia, _tk_pwr, _tk_th,
+                    _tk_v0, _tk_vent):
+    """Rotor and pad temperature over a lap (C), from mass in kg, speed in m/s and power in kW."""
+    import streamlit as st
+    from suspension import units as units_mod
+    from ui import brake_options as _bo_ui
+    record_activity, uconv_series, umetric = app.record_activity, app.uconv_series, app.umetric
+
     if st.session_state.get("brake_lap_meta"):
         st.caption("From lap sim: " + st.session_state["brake_lap_meta"]
                    + ". Power & airflow above are filled from this lap.")
@@ -191,6 +199,115 @@ def render(app, _bt, _mass, kin):
         thickness_mm=_tk_th, dia_min_mm=180.0, dia_max_mm=300.0, n=25,
         vented_fraction=_tk_vent)
     _is_us = units_mod.is_us()
+    _mass_disp = _sweep_plot(_is_us, _single, _sweep)
+    _ft = st.columns(4)
+    _ft_mat = _ft[0].selectbox("Rotor material",
+                               list(_bt.ROTOR_MATERIALS.keys()),
+                               format_func=lambda k: _bt.ROTOR_MATERIALS[k].name,
+                               key="bt_mat")
+    _ft_n = _ft[1].number_input("Stops in the test", 3, 30, value=10, step=1,
+                                key="bt_nstops")
+    _ft_gap = _ft[2].number_input("Cooling gap (s)", 2.0, 20.0, value=6.0,
+                                  step=1.0, key="bt_gap",
+                                  help="Seconds of cruise-cooling between stops.")
+    _ft_duct = _ft[3].slider("Brake-duct airflow gain", 1.0, 3.0, 1.0, 0.1,
+                             key="bt_duct", help="1.0 = no duct. A good cooling "
+                             "duct raises local airflow 2–3×.")
+
+    # Capture the material + test conditions for the Documentation report.
+    try:
+        record_activity("brakes", "material",
+                        f"Rotor material: {_bt.ROTOR_MATERIALS[_ft_mat].name}")
+        record_activity("brakes", "condition",
+                        f"Fade test: {int(_ft_n)} stops, {_ft_gap:g}s cooling gap, "
+                        f"{_ft_duct:g}× duct airflow")
+    except Exception:
+        pass
+
+    _tn = _bt.TwoNodeParams(
+        rotor_mat=_ft_mat, diameter_mm=_tk_dia, thickness_mm=_tk_th,
+        vented_fraction=_tk_vent, area_factor=float(_tk_area),
+        duct_gain=float(_ft_duct), pad_heat_fraction=_pad_share)
+    _pw, _vs, _dt = _bt.fade_test_power_series(
+        mass_kg=_mass, v0_ms=_tk_v0 / 3.6, front_bias=_tk_bias,
+        n_stops=int(_ft_n), gap_s=float(_ft_gap))
+    _trace = _fade_trace(app, _bt, _dt, _ft_mat, _pw, _tn, _vs)
+
+    _bo_ui.render(_tk_dia, _tk_th, _tk_v0 / 3.6, _single.q_per_rotor_j, _trace.rotor_mass_kg, float(_tk_area),
+                  _ft_mat)
+
+    # ---- Material comparison: same test, every material ---------------------
+    with st.expander("Compare rotor materials on this exact fade test"):
+        _rows = []
+        _mc_uT = units_mod.label("°C")
+        _mc_uM = "lb" if units_mod.is_us() else "g"
+        for _mk in _bt.ROTOR_MATERIALS:
+            _tt = _bt.TwoNodeRotorPad(_bt.TwoNodeParams(
+                rotor_mat=_mk, diameter_mm=_tk_dia, thickness_mm=_tk_th,
+                vented_fraction=_tk_vent, area_factor=float(_tk_area),
+                duct_gain=float(_ft_duct), pad_heat_fraction=_pad_share)).simulate(_pw, _dt, v_series=_vs)
+            _m = _bt.ROTOR_MATERIALS[_mk]
+            _mass_disp = (round(units_mod.from_metric(_tt.rotor_mass_kg, "kg"), 2)
+                          if units_mod.is_us() else round(_tt.rotor_mass_kg * 1000))
+            _rows.append({
+                "Material": _m.name,
+                f"Rotor mass ({_mc_uM})": _mass_disp,
+                f"Peak rotor ({_mc_uT})": round(
+                    units_mod.from_metric(_tt.T_rotor_peak_c, "°C")),
+                f"Ceiling ({_mc_uT})": round(
+                    units_mod.from_metric(_m.T_max_c, "°C")),
+                "Verdict": "⚠ over limit" if _tt.over_material_limit else "ok",
+            })
+        st.dataframe(_rows, width="stretch", hide_index=True)
+        st.caption("Lighter isn't free: carbon-carbon and Al-MMC cut mass hard "
+                   "but Al-MMC's low ceiling can be exceeded under heavy braking, "
+                   "and carbon only works once it's hot. Read mass AND verdict "
+                   "together.")
+
+    # ---- Cooling-duct spec: invert the equilibrium --------------------------
+    with st.expander("What cooling duct do I need?"):
+        _dt_c = st.columns(2)
+        _duct_uT = units_mod.label("°C")
+        # Input shows/accepts the active unit; we store the metric value.
+        _tgt_default = units_mod.from_metric(500.0, "°C")
+        _tgt_lo = units_mod.from_metric(200.0, "°C")
+        _tgt_hi = units_mod.from_metric(700.0, "°C")
+        _tgt_step = units_mod.from_metric_delta(25.0, "°C")
+        _T_tgt_disp = _dt_c[0].number_input(
+            f"Target rotor temp ({_duct_uT})", _tgt_lo, _tgt_hi,
+            value=_tgt_default, step=_tgt_step, key="bt_ttgt",
+            help="Keep the rotor at/below this over the stint.")
+        _T_tgt = units_mod.to_metric(_T_tgt_disp, "°C")   # back to °C for the model
+        _req = _bt.required_duct_gain(
+            p_brake_avg_w=_tk_pwr, v_work_ms=_tk_air / 3.6, diameter_mm=_tk_dia,
+            T_target_c=float(_T_tgt))
+        if _req["achievable_unducted"]:
+            _dt_c[1].success(f"No duct needed — the bare rotor holds "
+                             f"{_T_tgt_disp:.0f} {_duct_uT} at this power.")
+        else:
+            _dt_c[1].warning(f"Need a duct raising airflow ≈"
+                             f"{_req['required_duct_gain']:.1f}× "
+                             f"(h {_req['h_unducted_w_m2K']:.0f}→"
+                             f"{_req['h_needed_w_m2K']:.0f} W/m²K) to hold "
+                             f"{_T_tgt_disp:.0f} {_duct_uT}.")
+
+    _rotor_tools(app, _bt, _mass, _pad_share, _rows, _tk_area, _tk_bias, _tk_v0)
+
+    if _single.synthesized:
+        st.caption("⚠ Synthesized: equations are exact energy balances, but "
+                   "material c_p/density, convection h and the heat-split are "
+                   "representative (uncalibrated) values. Right shape, invented "
+                   "magnitudes — triage with these, confirm absolute temperatures "
+                   "in Ansys.")
+
+
+def _sweep_plot(_is_us, _single, _sweep):
+    """Rotor mass (kg) against peak temperature (C) for every size tried."""
+    import plotly.graph_objects as go
+    import streamlit as st
+    from suspension import units as units_mod
+    from ui.shell import AMBER, CYAN, PLOT_LAYOUT
+
     # mass axis: g in metric, lb in US; temp axis: °C / °F
     _mass_unit_lbl = "lb" if _is_us else "g"
     _tmp_unit_lbl = units_mod.label("°C")
@@ -232,37 +349,17 @@ def render(app, _bt, _mass, kin):
                 'single-stop number misses thermal <i>accumulation</i>; this '
                 'shows the rotor (and pad) climbing run to run.</p>',
                 unsafe_allow_html=True)
-    _ft = st.columns(4)
-    _ft_mat = _ft[0].selectbox("Rotor material",
-                               list(_bt.ROTOR_MATERIALS.keys()),
-                               format_func=lambda k: _bt.ROTOR_MATERIALS[k].name,
-                               key="bt_mat")
-    _ft_n = _ft[1].number_input("Stops in the test", 3, 30, value=10, step=1,
-                                key="bt_nstops")
-    _ft_gap = _ft[2].number_input("Cooling gap (s)", 2.0, 20.0, value=6.0,
-                                  step=1.0, key="bt_gap",
-                                  help="Seconds of cruise-cooling between stops.")
-    _ft_duct = _ft[3].slider("Brake-duct airflow gain", 1.0, 3.0, 1.0, 0.1,
-                             key="bt_duct", help="1.0 = no duct. A good cooling "
-                             "duct raises local airflow 2–3×.")
+    return _mass_disp
 
-    # Capture the material + test conditions for the Documentation report.
-    try:
-        record_activity("brakes", "material",
-                        f"Rotor material: {_bt.ROTOR_MATERIALS[_ft_mat].name}")
-        record_activity("brakes", "condition",
-                        f"Fade test: {int(_ft_n)} stops, {_ft_gap:g}s cooling gap, "
-                        f"{_ft_duct:g}× duct airflow")
-    except Exception:
-        pass
 
-    _tn = _bt.TwoNodeParams(
-        rotor_mat=_ft_mat, diameter_mm=_tk_dia, thickness_mm=_tk_th,
-        vented_fraction=_tk_vent, area_factor=float(_tk_area),
-        duct_gain=float(_ft_duct), pad_heat_fraction=_pad_share)
-    _pw, _vs, _dt = _bt.fade_test_power_series(
-        mass_kg=_mass, v0_ms=_tk_v0 / 3.6, front_bias=_tk_bias,
-        n_stops=int(_ft_n), gap_s=float(_ft_gap))
+def _fade_trace(app, _bt, _dt, _ft_mat, _pw, _tn, _vs):
+    """Pad fade over the lap: temperature in C, time step in s."""
+    import plotly.graph_objects as go
+    import streamlit as st
+    from suspension import units as units_mod
+    from ui.shell import AMBER, CYAN, PLOT_LAYOUT, RED
+    record_activity, uconv_series, umetric = app.record_activity, app.uconv_series, app.umetric
+
     _trace = _bt.TwoNodeRotorPad(_tn).simulate(_pw, _dt, v_series=_vs)
 
     _ftm = st.columns(3)
@@ -383,64 +480,14 @@ def render(app, _bt, _mass, kin):
         elif _od.crack_risk == "elevated":
             st.warning("Elevated crack risk — worth meshing to check the surface "
                        "stress, not just the bulk temperature.")
+    return _trace
 
-    _bo_ui.render(_tk_dia, _tk_th, _tk_v0 / 3.6, _single.q_per_rotor_j, _trace.rotor_mass_kg, float(_tk_area),
-                  _ft_mat)
 
-    # ---- Material comparison: same test, every material ---------------------
-    with st.expander("Compare rotor materials on this exact fade test"):
-        _rows = []
-        _mc_uT = units_mod.label("°C")
-        _mc_uM = "lb" if units_mod.is_us() else "g"
-        for _mk in _bt.ROTOR_MATERIALS:
-            _tt = _bt.TwoNodeRotorPad(_bt.TwoNodeParams(
-                rotor_mat=_mk, diameter_mm=_tk_dia, thickness_mm=_tk_th,
-                vented_fraction=_tk_vent, area_factor=float(_tk_area),
-                duct_gain=float(_ft_duct), pad_heat_fraction=_pad_share)).simulate(_pw, _dt, v_series=_vs)
-            _m = _bt.ROTOR_MATERIALS[_mk]
-            _mass_disp = (round(units_mod.from_metric(_tt.rotor_mass_kg, "kg"), 2)
-                          if units_mod.is_us() else round(_tt.rotor_mass_kg * 1000))
-            _rows.append({
-                "Material": _m.name,
-                f"Rotor mass ({_mc_uM})": _mass_disp,
-                f"Peak rotor ({_mc_uT})": round(
-                    units_mod.from_metric(_tt.T_rotor_peak_c, "°C")),
-                f"Ceiling ({_mc_uT})": round(
-                    units_mod.from_metric(_m.T_max_c, "°C")),
-                "Verdict": "⚠ over limit" if _tt.over_material_limit else "ok",
-            })
-        st.dataframe(_rows, width="stretch", hide_index=True)
-        st.caption("Lighter isn't free: carbon-carbon and Al-MMC cut mass hard "
-                   "but Al-MMC's low ceiling can be exceeded under heavy braking, "
-                   "and carbon only works once it's hot. Read mass AND verdict "
-                   "together.")
-
-    # ---- Cooling-duct spec: invert the equilibrium --------------------------
-    with st.expander("What cooling duct do I need?"):
-        _dt_c = st.columns(2)
-        _duct_uT = units_mod.label("°C")
-        # Input shows/accepts the active unit; we store the metric value.
-        _tgt_default = units_mod.from_metric(500.0, "°C")
-        _tgt_lo = units_mod.from_metric(200.0, "°C")
-        _tgt_hi = units_mod.from_metric(700.0, "°C")
-        _tgt_step = units_mod.from_metric_delta(25.0, "°C")
-        _T_tgt_disp = _dt_c[0].number_input(
-            f"Target rotor temp ({_duct_uT})", _tgt_lo, _tgt_hi,
-            value=_tgt_default, step=_tgt_step, key="bt_ttgt",
-            help="Keep the rotor at/below this over the stint.")
-        _T_tgt = units_mod.to_metric(_T_tgt_disp, "°C")   # back to °C for the model
-        _req = _bt.required_duct_gain(
-            p_brake_avg_w=_tk_pwr, v_work_ms=_tk_air / 3.6, diameter_mm=_tk_dia,
-            T_target_c=float(_T_tgt))
-        if _req["achievable_unducted"]:
-            _dt_c[1].success(f"No duct needed — the bare rotor holds "
-                             f"{_T_tgt_disp:.0f} {_duct_uT} at this power.")
-        else:
-            _dt_c[1].warning(f"Need a duct raising airflow ≈"
-                             f"{_req['required_duct_gain']:.1f}× "
-                             f"(h {_req['h_unducted_w_m2K']:.0f}→"
-                             f"{_req['h_needed_w_m2K']:.0f} W/m²K) to hold "
-                             f"{_T_tgt_disp:.0f} {_duct_uT}.")
+def _rotor_tools(app, _bt, _mass, _pad_share, _rows, _tk_area, _tk_bias, _tk_v0):
+    """The fade check, the rotor comparison and the optimizer (temperature in C, sizes in mm)."""
+    import streamlit as st
+    from suspension import analytics as _axn, units as units_mod
+    _kk_frame_tag, unum = app.kk_frame_tag, app.unum
 
     # ---- ROTOR OPTIMISER: own the loop, mesh only the winners ---------------
     st.markdown('<p class="hint" style="margin:12px 0 2px;border-top:2px solid '
@@ -561,333 +608,346 @@ def render(app, _bt, _mass, kin):
         def _T(c):  # absolute temperature
             return units_mod.from_metric(c, "°C")
 
-        def _Td(c):  # temperature difference (margin)
-            return units_mod.from_metric_delta(c, "°C")
+        _optimizer_result(app, _T, _bt, _opt_nstops, _optres, _rows, _uL, _uM, _uT)
 
-        def _L(mm):
-            return units_mod.from_metric(mm, "mm")
 
-        def _M(kg):
-            return units_mod.from_metric(kg, "kg") if units_mod.is_us() else kg * 1000.0
+def _optimizer_result(app, _T, _bt, _opt_nstops, _optres, _rows, _uL, _uM, _uT):
+    """The rotors the optimizer kept: mass in kg, temperature in C, sizes in mm."""
+    import plotly.graph_objects as go
+    import streamlit as st
+    from suspension import units as units_mod
+    from ui.shell import AMBER, CYAN, DIM, PLOT_LAYOUT, RED
+    _kk_frame_tag = app.kk_frame_tag
 
-        if _optres.best is None:
-            st.error(f"No rotor in the searched space stays under "
-                     f"{_T(_optres.constraint_c):.0f} {_uT} over {int(_opt_nstops)} "
-                     f"stops ({_optres.n_evaluated} candidates checked). Raise the "
-                     "temp limit, add brake-duct airflow, vent the rotor, or accept "
-                     "a bigger/heavier disc — then re-optimise.")
-        else:
-            _b = _optres.best
-            _bm = _bt.ROTOR_MATERIALS[_b.material]
-            st.success(
-                f"**Lightest rotor that survives:** {_bm.name}, "
-                f"⌀{_L(_b.diameter_mm):.1f} × {_L(_b.thickness_mm):.2f} {_uL}, "
-                f"vent {_b.vented_fraction:.0%} → "
-                f"**{_M(_b.rotor_mass_kg):.{1 if units_mod.is_us() else 0}f} {_uM}**, "
-                f"peak {_T(_b.T_rotor_peak_c):.0f} {_uT} "
-                f"({_Td(_b.margin_c):.0f} {_uT} under the {_T(_b.T_limit_c):.0f} "
-                f"{_uT} limit). Searched {_optres.n_evaluated} geometries; "
-                f"{len(_optres.feasible)} feasible.")
+    def _Td(c):  # temperature difference (margin)
+        return units_mod.from_metric_delta(c, "°C")
 
-            # Pareto scatter: every candidate, feasible vs not, Pareto front, winner
-            _fig_op = go.Figure()
-            _infeas = [c for c in _optres.candidates if not c.feasible]
-            _feas = _optres.feasible
-            if _infeas:
-                _fig_op.add_trace(go.Scatter(
-                    x=[_M(c.rotor_mass_kg) for c in _infeas],
-                    y=[_T(c.T_rotor_peak_c) for c in _infeas], mode="markers",
-                    marker=dict(color=DIM, size=5, opacity=0.4),
-                    name="over limit", hoverinfo="skip"))
-            if _feas:
-                _fig_op.add_trace(go.Scatter(
-                    x=[_M(c.rotor_mass_kg) for c in _feas],
-                    y=[_T(c.T_rotor_peak_c) for c in _feas], mode="markers",
-                    marker=dict(color=CYAN, size=6, opacity=0.55),
-                    name="feasible", hoverinfo="skip"))
+    def _L(mm):
+        return units_mod.from_metric(mm, "mm")
+
+    def _M(kg):
+        return units_mod.from_metric(kg, "kg") if units_mod.is_us() else kg * 1000.0
+
+    if _optres.best is None:
+        st.error(f"No rotor in the searched space stays under "
+                 f"{_T(_optres.constraint_c):.0f} {_uT} over {int(_opt_nstops)} "
+                 f"stops ({_optres.n_evaluated} candidates checked). Raise the "
+                 "temp limit, add brake-duct airflow, vent the rotor, or accept "
+                 "a bigger/heavier disc — then re-optimise.")
+    else:
+        _b = _optres.best
+        _bm = _bt.ROTOR_MATERIALS[_b.material]
+        st.success(
+            f"**Lightest rotor that survives:** {_bm.name}, "
+            f"⌀{_L(_b.diameter_mm):.1f} × {_L(_b.thickness_mm):.2f} {_uL}, "
+            f"vent {_b.vented_fraction:.0%} → "
+            f"**{_M(_b.rotor_mass_kg):.{1 if units_mod.is_us() else 0}f} {_uM}**, "
+            f"peak {_T(_b.T_rotor_peak_c):.0f} {_uT} "
+            f"({_Td(_b.margin_c):.0f} {_uT} under the {_T(_b.T_limit_c):.0f} "
+            f"{_uT} limit). Searched {_optres.n_evaluated} geometries; "
+            f"{len(_optres.feasible)} feasible.")
+
+        # Pareto scatter: every candidate, feasible vs not, Pareto front, winner
+        _fig_op = go.Figure()
+        _infeas = [c for c in _optres.candidates if not c.feasible]
+        _feas = _optres.feasible
+        if _infeas:
             _fig_op.add_trace(go.Scatter(
-                x=[_M(c.rotor_mass_kg) for c in _optres.pareto],
-                y=[_T(c.T_rotor_peak_c) for c in _optres.pareto],
-                mode="lines+markers", line=dict(color=AMBER, width=3),
-                marker=dict(size=7),
-                text=[f"{_bt.ROTOR_MATERIALS[c.material].name} "
-                      f"⌀{_L(c.diameter_mm):.1f} {_L(c.thickness_mm):.2f}{_uL} "
-                      f"vent{c.vented_fraction:.0%}"
-                      for c in _optres.pareto],
-                hovertemplate="%{text}<br>%{x:.1f} " + _uM + "<br>%{y:.0f} " + _uT
-                + "<extra></extra>",
-                name="Pareto front (mesh these)"))
+                x=[_M(c.rotor_mass_kg) for c in _infeas],
+                y=[_T(c.T_rotor_peak_c) for c in _infeas], mode="markers",
+                marker=dict(color=DIM, size=5, opacity=0.4),
+                name="over limit", hoverinfo="skip"))
+        if _feas:
             _fig_op.add_trace(go.Scatter(
-                x=[_M(_b.rotor_mass_kg)], y=[_T(_b.T_rotor_peak_c)],
-                mode="markers", marker=dict(color=RED, size=15, symbol="star"),
-                name="lightest feasible", hovertemplate="winner<extra></extra>"))
-            _fig_op.add_hline(y=_T(_optres.constraint_c), line_dash="dash",
-                              line_color="#ff5a52",
-                              annotation_text=f"limit {_T(_optres.constraint_c):.0f}{_uT}")
-            _fig_op.update_layout(**PLOT_LAYOUT,
-                                  title="Design space — every rotor, the Pareto "
-                                  "front, and the winner",
-                                  xaxis_title=f"rotor mass ({_uM})",
-                                  yaxis_title=f"peak rotor temp over fade test ({_uT})",
-                                  height=420)
-            st.plotly_chart(_fig_op, width="stretch")
+                x=[_M(c.rotor_mass_kg) for c in _feas],
+                y=[_T(c.T_rotor_peak_c) for c in _feas], mode="markers",
+                marker=dict(color=CYAN, size=6, opacity=0.55),
+                name="feasible", hoverinfo="skip"))
+        _fig_op.add_trace(go.Scatter(
+            x=[_M(c.rotor_mass_kg) for c in _optres.pareto],
+            y=[_T(c.T_rotor_peak_c) for c in _optres.pareto],
+            mode="lines+markers", line=dict(color=AMBER, width=3),
+            marker=dict(size=7),
+            text=[f"{_bt.ROTOR_MATERIALS[c.material].name} "
+                  f"⌀{_L(c.diameter_mm):.1f} {_L(c.thickness_mm):.2f}{_uL} "
+                  f"vent{c.vented_fraction:.0%}"
+                  for c in _optres.pareto],
+            hovertemplate="%{text}<br>%{x:.1f} " + _uM + "<br>%{y:.0f} " + _uT
+            + "<extra></extra>",
+            name="Pareto front (mesh these)"))
+        _fig_op.add_trace(go.Scatter(
+            x=[_M(_b.rotor_mass_kg)], y=[_T(_b.T_rotor_peak_c)],
+            mode="markers", marker=dict(color=RED, size=15, symbol="star"),
+            name="lightest feasible", hovertemplate="winner<extra></extra>"))
+        _fig_op.add_hline(y=_T(_optres.constraint_c), line_dash="dash",
+                          line_color="#ff5a52",
+                          annotation_text=f"limit {_T(_optres.constraint_c):.0f}{_uT}")
+        _fig_op.update_layout(**PLOT_LAYOUT,
+                              title="Design space — every rotor, the Pareto "
+                              "front, and the winner",
+                              xaxis_title=f"rotor mass ({_uM})",
+                              yaxis_title=f"peak rotor temp over fade test ({_uT})",
+                              height=420)
+        st.plotly_chart(_fig_op, width="stretch")
 
-            # the handful worth meshing: knee of the feasible Pareto front
-            _had_crack = st.session_state.get("bt_opt_had_crack", False)
-            _knee = _optres.pareto[:6]
-            _uT = units_mod.label("°C")       # °C or °F
-            _uL = units_mod.label("mm")       # mm or in
-            _uM = units_mod.label("kg")       # kg or lb
-            _uS = units_mod.label("MPa")      # MPa or ksi
+        # the handful worth meshing: knee of the feasible Pareto front
+        _had_crack = st.session_state.get("bt_opt_had_crack", False)
+        _knee = _optres.pareto[:6]
+        _uT = units_mod.label("°C")       # °C or °F
+        _uL = units_mod.label("mm")       # mm or in
+        _uM = units_mod.label("kg")       # kg or lb
+        _uS = units_mod.label("MPa")      # MPa or ksi
 
-            def _cT(c_celsius):
-                return round(units_mod.from_metric(c_celsius, "°C"))
+        def _cT(c_celsius):
+            return round(units_mod.from_metric(c_celsius, "°C"))
 
-            def _cL(mm):
-                return round(units_mod.from_metric(mm, "mm"), 1)
+        def _cL(mm):
+            return round(units_mod.from_metric(mm, "mm"), 1)
 
-            _rows = []
-            for c in _knee:
-                _row = {
-                    "Material": _bt.ROTOR_MATERIALS[c.material].name,
-                    f"⌀ ({_uL})": _cL(c.diameter_mm),
-                    f"Thick ({_uL})": _cL(c.thickness_mm),
-                    "Vent": f"{c.vented_fraction:.0%}",
-                    f"Mass ({_uM})": round(
-                        units_mod.from_metric(c.rotor_mass_kg, "kg"), 2),
-                    f"Peak ({_uT})": _cT(c.T_rotor_peak_c),
-                    # margin is a temperature DIFFERENCE: factor only, no +32 offset
-                    f"Margin ({_uT})": round(
-                        units_mod.from_metric_delta(c.margin_c, "°C")),
-                }
-                if _had_crack:
-                    _row[f"Surface ({_uT})"] = _cT(c.T_surface_peak_c)
-                    _row[f"Stress ({_uS})"] = round(
-                        units_mod.from_metric(c.sigma_peak_mpa, "MPa"), 1)
-                    _row["Crack"] = c.crack_risk
-                _rows.append(_row)
-            st.markdown("**Short-list to mesh in Ansys** (lightest feasible "
-                        "geometries):")
-            st.dataframe(_rows, width="stretch", hide_index=True)
-            _extra = (" Crack-risk was screened too, so these survivors are clear "
-                      "on both bulk temperature AND surface-gradient stress."
-                      if _had_crack else "")
-            st.caption("These are 0-D/transient survivors — confirm the hot-spot, "
-                       "coning and stress in Ansys on this short-list. The model "
-                       "found them; the FEA verifies them." + _extra)
-
-            # ---- EXPORT TO CAD (DXF) --------------------------------------- #
-            st.markdown("---")
-            st.markdown("##### 📐 Export to CAD")
-            st.markdown(
-                '<p class="hint">Generate a 2-D DXF profile for each short-list '
-                'rotor. Drop the file straight into SolidWorks / Fusion 360 / FreeCAD '
-                'as a sketch, revolve it to get the 3-D solid, then mesh in Ansys — '
-                'zero manual geometry entry.</p>',
-                unsafe_allow_html=True)
-
-            _dxf_sel_labels = {
-                i: (f"{_bt.ROTOR_MATERIALS[c.material].name} "
-                    f"⌀{_cL(c.diameter_mm):.1f} × {_cL(c.thickness_mm):.2f} {_uL} "
-                    f"vent {c.vented_fraction:.0%}")
-                for i, c in enumerate(_knee)
+        _rows = []
+        for c in _knee:
+            _row = {
+                "Material": _bt.ROTOR_MATERIALS[c.material].name,
+                f"⌀ ({_uL})": _cL(c.diameter_mm),
+                f"Thick ({_uL})": _cL(c.thickness_mm),
+                "Vent": f"{c.vented_fraction:.0%}",
+                f"Mass ({_uM})": round(
+                    units_mod.from_metric(c.rotor_mass_kg, "kg"), 2),
+                f"Peak ({_uT})": _cT(c.T_rotor_peak_c),
+                # margin is a temperature DIFFERENCE: factor only, no +32 offset
+                f"Margin ({_uT})": round(
+                    units_mod.from_metric_delta(c.margin_c, "°C")),
             }
-            _dxf_pick = st.selectbox(
-                "Rotor to export",
-                options=list(_dxf_sel_labels.keys()),
-                format_func=lambda i: _dxf_sel_labels[i],
-                key="bt_dxf_pick",
-                help="Pick one of the short-listed geometries; the DXF will contain "
-                     "the half-section profile ready for revolution.")
+            if _had_crack:
+                _row[f"Surface ({_uT})"] = _cT(c.T_surface_peak_c)
+                _row[f"Stress ({_uS})"] = round(
+                    units_mod.from_metric(c.sigma_peak_mpa, "MPa"), 1)
+                _row["Crack"] = c.crack_risk
+            _rows.append(_row)
+        st.markdown("**Short-list to mesh in Ansys** (lightest feasible "
+                    "geometries):")
+        st.dataframe(_rows, width="stretch", hide_index=True)
+        _extra = (" Crack-risk was screened too, so these survivors are clear "
+                  "on both bulk temperature AND surface-gradient stress."
+                  if _had_crack else "")
+        st.caption("These are 0-D/transient survivors — confirm the hot-spot, "
+                   "coning and stress in Ansys on this short-list. The model "
+                   "found them; the FEA verifies them." + _extra)
 
-            def _make_rotor_dxf(cand) -> bytes:
-                """Build a minimal DXF R12 with the rotor half-section profile."""
-                _dxf_is_us = units_mod.is_us()
-                _r_mm   = cand.diameter_mm / 2.0
-                _h_mm   = cand.thickness_mm
-                _hub_mm = _r_mm * 0.25
-                _vnt_mm = _r_mm * cand.vented_fraction
+        # ---- EXPORT TO CAD (DXF) --------------------------------------- #
+        st.markdown("---")
+        st.markdown("##### 📐 Export to CAD")
+        st.markdown(
+            '<p class="hint">Generate a 2-D DXF profile for each short-list '
+            'rotor. Drop the file straight into SolidWorks / Fusion 360 / FreeCAD '
+            'as a sketch, revolve it to get the 3-D solid, then mesh in Ansys — '
+            'zero manual geometry entry.</p>',
+            unsafe_allow_html=True)
 
-                def _cv(mm_val):
-                    return units_mod.from_metric(mm_val, "mm")
+        _dxf_sel_labels = {
+            i: (f"{_bt.ROTOR_MATERIALS[c.material].name} "
+                f"⌀{_cL(c.diameter_mm):.1f} × {_cL(c.thickness_mm):.2f} {_uL} "
+                f"vent {c.vented_fraction:.0%}")
+            for i, c in enumerate(_knee)
+        }
+        _dxf_pick = st.selectbox(
+            "Rotor to export",
+            options=list(_dxf_sel_labels.keys()),
+            format_func=lambda i: _dxf_sel_labels[i],
+            key="bt_dxf_pick",
+            help="Pick one of the short-listed geometries; the DXF will contain "
+                 "the half-section profile ready for revolution.")
 
-                r      = _cv(_r_mm)
-                h      = _cv(_h_mm)
-                hub_r  = _cv(_hub_mm)
-                vent_r = _cv(_vnt_mm)
-                _gap   = _cv(5.0)
-                _th    = _cv(4.0)
-                _ts    = _cv(5.5)
-                _insunits = "1" if _dxf_is_us else "4"
-                _unit_lbl = "in" if _dxf_is_us else "mm"
-                mat_name  = _bt.ROTOR_MATERIALS[cand.material].name
+        _rotor_dxf_export(app, _bt, _dxf_pick, _knee)
 
-                lines = []
-                def L(*parts):
-                    lines.append("".join(str(p) for p in parts))
 
-                L("  0\nSECTION")
-                L("  2\nHEADER")
-                L("  9\n$ACADVER")
-                L("  1\nAC1009")
-                L("  9\n$INSUNITS")
-                L(" 70\n", _insunits)
-                L("  0\nENDSEC")
-                L("  0\nSECTION")
-                L("  2\nTABLES")
-                L("  0\nTABLE")
-                L("  2\nLAYER")
-                L(" 70\n3")
-                for lyr, col in (("PROFILE", 7), ("CENTRELINE", 1), ("ANNOTATION", 3)):
-                    L("  0\nLAYER")
-                    L("  2\n", lyr)
-                    L(" 70\n0")
-                    L(" 62\n", col)
-                    L("  6\nCONTINUOUS")
-                L("  0\nENDTAB")
-                L("  0\nENDSEC")
-                L("  0\nSECTION")
-                L("  2\nENTITIES")
-                profile_pts = [(hub_r, 0.0), (r, 0.0), (r, h), (hub_r, h)]
-                L("  0\nPOLYLINE")
-                L("  8\nPROFILE")
-                L(" 66\n1")
-                L(" 70\n1")
-                L(" 10\n0.0")
-                L(" 20\n0.0")
-                L(" 30\n0.0")
-                for px, py in profile_pts:
-                    L("  0\nVERTEX")
-                    L("  8\nPROFILE")
-                    L(" 10\n", f"{px:.5f}")
-                    L(" 20\n", f"{py:.5f}")
-                    L(" 30\n0.0")
-                L("  0\nSEQEND")
-                L("  8\nPROFILE")
-                L("  0\nLINE")
-                L("  8\nCENTRELINE")
-                L(" 10\n0.0")
-                L(" 20\n", f"{-_gap:.5f}")
-                L(" 30\n0.0")
-                L(" 11\n", f"{r * 1.1:.5f}")
-                L(" 21\n", f"{-_gap:.5f}")
-                L(" 31\n0.0")
-                if cand.vented_fraction > 0:
-                    L("  0\nLINE")
-                    L("  8\nANNOTATION")
-                    L(" 10\n", f"{vent_r:.5f}")
-                    L(" 20\n0.0")
-                    L(" 30\n0.0")
-                    L(" 11\n", f"{vent_r:.5f}")
-                    L(" 21\n", f"{h:.5f}")
-                    L(" 31\n0.0")
-                if _dxf_is_us:
-                    _od_str  = f"OD {r*2:.4f} in  thick {h:.4f} in  vent {cand.vented_fraction:.0%}"
-                    _hub_str = f"hub bore ~{hub_r*2:.4f} in (25% OD, adjust to PCD)"
-                    _ax_str  = f"Units: in  |  Revolve about centre-line (Y={-_gap:.4f})"
-                else:
-                    _od_str  = f"OD {r*2:.1f} mm  thick {h:.2f} mm  vent {cand.vented_fraction:.0%}"
-                    _hub_str = f"hub bore ~{hub_r*2:.1f} mm (25% OD, adjust to PCD)"
-                    _ax_str  = f"Units: mm  |  Revolve about centre-line (Y={-_gap:.1f})"
-                _rotor_ann = [f"KinematiK Rotor - {mat_name}", _od_str, _hub_str, _ax_str]
-                _rtag = _kk_frame_tag()
-                if _rtag:
-                    _rotor_ann.append(_rtag)
-                for ti, txt in enumerate(_rotor_ann):
-                    L("  0\nTEXT")
-                    L("  8\nANNOTATION")
-                    L(" 10\n0.0")
-                    L(" 20\n", f"{h + _gap + ti * _ts:.5f}")
-                    L(" 30\n0.0")
-                    L(" 40\n", f"{_th:.5f}")
-                    L("  1\n", txt)
-                L("  0\nENDSEC")
-                L("  0\nEOF")
-                return "\n".join(lines).encode("ascii", errors="replace")
+def _rotor_dxf_export(app, _bt, _dxf_pick, _knee):
+    """The chosen rotor as a DXF half section (mm)."""
+    import streamlit as st
+    from suspension import mem_utils as _mem, units as units_mod
+    _kk_frame_tag = app.kk_frame_tag
 
-            _dxf_cand = _knee[_dxf_pick]
-            _dxf_is_us = units_mod.is_us()
-            if _dxf_is_us:
-                _fn_d = units_mod.from_metric(_dxf_cand.diameter_mm, "mm")
-                _fn_t = units_mod.from_metric(_dxf_cand.thickness_mm, "mm")
-                _fn_unit = "in"
-            else:
-                _fn_d = _dxf_cand.diameter_mm
-                _fn_t = _dxf_cand.thickness_mm
-                _fn_unit = "mm"
-            _dxf_fname = (
-                f"rotor_{_bt.ROTOR_MATERIALS[_dxf_cand.material].name}"
-                f"_D{_fn_d:.{'3f' if _dxf_is_us else '0f'}}"
-                f"_T{_fn_t:.{'4f' if _dxf_is_us else '1f'}}"
-                f"_{_fn_unit}"
-                f"_V{int(_dxf_cand.vented_fraction*100)}pct.dxf"
-            )
-            _dxf_bytes = _make_rotor_dxf(_dxf_cand)
-            _dxf_col_a, _dxf_col_b = st.columns([2, 3])
-            _dxf_col_a.download_button(
-                "⬇ Download DXF",
-                data=_dxf_bytes,
-                file_name=_dxf_fname,
-                mime="application/dxf",
-                key="bt_dxf_download",
-                help=(
-                    "DXF R12 in inches ($INSUNITS=1) — open in SolidWorks, "
-                    "Fusion 360, FreeCAD, or AutoCAD. Revolve the profile "
-                    "around the centre-line to get the 3-D solid."
-                    if _dxf_is_us else
-                    "DXF R12 in millimetres ($INSUNITS=4) — open in SolidWorks, "
-                    "Fusion 360, FreeCAD, or AutoCAD. Revolve the profile "
-                    "around the centre-line to get the 3-D solid."
-                ))
-            # Immediately free up the memory holding those DXF text blocks. The
-            # del frees it now; the collection is throttled to avoid a per-rerun
-            # stall (st.tabs executes this code on every interaction).
-            del _dxf_bytes
-            _mem.maybe_collect()
-            if _dxf_is_us:
-                _od_in  = units_mod.from_metric(_dxf_cand.diameter_mm, "mm")
-                _th_in  = units_mod.from_metric(_dxf_cand.thickness_mm, "mm")
-                _hub_in = units_mod.from_metric(_dxf_cand.diameter_mm * 0.25, "mm")
-                _mass_lb = units_mod.from_metric(_dxf_cand.rotor_mass_kg, "kg")
-                _Tpk_f  = units_mod.from_metric(_dxf_cand.T_rotor_peak_c, "°C")
-                _mg_f   = units_mod.from_metric_delta(_dxf_cand.margin_c, "°C")
-                _cfg_lines = [
-                    "# KinematiK rotor configuration script (imperial)",
-                    "# Paste into your CAD macro / Python-OCC / FreeCAD script.",
-                    f"material      = '{_bt.ROTOR_MATERIALS[_dxf_cand.material].name}'",
-                    f"outer_dia_in  = {_od_in:.5f}   # {_dxf_cand.diameter_mm:.2f} mm",
-                    f"thickness_in  = {_th_in:.5f}   # {_dxf_cand.thickness_mm:.3f} mm",
-                    f"vented_frac   = {_dxf_cand.vented_fraction:.3f}",
-                    f"hub_dia_in    = {_hub_in:.5f}   # ~25% OD, set to actual PCD",
-                    f"mass_est_lb   = {_mass_lb:.4f}   # {_dxf_cand.rotor_mass_kg:.4f} kg",
-                    f"T_peak_f      = {_Tpk_f:.1f}   # {_dxf_cand.T_rotor_peak_c:.1f} °C",
-                    f"margin_f      = {_mg_f:.1f}   # {_dxf_cand.margin_c:.1f} °C",
-                ]
-            else:
-                _cfg_lines = [
-                    "# KinematiK rotor configuration script (metric)",
-                    "# Paste into your CAD macro / Python-OCC / FreeCAD script.",
-                    f"material     = '{_bt.ROTOR_MATERIALS[_dxf_cand.material].name}'",
-                    f"outer_dia_mm = {_dxf_cand.diameter_mm:.2f}",
-                    f"thickness_mm = {_dxf_cand.thickness_mm:.3f}",
-                    f"vented_frac  = {_dxf_cand.vented_fraction:.3f}",
-                    f"hub_dia_mm   = {_dxf_cand.diameter_mm * 0.25:.2f}  # ~25% OD, set to actual PCD",
-                    f"mass_est_kg  = {_dxf_cand.rotor_mass_kg:.4f}",
-                    f"T_peak_c     = {_dxf_cand.T_rotor_peak_c:.1f}",
-                    f"margin_c     = {_dxf_cand.margin_c:.1f}",
-                ]
-            _dxf_col_b.download_button(
-                "⬇ Download config (.py)",
-                data="\n".join(_cfg_lines).encode(),
-                file_name=_dxf_fname.replace(".dxf", "_config.py"),
-                mime="text/x-python",
-                key="bt_dxf_cfg_download",
-                help="Drop into your SolidWorks / FreeCAD Python macro or "
-                     "store alongside the DXF as a record of the design intent.")
+    def _make_rotor_dxf(cand) -> bytes:
+        """Build a minimal DXF R12 with the rotor half-section profile."""
+        _dxf_is_us = units_mod.is_us()
+        _r_mm   = cand.diameter_mm / 2.0
+        _h_mm   = cand.thickness_mm
+        _hub_mm = _r_mm * 0.25
+        _vnt_mm = _r_mm * cand.vented_fraction
 
-    if _single.synthesized:
-        st.caption("⚠ Synthesized: equations are exact energy balances, but "
-                   "material c_p/density, convection h and the heat-split are "
-                   "representative (uncalibrated) values. Right shape, invented "
-                   "magnitudes — triage with these, confirm absolute temperatures "
-                   "in Ansys.")
+        def _cv(mm_val):
+            return units_mod.from_metric(mm_val, "mm")
+
+        r      = _cv(_r_mm)
+        h      = _cv(_h_mm)
+        hub_r  = _cv(_hub_mm)
+        vent_r = _cv(_vnt_mm)
+        _gap   = _cv(5.0)
+        _th    = _cv(4.0)
+        _ts    = _cv(5.5)
+        _insunits = "1" if _dxf_is_us else "4"
+        _unit_lbl = "in" if _dxf_is_us else "mm"
+        mat_name  = _bt.ROTOR_MATERIALS[cand.material].name
+
+        lines = []
+        def L(*parts):
+            lines.append("".join(str(p) for p in parts))
+
+        L("  0\nSECTION")
+        L("  2\nHEADER")
+        L("  9\n$ACADVER")
+        L("  1\nAC1009")
+        L("  9\n$INSUNITS")
+        L(" 70\n", _insunits)
+        L("  0\nENDSEC")
+        L("  0\nSECTION")
+        L("  2\nTABLES")
+        L("  0\nTABLE")
+        L("  2\nLAYER")
+        L(" 70\n3")
+        for lyr, col in (("PROFILE", 7), ("CENTRELINE", 1), ("ANNOTATION", 3)):
+            L("  0\nLAYER")
+            L("  2\n", lyr)
+            L(" 70\n0")
+            L(" 62\n", col)
+            L("  6\nCONTINUOUS")
+        L("  0\nENDTAB")
+        L("  0\nENDSEC")
+        L("  0\nSECTION")
+        L("  2\nENTITIES")
+        profile_pts = [(hub_r, 0.0), (r, 0.0), (r, h), (hub_r, h)]
+        L("  0\nPOLYLINE")
+        L("  8\nPROFILE")
+        L(" 66\n1")
+        L(" 70\n1")
+        L(" 10\n0.0")
+        L(" 20\n0.0")
+        L(" 30\n0.0")
+        for px, py in profile_pts:
+            L("  0\nVERTEX")
+            L("  8\nPROFILE")
+            L(" 10\n", f"{px:.5f}")
+            L(" 20\n", f"{py:.5f}")
+            L(" 30\n0.0")
+        L("  0\nSEQEND")
+        L("  8\nPROFILE")
+        L("  0\nLINE")
+        L("  8\nCENTRELINE")
+        L(" 10\n0.0")
+        L(" 20\n", f"{-_gap:.5f}")
+        L(" 30\n0.0")
+        L(" 11\n", f"{r * 1.1:.5f}")
+        L(" 21\n", f"{-_gap:.5f}")
+        L(" 31\n0.0")
+        if cand.vented_fraction > 0:
+            L("  0\nLINE")
+            L("  8\nANNOTATION")
+            L(" 10\n", f"{vent_r:.5f}")
+            L(" 20\n0.0")
+            L(" 30\n0.0")
+            L(" 11\n", f"{vent_r:.5f}")
+            L(" 21\n", f"{h:.5f}")
+            L(" 31\n0.0")
+        if _dxf_is_us:
+            _od_str  = f"OD {r*2:.4f} in  thick {h:.4f} in  vent {cand.vented_fraction:.0%}"
+            _hub_str = f"hub bore ~{hub_r*2:.4f} in (25% OD, adjust to PCD)"
+            _ax_str  = f"Units: in  |  Revolve about centre-line (Y={-_gap:.4f})"
+        else:
+            _od_str  = f"OD {r*2:.1f} mm  thick {h:.2f} mm  vent {cand.vented_fraction:.0%}"
+            _hub_str = f"hub bore ~{hub_r*2:.1f} mm (25% OD, adjust to PCD)"
+            _ax_str  = f"Units: mm  |  Revolve about centre-line (Y={-_gap:.1f})"
+        _rotor_ann = [f"KinematiK Rotor - {mat_name}", _od_str, _hub_str, _ax_str]
+        _rtag = _kk_frame_tag()
+        if _rtag:
+            _rotor_ann.append(_rtag)
+        for ti, txt in enumerate(_rotor_ann):
+            L("  0\nTEXT")
+            L("  8\nANNOTATION")
+            L(" 10\n0.0")
+            L(" 20\n", f"{h + _gap + ti * _ts:.5f}")
+            L(" 30\n0.0")
+            L(" 40\n", f"{_th:.5f}")
+            L("  1\n", txt)
+        L("  0\nENDSEC")
+        L("  0\nEOF")
+        return "\n".join(lines).encode("ascii", errors="replace")
+
+    _dxf_cand = _knee[_dxf_pick]
+    _dxf_is_us = units_mod.is_us()
+    if _dxf_is_us:
+        _fn_d = units_mod.from_metric(_dxf_cand.diameter_mm, "mm")
+        _fn_t = units_mod.from_metric(_dxf_cand.thickness_mm, "mm")
+        _fn_unit = "in"
+    else:
+        _fn_d = _dxf_cand.diameter_mm
+        _fn_t = _dxf_cand.thickness_mm
+        _fn_unit = "mm"
+    _dxf_fname = (
+        f"rotor_{_bt.ROTOR_MATERIALS[_dxf_cand.material].name}"
+        f"_D{_fn_d:.{'3f' if _dxf_is_us else '0f'}}"
+        f"_T{_fn_t:.{'4f' if _dxf_is_us else '1f'}}"
+        f"_{_fn_unit}"
+        f"_V{int(_dxf_cand.vented_fraction*100)}pct.dxf"
+    )
+    _dxf_bytes = _make_rotor_dxf(_dxf_cand)
+    _dxf_col_a, _dxf_col_b = st.columns([2, 3])
+    _dxf_col_a.download_button(
+        "⬇ Download DXF",
+        data=_dxf_bytes,
+        file_name=_dxf_fname,
+        mime="application/dxf",
+        key="bt_dxf_download",
+        help=(
+            "DXF R12 in inches ($INSUNITS=1) — open in SolidWorks, "
+            "Fusion 360, FreeCAD, or AutoCAD. Revolve the profile "
+            "around the centre-line to get the 3-D solid."
+            if _dxf_is_us else
+            "DXF R12 in millimetres ($INSUNITS=4) — open in SolidWorks, "
+            "Fusion 360, FreeCAD, or AutoCAD. Revolve the profile "
+            "around the centre-line to get the 3-D solid."
+        ))
+    # Immediately free up the memory holding those DXF text blocks. The
+    # del frees it now; the collection is throttled to avoid a per-rerun
+    # stall (st.tabs executes this code on every interaction).
+    del _dxf_bytes
+    _mem.maybe_collect()
+    if _dxf_is_us:
+        _od_in  = units_mod.from_metric(_dxf_cand.diameter_mm, "mm")
+        _th_in  = units_mod.from_metric(_dxf_cand.thickness_mm, "mm")
+        _hub_in = units_mod.from_metric(_dxf_cand.diameter_mm * 0.25, "mm")
+        _mass_lb = units_mod.from_metric(_dxf_cand.rotor_mass_kg, "kg")
+        _Tpk_f  = units_mod.from_metric(_dxf_cand.T_rotor_peak_c, "°C")
+        _mg_f   = units_mod.from_metric_delta(_dxf_cand.margin_c, "°C")
+        _cfg_lines = [
+            "# KinematiK rotor configuration script (imperial)",
+            "# Paste into your CAD macro / Python-OCC / FreeCAD script.",
+            f"material      = '{_bt.ROTOR_MATERIALS[_dxf_cand.material].name}'",
+            f"outer_dia_in  = {_od_in:.5f}   # {_dxf_cand.diameter_mm:.2f} mm",
+            f"thickness_in  = {_th_in:.5f}   # {_dxf_cand.thickness_mm:.3f} mm",
+            f"vented_frac   = {_dxf_cand.vented_fraction:.3f}",
+            f"hub_dia_in    = {_hub_in:.5f}   # ~25% OD, set to actual PCD",
+            f"mass_est_lb   = {_mass_lb:.4f}   # {_dxf_cand.rotor_mass_kg:.4f} kg",
+            f"T_peak_f      = {_Tpk_f:.1f}   # {_dxf_cand.T_rotor_peak_c:.1f} °C",
+            f"margin_f      = {_mg_f:.1f}   # {_dxf_cand.margin_c:.1f} °C",
+        ]
+    else:
+        _cfg_lines = [
+            "# KinematiK rotor configuration script (metric)",
+            "# Paste into your CAD macro / Python-OCC / FreeCAD script.",
+            f"material     = '{_bt.ROTOR_MATERIALS[_dxf_cand.material].name}'",
+            f"outer_dia_mm = {_dxf_cand.diameter_mm:.2f}",
+            f"thickness_mm = {_dxf_cand.thickness_mm:.3f}",
+            f"vented_frac  = {_dxf_cand.vented_fraction:.3f}",
+            f"hub_dia_mm   = {_dxf_cand.diameter_mm * 0.25:.2f}  # ~25% OD, set to actual PCD",
+            f"mass_est_kg  = {_dxf_cand.rotor_mass_kg:.4f}",
+            f"T_peak_c     = {_dxf_cand.T_rotor_peak_c:.1f}",
+            f"margin_c     = {_dxf_cand.margin_c:.1f}",
+        ]
+    _dxf_col_b.download_button(
+        "⬇ Download config (.py)",
+        data="\n".join(_cfg_lines).encode(),
+        file_name=_dxf_fname.replace(".dxf", "_config.py"),
+        mime="text/x-python",
+        key="bt_dxf_cfg_download",
+        help="Drop into your SolidWorks / FreeCAD Python macro or "
+             "store alongside the DXF as a record of the design intent.")

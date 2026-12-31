@@ -18,6 +18,7 @@ someone goes looking for its report at a design review.
 """
 import ast
 import os
+import pathlib
 import re
 import sys
 
@@ -128,7 +129,8 @@ def test_feature_pdf_export_passes_captured_figures(src):
 def test_all_four_pdf_exports_pass_figures(src):
     """Feature, subsystem, Integration Document and Handover. The handover was
     missed on the first pass; this pins all four."""
-    assert src.count("figures=collect_report_figures") >= 4
+    ui = "".join(p.read_text(encoding="utf-8") for p in pathlib.Path(ROOT, "ui").glob("*.py"))
+    assert (src + ui).count("figures=collect_report_figures") >= 4
 
 
 # --- _TabOpenProxy uses __slots__ -----------------------------------------

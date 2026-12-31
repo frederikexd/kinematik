@@ -16,7 +16,7 @@ from suspension.unreadable_files import keep_copy
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 #  Handlers that catch everything and do nothing (pass, continue). Lower these when you remove some.
-LIMITS = {"streamlit_app.py": 142, "ui": 47, "suspension": 77}
+LIMITS = {"streamlit_app.py": 85, "ui": 104, "suspension": 77}
 
 
 def _silent(path) -> int:

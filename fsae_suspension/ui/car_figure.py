@@ -135,98 +135,7 @@ def render(app, lib, kin, _topo_labels, _car_slot, _highlight, _part_overrides, 
           if getattr(_fig_car, "_skipped_parts", None):
               st.warning("Not drawn, because their data could not be read: "
                          + ", ".join(_fig_car._skipped_parts))
-          # Stash the actual drawn part boxes so the CAD form (which runs before
-          # this build on the next rerun) can fit a part to its REAL placeholder,
-          # not just the rough anchor. Read from the prior run; refreshes on redraw.
-          try:
-              st.session_state.car3d_part_boxes = dict(_fig_car._part_boxes)
-          except Exception:
-              pass
-          # Per-instance boxes (one per copy of a multi-corner body) feed the
-          # CAD library's Fit forecast, so clearance / interference reasons
-          # about a single tire, not a ring spanning the whole car.
-          try:
-              st.session_state.car3d_part_instances = dict(
-                  _fig_car._part_instance_boxes)
-          except Exception:
-              pass
-
-          # ---- Aero mount-point overlay (from the Mounting designer) ------ #
-          # Anchored to the REAL drawn part boxes, so the anchors track wing
-          # resizes and wheelbase changes. The element currently selected in
-          # Aerodynamics → Mounting & bonding designer is emphasised, and its
-          # mount COUNT there drives how many markers appear on that element.
-          if _show_mounts:
-              try:
-                  _n_shown = _add_aero_mount_overlay(
-                      _fig_car,
-                      selected_el=st.session_state.get("aero_mnt_el"),
-                      n_selected=st.session_state.get("aero_mnt_n"))
-                  if _n_shown:
-                      st.caption(
-                          f"⚓ {_n_shown} aero mount points shown — gold diamonds; "
-                          "dotted lines are the load path into primary structure "
-                          "(front bulkhead, main hoop, lower rails). Size them in "
-                          "Aerodynamics → Mounting & bonding designer.")
-                  else:
-                      st.caption(
-                          "⚓ Mount points need a chassis body to anchor to — "
-                          "turn the “Bodywork (spaceframe + hoops)” layer on, "
-                          "or put a chassis CAD on the car, and they'll appear.")
-              except Exception as _mnt_err:
-                  st.caption(f"⚓ The aero mount points could not be drawn: {_mnt_err}")
-
-          # ---- Assembly Completion Index (Master Assembly engine) --------- #
-          # Volume-weighted share of the car's boundary volume occupied by
-          # true CAD vs dummy placeholders, κ-discounted by fit confidence.
-          # Live by design: dummy volumes track hardpoints, so the number
-          # legitimately moves when geometry moves — signal, not a bug.
-          try:
-              from suspension import master_assembly as _ma_mod
-              _aci_res = _ma_mod.aci_from_part_boxes(
-                  getattr(_fig_car, "_part_boxes", {}) or {},
-                  st.session_state.get("car3d_custom_parts", []))
-              if _aci_res["total_volume_mm3"] > 0:
-                  st.progress(
-                      max(0.0, min(1.0, float(_aci_res["aci"]))),
-                      text=(f"Assembly Completion Index · "
-                            f"{_aci_res['aci'] * 100:.1f}%  ·  "
-                            f"{_aci_res['n_cad']} of {_aci_res['n_slots']} "
-                            f"bodies are true CAD (volume-weighted)"))
-          except Exception:
-              pass
-
-          # Native Streamlit selection events (streamlit>=1.49): a click returns the
-          # picked point, whose customdata carries the subsystem id we tagged each
-          # body with. We store it and rerun so build_full_car_figure reframes the
-          # camera onto that part — i.e. clicking a part auto-zooms.
-          _sel = st.plotly_chart(_fig_car, width='stretch', key="car3d_plot",
-                                 on_select="rerun",
-                                 selection_mode=("points",),
-                                 config={"scrollZoom": True, "displaylogo": False})
-          st.markdown(
-              f'<p class="hint" style="margin:2px 0 0;">Suspension: '
-              f'<b>{_topo_lbl}</b>'
-              + (f' · zoomed on <b>{_focus}</b> — click another part to move, or '
-                 '“Reset zoom” to pull back.' if _focus else
-                 ' · <b>click a part to zoom in.</b>')
-              + '</p>', unsafe_allow_html=True)
-          try:
-              _pts = (_sel or {}).get("selection", {}).get("points", [])
-          except Exception:
-              _pts = []
-          if _pts:
-              # customdata is [subsystem, part_key, corner] per point. The
-              # Full-car view zooms by SUBSYSTEM, so take element 0. Stay
-              # backward-compatible with a bare-string customdata just in case.
-              _cd = _pts[0].get("customdata")
-              if isinstance(_cd, (list, tuple)):
-                  _clicked = _cd[0][0] if (_cd and isinstance(_cd[0], (list, tuple))) else _cd[0]
-              else:
-                  _clicked = _cd
-              if _clicked and _clicked != st.session_state.get("car3d_focus"):
-                  st.session_state.car3d_focus = _clicked
-                  st.rerun()
+          _store_and_overlay(_fig_car, _focus, _show_mounts, _topo_lbl)
 
           # Live influence read-out + sizing notes, tucked away so the model
           # itself stays the focus. Open it when you want the detail.
@@ -253,6 +162,104 @@ def render(app, lib, kin, _topo_labels, _car_slot, _highlight, _part_overrides, 
                   unsafe_allow_html=True)
       except Exception as _e:
           st.error(f"Could not assemble the full-car view: {_e}")
+
+
+def _store_and_overlay(_fig_car, _focus, _show_mounts, _topo_lbl):
+    """Keep the drawn boxes for the CAD form, and add the aero mount points (mm)."""
+    import streamlit as st
+
+    # Stash the actual drawn part boxes so the CAD form (which runs before
+    # this build on the next rerun) can fit a part to its REAL placeholder,
+    # not just the rough anchor. Read from the prior run; refreshes on redraw.
+    try:
+        st.session_state.car3d_part_boxes = dict(_fig_car._part_boxes)
+    except Exception:
+        pass
+    # Per-instance boxes (one per copy of a multi-corner body) feed the
+    # CAD library's Fit forecast, so clearance / interference reasons
+    # about a single tire, not a ring spanning the whole car.
+    try:
+        st.session_state.car3d_part_instances = dict(
+            _fig_car._part_instance_boxes)
+    except Exception:
+        pass
+
+    # ---- Aero mount-point overlay (from the Mounting designer) ------ #
+    # Anchored to the REAL drawn part boxes, so the anchors track wing
+    # resizes and wheelbase changes. The element currently selected in
+    # Aerodynamics → Mounting & bonding designer is emphasised, and its
+    # mount COUNT there drives how many markers appear on that element.
+    if _show_mounts:
+        try:
+            _n_shown = _add_aero_mount_overlay(
+                _fig_car,
+                selected_el=st.session_state.get("aero_mnt_el"),
+                n_selected=st.session_state.get("aero_mnt_n"))
+            if _n_shown:
+                st.caption(
+                    f"⚓ {_n_shown} aero mount points shown — gold diamonds; "
+                    "dotted lines are the load path into primary structure "
+                    "(front bulkhead, main hoop, lower rails). Size them in "
+                    "Aerodynamics → Mounting & bonding designer.")
+            else:
+                st.caption(
+                    "⚓ Mount points need a chassis body to anchor to — "
+                    "turn the “Bodywork (spaceframe + hoops)” layer on, "
+                    "or put a chassis CAD on the car, and they'll appear.")
+        except Exception as _mnt_err:
+            st.caption(f"⚓ The aero mount points could not be drawn: {_mnt_err}")
+
+    # ---- Assembly Completion Index (Master Assembly engine) --------- #
+    # Volume-weighted share of the car's boundary volume occupied by
+    # true CAD vs dummy placeholders, κ-discounted by fit confidence.
+    # Live by design: dummy volumes track hardpoints, so the number
+    # legitimately moves when geometry moves — signal, not a bug.
+    try:
+        from suspension import master_assembly as _ma_mod
+        _aci_res = _ma_mod.aci_from_part_boxes(
+            getattr(_fig_car, "_part_boxes", {}) or {},
+            st.session_state.get("car3d_custom_parts", []))
+        if _aci_res["total_volume_mm3"] > 0:
+            st.progress(
+                max(0.0, min(1.0, float(_aci_res["aci"]))),
+                text=(f"Assembly Completion Index · "
+                      f"{_aci_res['aci'] * 100:.1f}%  ·  "
+                      f"{_aci_res['n_cad']} of {_aci_res['n_slots']} "
+                      f"bodies are true CAD (volume-weighted)"))
+    except Exception:
+        pass
+
+    # Native Streamlit selection events (streamlit>=1.49): a click returns the
+    # picked point, whose customdata carries the subsystem id we tagged each
+    # body with. We store it and rerun so build_full_car_figure reframes the
+    # camera onto that part — i.e. clicking a part auto-zooms.
+    _sel = st.plotly_chart(_fig_car, width='stretch', key="car3d_plot",
+                           on_select="rerun",
+                           selection_mode=("points",),
+                           config={"scrollZoom": True, "displaylogo": False})
+    st.markdown(
+        f'<p class="hint" style="margin:2px 0 0;">Suspension: '
+        f'<b>{_topo_lbl}</b>'
+        + (f' · zoomed on <b>{_focus}</b> — click another part to move, or '
+           '“Reset zoom” to pull back.' if _focus else
+           ' · <b>click a part to zoom in.</b>')
+        + '</p>', unsafe_allow_html=True)
+    try:
+        _pts = (_sel or {}).get("selection", {}).get("points", [])
+    except Exception:
+        _pts = []
+    if _pts:
+        # customdata is [subsystem, part_key, corner] per point. The
+        # Full-car view zooms by SUBSYSTEM, so take element 0. Stay
+        # backward-compatible with a bare-string customdata just in case.
+        _cd = _pts[0].get("customdata")
+        if isinstance(_cd, (list, tuple)):
+            _clicked = _cd[0][0] if (_cd and isinstance(_cd[0], (list, tuple))) else _cd[0]
+        else:
+            _clicked = _cd
+        if _clicked and _clicked != st.session_state.get("car3d_focus"):
+            st.session_state.car3d_focus = _clicked
+            st.rerun()
 
 
 #  Aero mount-point overlay for the full-car view. Companion to the AERO tab's

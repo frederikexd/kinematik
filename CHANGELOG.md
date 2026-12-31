@@ -18,10 +18,11 @@ A test keeps the number of silent errors from growing.
 **Ready for newer Streamlit versions.** All buttons, tables and charts use the new width setting instead of one Streamlit is
 about to remove, so an update can't break them. KinematiK now needs Streamlit 1.51 or newer.
 
-**Cleaner code: the app file is about 12,100 lines shorter and can't grow back.** The words of the mission briefing moved out
-of `streamlit_app.py` into `suspension/briefing_text.py`, and the Car, Aero, Powertrain and Brakes tabs and the lap time
-section into `ui/`, with one file per tool. A test now fails when the app file gets longer. Nothing changes in the app: every
-screen that moved was compared before and after.
+**Cleaner code: the app file is a third of its size and can't grow back.** `streamlit_app.py` went from about 35,900 to 11,800
+lines. Every big tab now has its own file in `ui/`, with one file per tool, and the words of the mission briefing are in
+`suspension/briefing_text.py`. Very long functions were split into named steps, from 60 functions over 200 lines to 36. A test
+now fails when the app file or the number of long functions grows. Nothing changes in the app: every screen that moved was
+compared before and after.
 
 **Brake heat split: the pad contact area is now the recommended choice.** The optional heat split between rotor and pads can use two
 rotor areas. It now starts with the pad contact area for both, because heat crosses only where they touch. That puts 64 to 90 % of

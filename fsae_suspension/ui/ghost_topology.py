@@ -217,6 +217,26 @@ def render():
         icon = {"fail": "🔴", "warning": "🟡", "ok": "🟢"}.get(f["severity"], "•")
         st.markdown(f"{icon} **{f['check']}** — {f['message']}")
 
+    _trace_tabs(audit)
+
+    st.caption(f"{len(audit.instants)} instants · {audit.n_solves} compliance "
+               f"solves · {audit.n_cache_hits} cache hits — the time-scale "
+               "separation is the whole trick, and its limits are flagged "
+               "per instant when the event is too fast for it.")
+
+    # ---------------- 6 · the report ----------------------------------------
+    md = gt.render_ghost_md(audit)
+    st.download_button("Download the audit (markdown)", md,
+                       file_name=f"ghost_topology_{corner}.md",
+                       mime="text/markdown", key="ghost_dl")
+    ss["ghost_last_audit"] = s
+
+
+def _trace_tabs(audit):
+    """The traces over time: movement in mm, margins unitless."""
+    import numpy as np
+    import streamlit as st
+
     # ---------------- 5 · the traces ----------------------------------------
     t_ms = audit.trace("t") * 1000.0
     tab_geo, tab_fos, tab_paths, tab_table = st.tabs(
@@ -269,15 +289,3 @@ def render():
         st.dataframe([g.summary() | {"warnings": "; ".join(g.warnings)}
                       for g in audit.instants],
                      width='stretch', hide_index=True)
-
-    st.caption(f"{len(audit.instants)} instants · {audit.n_solves} compliance "
-               f"solves · {audit.n_cache_hits} cache hits — the time-scale "
-               "separation is the whole trick, and its limits are flagged "
-               "per instant when the event is too fast for it.")
-
-    # ---------------- 6 · the report ----------------------------------------
-    md = gt.render_ghost_md(audit)
-    st.download_button("Download the audit (markdown)", md,
-                       file_name=f"ghost_topology_{corner}.md",
-                       mime="text/markdown", key="ghost_dl")
-    ss["ghost_last_audit"] = s

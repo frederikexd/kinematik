@@ -13,13 +13,10 @@ from __future__ import annotations
 
 def render(app, _veh_ev):
     """Draw the panels. `_veh_ev` is the app's vehicle model (mass in kg, lengths in mm)."""
-    import numpy as np
-    import plotly.graph_objects as go
     import streamlit as st
     from suspension import ev_powertrain as ev_mod
     from suspension import interfaces as interfaces_mod
     from suspension import lapsim as lapsim_mod
-    from suspension import units as units_mod
     unum, publish_export_geometry, get_store = app.unum, app.publish_export_geometry, app.get_store
 
     ec = st.columns(4)
@@ -98,6 +95,82 @@ def render(app, _veh_ev):
     _sim = ev_mod.EVLapSimulator(_veh_ev, base_params=_base, ev=_ev_params)
     _cmp = _sim.compare(_track, architectures=_archs)
     _best = _cmp.best_on_time()
+
+    _ranked_table(app, _base, _best, _cmp, _pack_kwh, _power_kw, _usable_frac)
+
+    # =================================================================== #
+    #  POWERTRAIN INTEGRATION  —  retire the Excel/screenshot workflow.    #
+    # =================================================================== #
+    # Everything below replaces a specific artifact the powertrain sub-team
+    # still keeps in Excel or as a slide screenshot, and — crucially — wires
+    # the result into the INTEGRATION ledger so the cross-team checks
+    # (driveline torque, HV voltage, thermal, mount loads) finally include
+    # powertrain. This is what makes their traditional, siloed flow obsolete.
+    st.markdown("---")
+    st.markdown("### 🔗 Make it the single source of truth")
+    st.markdown(
+        '<p class="hint" style="margin:0 0 6px;">The powertrain numbers you '
+        'commit here flow straight into the car-wide <b>INTEGRATION</b> ledger, '
+        'so every other sub-team reads the same truth — no more re-keying '
+        'the spreadsheet, screenshotting a spec sheet, or finding out at '
+        'assembly that the motor torque overloads the driveline. Each panel '
+        'below replaces something the team still does by hand.</p>',
+        unsafe_allow_html=True)
+
+    # representative motor numbers for the integration tools; defaults are
+    # FSAE-EV-typical and clearly editable.
+    _arch_best_label = (_best.architecture.label() if _best
+                        else "Single motor + diff")
+    _n_motors = (_best.architecture.n_motors() if _best else 1)
+
+    _pt_tabs = st.tabs([
+        "📈 Power & RPM explained",
+        "⚙️ Gear ratio & sprocket",
+        "🌡️ Cooling rig & fan",
+        "📤 Publish to ledger",
+        "🔀 Cross-team checks",
+        "📋 Live spec sheet",
+    ])
+
+    # ---------- shared motor inputs (used across the panels) ----------- #
+    # Pull stored Excel params if the team already imported their workbook,
+    # so this is pre-filled from their own data when available.
+    try:
+        _ev_store = getattr(get_store(), "ev_excel_params", {}) or {}
+    except Exception:
+        _ev_store = {}
+    _motor_store = _ev_store.get("motor", {}) if isinstance(_ev_store, dict) else {}
+    _pack_store = _ev_store.get("pack", {}) if isinstance(_ev_store, dict) else {}
+    _def_peak_tq = float(_motor_store.get("motor_peak_torque_nm", 230.0) or 230.0)
+    _def_peak_pw = float(_motor_store.get("motor_peak_power_kw", float(_power_kw)) or _power_kw)
+    _def_redline = float(_motor_store.get("motor_max_rpm", 6000.0) or 6000.0)
+    _def_redline = min(max(_def_redline, 3000.0), 30000.0)
+    _def_hv_v = float(_pack_store.get("pack_voltage_v", 400.0) or 400.0)
+    _def_wheel_r = float(_motor_store.get("wheel_diam_in", 18.0) or 18.0) * 0.0254 / 2.0
+    if not (0.15 <= _def_wheel_r <= 0.30):
+        _def_wheel_r = 0.228
+
+    with _pt_tabs[0]:
+        _power_and_rpm(app, _def_peak_pw, _def_peak_tq, _def_redline, _def_wheel_r)
+    with _pt_tabs[1]:
+        _gm_pw = _gear_ratio(app, _best, _def_hv_v, _def_peak_pw, _def_peak_tq, _def_redline, _def_wheel_r, _veh_ev)
+    with _pt_tabs[2]:
+        _cooling_rig(app, _gm_pw)
+    with _pt_tabs[3]:
+        _publish(app, _def_hv_v, _def_peak_pw, _def_peak_tq, _n_motors)
+    with _pt_tabs[4]:
+        _cross_team(app)
+    with _pt_tabs[5]:
+        _spec_sheet(app, _arch_best_label, _def_hv_v, _def_peak_tq, _pack_kwh, _power_kw)
+
+
+def _ranked_table(app, _base, _best, _cmp, _pack_kwh, _power_kw, _usable_frac):
+    """The architectures ranked by event time (s) and energy (kWh), power in kW."""
+    import numpy as np
+    import plotly.graph_objects as go
+    import streamlit as st
+    from suspension import units as units_mod
+    get_store, publish_export_geometry, unum = app.get_store, app.publish_export_geometry, app.unum
 
     # ---- ranked comparison table ------------------------------------ #
     st.markdown('<p class="hint" style="margin:8px 0 2px;"><b>Architecture '
@@ -280,78 +353,12 @@ def render(app, _veh_ev):
         else:
             st.info("Enter bore diameter and bolt PCD above to unlock the DXF export.")
 
-    # =================================================================== #
-    #  POWERTRAIN INTEGRATION  —  retire the Excel/screenshot workflow.    #
-    # =================================================================== #
-    # Everything below replaces a specific artifact the powertrain sub-team
-    # still keeps in Excel or as a slide screenshot, and — crucially — wires
-    # the result into the INTEGRATION ledger so the cross-team checks
-    # (driveline torque, HV voltage, thermal, mount loads) finally include
-    # powertrain. This is what makes their traditional, siloed flow obsolete.
-    st.markdown("---")
-    st.markdown("### 🔗 Make it the single source of truth")
-    st.markdown(
-        '<p class="hint" style="margin:0 0 6px;">The powertrain numbers you '
-        'commit here flow straight into the car-wide <b>INTEGRATION</b> ledger, '
-        'so every other sub-team reads the same truth — no more re-keying '
-        'the spreadsheet, screenshotting a spec sheet, or finding out at '
-        'assembly that the motor torque overloads the driveline. Each panel '
-        'below replaces something the team still does by hand.</p>',
-        unsafe_allow_html=True)
-
-    # representative motor numbers for the integration tools; defaults are
-    # FSAE-EV-typical and clearly editable.
-    _arch_best_label = (_best.architecture.label() if _best
-                        else "Single motor + diff")
-    _n_motors = (_best.architecture.n_motors() if _best else 1)
-
-    _pt_tabs = st.tabs([
-        "📈 Power & RPM explained",
-        "⚙️ Gear ratio & sprocket",
-        "🌡️ Cooling rig & fan",
-        "📤 Publish to ledger",
-        "🔀 Cross-team checks",
-        "📋 Live spec sheet",
-    ])
-
-    # ---------- shared motor inputs (used across the panels) ----------- #
-    # Pull stored Excel params if the team already imported their workbook,
-    # so this is pre-filled from their own data when available.
-    try:
-        _ev_store = getattr(get_store(), "ev_excel_params", {}) or {}
-    except Exception:
-        _ev_store = {}
-    _motor_store = _ev_store.get("motor", {}) if isinstance(_ev_store, dict) else {}
-    _pack_store = _ev_store.get("pack", {}) if isinstance(_ev_store, dict) else {}
-    _def_peak_tq = float(_motor_store.get("motor_peak_torque_nm", 230.0) or 230.0)
-    _def_peak_pw = float(_motor_store.get("motor_peak_power_kw", float(_power_kw)) or _power_kw)
-    _def_redline = float(_motor_store.get("motor_max_rpm", 6000.0) or 6000.0)
-    _def_redline = min(max(_def_redline, 3000.0), 30000.0)
-    _def_hv_v = float(_pack_store.get("pack_voltage_v", 400.0) or 400.0)
-    _def_wheel_r = float(_motor_store.get("wheel_diam_in", 18.0) or 18.0) * 0.0254 / 2.0
-    if not (0.15 <= _def_wheel_r <= 0.30):
-        _def_wheel_r = 0.228
-
-    with _pt_tabs[0]:
-        _power_and_rpm(app, _def_peak_pw, _def_peak_tq, _def_redline, _def_wheel_r)
-    with _pt_tabs[1]:
-        _gm_pw = _gear_ratio(app, _best, _def_hv_v, _def_peak_pw, _def_peak_tq, _def_redline, _def_wheel_r, _veh_ev)
-    with _pt_tabs[2]:
-        _cooling_rig(app, _gm_pw)
-    with _pt_tabs[3]:
-        _publish(app, _def_hv_v, _def_peak_pw, _def_peak_tq, _n_motors)
-    with _pt_tabs[4]:
-        _cross_team(app)
-    with _pt_tabs[5]:
-        _spec_sheet(app, _arch_best_label, _def_hv_v, _def_peak_tq, _pack_kwh, _power_kw)
-
 
 def _power_and_rpm(app, _def_peak_pw, _def_peak_tq, _def_redline, _def_wheel_r):
     """What limits what: power, torque and engine-style speed limits on one curve. Torque in N*m, power in kW, speed in rpm,
     wheel radius in m."""
     import streamlit as st
     from suspension import pt_integration as pti_mod
-    from suspension import units as units_mod
     unum, record_activity, metric = app.unum, app.record_activity, app.metric
 
     #  PANEL 0 — Power & RPM explained  (kills the chat-thread confusion) #
@@ -386,78 +393,7 @@ def _power_and_rpm(app, _def_peak_pw, _def_peak_tq, _def_redline, _def_wheel_r):
         _env = pti_mod.motor_envelope(
             _me_tq, _me_pw, _me_rl,
             continuous_frac=_me_cont / 100.0)
-        # Make the live envelope available to the cross-discipline
-        # myth-buster (Integration tab) so powertrain claims typed there
-        # check against the same numbers shown here.
-        st.session_state["pti_last_envelope"] = _env
-
-        # --- dual-axis torque + power vs RPM ---------------------- #
-        # Torque axis respects the active unit system (N·m or lbf·ft).
-        _tq_label = units_mod.label("N·m")        # "N·m" or "lbf·ft"
-        _pw_label = units_mod.label("kW")          # "kW"  or "hp"
-        _tq_values = [units_mod.from_metric(float(v), "N·m")
-                       for v in _env.torque_nm]
-        _pw_values = list(_env.power_kw)           # kW stays on right axis
-        import plotly.graph_objects as _go_m
-        fm = _go_m.Figure()
-        fm.add_trace(_go_m.Scatter(
-            x=_env.rpm, y=_tq_values,
-            name=f"Torque ({_tq_label})",
-            line=dict(color="#37e0d0", width=3)))
-        fm.add_trace(_go_m.Scatter(
-            x=_env.rpm, y=_pw_values, name=f"Power ({_pw_label})", yaxis="y2",
-            line=dict(color="#ff9f43", width=3)))
-        # FSAE cap line on the power axis
-        fm.add_trace(_go_m.Scatter(
-            x=[_env.rpm.min(), _env.rpm.max()],
-            y=[_env.rule_cap_kw, _env.rule_cap_kw], yaxis="y2",
-            name=f"FSAE {_env.rule_cap_kw:.0f} kW cap", mode="lines",
-            line=dict(color="#ff5a52", width=1.5, dash="dash")))
-        # continuous power band
-        fm.add_trace(_go_m.Scatter(
-            x=[_env.rpm.min(), _env.rpm.max()],
-            y=[_env.continuous_power_kw, _env.continuous_power_kw], yaxis="y2",
-            name=f"Continuous {_env.continuous_power_kw:.0f} kW", mode="lines",
-            line=dict(color="#9b8cff", width=1.5, dash="dot")))
-        # base-speed marker
-        fm.add_vline(x=_env.base_speed_rpm,
-                     line=dict(color="#e7ecf1", width=1.2, dash="dot"),
-                     annotation_text=f"base speed {_env.base_speed_rpm:.0f} rpm",
-                     annotation_position="top")
-        fm.update_layout(
-            title="Motor envelope — power flat to redline, torque falls; "
-                  "power ≠ rpm limit",
-            xaxis_title="motor speed (rpm)",
-            yaxis=dict(title=f"torque ({_tq_label})", color="#37e0d0"),
-            yaxis2=dict(title=f"power ({_pw_label})", color="#ff9f43",
-                        overlaying="y", side="right"),
-            height=380, paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(0,0,0,0)", font=dict(color="#cdd6df", size=11),
-            margin=dict(l=0, r=0, t=80, b=0),
-            legend=dict(bgcolor="rgba(0,0,0,0)", orientation="h",
-                        yanchor="bottom", y=1.02))
-        st.plotly_chart(fm, width='stretch', key="pti_envelope")
-
-        _em = st.columns(4)
-        _em[0].markdown(metric("Base speed",
-            f"{_env.base_speed_rpm:.0f}", "rpm"), unsafe_allow_html=True)
-        _em[1].markdown(metric("Power @ redline",
-            f"{_env.power_at_redline_kw():.0f}", "kW"), unsafe_allow_html=True)
-        _em[2].markdown(metric("Peak (usable)",
-            f"{_env.peak_power_kw:.0f}", "kW"), unsafe_allow_html=True)
-        _em[3].markdown(metric("Continuous",
-            f"{_env.continuous_power_kw:.0f}", "kW"), unsafe_allow_html=True)
-
-        try:
-            record_activity(
-                "powertrain", "calculation",
-                f"Motor envelope: base speed {_env.base_speed_rpm:.0f} rpm, "
-                f"peak {_env.peak_power_kw:.0f} kW, continuous "
-                f"{_env.continuous_power_kw:.0f} kW vs "
-                f"{_env.rule_cap_kw:.0f} kW FSAE cap"
-                f"{' (OVER CAP)' if getattr(_env,'over_cap',False) else ''}")
-        except Exception:
-            pass
+        _envelope_plot(app, _env)
 
         # --- the two plain-language answers ----------------------- #
         st.markdown("##### Does capping power cap RPM?")
@@ -580,6 +516,86 @@ def _power_and_rpm(app, _def_peak_pw, _def_peak_tq, _def_redline, _def_wheel_r):
                    "happen twice.")
     except Exception as _mee:
         st.warning(f"Motor envelope unavailable: {_mee}")
+
+
+def _envelope_plot(app, _env):
+    """Torque (N*m) and power (kW) over motor speed (rpm)."""
+    import streamlit as st
+    from suspension import units as units_mod
+    metric, record_activity = app.metric, app.record_activity
+
+    # Make the live envelope available to the cross-discipline
+    # myth-buster (Integration tab) so powertrain claims typed there
+    # check against the same numbers shown here.
+    st.session_state["pti_last_envelope"] = _env
+
+    # --- dual-axis torque + power vs RPM ---------------------- #
+    # Torque axis respects the active unit system (N·m or lbf·ft).
+    _tq_label = units_mod.label("N·m")        # "N·m" or "lbf·ft"
+    _pw_label = units_mod.label("kW")          # "kW"  or "hp"
+    _tq_values = [units_mod.from_metric(float(v), "N·m")
+                   for v in _env.torque_nm]
+    _pw_values = list(_env.power_kw)           # kW stays on right axis
+    import plotly.graph_objects as _go_m
+    fm = _go_m.Figure()
+    fm.add_trace(_go_m.Scatter(
+        x=_env.rpm, y=_tq_values,
+        name=f"Torque ({_tq_label})",
+        line=dict(color="#37e0d0", width=3)))
+    fm.add_trace(_go_m.Scatter(
+        x=_env.rpm, y=_pw_values, name=f"Power ({_pw_label})", yaxis="y2",
+        line=dict(color="#ff9f43", width=3)))
+    # FSAE cap line on the power axis
+    fm.add_trace(_go_m.Scatter(
+        x=[_env.rpm.min(), _env.rpm.max()],
+        y=[_env.rule_cap_kw, _env.rule_cap_kw], yaxis="y2",
+        name=f"FSAE {_env.rule_cap_kw:.0f} kW cap", mode="lines",
+        line=dict(color="#ff5a52", width=1.5, dash="dash")))
+    # continuous power band
+    fm.add_trace(_go_m.Scatter(
+        x=[_env.rpm.min(), _env.rpm.max()],
+        y=[_env.continuous_power_kw, _env.continuous_power_kw], yaxis="y2",
+        name=f"Continuous {_env.continuous_power_kw:.0f} kW", mode="lines",
+        line=dict(color="#9b8cff", width=1.5, dash="dot")))
+    # base-speed marker
+    fm.add_vline(x=_env.base_speed_rpm,
+                 line=dict(color="#e7ecf1", width=1.2, dash="dot"),
+                 annotation_text=f"base speed {_env.base_speed_rpm:.0f} rpm",
+                 annotation_position="top")
+    fm.update_layout(
+        title="Motor envelope — power flat to redline, torque falls; "
+              "power ≠ rpm limit",
+        xaxis_title="motor speed (rpm)",
+        yaxis=dict(title=f"torque ({_tq_label})", color="#37e0d0"),
+        yaxis2=dict(title=f"power ({_pw_label})", color="#ff9f43",
+                    overlaying="y", side="right"),
+        height=380, paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)", font=dict(color="#cdd6df", size=11),
+        margin=dict(l=0, r=0, t=80, b=0),
+        legend=dict(bgcolor="rgba(0,0,0,0)", orientation="h",
+                    yanchor="bottom", y=1.02))
+    st.plotly_chart(fm, width='stretch', key="pti_envelope")
+
+    _em = st.columns(4)
+    _em[0].markdown(metric("Base speed",
+        f"{_env.base_speed_rpm:.0f}", "rpm"), unsafe_allow_html=True)
+    _em[1].markdown(metric("Power @ redline",
+        f"{_env.power_at_redline_kw():.0f}", "kW"), unsafe_allow_html=True)
+    _em[2].markdown(metric("Peak (usable)",
+        f"{_env.peak_power_kw:.0f}", "kW"), unsafe_allow_html=True)
+    _em[3].markdown(metric("Continuous",
+        f"{_env.continuous_power_kw:.0f}", "kW"), unsafe_allow_html=True)
+
+    try:
+        record_activity(
+            "powertrain", "calculation",
+            f"Motor envelope: base speed {_env.base_speed_rpm:.0f} rpm, "
+            f"peak {_env.peak_power_kw:.0f} kW, continuous "
+            f"{_env.continuous_power_kw:.0f} kW vs "
+            f"{_env.rule_cap_kw:.0f} kW FSAE cap"
+            f"{' (OVER CAP)' if getattr(_env,'over_cap',False) else ''}")
+    except Exception:
+        pass
 
 
 def _gear_ratio(app, _best, _def_hv_v, _def_peak_pw, _def_peak_tq, _def_redline, _def_wheel_r, _veh_ev):

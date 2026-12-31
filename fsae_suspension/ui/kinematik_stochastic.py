@@ -111,52 +111,7 @@ def render():
 
     ss = st.session_state
 
-    st.subheader("🎲🛡️ Stochastic Inversion — design the car your shop can "
-                 "actually build")
-    st.caption(
-        "Every other tab takes the hardpoints as exact. Out on the floor the "
-        "welds pull, the jigs stack, the rod ends carry play — the car that "
-        "gets built is a random draw from a cloud around the design, and no "
-        "tool in the chain has ever asked which of those cars the solver was "
-        "solving. This tab declares the error field your shop actually "
-        "produces, sweeps thousands of buildable cars through the kinematics, "
-        "and reports the YIELD: the fraction that are still the car you "
-        "designed. Then it aims the nominal up-wind of any systematic weld "
-        "pull, and — once the chassis is welded and measured — turns the "
-        "as-built error into a shim-pack prescription. Kinematic intent only; "
-        "loads, clearances and temperatures stay with Ghost Topology, "
-        "Phantom Envelope and ThermicPatch, which this tab hands a "
-        "population instead of a point.")
-
-    hp, hp_note = _hardpoints_from_session(ss)
-    st.caption(f"Geometry: {hp_note}.")
-
-    # ================= 1 · the error field ================================
-    st.markdown("###### 1 · The error field — what your shop actually holds")
-    c1, c2, c3 = st.columns([2, 1, 1])
-    with c1:
-        shop_label = st.selectbox("Shop class (seed — every cell editable "
-                                  "below)", list(_SHOPS.keys()),
-                                  key="stoch_shop")
-    with c2:
-        pull = _units.unum(st, "Systematic weld pull (mm)", 0.0, 3.0, 0.0, 'mm', step=0.1, key="stoch_pull", help="A weld bead laid on one side draws the "
-                                    "tab TOWARD it every time — a bias, not a "
-                                    "scatter. Applied to the four wishbone "
-                                    "tabs along the axis chosen next.")
-    with c3:
-        pull_axis = st.selectbox("Pull axis", _AXES, index=2,
-                                 key="stoch_pull_axis",
-                                 help="SAE corner axes: x rearward, y "
-                                      "outboard, z up.")
-    dist = st.radio("Error distribution", ["uniform", "normal"], index=0,
-                    horizontal=True, key="stoch_dist",
-                    help="Uniform = worst-case-honest box (anywhere in the "
-                         "bounds equally likely). Normal = a shop that mostly "
-                         "lands mid-box (truncated at the bounds, σ = span/4).")
-
-    fld = ks.ToleranceField.preset(_SHOPS[shop_label],
-                                   weld_pull_mm=float(pull),
-                                   pull_axis=pull_axis)
+    dist, fld, hp, hp_note = _intro_and_geometry(ss)
 
     with st.expander("Per-point bounds (mm) — edit to your shop"):
         st.caption("Asymmetric on purpose: lo and hi are separate per axis, "
@@ -230,54 +185,7 @@ def render():
             st.error(f"Sweep refused: {e}")
             return
 
-    # ================= 3 · the verdict ====================================
-    badge, blurb = _VERDICT_BLURB[res.verdict]
-    st.markdown(f"## {badge} {res.verdict} — manufacturing yield "
-                f"{res.yield_frac*100:.1f}%")
-    st.caption(blurb)
-
-    worst_m, worst_f = res.worst_metric()
-    dom_lab, dom_share = res.dominant_coord(worst_m)
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Yield", f"{res.yield_frac*100:.1f} %",
-              help="Fraction of the sampled buildable cars whose kinematics "
-                   "stay inside every acceptance band.")
-    m2.metric("Yield killer", ks._METRIC_LABELS[worst_m].split(" (")[0],
-              delta=f"{worst_f*100:.1f}% of builds miss it",
-              delta_color="inverse" if worst_f > 0 else "off",
-              help="The metric that fails most often across the population.")
-    m3.metric("Dominant error source", dom_lab,
-              delta=f"{dom_share*100:.0f}% of its variance",
-              delta_color="off",
-              help="The hardpoint coordinate whose tolerance drives the "
-                   "yield-killing metric — the tab to jig FIRST (first-order "
-                   "attribution).")
-    if res.mode == "linear" and res.verify_agreement is not None:
-        m4.metric("Linearisation priced", f"{res.verify_agreement*100:.0f} %",
-                  help="Pass/fail agreement between the instant linear engine "
-                       "and full nonlinear solves on the verification "
-                       "subsample. Below 98% the result demotes itself and "
-                       "tells you to run full mode.")
-    else:
-        m4.metric("Engine", "full nonlinear",
-                  help="Every sampled build was a complete solver run.")
-
-    # Provenance: the yield is a modelled number whose trustworthiness is
-    # bounded entirely by the declared shop error field above — it is a
-    # proactive buildability risk indicator, not a measured pass rate. Say so
-    # once, in the shared grade vocabulary, and name the measurement that
-    # upgrades it from indicative to measured.
-    try:
-        from suspension.provenance import confidence_note as _conf
-        _cal = ss.get("stochastic_field_measured", False)
-        _conf(st, "modelled", calibrated=_cal,
-              extra=("first-order sweep over the error field YOU declared — "
-                     "the yield inherits that field's accuracy"),
-              calibrate_with=("one CMM / FARO-arm pass over ~10 built chassis "
-                              "to replace the assumed ± bands with your shop's "
-                              "measured spread"))
-    except Exception:
-        pass
+    dom_lab, worst_m = _verdict_cards(res, ss)
 
     for w in res.warnings:
         st.warning(w)
@@ -445,3 +353,113 @@ def render():
                "first-order attribution priced against full solves — the "
                "scope notes live in the module docstring and the report "
                "footer._")
+
+
+def _intro_and_geometry(ss):
+    """What this does, and the geometry it runs on (mm). Returns both."""
+    import streamlit as st
+    from suspension import kinematik_stochastic as ks, units as _units
+
+    st.subheader("🎲🛡️ Stochastic Inversion — design the car your shop can "
+                 "actually build")
+    st.caption(
+        "Every other tab takes the hardpoints as exact. Out on the floor the "
+        "welds pull, the jigs stack, the rod ends carry play — the car that "
+        "gets built is a random draw from a cloud around the design, and no "
+        "tool in the chain has ever asked which of those cars the solver was "
+        "solving. This tab declares the error field your shop actually "
+        "produces, sweeps thousands of buildable cars through the kinematics, "
+        "and reports the YIELD: the fraction that are still the car you "
+        "designed. Then it aims the nominal up-wind of any systematic weld "
+        "pull, and — once the chassis is welded and measured — turns the "
+        "as-built error into a shim-pack prescription. Kinematic intent only; "
+        "loads, clearances and temperatures stay with Ghost Topology, "
+        "Phantom Envelope and ThermicPatch, which this tab hands a "
+        "population instead of a point.")
+
+    hp, hp_note = _hardpoints_from_session(ss)
+    st.caption(f"Geometry: {hp_note}.")
+
+    # ================= 1 · the error field ================================
+    st.markdown("###### 1 · The error field — what your shop actually holds")
+    c1, c2, c3 = st.columns([2, 1, 1])
+    with c1:
+        shop_label = st.selectbox("Shop class (seed — every cell editable "
+                                  "below)", list(_SHOPS.keys()),
+                                  key="stoch_shop")
+    with c2:
+        pull = _units.unum(st, "Systematic weld pull (mm)", 0.0, 3.0, 0.0, 'mm', step=0.1, key="stoch_pull", help="A weld bead laid on one side draws the "
+                                    "tab TOWARD it every time — a bias, not a "
+                                    "scatter. Applied to the four wishbone "
+                                    "tabs along the axis chosen next.")
+    with c3:
+        pull_axis = st.selectbox("Pull axis", _AXES, index=2,
+                                 key="stoch_pull_axis",
+                                 help="SAE corner axes: x rearward, y "
+                                      "outboard, z up.")
+    dist = st.radio("Error distribution", ["uniform", "normal"], index=0,
+                    horizontal=True, key="stoch_dist",
+                    help="Uniform = worst-case-honest box (anywhere in the "
+                         "bounds equally likely). Normal = a shop that mostly "
+                         "lands mid-box (truncated at the bounds, σ = span/4).")
+
+    fld = ks.ToleranceField.preset(_SHOPS[shop_label],
+                                   weld_pull_mm=float(pull),
+                                   pull_axis=pull_axis)
+    return dist, fld, hp, hp_note
+
+
+def _verdict_cards(res, ss):
+    """The verdict: share of cars inside the targets, and the point that matters most (mm)."""
+    import streamlit as st
+    from suspension import kinematik_stochastic as ks
+
+    # ================= 3 · the verdict ====================================
+    badge, blurb = _VERDICT_BLURB[res.verdict]
+    st.markdown(f"## {badge} {res.verdict} — manufacturing yield "
+                f"{res.yield_frac*100:.1f}%")
+    st.caption(blurb)
+
+    worst_m, worst_f = res.worst_metric()
+    dom_lab, dom_share = res.dominant_coord(worst_m)
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Yield", f"{res.yield_frac*100:.1f} %",
+              help="Fraction of the sampled buildable cars whose kinematics "
+                   "stay inside every acceptance band.")
+    m2.metric("Yield killer", ks._METRIC_LABELS[worst_m].split(" (")[0],
+              delta=f"{worst_f*100:.1f}% of builds miss it",
+              delta_color="inverse" if worst_f > 0 else "off",
+              help="The metric that fails most often across the population.")
+    m3.metric("Dominant error source", dom_lab,
+              delta=f"{dom_share*100:.0f}% of its variance",
+              delta_color="off",
+              help="The hardpoint coordinate whose tolerance drives the "
+                   "yield-killing metric — the tab to jig FIRST (first-order "
+                   "attribution).")
+    if res.mode == "linear" and res.verify_agreement is not None:
+        m4.metric("Linearisation priced", f"{res.verify_agreement*100:.0f} %",
+                  help="Pass/fail agreement between the instant linear engine "
+                       "and full nonlinear solves on the verification "
+                       "subsample. Below 98% the result demotes itself and "
+                       "tells you to run full mode.")
+    else:
+        m4.metric("Engine", "full nonlinear",
+                  help="Every sampled build was a complete solver run.")
+
+    # Provenance: the yield is a modelled number whose trustworthiness is
+    # bounded entirely by the declared shop error field above — it is a
+    # proactive buildability risk indicator, not a measured pass rate. Say so
+    # once, in the shared grade vocabulary, and name the measurement that
+    # upgrades it from indicative to measured.
+    try:
+        from suspension.provenance import confidence_note as _conf
+        _cal = ss.get("stochastic_field_measured", False)
+        _conf(st, "modelled", calibrated=_cal,
+              extra=("first-order sweep over the error field YOU declared — "
+                     "the yield inherits that field's accuracy"),
+              calibrate_with=("one CMM / FARO-arm pass over ~10 built chassis "
+                              "to replace the assumed ± bands with your shop's "
+                              "measured spread"))
+    except Exception:
+        pass
+    return dom_lab, worst_m

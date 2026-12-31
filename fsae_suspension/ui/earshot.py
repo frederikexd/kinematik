@@ -221,6 +221,14 @@ def render():
                       for k, v in sorted(r.terms.items(),
                                          key=lambda kv: -kv[1])])
 
+    _seal_design(c1, c2, c3, icon, ss, tab_seal)
+
+
+def _seal_design(c1, c2, c3, icon, ss, tab_seal):
+    """Seal the test design before the runs (effect and noise in the unit of the reading)."""
+    import streamlit as st
+    from suspension import earshot as ea
+
     # ---------------------------------------------------------------- seal
     with tab_seal:
         dd = ss.get("_earshot_design") or {}

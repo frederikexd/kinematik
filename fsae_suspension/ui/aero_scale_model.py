@@ -13,12 +13,9 @@ from __future__ import annotations
 def render(app, _aero_area):
     """Draw the view: the reference area in m^2."""
     import streamlit as st
-    from suspension.aero import MountAlignment
     from suspension.aero import ScaleSpec
-    from suspension.aero import ScaledRunPlan
     from suspension.aero import SimilitudePlan
     from suspension.aero import ToleranceBudget
-    from suspension.aero import windtunnel as wt_mod
     unum, publish_export_geometry = app.unum, app.publish_export_geometry
 
     st.markdown(
@@ -160,238 +157,256 @@ def render(app, _aero_area):
                 st.code(_tol_report.summary, language=None)
 
 
-        with st.expander("4 · Mount alignment (the Dzus-weld lesson)", expanded=False):
-            # ── 4. Mount alignment ────────────────────────────────────────── #
-            st.markdown(
-                '<p class="hint">Mounting tabs can move during welding — '
-                '<b>do not drill or finalise Dzus holes before welding is complete.</b> '
-                'Enter the as-built incidence error and any fore/aft shift; they fold '
-                'into the same uncertainty band as the build tolerance above.</p>',
-                unsafe_allow_html=True)
-            _mnt_cols = st.columns(2)
-            _mnt_inc = _mnt_cols[0].number_input(
-                "Incidence error (°)", 0.0, 10.0, value=0.0, step=0.25,
-                help="As-built pitch / angle-of-attack of the element vs the CAD. "
-                     "Even 1° shifts C_l measurably on a high-load FSAE element.")
-            _mnt_pos = unum(_mnt_cols[1], "Fore/aft position error (mm)", 0.0, 50.0, 0.0, 'mm', step=1.0, help="How far the element sits forward/aft of its design station.")
-            _mount = MountAlignment(
-                incidence_error_deg=_mnt_inc,
-                position_error_mm=_mnt_pos,
-            )
-            st.info(_mount.status())
+        _sizing_and_alignment(app, _aero_area, _budget, _sc_chord, _sim)
 
 
-        with st.expander("5 · Scaled run plan & provenance", expanded=False):
-            # ── 5. Combined plan & provenance ─────────────────────────────── #
-            _plan = ScaledRunPlan(similitude=_sim, tolerance=_budget, mount=_mount)
-            _plan_cols = st.columns(3)
-            _plan_cols[0].metric(
-                "Run speed",
-                f"{_sim.achievable_speed_ms * 3.6:.0f} km/h",
-                help="Tunnel speed to use for this scaled run.")
-            _plan_cols[1].metric(
-                "Model Re", f"{_plan.tunnel_reynolds():.2e}",
-                help="Reynolds number the model will see — carry this into TunnelProvenance.")
-            _plan_cols[2].metric(
-                "Combined C_L uncertainty",
-                f"±{_plan.combined_cl_uncertainty_frac() * 100:.1f}%",
-                help="Build tolerance and mount error combined in quadrature. A CFD "
-                     "correlation that lands inside this band has confirmed nothing the "
-                     "build didn't already allow.")
-            with st.expander("Full run-plan report", expanded=True):
-                st.code(_plan.report(), language=None)
+def _sizing_and_alignment(app, _aero_area, _budget, _sc_chord, _sim):
+    """What the scale model weighs and costs, and how straight its mounts must be (mm, deg)."""
+    import streamlit as st
+    from suspension.aero import MountAlignment, ScaledRunPlan, windtunnel as wt_mod
+    unum = app.unum
+
+    with st.expander("4 · Mount alignment (the Dzus-weld lesson)", expanded=False):
+        # ── 4. Mount alignment ────────────────────────────────────────── #
+        st.markdown(
+            '<p class="hint">Mounting tabs can move during welding — '
+            '<b>do not drill or finalise Dzus holes before welding is complete.</b> '
+            'Enter the as-built incidence error and any fore/aft shift; they fold '
+            'into the same uncertainty band as the build tolerance above.</p>',
+            unsafe_allow_html=True)
+        _mnt_cols = st.columns(2)
+        _mnt_inc = _mnt_cols[0].number_input(
+            "Incidence error (°)", 0.0, 10.0, value=0.0, step=0.25,
+            help="As-built pitch / angle-of-attack of the element vs the CAD. "
+                 "Even 1° shifts C_l measurably on a high-load FSAE element.")
+        _mnt_pos = unum(_mnt_cols[1], "Fore/aft position error (mm)", 0.0, 50.0, 0.0, 'mm', step=1.0, help="How far the element sits forward/aft of its design station.")
+        _mount = MountAlignment(
+            incidence_error_deg=_mnt_inc,
+            position_error_mm=_mnt_pos,
+        )
+        st.info(_mount.status())
 
 
-        with st.expander("6 · Record wind tunnel results → Physical Aero Map", expanded=False):
-            # ── 6. Tunnel provenance & physical aero map ──────────────────── #
-            st.markdown(
-                '<p class="hint">After the wind tunnel run, log your measured coefficients '
-                'here. The run-plan settings above (scale, Reynolds, uncertainty) are '
-                'automatically carried into every measurement as <b>provenance</b> — '
-                'no copy-pasting needed. The resulting Physical Aero Map feeds straight '
-                'into the lap sim.</p>',
-                unsafe_allow_html=True)
+    with st.expander("5 · Scaled run plan & provenance", expanded=False):
+        # ── 5. Combined plan & provenance ─────────────────────────────── #
+        _plan = ScaledRunPlan(similitude=_sim, tolerance=_budget, mount=_mount)
+        _plan_cols = st.columns(3)
+        _plan_cols[0].metric(
+            "Run speed",
+            f"{_sim.achievable_speed_ms * 3.6:.0f} km/h",
+            help="Tunnel speed to use for this scaled run.")
+        _plan_cols[1].metric(
+            "Model Re", f"{_plan.tunnel_reynolds():.2e}",
+            help="Reynolds number the model will see — carry this into TunnelProvenance.")
+        _plan_cols[2].metric(
+            "Combined C_L uncertainty",
+            f"±{_plan.combined_cl_uncertainty_frac() * 100:.1f}%",
+            help="Build tolerance and mount error combined in quadrature. A CFD "
+                 "correlation that lands inside this band has confirmed nothing the "
+                 "build didn't already allow.")
+        with st.expander("Full run-plan report", expanded=True):
+            st.code(_plan.report(), language=None)
 
-            # Facility inputs — the few fields the plan doesn't already know
-            _prov_cols = st.columns([2, 1, 1])
-            _prov_facility = _prov_cols[0].text_input(
-                "Tunnel facility name", value="in-house tunnel",
-                key="sm_prov_facility",
-                help="Name of the wind tunnel used for this run (appears in all "
-                     "downstream provenance labels).")
-            _prov_ground = _prov_cols[1].selectbox(
-                "Tunnel floor type",
-                ["moving-belt", "fixed-floor", "suction-fixed"],
-                key="sm_prov_ground",
-                help="Moving belt is the only ground-effect-true state. "
-                     "Fixed floor underpredicts underbody downforce — flagged in provenance.")
-            _prov_blk = _prov_cols[2].checkbox(
-                "Blockage-corrected", value=True, key="sm_prov_blk",
-                help="Were the coefficients corrected for solid + wake blockage? "
-                     "Uncorrected coefficients are inflated by the test-section walls.")
 
-            _GS_SM = {"moving-belt": wt_mod.GroundState.MOVING_BELT,
-                      "fixed-floor": wt_mod.GroundState.FIXED_FLOOR,
-                      "suction-fixed": wt_mod.GroundState.SUCTION_FIXED}
+    with st.expander("6 · Record wind tunnel results → Physical Aero Map", expanded=False):
+        # ── 6. Tunnel provenance & physical aero map ──────────────────── #
+        st.markdown(
+            '<p class="hint">After the wind tunnel run, log your measured coefficients '
+            'here. The run-plan settings above (scale, Reynolds, uncertainty) are '
+            'automatically carried into every measurement as <b>provenance</b> — '
+            'no copy-pasting needed. The resulting Physical Aero Map feeds straight '
+            'into the lap sim.</p>',
+            unsafe_allow_html=True)
 
-            # Build TunnelProvenance from the plan (no manual copy required)
-            _sm_prov = wt_mod.TunnelProvenance(
-                facility=_prov_facility or "tunnel",
-                ground_state=_GS_SM[_prov_ground],
-                model_scale=_plan.model_scale(),
-                blockage_corrected=bool(_prov_blk),
-                reynolds=_plan.tunnel_reynolds(),
-                reference_area_m2=float(_aero_area),
-                reference_length_m=float(_sc_chord) / 1000.0,
-                notes=_plan.provenance(),
-            )
-            st.info(f"**Provenance status:** {_sm_prov.status()}")
+        # Facility inputs — the few fields the plan doesn't already know
+        _prov_cols = st.columns([2, 1, 1])
+        _prov_facility = _prov_cols[0].text_input(
+            "Tunnel facility name", value="in-house tunnel",
+            key="sm_prov_facility",
+            help="Name of the wind tunnel used for this run (appears in all "
+                 "downstream provenance labels).")
+        _prov_ground = _prov_cols[1].selectbox(
+            "Tunnel floor type",
+            ["moving-belt", "fixed-floor", "suction-fixed"],
+            key="sm_prov_ground",
+            help="Moving belt is the only ground-effect-true state. "
+                 "Fixed floor underpredicts underbody downforce — flagged in provenance.")
+        _prov_blk = _prov_cols[2].checkbox(
+            "Blockage-corrected", value=True, key="sm_prov_blk",
+            help="Were the coefficients corrected for solid + wake blockage? "
+                 "Uncorrected coefficients are inflated by the test-section walls.")
 
-            # Wheelbase for ride-height → attitude conversion
-            _prov_wb_cols = st.columns([1, 1, 2])
-            _sm_wb = unum(_prov_wb_cols[0], "Wheelbase (mm)", 1000.0, 2000.0, 1550.0, 'mm', step=10.0, key="sm_prov_wb", help="Distance between front and rear ride-height reference planes.")
-            _sm_ref_len = unum(_prov_wb_cols[1], "Reference length (mm)", 100.0, 2000.0, float(_sc_chord), 'mm', step=10.0, key="sm_prov_reflen", help="Streamwise reference length for coefficient normalisation — "
-                     "defaults to the scaled chord above.")
+        _GS_SM = {"moving-belt": wt_mod.GroundState.MOVING_BELT,
+                  "fixed-floor": wt_mod.GroundState.FIXED_FLOOR,
+                  "suction-fixed": wt_mod.GroundState.SUCTION_FIXED}
 
-            # Measured points: upload CSV or enter manually
-            st.markdown("**Add measured points**")
-            _input_mode = st.radio(
-                "How do you want to enter results?",
-                ["Upload CSV", "Enter manually"],
-                horizontal=True, key="sm_input_mode")
+        # Build TunnelProvenance from the plan (no manual copy required)
+        _sm_prov = wt_mod.TunnelProvenance(
+            facility=_prov_facility or "tunnel",
+            ground_state=_GS_SM[_prov_ground],
+            model_scale=_plan.model_scale(),
+            blockage_corrected=bool(_prov_blk),
+            reynolds=_plan.tunnel_reynolds(),
+            reference_area_m2=float(_aero_area),
+            reference_length_m=float(_sc_chord) / 1000.0,
+            notes=_plan.provenance(),
+        )
+        st.info(f"**Provenance status:** {_sm_prov.status()}")
 
-            _phys_map = wt_mod.PhysicalAeroMap(
-                _sm_prov,
-                reference_area_m2=float(_aero_area),
-                reference_length_m=float(_sm_ref_len) / 1000.0,
-                wheelbase_mm=float(_sm_wb),
-            )
+        _ride_height_run_plan(app, _aero_area, _plan, _sc_chord, _sim, _sm_prov)
 
-            if _input_mode == "Upload CSV":
-                st.markdown(
-                    '<p class="hint">One row per ride-height point. '
-                    'Required columns: <code>front_mm, rear_mm, speed_ms, c_lift, c_drag</code>. '
-                    'Optional: <code>aero_balance_front</code>. '
-                    'Sign convention: <b>c_lift negative = downforce</b>.</p>',
-                    unsafe_allow_html=True)
-                _sm_csv = st.file_uploader(
-                    "Physical aero-map CSV", type=["csv"], key="sm_phys_csv")
-                if _sm_csv is not None:
-                    try:
-                        import csv as _csv2, io as _io3
-                        _raw2 = _sm_csv.getvalue().decode("utf-8", errors="replace")
-                        _rdr2 = _csv2.DictReader(_io3.StringIO(_raw2))
-                        _n_rows2 = 0
-                        for _row2 in _rdr2:
-                            def _f2(k, d=None):
-                                v = (_row2.get(k) or "").strip()
-                                return float(v) if v not in ("", None) else d
-                            _bal2 = _f2("aero_balance_front", None)
-                            _rh2 = wt_mod.RideHeights(
-                                front_mm=_f2("front_mm", 30.0),
-                                rear_mm=_f2("rear_mm", 30.0),
-                                speed_ms=_f2("speed_ms", 20.0),
-                                wheelbase_mm=float(_sm_wb))
-                            _phys_map.add_measurement(
-                                _rh2,
-                                c_lift=_f2("c_lift"),
-                                c_drag=_f2("c_drag"),
-                                aero_balance_front=_bal2)
-                            _n_rows2 += 1
-                        st.success(
-                            f"✅ Loaded {len(_phys_map)} measurement(s) from {_n_rows2} row(s).")
-                    except Exception as _e_csv:
-                        st.error(f"Couldn't parse CSV: {_e_csv}")
 
-            else:  # Manual entry
-                st.markdown(
-                    '<p class="hint">Enter one measurement point at a time. '
-                    'Sign convention: <b>c_lift negative = downforce</b>.</p>',
-                    unsafe_allow_html=True)
-                _man_cols = st.columns([1, 1, 1, 1, 1, 1])
-                _man_front = unum(_man_cols[0], "Front RH (mm)", 10.0, 150.0, 30.0, 'mm', step=2.5, key="sm_man_front")
-                _man_rear = unum(_man_cols[1], "Rear RH (mm)", 10.0, 150.0, 30.0, 'mm', step=2.5, key="sm_man_rear")
-                _man_speed = unum(_man_cols[2], "Speed (m/s)", 5.0, 100.0, float(round(_sim.achievable_speed_ms, 1)), 'm/s', step=1.0, key="sm_man_speed", help="Defaults to the planned tunnel speed from section 2.")
-                _man_cl = _man_cols[3].number_input(
-                    "C_lift (−ve = downforce)", -5.0, 5.0, value=-1.0, step=0.05,
-                    key="sm_man_cl")
-                _man_cd = _man_cols[4].number_input(
-                    "C_drag", 0.0, 5.0, value=0.3, step=0.01,
-                    key="sm_man_cd")
-                _man_bal = _man_cols[5].number_input(
-                    "Aero balance (0–1, opt.)", 0.0, 1.0, value=0.45, step=0.01,
-                    key="sm_man_bal",
-                    help="Front aero balance fraction. Leave at 0 to omit.")
+def _ride_height_run_plan(app, _aero_area, _plan, _sc_chord, _sim, _sm_prov):
+    """From ride heights to attitude, and the list of runs (heights in mm, pitch in deg)."""
+    import streamlit as st
+    from suspension.aero import windtunnel as wt_mod
+    unum = app.unum
 
-                if st.button("➕ Add this point", key="sm_man_add"):
-                    _rh_man = wt_mod.RideHeights(
-                        front_mm=float(_man_front),
-                        rear_mm=float(_man_rear),
-                        speed_ms=float(_man_speed),
+    # Wheelbase for ride-height → attitude conversion
+    _prov_wb_cols = st.columns([1, 1, 2])
+    _sm_wb = unum(_prov_wb_cols[0], "Wheelbase (mm)", 1000.0, 2000.0, 1550.0, 'mm', step=10.0, key="sm_prov_wb", help="Distance between front and rear ride-height reference planes.")
+    _sm_ref_len = unum(_prov_wb_cols[1], "Reference length (mm)", 100.0, 2000.0, float(_sc_chord), 'mm', step=10.0, key="sm_prov_reflen", help="Streamwise reference length for coefficient normalisation — "
+             "defaults to the scaled chord above.")
+
+    # Measured points: upload CSV or enter manually
+    st.markdown("**Add measured points**")
+    _input_mode = st.radio(
+        "How do you want to enter results?",
+        ["Upload CSV", "Enter manually"],
+        horizontal=True, key="sm_input_mode")
+
+    _phys_map = wt_mod.PhysicalAeroMap(
+        _sm_prov,
+        reference_area_m2=float(_aero_area),
+        reference_length_m=float(_sm_ref_len) / 1000.0,
+        wheelbase_mm=float(_sm_wb),
+    )
+
+    if _input_mode == "Upload CSV":
+        st.markdown(
+            '<p class="hint">One row per ride-height point. '
+            'Required columns: <code>front_mm, rear_mm, speed_ms, c_lift, c_drag</code>. '
+            'Optional: <code>aero_balance_front</code>. '
+            'Sign convention: <b>c_lift negative = downforce</b>.</p>',
+            unsafe_allow_html=True)
+        _sm_csv = st.file_uploader(
+            "Physical aero-map CSV", type=["csv"], key="sm_phys_csv")
+        if _sm_csv is not None:
+            try:
+                import csv as _csv2, io as _io3
+                _raw2 = _sm_csv.getvalue().decode("utf-8", errors="replace")
+                _rdr2 = _csv2.DictReader(_io3.StringIO(_raw2))
+                _n_rows2 = 0
+                for _row2 in _rdr2:
+                    def _f2(k, d=None):
+                        v = (_row2.get(k) or "").strip()
+                        return float(v) if v not in ("", None) else d
+                    _bal2 = _f2("aero_balance_front", None)
+                    _rh2 = wt_mod.RideHeights(
+                        front_mm=_f2("front_mm", 30.0),
+                        rear_mm=_f2("rear_mm", 30.0),
+                        speed_ms=_f2("speed_ms", 20.0),
                         wheelbase_mm=float(_sm_wb))
-                    _bal_val = float(_man_bal) if _man_bal > 0 else None
-                    if "sm_manual_points" not in st.session_state:
-                        st.session_state["sm_manual_points"] = []
-                    st.session_state["sm_manual_points"].append({
-                        "front_mm": float(_man_front),
-                        "rear_mm": float(_man_rear),
-                        "speed_ms": float(_man_speed),
-                        "c_lift": float(_man_cl),
-                        "c_drag": float(_man_cd),
-                        "aero_balance_front": _bal_val,
-                    })
-                    st.rerun()
-
-                # Replay stored manual points into the map
-                for _mp in st.session_state.get("sm_manual_points", []):
-                    _rh_mp = wt_mod.RideHeights(
-                        front_mm=_mp["front_mm"], rear_mm=_mp["rear_mm"],
-                        speed_ms=_mp["speed_ms"], wheelbase_mm=float(_sm_wb))
                     _phys_map.add_measurement(
-                        _rh_mp, c_lift=_mp["c_lift"], c_drag=_mp["c_drag"],
-                        aero_balance_front=_mp["aero_balance_front"])
-
-                if st.session_state.get("sm_manual_points"):
-                    _pts_display = [
-                        {k: (f"{v:.3f}" if isinstance(v, float) and v is not None else v)
-                         for k, v in p.items()}
-                        for p in st.session_state["sm_manual_points"]]
-                    st.dataframe(_pts_display, width='stretch')
-                    if st.button("🗑 Clear all manual points", key="sm_man_clear"):
-                        st.session_state["sm_manual_points"] = []
-                        st.rerun()
-
-            # Show summary of whatever map we have
-            if len(_phys_map) > 0:
+                        _rh2,
+                        c_lift=_f2("c_lift"),
+                        c_drag=_f2("c_drag"),
+                        aero_balance_front=_bal2)
+                    _n_rows2 += 1
                 st.success(
-                    f"**Physical Aero Map ready** — {len(_phys_map)} point(s) · "
-                    f"scale {_plan.model_scale():.0%} · Re={_plan.tunnel_reynolds():.2e} · "
-                    f"combined C_L uncertainty ±{_plan.combined_cl_uncertainty_frac()*100:.1f}%")
+                    f"✅ Loaded {len(_phys_map)} measurement(s) from {_n_rows2} row(s).")
+            except Exception as _e_csv:
+                st.error(f"Couldn't parse CSV: {_e_csv}")
 
-                # Summary table of measured points
-                with st.expander("Measured points", expanded=True):
-                    _rows = []
-                    for _pt in _phys_map.measured_points():
-                        from suspension.aero.windtunnel import attitude_to_ride_heights
-                        _rh_out = attitude_to_ride_heights(_pt.attitude, float(_sm_wb))
-                        _rows.append({
-                            "Front (mm)": f"{_rh_out.front_mm:.1f}",
-                            "Rear (mm)": f"{_rh_out.rear_mm:.1f}",
-                            "Speed (m/s)": f"{_rh_out.speed_ms:.1f}",
-                            "C_lift": f"{_pt.c_lift:.4f}",
-                            "C_drag": f"{_pt.c_drag:.4f}",
-                            "Aero bal.": (
-                                f"{_pt.aero_balance_front:.3f}"
-                                if _pt.aero_balance_front is not None else "—"),
-                        })
-                    st.dataframe(_rows, width='stretch')
+    else:  # Manual entry
+        st.markdown(
+            '<p class="hint">Enter one measurement point at a time. '
+            'Sign convention: <b>c_lift negative = downforce</b>.</p>',
+            unsafe_allow_html=True)
+        _man_cols = st.columns([1, 1, 1, 1, 1, 1])
+        _man_front = unum(_man_cols[0], "Front RH (mm)", 10.0, 150.0, 30.0, 'mm', step=2.5, key="sm_man_front")
+        _man_rear = unum(_man_cols[1], "Rear RH (mm)", 10.0, 150.0, 30.0, 'mm', step=2.5, key="sm_man_rear")
+        _man_speed = unum(_man_cols[2], "Speed (m/s)", 5.0, 100.0, float(round(_sim.achievable_speed_ms, 1)), 'm/s', step=1.0, key="sm_man_speed", help="Defaults to the planned tunnel speed from section 2.")
+        _man_cl = _man_cols[3].number_input(
+            "C_lift (−ve = downforce)", -5.0, 5.0, value=-1.0, step=0.05,
+            key="sm_man_cl")
+        _man_cd = _man_cols[4].number_input(
+            "C_drag", 0.0, 5.0, value=0.3, step=0.01,
+            key="sm_man_cd")
+        _man_bal = _man_cols[5].number_input(
+            "Aero balance (0–1, opt.)", 0.0, 1.0, value=0.45, step=0.01,
+            key="sm_man_bal",
+            help="Front aero balance fraction. Leave at 0 to omit.")
 
-                # Store in session state so other tabs (e.g. Validation) can use it
-                st.session_state["sm_physical_aero_map"] = _phys_map
-                st.markdown(
-                    '<p class="hint">This Physical Aero Map is now available in the '
-                    '<b>Validation → Wind tunnel (CFD calibration)</b> tab for '
-                    'correlation against your CFD runs.</p>',
-                    unsafe_allow_html=True)
-            else:
-                st.info("Add measured points above to build the Physical Aero Map.")
+        if st.button("➕ Add this point", key="sm_man_add"):
+            _rh_man = wt_mod.RideHeights(
+                front_mm=float(_man_front),
+                rear_mm=float(_man_rear),
+                speed_ms=float(_man_speed),
+                wheelbase_mm=float(_sm_wb))
+            _bal_val = float(_man_bal) if _man_bal > 0 else None
+            if "sm_manual_points" not in st.session_state:
+                st.session_state["sm_manual_points"] = []
+            st.session_state["sm_manual_points"].append({
+                "front_mm": float(_man_front),
+                "rear_mm": float(_man_rear),
+                "speed_ms": float(_man_speed),
+                "c_lift": float(_man_cl),
+                "c_drag": float(_man_cd),
+                "aero_balance_front": _bal_val,
+            })
+            st.rerun()
+
+        # Replay stored manual points into the map
+        for _mp in st.session_state.get("sm_manual_points", []):
+            _rh_mp = wt_mod.RideHeights(
+                front_mm=_mp["front_mm"], rear_mm=_mp["rear_mm"],
+                speed_ms=_mp["speed_ms"], wheelbase_mm=float(_sm_wb))
+            _phys_map.add_measurement(
+                _rh_mp, c_lift=_mp["c_lift"], c_drag=_mp["c_drag"],
+                aero_balance_front=_mp["aero_balance_front"])
+
+        if st.session_state.get("sm_manual_points"):
+            _pts_display = [
+                {k: (f"{v:.3f}" if isinstance(v, float) and v is not None else v)
+                 for k, v in p.items()}
+                for p in st.session_state["sm_manual_points"]]
+            st.dataframe(_pts_display, width='stretch')
+            if st.button("🗑 Clear all manual points", key="sm_man_clear"):
+                st.session_state["sm_manual_points"] = []
+                st.rerun()
+
+    # Show summary of whatever map we have
+    if len(_phys_map) > 0:
+        st.success(
+            f"**Physical Aero Map ready** — {len(_phys_map)} point(s) · "
+            f"scale {_plan.model_scale():.0%} · Re={_plan.tunnel_reynolds():.2e} · "
+            f"combined C_L uncertainty ±{_plan.combined_cl_uncertainty_frac()*100:.1f}%")
+
+        # Summary table of measured points
+        with st.expander("Measured points", expanded=True):
+            _rows = []
+            for _pt in _phys_map.measured_points():
+                from suspension.aero.windtunnel import attitude_to_ride_heights
+                _rh_out = attitude_to_ride_heights(_pt.attitude, float(_sm_wb))
+                _rows.append({
+                    "Front (mm)": f"{_rh_out.front_mm:.1f}",
+                    "Rear (mm)": f"{_rh_out.rear_mm:.1f}",
+                    "Speed (m/s)": f"{_rh_out.speed_ms:.1f}",
+                    "C_lift": f"{_pt.c_lift:.4f}",
+                    "C_drag": f"{_pt.c_drag:.4f}",
+                    "Aero bal.": (
+                        f"{_pt.aero_balance_front:.3f}"
+                        if _pt.aero_balance_front is not None else "—"),
+                })
+            st.dataframe(_rows, width='stretch')
+
+        # Store in session state so other tabs (e.g. Validation) can use it
+        st.session_state["sm_physical_aero_map"] = _phys_map
+        st.markdown(
+            '<p class="hint">This Physical Aero Map is now available in the '
+            '<b>Validation → Wind tunnel (CFD calibration)</b> tab for '
+            'correlation against your CFD runs.</p>',
+            unsafe_allow_html=True)
+    else:
+        st.info("Add measured points above to build the Physical Aero Map.")

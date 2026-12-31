@@ -40,7 +40,7 @@ UNWIRED: dict[str, str] = {}
 
 
 #: Files in ui/ that are not a screen: what the screens share.
-SHARED = {"shell"}
+SHARED = {"shell", "voice"}
 
 
 def _modules():

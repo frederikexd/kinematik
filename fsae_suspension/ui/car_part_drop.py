@@ -278,45 +278,8 @@ def render(app, lib, _CP_SUBSYS, _PART_PICK, _PART_PICK_LABELS, _PART_PRESETS):
                     _Lr, _Wr, _Hr = _sx, _sy, _sz2
                 _Lr, _Wr, _Hr = _Lr * _cad_scale, _Wr * _cad_scale, _Hr * _cad_scale
 
-                st.markdown('<p class="hint" style="margin:6px 0 2px;"><b>Position of '
-                            'its centre (mm)</b> — x: −rear / +front, y: +right, '
-                            'z: up. Type coordinates, or Snap to the part below.</p>',
-                            unsafe_allow_html=True)
-                _cp = st.columns([2, 2, 2, 2])
-                _cad_x = unum(_cp[0], "Centre x (mm)", -2000, 2000, 0, "mm",
-                              step=10.0, key="car3d_cad_x")
-                _cad_y = unum(_cp[1], "Centre y (mm)", -1200, 1200, 0, "mm",
-                              step=10.0, key="car3d_cad_y")
-                _cad_z = unum(_cp[2], "Centre z (mm)", -200, 2000, 250, "mm",
-                              step=10.0, key="car3d_cad_z")
-                if _cp[3].button("⌖ Snap to part", key="car3d_cad_snap",
-                                 disabled=not _is_part,
-                                 help="Drop the centre exactly onto the chosen "
-                                      "part's position, so it lines up with the car."):
-                    if _anchor:
-                        st.session_state._car3d_cad_pending = dict(
-                            car3d_cad_x=units_mod.from_metric(float(_anchor["x_mm"]), "mm"),
-                            car3d_cad_y=units_mod.from_metric(float(_anchor["y_mm"]), "mm"),
-                            car3d_cad_z=units_mod.from_metric(float(_anchor["z_mm"]), "mm"))
-                        st.rerun()
-
-                # Alignment read-out: how far the current centre is from the target
-                # part's anchor, so the user can see when it lines up.
-                if _anchor:
-                    _dx = _cad_x - _anchor["x_mm"]
-                    _dy = _cad_y - _anchor["y_mm"]
-                    _dz = _cad_z - _anchor["z_mm"]
-                    _off = (_dx**2 + _dy**2 + _dz**2) ** 0.5
-                    _al_col = "#5ad17a" if _off < 15 else ("#ffd166" if _off < 150 else "#ff6b5a")
-                    _al_txt = ("aligned with its slot" if _off < 15 else
-                               f"offset {_off:.0f} mm from the {_cad_pick[1]} slot (Δ {_dx:+.0f}, {_dy:+.0f}, {_dz:+.0f})")
-                    st.markdown(
-                        f'<div style="border:1px solid var(--line);border-left:4px '
-                        f'solid {_al_col};border-radius:8px;padding:6px 12px;margin:4px 0;">'
-                        f'<span style="font-size:.9rem;">Placed size '
-                        f'<b>{_Lr:.0f}×{_Wr:.0f}×{_Hr:.0f} mm</b> · '
-                        f'<span style="color:{_al_col};">{_al_txt}</span></span></div>',
-                        unsafe_allow_html=True)
+                _cad_x, _cad_y, _cad_z = _cad_position(app, _Hr, _Lr, _Wr, _anchor, _cad_pick,
+                    _is_part)
 
                 _rc = st.columns([3, 2])
                 _cad_replace = _rc[0].checkbox(
@@ -364,94 +327,7 @@ def render(app, lib, _CP_SUBSYS, _PART_PICK, _PART_PICK_LABELS, _PART_PRESETS):
                     st.session_state.pop("car3d_cad_sig", None)
                     st.rerun()
 
-        st.markdown('<p class="hint" style="margin:8px 0 2px;border-top:1px solid '
-                    'var(--line);padding-top:8px;"><b>Or sketch it by hand</b> with '
-                    'dimensions:</p>', unsafe_allow_html=True)
-
-        _pp = st.selectbox("Quick start", list(_PART_PRESETS.keys()), index=0,
-                           key="car3d_cp_preset")
-        if st.session_state.get("_car3d_cp_preset_prev") != _pp:
-            st.session_state._car3d_cp_preset_prev = _pp
-            _seed = _PART_PRESETS.get(_pp)
-            if _seed:
-                st.session_state.car3d_cp_name = _seed["name"]
-                st.session_state.car3d_cp_subsys = _seed["subsys"]
-                st.session_state.car3d_cp_l = _seed["l_mm"]
-                st.session_state.car3d_cp_w = _seed["w_mm"]
-                st.session_state.car3d_cp_h = _seed["h_mm"]
-                st.session_state.car3d_cp_x = _seed["x_mm"]
-                st.session_state.car3d_cp_y = _seed["y_mm"]
-                st.session_state.car3d_cp_z = _seed["z_mm"]
-                st.session_state.car3d_cp_shape = _seed["shape"]
-                st.rerun()
-
-        _r1 = st.columns([3, 2, 1])
-        _cp_name = _r1[0].text_input("Part name", key="car3d_cp_name")
-        _cp_sub = _r1[1].selectbox(
-            "Belongs to", _CP_SUBSYS, key="car3d_cp_subsys",
-            help="Colours the part in this team\u2019s hue and lets the spotlight / "
-                 "click-to-zoom treat it as that subsystem.")
-        _cp_shape = _r1[2].selectbox("Shape", ["box", "cylinder"],
-                                     key="car3d_cp_shape",
-                                     help="Cylinder: length is L, diameter is W (e.g. a motor).")
-
-        st.markdown(units_mod.ulabel(
-                    '<p class="hint" style="margin:6px 0 2px;"><b>Size (mm)</b> '
-                    '\u2014 L is fore\u2013aft, W is left\u2013right, H is up. For a '
-                    'cylinder, L = length and W = diameter.</p>'),
-                    unsafe_allow_html=True)
-        _sz = st.columns(3)
-        _cp_l = unum(_sz[0], "Length L (mm)", 1, 3000, 100, "mm",
-                     step=5.0, key="car3d_cp_l")
-        _cp_w = unum(_sz[1], "Width W (mm)", 1, 2000, 100, "mm",
-                     step=5.0, key="car3d_cp_w")
-        _cp_h = unum(_sz[2], "Height H (mm)", 1, 2000, 100, "mm",
-                     step=5.0, key="car3d_cp_h")
-
-        st.markdown('<p class="hint" style="margin:6px 0 2px;"><b>Position of its '
-                    'centre</b> \u2014 x: \u2212 toward rear axle / + toward '
-                    'front, y: + to the right, z: up from the ground. Leave at 0,0,250 '
-                    'and nudge from there.</p>', unsafe_allow_html=True)
-        _ps = st.columns(3)
-        _cp_x = unum(_ps[0], "Centre x (mm)", -1500, 1500, 0, "mm",
-                     step=10.0, key="car3d_cp_x")
-        _cp_y = unum(_ps[1], "Centre y (mm)", -900, 900, 0, "mm",
-                     step=10.0, key="car3d_cp_y")
-        _cp_z = unum(_ps[2], "Centre z (mm)", 0, 1500, 250, "mm",
-                     step=10.0, key="car3d_cp_z")
-
-        # Live fit read on the part being entered — answers "does it fit?" BEFORE
-        # you even add it, against the car's wheelbase/track/hoop-height envelope.
-        try:
-            _vp_fit = VehicleParams(**{k: v for k, v in st.session_state.vp.items()
-                                       if k in set(VehicleParams.__dataclass_fields__.keys())})
-        except Exception:
-            _vp_fit = VehicleParams()
-        _draft = dict(name=_cp_name, subsys=_cp_sub, l_mm=_cp_l, w_mm=_cp_w,
-                      h_mm=_cp_h, x_mm=_cp_x, y_mm=_cp_y, z_mm=_cp_z, shape=_cp_shape)
-        _fit = fullcar_mod.custom_part_fit(_vp_fit, _draft)
-        _fit_color = {"ok": "#5ad17a", "tight": "#ffd166", "over": "#ff6b5a"}[_fit["status"]]
-        _fit_word = {"ok": "Fits the envelope", "tight": "Tight \u2014 check it",
-                     "over": "Pokes outside the car"}[_fit["status"]]
-        st.markdown(
-            f'<div style="border:1px solid var(--line);border-left:4px solid '
-            f'{_fit_color};border-radius:8px;padding:8px 12px;margin:4px 0;">'
-            f'<b style="color:{_fit_color};">{_fit_word}.</b> '
-            f'<span style="font-size:.9rem;">' + "; ".join(_fit["messages"]) +
-            '.</span><br><span class="hint" style="font-size:.82rem;">Quick '
-            'envelope read against wheelbase, track and hoop height \u2014 not a '
-            'collision check. Confirm real clearances in INTEGRATION.</span></div>',
-            unsafe_allow_html=True)
-
-        _ab = st.columns([1, 1, 3])
-        if _ab[0].button("Add to car", key="car3d_cp_add", type="primary"):
-            st.session_state.car3d_custom_parts.append(dict(_draft))
-            st.session_state.car3d_focus = _cp_sub if _cp_sub != "(custom / unassigned)" else None
-            st.rerun()
-        if _ab[1].button("Clear all", key="car3d_cp_clearall",
-                         disabled=not st.session_state.car3d_custom_parts):
-            st.session_state.car3d_custom_parts = []
-            st.rerun()
+        _part_from_size(app, _CP_SUBSYS, _PART_PRESETS)
 
         # The parts already on the car, each removable. Keeps the list honest and
         # lets a team pull a part once they've seen it doesn't belong there.
@@ -519,3 +395,148 @@ def render(app, lib, _CP_SUBSYS, _PART_PICK, _PART_PICK_LABELS, _PART_PRESETS):
                             key=f"car3d_cp_{_dk}_{_pk}", help=_dhelp)
                         if _dv != float(_cpd.get(_dk, 0.0) or 0.0):
                             _cpd[_dk] = float(_dv)
+
+
+def _cad_position(app, _Hr, _Lr, _Wr, _anchor, _cad_pick, _is_part):
+    """Where the CAD goes on the car (mm). Returns x, y and z."""
+    import streamlit as st
+    from suspension import units as units_mod
+    unum = app.unum
+
+    st.markdown('<p class="hint" style="margin:6px 0 2px;"><b>Position of '
+                'its centre (mm)</b> — x: −rear / +front, y: +right, '
+                'z: up. Type coordinates, or Snap to the part below.</p>',
+                unsafe_allow_html=True)
+    _cp = st.columns([2, 2, 2, 2])
+    _cad_x = unum(_cp[0], "Centre x (mm)", -2000, 2000, 0, "mm",
+                  step=10.0, key="car3d_cad_x")
+    _cad_y = unum(_cp[1], "Centre y (mm)", -1200, 1200, 0, "mm",
+                  step=10.0, key="car3d_cad_y")
+    _cad_z = unum(_cp[2], "Centre z (mm)", -200, 2000, 250, "mm",
+                  step=10.0, key="car3d_cad_z")
+    if _cp[3].button("⌖ Snap to part", key="car3d_cad_snap",
+                     disabled=not _is_part,
+                     help="Drop the centre exactly onto the chosen "
+                          "part's position, so it lines up with the car."):
+        if _anchor:
+            st.session_state._car3d_cad_pending = dict(
+                car3d_cad_x=units_mod.from_metric(float(_anchor["x_mm"]), "mm"),
+                car3d_cad_y=units_mod.from_metric(float(_anchor["y_mm"]), "mm"),
+                car3d_cad_z=units_mod.from_metric(float(_anchor["z_mm"]), "mm"))
+            st.rerun()
+
+    # Alignment read-out: how far the current centre is from the target
+    # part's anchor, so the user can see when it lines up.
+    if _anchor:
+        _dx = _cad_x - _anchor["x_mm"]
+        _dy = _cad_y - _anchor["y_mm"]
+        _dz = _cad_z - _anchor["z_mm"]
+        _off = (_dx**2 + _dy**2 + _dz**2) ** 0.5
+        _al_col = "#5ad17a" if _off < 15 else ("#ffd166" if _off < 150 else "#ff6b5a")
+        _al_txt = ("aligned with its slot" if _off < 15 else
+                   f"offset {_off:.0f} mm from the {_cad_pick[1]} slot (Δ {_dx:+.0f}, {_dy:+.0f}, {_dz:+.0f})")
+        st.markdown(
+            f'<div style="border:1px solid var(--line);border-left:4px '
+            f'solid {_al_col};border-radius:8px;padding:6px 12px;margin:4px 0;">'
+            f'<span style="font-size:.9rem;">Placed size '
+            f'<b>{_Lr:.0f}×{_Wr:.0f}×{_Hr:.0f} mm</b> · '
+            f'<span style="color:{_al_col};">{_al_txt}</span></span></div>',
+            unsafe_allow_html=True)
+    return _cad_x, _cad_y, _cad_z
+
+
+def _part_from_size(app, _CP_SUBSYS, _PART_PRESETS):
+    """Add a part from a preset or its own size (mm, kg)."""
+    import streamlit as st
+    from suspension import fullcar3d as fullcar_mod, units as units_mod
+    from suspension.dynamics import VehicleParams
+    unum = app.unum
+
+    st.markdown('<p class="hint" style="margin:8px 0 2px;border-top:1px solid '
+                'var(--line);padding-top:8px;"><b>Or sketch it by hand</b> with '
+                'dimensions:</p>', unsafe_allow_html=True)
+
+    _pp = st.selectbox("Quick start", list(_PART_PRESETS.keys()), index=0,
+                       key="car3d_cp_preset")
+    if st.session_state.get("_car3d_cp_preset_prev") != _pp:
+        st.session_state._car3d_cp_preset_prev = _pp
+        _seed = _PART_PRESETS.get(_pp)
+        if _seed:
+            st.session_state.car3d_cp_name = _seed["name"]
+            st.session_state.car3d_cp_subsys = _seed["subsys"]
+            st.session_state.car3d_cp_l = _seed["l_mm"]
+            st.session_state.car3d_cp_w = _seed["w_mm"]
+            st.session_state.car3d_cp_h = _seed["h_mm"]
+            st.session_state.car3d_cp_x = _seed["x_mm"]
+            st.session_state.car3d_cp_y = _seed["y_mm"]
+            st.session_state.car3d_cp_z = _seed["z_mm"]
+            st.session_state.car3d_cp_shape = _seed["shape"]
+            st.rerun()
+
+    _r1 = st.columns([3, 2, 1])
+    _cp_name = _r1[0].text_input("Part name", key="car3d_cp_name")
+    _cp_sub = _r1[1].selectbox(
+        "Belongs to", _CP_SUBSYS, key="car3d_cp_subsys",
+        help="Colours the part in this team\u2019s hue and lets the spotlight / "
+             "click-to-zoom treat it as that subsystem.")
+    _cp_shape = _r1[2].selectbox("Shape", ["box", "cylinder"],
+                                 key="car3d_cp_shape",
+                                 help="Cylinder: length is L, diameter is W (e.g. a motor).")
+
+    st.markdown(units_mod.ulabel(
+                '<p class="hint" style="margin:6px 0 2px;"><b>Size (mm)</b> '
+                '\u2014 L is fore\u2013aft, W is left\u2013right, H is up. For a '
+                'cylinder, L = length and W = diameter.</p>'),
+                unsafe_allow_html=True)
+    _sz = st.columns(3)
+    _cp_l = unum(_sz[0], "Length L (mm)", 1, 3000, 100, "mm",
+                 step=5.0, key="car3d_cp_l")
+    _cp_w = unum(_sz[1], "Width W (mm)", 1, 2000, 100, "mm",
+                 step=5.0, key="car3d_cp_w")
+    _cp_h = unum(_sz[2], "Height H (mm)", 1, 2000, 100, "mm",
+                 step=5.0, key="car3d_cp_h")
+
+    st.markdown('<p class="hint" style="margin:6px 0 2px;"><b>Position of its '
+                'centre</b> \u2014 x: \u2212 toward rear axle / + toward '
+                'front, y: + to the right, z: up from the ground. Leave at 0,0,250 '
+                'and nudge from there.</p>', unsafe_allow_html=True)
+    _ps = st.columns(3)
+    _cp_x = unum(_ps[0], "Centre x (mm)", -1500, 1500, 0, "mm",
+                 step=10.0, key="car3d_cp_x")
+    _cp_y = unum(_ps[1], "Centre y (mm)", -900, 900, 0, "mm",
+                 step=10.0, key="car3d_cp_y")
+    _cp_z = unum(_ps[2], "Centre z (mm)", 0, 1500, 250, "mm",
+                 step=10.0, key="car3d_cp_z")
+
+    # Live fit read on the part being entered — answers "does it fit?" BEFORE
+    # you even add it, against the car's wheelbase/track/hoop-height envelope.
+    try:
+        _vp_fit = VehicleParams(**{k: v for k, v in st.session_state.vp.items()
+                                   if k in set(VehicleParams.__dataclass_fields__.keys())})
+    except Exception:
+        _vp_fit = VehicleParams()
+    _draft = dict(name=_cp_name, subsys=_cp_sub, l_mm=_cp_l, w_mm=_cp_w,
+                  h_mm=_cp_h, x_mm=_cp_x, y_mm=_cp_y, z_mm=_cp_z, shape=_cp_shape)
+    _fit = fullcar_mod.custom_part_fit(_vp_fit, _draft)
+    _fit_color = {"ok": "#5ad17a", "tight": "#ffd166", "over": "#ff6b5a"}[_fit["status"]]
+    _fit_word = {"ok": "Fits the envelope", "tight": "Tight \u2014 check it",
+                 "over": "Pokes outside the car"}[_fit["status"]]
+    st.markdown(
+        f'<div style="border:1px solid var(--line);border-left:4px solid '
+        f'{_fit_color};border-radius:8px;padding:8px 12px;margin:4px 0;">'
+        f'<b style="color:{_fit_color};">{_fit_word}.</b> '
+        f'<span style="font-size:.9rem;">' + "; ".join(_fit["messages"]) +
+        '.</span><br><span class="hint" style="font-size:.82rem;">Quick '
+        'envelope read against wheelbase, track and hoop height \u2014 not a '
+        'collision check. Confirm real clearances in INTEGRATION.</span></div>',
+        unsafe_allow_html=True)
+
+    _ab = st.columns([1, 1, 3])
+    if _ab[0].button("Add to car", key="car3d_cp_add", type="primary"):
+        st.session_state.car3d_custom_parts.append(dict(_draft))
+        st.session_state.car3d_focus = _cp_sub if _cp_sub != "(custom / unassigned)" else None
+        st.rerun()
+    if _ab[1].button("Clear all", key="car3d_cp_clearall",
+                     disabled=not st.session_state.car3d_custom_parts):
+        st.session_state.car3d_custom_parts = []
+        st.rerun()

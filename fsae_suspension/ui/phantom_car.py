@@ -228,6 +228,18 @@ def render():
         })
     st.dataframe(rows, width='stretch', hide_index=True)
 
+    _two_cars_table(audit)
+    st.download_button(
+        "⬇️ Margin Docket (markdown, pin it to the design review)",
+        ph.render_docket_md(audit, frame_note=_frame_note(ss)),
+        file_name="margin_docket.md", mime="text/markdown", key="ph_dl")
+
+
+def _two_cars_table(audit):
+    """Numbers in the deck that belong to two different cars (each with its own unit)."""
+    import streamlit as st
+    from suspension import phantom_car as ph
+
     # ---------------- 4 · the two-cars detector -----------------------------
     two = [q for q in audit.quantity_coverage if q.contradictory]
     if two:
@@ -291,10 +303,6 @@ def render():
 
     # ---------------- 8 · the docket ----------------------------------------
     st.divider()
-    st.download_button(
-        "⬇️ Margin Docket (markdown, pin it to the design review)",
-        ph.render_docket_md(audit, frame_note=_frame_note(ss)),
-        file_name="margin_docket.md", mime="text/markdown", key="ph_dl")
 
 
 def _decl_to_dict(d) -> dict:

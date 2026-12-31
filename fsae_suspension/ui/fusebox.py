@@ -132,43 +132,7 @@ def render():
                    "Proof Engine band law, fifth consumer), a severity "
                    "class, and the repair bill. " + _SEV_HELP)
         c1, c2 = st.columns([3, 1])
-        pk = c1.selectbox("Path", [p.key for p in paths],
-                          format_func=lambda k: next(
-                              pp.label for pp in paths if pp.key == k),
-                          key="fbx_edit_path")
-        if c2.button("↺ Reset all to seeds", key="fbx_reset"):
-            ss.fusebox_paths = [p.as_dict() for p in fb.seed_paths()]
-            st.rerun()
-        pd_idx = next(i for i, p in enumerate(paths) if p.key == pk)
-        pobj = paths[pd_idx]
-        st.text_input("Story (what real event is this?)", pobj.story,
-                      key=f"fbx_story_{pk}", disabled=True)
-        fuse_opts = [e.key for e in pobj.elements]
-        if fuse_opts:
-            new_fuse = st.selectbox(
-                "Designated fuse — the victim the team CHOOSES",
-                fuse_opts,
-                index=(fuse_opts.index(pobj.designated_fuse_key)
-                       if pobj.designated_fuse_key in fuse_opts else 0),
-                format_func=lambda k: pobj.element(k).label,
-                key=f"fbx_fuse_{pk}")
-        else:
-            new_fuse = ""
-        grades = [g.value for g in EvidenceGrade]
-        sevs = ["S1", "S2", "S3"]
-        edited = st.data_editor(
-            [{"key": e.key, "label": e.label, "FoS": e.fos,
-              "grade": e.grade.value,
-              "severity": e.severity.value if e.severity else "S2",
-              "cost_usd": e.replace_cost_usd, "downtime_days": e.downtime_days,
-              "age_days": e.age_days, "note": e.note}
-             for e in pobj.elements],
-            column_config={
-                "grade": st.column_config.SelectboxColumn(options=grades),
-                "severity": st.column_config.SelectboxColumn(options=sevs),
-            },
-            num_rows="dynamic", width='stretch', hide_index=True,
-            key=f"fbx_editor_{pk}")
+        edited, new_fuse, pd_idx, pk, pobj = _pick_and_edit(c1, c2, paths, ss)
         if st.button("💾 Save path", key=f"fbx_save_{pk}", type="primary"):
             try:
                 els = []
@@ -299,3 +263,49 @@ def render():
             if st.button("🗑 Discard charter (start over)", key="fbx_drop"):
                 ss.fusebox_charter = None
                 st.rerun()
+
+
+def _pick_and_edit(c1, c2, paths, ss):
+    """Pick a load path and the part that should fail first (N). Returns what was picked."""
+    import streamlit as st
+    from suspension import fusebox as fb
+    from suspension.proof_engine import EvidenceGrade
+
+    pk = c1.selectbox("Path", [p.key for p in paths],
+                      format_func=lambda k: next(
+                          pp.label for pp in paths if pp.key == k),
+                      key="fbx_edit_path")
+    if c2.button("↺ Reset all to seeds", key="fbx_reset"):
+        ss.fusebox_paths = [p.as_dict() for p in fb.seed_paths()]
+        st.rerun()
+    pd_idx = next(i for i, p in enumerate(paths) if p.key == pk)
+    pobj = paths[pd_idx]
+    st.text_input("Story (what real event is this?)", pobj.story,
+                  key=f"fbx_story_{pk}", disabled=True)
+    fuse_opts = [e.key for e in pobj.elements]
+    if fuse_opts:
+        new_fuse = st.selectbox(
+            "Designated fuse — the victim the team CHOOSES",
+            fuse_opts,
+            index=(fuse_opts.index(pobj.designated_fuse_key)
+                   if pobj.designated_fuse_key in fuse_opts else 0),
+            format_func=lambda k: pobj.element(k).label,
+            key=f"fbx_fuse_{pk}")
+    else:
+        new_fuse = ""
+    grades = [g.value for g in EvidenceGrade]
+    sevs = ["S1", "S2", "S3"]
+    edited = st.data_editor(
+        [{"key": e.key, "label": e.label, "FoS": e.fos,
+          "grade": e.grade.value,
+          "severity": e.severity.value if e.severity else "S2",
+          "cost_usd": e.replace_cost_usd, "downtime_days": e.downtime_days,
+          "age_days": e.age_days, "note": e.note}
+         for e in pobj.elements],
+        column_config={
+            "grade": st.column_config.SelectboxColumn(options=grades),
+            "severity": st.column_config.SelectboxColumn(options=sevs),
+        },
+        num_rows="dynamic", width='stretch', hide_index=True,
+        key=f"fbx_editor_{pk}")
+    return edited, new_fuse, pd_idx, pk, pobj

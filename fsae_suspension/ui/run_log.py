@@ -180,163 +180,7 @@ def render(st, aero_area: float = 1.0) -> None:
               _rl_report = None
 
       if _rl_report is not None:
-          _rl_name = st.session_state.get("rl_source_name", "run log")
-          st.caption(f"Source: **{_rl_name}**"
-                     + (f" \u00b7 sheet: {_rl_report.sheet}"
-                        if _rl_report.sheet else ""))
-
-          for _w in _rl_report.parse_warnings:
-              st.warning(_w)
-          if _rl_report.unmapped_headers:
-              st.caption("Columns carried through but not screened: "
-                         + ", ".join(_rl_report.unmapped_headers))
-
-          _rm = st.columns([1, 1, 1, 1])
-          _rm[0].metric("Runs parsed", _rl_report.n_rows)
-          _rm[1].metric("Accepted", len(_rl_report.accepted))
-          _rm[2].metric("Rejected", len(_rl_report.rejected))
-          _rm[3].metric("Operating points", len(_rl_report.cases))
-
-          if not _rl_report.ok:
-              st.error("Every run in this sheet was rejected \u2014 see the "
-                       "reasons below. Nothing is averaged from it.")
-
-          # --- the answer ------------------------------------------------- #
-          st.markdown("**Consolidated results** \u2014 one row per operating point")
-          _rl_rows = []
-          for _c in _rl_report.cases:
-              _rl_rows.append({
-                  "Component": _c.case.component,
-                  "Ride height (mm)": _c.case.ride_height_mm,
-                  "Velocity (m/s)": _c.case.speed_ms,
-                  "Runs kept": f"{_c.n_accepted}/{_c.n_total}",
-                  "Mean Cl": (None if _c.lift_coeff_mean is None
-                              else round(_c.lift_coeff_mean, 4)),
-                  "Cl SD": (None if _c.lift_coeff_sd is None
-                            else round(_c.lift_coeff_sd, 4)),
-                  "Mean Cd": (None if _c.drag_coeff_mean is None
-                              else round(_c.drag_coeff_mean, 4)),
-                  "L/D": (None if _c.lift_to_drag is None
-                          else round(_c.lift_to_drag, 2)),
-                  "Spread %": (None if _c.spread_pct is None
-                               else round(_c.spread_pct, 1)),
-                  "Ref area (m\u00b2)": (None if _c.reference_area_m2 is None
-                                     else round(_c.reference_area_m2, 4)),
-                  "Confidence": _c.confidence,
-                  # A coefficient without its method is not reproducible, so
-                  # the setup travels with the number rather than sitting in a
-                  # separate sheet nobody opens.
-                  "Solver setup": _c.setup_summary(),
-                  "Setup consistent?": ("yes" if _c.setup_consistent
-                                        else "NO \u2014 mixed methods"),
-              })
-          if _rl_rows:
-              st.dataframe(_rl_rows, width="stretch", hide_index=True)
-          for _c in _rl_report.cases:
-              if _c.notes:
-                  st.caption(f"{_c.case.label()} \u2014 {'; '.join(_c.notes)}")
-
-          # --- why runs were excluded ------------------------------------- #
-          if _rl_report.rejected:
-              st.markdown("**Excluded runs** \u2014 every one with its reason")
-              st.dataframe(
-                  [{"Row": _v.row.source_row,
-                    "Contributor": _v.row.contributor,
-                    "Operating point": _v.case.label() if _v.case else "",
-                    "Flags": ", ".join(_v.reject_codes),
-                    "Why": _v.reason()}
-                   for _v in _rl_report.rejected],
-                  width="stretch", hide_index=True)
-
-          _rl_tally = _rl_report.flag_tally()
-          if _rl_tally:
-              st.caption("What is going wrong, most common first: "
-                         + ", ".join(f"{_k} \u00d7{_n}"
-                                     for _k, _n in _rl_tally.items()))
-
-          with st.expander("Contributors \u2014 who submitted what",
-                           expanded=False):
-              st.caption("Not a leaderboard \u2014 a map of where a recurring "
-                         "setup mistake lives, so it gets fixed once at the "
-                         "source instead of being screened out of every batch.")
-              st.dataframe(
-                  [{"Contributor": _r["contributor"], "Runs": _r["runs"],
-                    "Accepted": _r["accepted"], "Rejected": _r["rejected"],
-                    "Acceptance (%)": round(_r["acceptance_pct"], 1),
-                    "Most common findings": _r["top_flags"]}
-                   for _r in _rl_report.contributor_stats()],
-                  width="stretch", hide_index=True)
-
-          with st.expander("Full screening report \u2014 every row, every finding",
-                           expanded=False):
-              st.caption("Clean rows appear too, so a row's absence from this "
-                         "table is never how you learn it was dropped.")
-              _rl_log = []
-              for _v in _rl_report.verdicts:
-                  _entries = _v.flags or [_rl.Flag(
-                      "CLEAN", _rl.Severity.INFO,
-                      "passed every screening criterion")]
-                  for _f in _entries:
-                      _rl_log.append({
-                          "Row": _v.row.source_row,
-                          "Contributor": _v.row.contributor,
-                          "Verdict": "ACCEPTED" if _v.accepted else "REJECTED",
-                          "Severity": _f.severity.upper(),
-                          "Code": _f.code,
-                          "Value": _f.value,
-                          "Limit": _f.limit,
-                          "Explanation": _f.message})
-              st.dataframe(_rl_log, width="stretch", hide_index=True)
-
-          # --- take it away ----------------------------------------------- #
-          st.markdown("**Download**")
-          _rl_dl = st.columns([1, 1])
-          try:
-              import os as _rl_os
-              import tempfile as _rl_tmp
-              _rl_dir = _rl_tmp.mkdtemp(prefix="kk_runlog_")
-              _rl_xlsx = _rl_os.path.join(_rl_dir, "aero_consolidated.xlsx")
-              _rl.write_workbook(_rl_report, _rl_xlsx)
-              with open(_rl_xlsx, "rb") as _fh:
-                  _rl_dl[0].download_button(
-                      "\U0001f4d7 Consolidated workbook (.xlsx)", _fh.read(),
-                      file_name="aero_consolidated.xlsx",
-                      mime="application/vnd.openxmlformats-officedocument."
-                           "spreadsheetml.sheet",
-                      key="rl_dl_xlsx", width="stretch",
-                      help="Five sheets: Consolidated, Accepted Runs, Rejected "
-                           "Runs, Screening Report, Config. The mean/SD cells "
-                           "are live formulas over the Accepted Runs sheet, so "
-                           "the team can audit the average \u2014 or reinstate a "
-                           "run \u2014 without re-running this tool.")
-          except ImportError:
-              _rl_dl[0].caption("Workbook export needs openpyxl "
-                                "(`pip install openpyxl`).")
-          except Exception as _rl_we:
-              _rl_dl[0].caption(f"Workbook export failed: {_rl_we}")
-          _rl_dl[1].download_button(
-              "\U0001f4c4 Consolidated results (.csv)",
-              _rl.consolidated_csv(_rl_report),
-              file_name="aero_consolidated.csv", mime="text/csv",
-              key="rl_dl_csv", width="stretch")
-
-          # --- hand it to the rest of KinematiK ---------------------------- #
-          _rl_results = _rl.to_coeff_results(_rl_report)
-          if _rl_results:
-              st.markdown("**Use these in the lap sim**")
-              st.caption(
-                  f"{len(_rl_results)} consolidated point(s) convert to the same "
-                  "CoeffResult objects a solver backend produces, so they feed "
-                  "AeroMap and the lap sim directly. Each carries its n / spread "
-                  "in provenance \u2014 a single-run point stays labelled as one "
-                  "all the way through.")
-              if st.button("\u2b07\ufe0f Load into the aero map",
-                           key="rl_to_map"):
-                  st.session_state["aero_runlog_results"] = _rl_results
-                  st.success(
-                      f"{len(_rl_results)} point(s) staged for the aero map. "
-                      "Sign convention preserved: this sheet already uses "
-                      "negative = downforce, so nothing was flipped.")
+          _runs_and_plots(_rl, _rl_report, st)
       elif _rl_up is None:
           st.caption("No file yet. The sheet can be the raw .xlsx the team "
                      "keeps \u2014 banner row, renamed columns and all.")
@@ -347,3 +191,164 @@ def render(st, aero_area: float = 1.0) -> None:
       st.caption("The rest of the Aerodynamics tab is unaffected. If this "
                  "mentions a missing attribute, `suspension/aero/run_log.py` "
                  "is out of step with this file.")
+
+
+def _runs_and_plots(_rl, _rl_report, st):
+    """The imported runs, their plots and what stands out (N, m/s, mm)."""
+    _rl_name = st.session_state.get("rl_source_name", "run log")
+    st.caption(f"Source: **{_rl_name}**"
+               + (f" \u00b7 sheet: {_rl_report.sheet}"
+                  if _rl_report.sheet else ""))
+
+    for _w in _rl_report.parse_warnings:
+        st.warning(_w)
+    if _rl_report.unmapped_headers:
+        st.caption("Columns carried through but not screened: "
+                   + ", ".join(_rl_report.unmapped_headers))
+
+    _rm = st.columns([1, 1, 1, 1])
+    _rm[0].metric("Runs parsed", _rl_report.n_rows)
+    _rm[1].metric("Accepted", len(_rl_report.accepted))
+    _rm[2].metric("Rejected", len(_rl_report.rejected))
+    _rm[3].metric("Operating points", len(_rl_report.cases))
+
+    if not _rl_report.ok:
+        st.error("Every run in this sheet was rejected \u2014 see the "
+                 "reasons below. Nothing is averaged from it.")
+
+    # --- the answer ------------------------------------------------- #
+    st.markdown("**Consolidated results** \u2014 one row per operating point")
+    _rl_rows = []
+    for _c in _rl_report.cases:
+        _rl_rows.append({
+            "Component": _c.case.component,
+            "Ride height (mm)": _c.case.ride_height_mm,
+            "Velocity (m/s)": _c.case.speed_ms,
+            "Runs kept": f"{_c.n_accepted}/{_c.n_total}",
+            "Mean Cl": (None if _c.lift_coeff_mean is None
+                        else round(_c.lift_coeff_mean, 4)),
+            "Cl SD": (None if _c.lift_coeff_sd is None
+                      else round(_c.lift_coeff_sd, 4)),
+            "Mean Cd": (None if _c.drag_coeff_mean is None
+                        else round(_c.drag_coeff_mean, 4)),
+            "L/D": (None if _c.lift_to_drag is None
+                    else round(_c.lift_to_drag, 2)),
+            "Spread %": (None if _c.spread_pct is None
+                         else round(_c.spread_pct, 1)),
+            "Ref area (m\u00b2)": (None if _c.reference_area_m2 is None
+                               else round(_c.reference_area_m2, 4)),
+            "Confidence": _c.confidence,
+            # A coefficient without its method is not reproducible, so
+            # the setup travels with the number rather than sitting in a
+            # separate sheet nobody opens.
+            "Solver setup": _c.setup_summary(),
+            "Setup consistent?": ("yes" if _c.setup_consistent
+                                  else "NO \u2014 mixed methods"),
+        })
+    if _rl_rows:
+        st.dataframe(_rl_rows, width="stretch", hide_index=True)
+    for _c in _rl_report.cases:
+        if _c.notes:
+            st.caption(f"{_c.case.label()} \u2014 {'; '.join(_c.notes)}")
+
+    # --- why runs were excluded ------------------------------------- #
+    if _rl_report.rejected:
+        st.markdown("**Excluded runs** \u2014 every one with its reason")
+        st.dataframe(
+            [{"Row": _v.row.source_row,
+              "Contributor": _v.row.contributor,
+              "Operating point": _v.case.label() if _v.case else "",
+              "Flags": ", ".join(_v.reject_codes),
+              "Why": _v.reason()}
+             for _v in _rl_report.rejected],
+            width="stretch", hide_index=True)
+
+    _rl_tally = _rl_report.flag_tally()
+    if _rl_tally:
+        st.caption("What is going wrong, most common first: "
+                   + ", ".join(f"{_k} \u00d7{_n}"
+                               for _k, _n in _rl_tally.items()))
+
+    with st.expander("Contributors \u2014 who submitted what",
+                     expanded=False):
+        st.caption("Not a leaderboard \u2014 a map of where a recurring "
+                   "setup mistake lives, so it gets fixed once at the "
+                   "source instead of being screened out of every batch.")
+        st.dataframe(
+            [{"Contributor": _r["contributor"], "Runs": _r["runs"],
+              "Accepted": _r["accepted"], "Rejected": _r["rejected"],
+              "Acceptance (%)": round(_r["acceptance_pct"], 1),
+              "Most common findings": _r["top_flags"]}
+             for _r in _rl_report.contributor_stats()],
+            width="stretch", hide_index=True)
+
+    with st.expander("Full screening report \u2014 every row, every finding",
+                     expanded=False):
+        st.caption("Clean rows appear too, so a row's absence from this "
+                   "table is never how you learn it was dropped.")
+        _rl_log = []
+        for _v in _rl_report.verdicts:
+            _entries = _v.flags or [_rl.Flag(
+                "CLEAN", _rl.Severity.INFO,
+                "passed every screening criterion")]
+            for _f in _entries:
+                _rl_log.append({
+                    "Row": _v.row.source_row,
+                    "Contributor": _v.row.contributor,
+                    "Verdict": "ACCEPTED" if _v.accepted else "REJECTED",
+                    "Severity": _f.severity.upper(),
+                    "Code": _f.code,
+                    "Value": _f.value,
+                    "Limit": _f.limit,
+                    "Explanation": _f.message})
+        st.dataframe(_rl_log, width="stretch", hide_index=True)
+
+    # --- take it away ----------------------------------------------- #
+    st.markdown("**Download**")
+    _rl_dl = st.columns([1, 1])
+    try:
+        import os as _rl_os
+        import tempfile as _rl_tmp
+        _rl_dir = _rl_tmp.mkdtemp(prefix="kk_runlog_")
+        _rl_xlsx = _rl_os.path.join(_rl_dir, "aero_consolidated.xlsx")
+        _rl.write_workbook(_rl_report, _rl_xlsx)
+        with open(_rl_xlsx, "rb") as _fh:
+            _rl_dl[0].download_button(
+                "\U0001f4d7 Consolidated workbook (.xlsx)", _fh.read(),
+                file_name="aero_consolidated.xlsx",
+                mime="application/vnd.openxmlformats-officedocument."
+                     "spreadsheetml.sheet",
+                key="rl_dl_xlsx", width="stretch",
+                help="Five sheets: Consolidated, Accepted Runs, Rejected "
+                     "Runs, Screening Report, Config. The mean/SD cells "
+                     "are live formulas over the Accepted Runs sheet, so "
+                     "the team can audit the average \u2014 or reinstate a "
+                     "run \u2014 without re-running this tool.")
+    except ImportError:
+        _rl_dl[0].caption("Workbook export needs openpyxl "
+                          "(`pip install openpyxl`).")
+    except Exception as _rl_we:
+        _rl_dl[0].caption(f"Workbook export failed: {_rl_we}")
+    _rl_dl[1].download_button(
+        "\U0001f4c4 Consolidated results (.csv)",
+        _rl.consolidated_csv(_rl_report),
+        file_name="aero_consolidated.csv", mime="text/csv",
+        key="rl_dl_csv", width="stretch")
+
+    # --- hand it to the rest of KinematiK ---------------------------- #
+    _rl_results = _rl.to_coeff_results(_rl_report)
+    if _rl_results:
+        st.markdown("**Use these in the lap sim**")
+        st.caption(
+            f"{len(_rl_results)} consolidated point(s) convert to the same "
+            "CoeffResult objects a solver backend produces, so they feed "
+            "AeroMap and the lap sim directly. Each carries its n / spread "
+            "in provenance \u2014 a single-run point stays labelled as one "
+            "all the way through.")
+        if st.button("\u2b07\ufe0f Load into the aero map",
+                     key="rl_to_map"):
+            st.session_state["aero_runlog_results"] = _rl_results
+            st.success(
+                f"{len(_rl_results)} point(s) staged for the aero map. "
+                "Sign convention preserved: this sheet already uses "
+                "negative = downforce, so nothing was flipped.")

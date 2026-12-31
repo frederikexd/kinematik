@@ -15,14 +15,11 @@ def render(app, _pt, kin, rear_kin, veh, live_tire):
     """Draw the section. `_pt` is the powertrain set above it (power in kW, force in N, areas in m^2), `kin` and `rear_kin` the
     suspension solutions. `veh` and `live_tire` are the app's vehicle and tire models, None when they are not built yet."""
     import numpy as np
-    import plotly.graph_objects as go
     import streamlit as st
     from suspension import analytics as _axn
     from suspension import laptime as lap_mod
     from suspension import tiremodel as tire_mod
-    from suspension import units as units_mod
     from suspension.dynamics import VehicleDynamics, VehicleParams
-    from ui.shell import CYAN, PLOT_LAYOUT
     unum = app.unum
     uval = app.uval
     uconv_series = app.uconv_series
@@ -138,121 +135,7 @@ def render(app, _pt, kin, rear_kin, veh, live_tire):
                 lap = lap_mod.simulate_lap(_veh_lap, track, _pt)
                 st.session_state.pop("_line_cmp", None)
 
-        # Surface any safe-default warnings rather than hiding a bad data point.
-        for r in (skid, lap):
-            if r.warning:
-                st.warning(f"⚠ {r.warning}")
-
-        if lap.ok:
-            try:
-                _axn.complete("laptime", "run_sim")
-            except Exception:
-                pass
-        else:
-            try:
-                _axn.error("laptime", kind="lap_sim_not_ok")
-            except Exception:
-                pass
-
-        # ---- Skidpad ---- #
-        st.markdown("###### FSAE skidpad (one timed circle)")
-        skc = st.columns(3)
-        _skt = f"{skid.lap_time_s:.3f}" if skid.ok and np.isfinite(skid.lap_time_s) else "—"
-        skc[0].markdown(metric("Skidpad time", _skt, "s",
-                               "good" if skid.ok else "bad"), unsafe_allow_html=True)
-        skc[1].markdown(metric("Corner speed", f"{skid.avg_speed_ms:.1f}", "m/s"),
-                        unsafe_allow_html=True)
-        _sk_lat = (skid.avg_speed_ms ** 2) / (lap_mod.SKIDPAD_RADIUS_M * 9.81) \
-            if skid.ok else 0.0
-        skc[2].markdown(metric("Lateral", f"{_sk_lat:.2f}", "g"), unsafe_allow_html=True)
-
-        # ---- Autocross / imported lap ---- #
-        _lap_title = track.name if getattr(track, "name", "") else "Representative autocross"
-        st.markdown(f"###### {_lap_title}")
-        axc = st.columns(4)
-        _axt = f"{lap.lap_time_s:.2f}" if lap.ok and np.isfinite(lap.lap_time_s) else "—"
-        axc[0].markdown(metric("Lap time", _axt, "s",
-                               "good" if lap.ok else "bad"), unsafe_allow_html=True)
-        axc[1].markdown(metric("Avg speed", f"{lap.avg_speed_ms:.1f}", "m/s"),
-                        unsafe_allow_html=True)
-        axc[2].markdown(metric("Top speed", f"{lap.top_speed_ms:.1f}", "m/s"),
-                        unsafe_allow_html=True)
-        axc[3].markdown(metric("Min speed", f"{lap.min_speed_ms:.1f}", "m/s"),
-                        unsafe_allow_html=True)
-
-        # ---- Racing line vs centreline (only when an imported track was optimised) ---- #
-        _lc = st.session_state.get("_line_cmp")
-        if _lc and np.isfinite(_lc.get("gained", float("nan"))):
-            st.markdown(metric("Racing line vs centreline",
-                               f"{_lc['gained']:+.2f}", "s gained",
-                               "good" if _lc["gained"] >= 0 else "warn"),
-                        unsafe_allow_html=True)
-            figRL = go.Figure()
-            figRL.add_trace(go.Scatter(x=uconv_series(_lc["cx"], "m"), y=uconv_series(_lc["cy"], "m"), mode="lines",
-                                       line=dict(color="#8d99a6", width=1.5, dash="dot"),
-                                       name="centreline"))
-            figRL.add_trace(go.Scatter(x=uconv_series(_lc["lx"], "m"), y=uconv_series(_lc["ly"], "m"), mode="lines",
-                                       line=dict(color=CYAN, width=2.5),
-                                       name="racing line"))
-            figRL.update_layout(**PLOT_LAYOUT, title="Racing line (uses track width)",
-                                xaxis_title=units_mod.ulabel("x (m)"),
-                                yaxis_title=units_mod.ulabel("y (m)"), height=360)
-            figRL.update_yaxes(scaleanchor="x", scaleratio=1)
-            st.plotly_chart(figRL, width='stretch')
-            st.markdown('<p class="hint">Curvature-optimal line within the track '
-                        'width — straightens corners to raise minimum radius, hence '
-                        'speed. It is a curvature-optimal (not fully-coupled '
-                        'minimum-time) line; honest about the difference.</p>',
-                        unsafe_allow_html=True)
-        if _pt.uses_real_motor_map():
-            st.markdown('<span class="tag good">motor map active (representative '
-                        'curve)</span>', unsafe_allow_html=True)
-
-        # Speed-vs-distance trace
-        if lap.ok and lap.s and lap.v:
-            _uDist = units_mod.label("m")
-            _uSp = units_mod.label("m/s")
-            figL = go.Figure()
-            figL.add_trace(go.Scatter(
-                x=[units_mod.from_metric(v, "m") for v in lap.s],
-                y=[units_mod.from_metric(v, "m/s") for v in lap.v], mode="lines",
-                line=dict(color=CYAN, width=2.5), name="speed"))
-            figL.update_layout(**PLOT_LAYOUT, title="Speed around the lap",
-                               xaxis_title=f"distance ({_uDist})",
-                               yaxis_title=f"speed ({_uSp})",
-                               height=320)
-            st.plotly_chart(figL, width='stretch')
-
-        # Store last skidpad time so a delta can be shown after the next change.
-        if skid.ok and np.isfinite(skid.lap_time_s):
-            prev = st.session_state.get("_last_skidpad")
-            if prev is not None and abs(prev - skid.lap_time_s) > 1e-4:
-                d = skid.lap_time_s - prev
-                _cls = "good" if d < 0 else "bad"
-                st.markdown(
-                    f"<span class='tag {_cls}'>Δ skidpad vs last run: "
-                    f"{d:+.3f} s</span>", unsafe_allow_html=True)
-            st.session_state._last_skidpad = skid.lap_time_s
-
-        # Store lap speed/distance profile so the ⚡ electrical check below can access it
-        if lap.ok and lap.v and lap.s:
-            st.session_state._last_lap_v = list(lap.v)
-            st.session_state._last_lap_s = list(lap.s)
-
-        # Log it to the handover record so the reasoning survives.
-        if lap.ok and np.isfinite(lap.lap_time_s):
-            lc1, lc2 = st.columns([1, 2])
-            if lc1.button("Log these times", width='stretch'):
-                log_decision_now(
-                    "suspension", "Lap-time prediction",
-                    f"Skidpad {_skt}s, autocross {_axt}s on "
-                    f"{'TTC tire' if not st.session_state.get('tire_is_default', True) else 'generic tire'} "
-                    f"(power {uval(_pt.power_kw, 'kW')}, ClA {_pt.cla:.2f}).")
-                st.success("Logged to handover record.")
-            lc2.markdown('<p class="hint">Tip: change a hardpoint or a setup lever, '
-                         're-run, and watch the skidpad delta. That delta — in seconds '
-                         '— is the number to defend a design decision with.</p>',
-                         unsafe_allow_html=True)
+        _lap_cards_and_plot(app, _pt, lap, skid, track)
 
         if st.session_state.get("tire_is_default", True):
             st.markdown('<p class="hint" style="border-left:2px solid #5a4317;'
@@ -270,3 +153,129 @@ def render(app, _pt, kin, rear_kin, veh, live_tire):
     from ui import lap_electrical
     _road_load = lap_electrical.render(app)
     ev_database.render(app, *_road_load)
+
+
+def _lap_cards_and_plot(app, _pt, lap, skid, track):
+    """Lap time (s), speeds (m/s) and the speed over distance (m)."""
+    import numpy as np
+    import plotly.graph_objects as go
+    import streamlit as st
+    from suspension import analytics as _axn, laptime as lap_mod, units as units_mod
+    from ui.shell import CYAN, PLOT_LAYOUT
+    log_decision_now, metric, uconv_series, uval = app.log_decision_now, app.metric, app.uconv_series, app.uval
+
+    # Surface any safe-default warnings rather than hiding a bad data point.
+    for r in (skid, lap):
+        if r.warning:
+            st.warning(f"⚠ {r.warning}")
+
+    if lap.ok:
+        try:
+            _axn.complete("laptime", "run_sim")
+        except Exception:
+            pass
+    else:
+        try:
+            _axn.error("laptime", kind="lap_sim_not_ok")
+        except Exception:
+            pass
+
+    # ---- Skidpad ---- #
+    st.markdown("###### FSAE skidpad (one timed circle)")
+    skc = st.columns(3)
+    _skt = f"{skid.lap_time_s:.3f}" if skid.ok and np.isfinite(skid.lap_time_s) else "—"
+    skc[0].markdown(metric("Skidpad time", _skt, "s",
+                           "good" if skid.ok else "bad"), unsafe_allow_html=True)
+    skc[1].markdown(metric("Corner speed", f"{skid.avg_speed_ms:.1f}", "m/s"),
+                    unsafe_allow_html=True)
+    _sk_lat = (skid.avg_speed_ms ** 2) / (lap_mod.SKIDPAD_RADIUS_M * 9.81) \
+        if skid.ok else 0.0
+    skc[2].markdown(metric("Lateral", f"{_sk_lat:.2f}", "g"), unsafe_allow_html=True)
+
+    # ---- Autocross / imported lap ---- #
+    _lap_title = track.name if getattr(track, "name", "") else "Representative autocross"
+    st.markdown(f"###### {_lap_title}")
+    axc = st.columns(4)
+    _axt = f"{lap.lap_time_s:.2f}" if lap.ok and np.isfinite(lap.lap_time_s) else "—"
+    axc[0].markdown(metric("Lap time", _axt, "s",
+                           "good" if lap.ok else "bad"), unsafe_allow_html=True)
+    axc[1].markdown(metric("Avg speed", f"{lap.avg_speed_ms:.1f}", "m/s"),
+                    unsafe_allow_html=True)
+    axc[2].markdown(metric("Top speed", f"{lap.top_speed_ms:.1f}", "m/s"),
+                    unsafe_allow_html=True)
+    axc[3].markdown(metric("Min speed", f"{lap.min_speed_ms:.1f}", "m/s"),
+                    unsafe_allow_html=True)
+
+    # ---- Racing line vs centreline (only when an imported track was optimised) ---- #
+    _lc = st.session_state.get("_line_cmp")
+    if _lc and np.isfinite(_lc.get("gained", float("nan"))):
+        st.markdown(metric("Racing line vs centreline",
+                           f"{_lc['gained']:+.2f}", "s gained",
+                           "good" if _lc["gained"] >= 0 else "warn"),
+                    unsafe_allow_html=True)
+        figRL = go.Figure()
+        figRL.add_trace(go.Scatter(x=uconv_series(_lc["cx"], "m"), y=uconv_series(_lc["cy"], "m"), mode="lines",
+                                   line=dict(color="#8d99a6", width=1.5, dash="dot"),
+                                   name="centreline"))
+        figRL.add_trace(go.Scatter(x=uconv_series(_lc["lx"], "m"), y=uconv_series(_lc["ly"], "m"), mode="lines",
+                                   line=dict(color=CYAN, width=2.5),
+                                   name="racing line"))
+        figRL.update_layout(**PLOT_LAYOUT, title="Racing line (uses track width)",
+                            xaxis_title=units_mod.ulabel("x (m)"),
+                            yaxis_title=units_mod.ulabel("y (m)"), height=360)
+        figRL.update_yaxes(scaleanchor="x", scaleratio=1)
+        st.plotly_chart(figRL, width='stretch')
+        st.markdown('<p class="hint">Curvature-optimal line within the track '
+                    'width — straightens corners to raise minimum radius, hence '
+                    'speed. It is a curvature-optimal (not fully-coupled '
+                    'minimum-time) line; honest about the difference.</p>',
+                    unsafe_allow_html=True)
+    if _pt.uses_real_motor_map():
+        st.markdown('<span class="tag good">motor map active (representative '
+                    'curve)</span>', unsafe_allow_html=True)
+
+    # Speed-vs-distance trace
+    if lap.ok and lap.s and lap.v:
+        _uDist = units_mod.label("m")
+        _uSp = units_mod.label("m/s")
+        figL = go.Figure()
+        figL.add_trace(go.Scatter(
+            x=[units_mod.from_metric(v, "m") for v in lap.s],
+            y=[units_mod.from_metric(v, "m/s") for v in lap.v], mode="lines",
+            line=dict(color=CYAN, width=2.5), name="speed"))
+        figL.update_layout(**PLOT_LAYOUT, title="Speed around the lap",
+                           xaxis_title=f"distance ({_uDist})",
+                           yaxis_title=f"speed ({_uSp})",
+                           height=320)
+        st.plotly_chart(figL, width='stretch')
+
+    # Store last skidpad time so a delta can be shown after the next change.
+    if skid.ok and np.isfinite(skid.lap_time_s):
+        prev = st.session_state.get("_last_skidpad")
+        if prev is not None and abs(prev - skid.lap_time_s) > 1e-4:
+            d = skid.lap_time_s - prev
+            _cls = "good" if d < 0 else "bad"
+            st.markdown(
+                f"<span class='tag {_cls}'>Δ skidpad vs last run: "
+                f"{d:+.3f} s</span>", unsafe_allow_html=True)
+        st.session_state._last_skidpad = skid.lap_time_s
+
+    # Store lap speed/distance profile so the ⚡ electrical check below can access it
+    if lap.ok and lap.v and lap.s:
+        st.session_state._last_lap_v = list(lap.v)
+        st.session_state._last_lap_s = list(lap.s)
+
+    # Log it to the handover record so the reasoning survives.
+    if lap.ok and np.isfinite(lap.lap_time_s):
+        lc1, lc2 = st.columns([1, 2])
+        if lc1.button("Log these times", width='stretch'):
+            log_decision_now(
+                "suspension", "Lap-time prediction",
+                f"Skidpad {_skt}s, autocross {_axt}s on "
+                f"{'TTC tire' if not st.session_state.get('tire_is_default', True) else 'generic tire'} "
+                f"(power {uval(_pt.power_kw, 'kW')}, ClA {_pt.cla:.2f}).")
+            st.success("Logged to handover record.")
+        lc2.markdown('<p class="hint">Tip: change a hardpoint or a setup lever, '
+                     're-run, and watch the skidpad delta. That delta — in seconds '
+                     '— is the number to defend a design decision with.</p>',
+                     unsafe_allow_html=True)

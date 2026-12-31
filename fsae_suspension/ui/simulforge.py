@@ -202,6 +202,59 @@ def render():
     if lint is None:
         return
 
+    _verdict_cards(lint)
+    cC, cD = st.columns(2)
+    cyc = lint.degraded.load_cycle_ptp_N()
+    wi = int(np.argmax(cyc)) if cyc.size else 1
+    with cC:
+        st.line_chart({"roll pristine (deg)":
+                       np.degrees(lint.nominal.mech.roll),
+                       "roll degraded (deg)":
+                       np.degrees(lint.degraded.mech.roll)})
+    with cD:
+        st.line_chart({"Fz pristine (N)": lint.nominal.mech.Fz[:, wi],
+                       "Fz degraded (N)": lint.degraded.mech.Fz[:, wi]})
+
+    # ---------------- 6 · findings --------------------------------------------
+    st.markdown("### Findings")
+    sev_icon = {"red": "🔴", "amber": "🟠", "info": "ℹ️"}
+    for f in lint.findings:
+        st.markdown(f"{sev_icon.get(f.severity, '•')} **{f.code}** — {f.text}")
+
+    if lint.path_audit_degraded is not None:
+        pa = lint.path_audit_degraded
+        with st.expander("The cross-disciplinary pecking order (Fusebox)",
+                         expanded=False):
+            st.write(f"Path verdict **{pa.verdict.value}** — most likely "
+                     f"first failure: **{pa.leader_key}** at "
+                     f"{pa.leader_p:.0%}. The branch fuse and connector race "
+                     f"the wishbone members in one probability; the elements "
+                     f"below are ranked by P(first).")
+            rows = sorted(pa.probs.items(), key=lambda kv: -kv[1])
+            st.table({"element": [k for k, _ in rows],
+                      "P(first)": [f"{p:.1%}" for _, p in rows]})
+
+    if lint.session_after is not None:
+        with st.expander("The session bill (Earshot)", expanded=False):
+            st.write(f"Pack budget: "
+                     f"{lint.session_before['laps_per_config']} → "
+                     f"{lint.session_after['laps_per_config']} laps per "
+                     f"config after the defect's energy bill "
+                     f"({lint.session_after.get('event_Wh_degraded', 0) - lint.session_after.get('event_Wh_nominal', 0):+.2f} "
+                     f"Wh per event). A/B verdict: "
+                     f"{lint.session_after.get('verdict', 'n/a')}.")
+
+    st.download_button("⬇️ Download the lint report (Markdown)",
+                       ss.get("forge_lint_md", ""),
+                       file_name="simulforge_lint.md",
+                       mime="text/markdown", key="forge_dl")
+
+
+def _verdict_cards(lint):
+    """The verdict of the build check (V, C)."""
+    import numpy as np
+    import streamlit as st
+
     # ---------------- 4 · verdict --------------------------------------------
     icon, blurb = _VERDICT_BLURB.get(
         lint.verdict, ("•", "See the findings below."))
@@ -239,49 +292,3 @@ def render():
                 np.abs(lint.degraded.elec.M_act).sum(axis=1)})
     st.markdown("**What the structure felt** — body roll and the worst "
                 "corner's contact load, pristine vs degraded:")
-    cC, cD = st.columns(2)
-    cyc = lint.degraded.load_cycle_ptp_N()
-    wi = int(np.argmax(cyc)) if cyc.size else 1
-    with cC:
-        st.line_chart({"roll pristine (deg)":
-                       np.degrees(lint.nominal.mech.roll),
-                       "roll degraded (deg)":
-                       np.degrees(lint.degraded.mech.roll)})
-    with cD:
-        st.line_chart({"Fz pristine (N)": lint.nominal.mech.Fz[:, wi],
-                       "Fz degraded (N)": lint.degraded.mech.Fz[:, wi]})
-    del t_ms
-
-    # ---------------- 6 · findings --------------------------------------------
-    st.markdown("### Findings")
-    sev_icon = {"red": "🔴", "amber": "🟠", "info": "ℹ️"}
-    for f in lint.findings:
-        st.markdown(f"{sev_icon.get(f.severity, '•')} **{f.code}** — {f.text}")
-
-    if lint.path_audit_degraded is not None:
-        pa = lint.path_audit_degraded
-        with st.expander("The cross-disciplinary pecking order (Fusebox)",
-                         expanded=False):
-            st.write(f"Path verdict **{pa.verdict.value}** — most likely "
-                     f"first failure: **{pa.leader_key}** at "
-                     f"{pa.leader_p:.0%}. The branch fuse and connector race "
-                     f"the wishbone members in one probability; the elements "
-                     f"below are ranked by P(first).")
-            rows = sorted(pa.probs.items(), key=lambda kv: -kv[1])
-            st.table({"element": [k for k, _ in rows],
-                      "P(first)": [f"{p:.1%}" for _, p in rows]})
-
-    if lint.session_after is not None:
-        with st.expander("The session bill (Earshot)", expanded=False):
-            st.write(f"Pack budget: "
-                     f"{lint.session_before['laps_per_config']} → "
-                     f"{lint.session_after['laps_per_config']} laps per "
-                     f"config after the defect's energy bill "
-                     f"({lint.session_after.get('event_Wh_degraded', 0) - lint.session_after.get('event_Wh_nominal', 0):+.2f} "
-                     f"Wh per event). A/B verdict: "
-                     f"{lint.session_after.get('verdict', 'n/a')}.")
-
-    st.download_button("⬇️ Download the lint report (Markdown)",
-                       ss.get("forge_lint_md", ""),
-                       file_name="simulforge_lint.md",
-                       mime="text/markdown", key="forge_dl")

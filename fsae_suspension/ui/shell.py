@@ -67,6 +67,48 @@ class Shell:
     uslider: Callable
     #: the CAD upload of a subsystem
     subsystem_cad_import: Callable
+    #: is this tab open, or does its data still have to be set up?
+    tab_should_run: Callable
+    #: the integration document of this session
+    doc_ledger: Callable
+    #: load the integration document once per session
+    load_doc_ledger_from_store: Callable
+    #: the plots that go into a report
+    collect_report_figures: Callable
+    #: a file name for a report
+    report_slug: Callable
+    #: what the verdicts can and cannot tell
+    vc_disclaimer: Callable
+    #: loads on the rocker mounts (N)
+    rocker_mount_table: Callable
+    #: the hardpoint editor (mm)
+    render_geometry_editor: Callable
+    #: leave the rocker table out of the report
+    drop_rocker_table_capture: Callable
+    #: the verdict of every subsystem
+    vc_collect: Callable
+    #: the myth check of one subsystem
+    render_myth_check: Callable
+    #: rerun the app
+    do_rerun: Callable
+    #: open the team's shared store
+    make_shared_store: Callable
+    #: open this workspace's store
+    make_store: Callable
+    #: short fingerprint of some text
+    hashlib_sig: Callable
+    #: the team name on a report
+    report_org_name: Callable
+    #: the few car numbers a tab needs, editable in place
+    render_car_basics: Callable
+    #: the workspace that is open
+    active_workspace_ctx: Callable
+    #: is there a store the whole team shares?
+    shared_scope_active: Callable
+    #: what was logged for a subsystem, as report sections
+    activity_sections: Callable
+    #: the title of a report
+    report_title: Callable
 
 
 @dataclass(frozen=True)

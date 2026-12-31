@@ -422,6 +422,16 @@ def render():
                f"(× a golden-section gear search each). A few thousand lap "
                "sims — seconds to a minute on a laptop.")
 
+    return _run_and_show(_veh, n_final, ref, rules, space, ss)
+
+
+def _run_and_show(_veh, n_final, ref, rules, space, ss):
+    """Search the full car and show the winner (kg, g, mm)."""
+    import numpy as np
+    import pandas as pd
+    import streamlit as st
+    from suspension import inverse_genesis_fullcar as fc
+
     if st.button("🧬🏁 Synthesize the full car", type="primary",
                  key="fc_go"):
         with st.spinner("Walking the design chain backwards…"):
@@ -519,42 +529,7 @@ def render():
                         "CAD coordinates", "Firmware constants"])
 
         with tabs[0]:
-            st.caption("The winner's DERIVED kinematic intent, in the corner "
-                       "engine's dialect — roll-cancelling camber gain from "
-                       "its own peak lateral g, dead bump steer, held roll "
-                       "centre. Hand this to the InverseGenesis tab to "
-                       "generate the hardpoints with build-yield pricing.")
-            k1, k2, k3 = st.columns(3)
-            i_axle = k1.selectbox("Axle", ["front", "rear"], key="fc_i_axle")
-            from ui.inverse_genesis import _veh
-            _vd = _veh(ss)
-            rgrad = float(_vd["body_roll_deg"]) / max(
-                float(_vd["lateral_g"]), 1e-6)
-            k2.caption("Roll gradient " + str(round(rgrad, 3))
-                       + " deg/g — declared body roll ÷ design lateral g.")
-            i_mode = k3.selectbox("Intent", ["derived", "declared"],
-                                  key="fc_i_mode")
-            decl = None
-            bands = None
-            if i_mode == "declared":
-                d1, d2, d3, d4 = st.columns(4)
-                decl = {"static_camber": d1.number_input(
-                            "Static camber", -6.0, 3.0,
-                            -1.5 if i_axle == "front" else -1.0, 0.05,
-                            key=f"fc_i_g0_{i_axle}"),
-                        "camber_gain": d2.number_input(
-                            "Camber gain (deg/mm)", -0.5, 0.5,
-                            -0.035 if i_axle == "front" else -0.028, 0.001,
-                            format="%.4f", key=f"fc_i_gain_{i_axle}"),
-                        "toe": 0.0,
-                        "rc_height": d3.number_input(
-                            "RC height (mm)", -200.0, 300.0,
-                            55.0 if i_axle == "front" else 38.0, 0.5,
-                            key=f"fc_i_rc_{i_axle}")}
-                bands = {"camber_deg": 0.30, "toe_deg": 0.08,
-                         "rc_height_mm": d4.number_input(
-                             "RC band (mm)", 0.1, 200.0, 18.0, 0.5,
-                             key="fc_i_rb")}
+            bands, decl, i_axle, rgrad = _winner_targets(ss)
             try:
                 hp_i, note_i = _corner_hp(ss, i_axle)
                 st.caption(f"Seed geometry: {note_i}.")
@@ -693,3 +668,46 @@ def render():
         }
     except Exception:
         pass
+
+
+def _winner_targets(ss):
+    """The targets handed to the corner solver (deg/mm, mm). Returns them."""
+    import streamlit as st
+
+    st.caption("The winner's DERIVED kinematic intent, in the corner "
+               "engine's dialect — roll-cancelling camber gain from "
+               "its own peak lateral g, dead bump steer, held roll "
+               "centre. Hand this to the InverseGenesis tab to "
+               "generate the hardpoints with build-yield pricing.")
+    k1, k2, k3 = st.columns(3)
+    i_axle = k1.selectbox("Axle", ["front", "rear"], key="fc_i_axle")
+    from ui.inverse_genesis import _veh
+    _vd = _veh(ss)
+    rgrad = float(_vd["body_roll_deg"]) / max(
+        float(_vd["lateral_g"]), 1e-6)
+    k2.caption("Roll gradient " + str(round(rgrad, 3))
+               + " deg/g — declared body roll ÷ design lateral g.")
+    i_mode = k3.selectbox("Intent", ["derived", "declared"],
+                          key="fc_i_mode")
+    decl = None
+    bands = None
+    if i_mode == "declared":
+        d1, d2, d3, d4 = st.columns(4)
+        decl = {"static_camber": d1.number_input(
+                    "Static camber", -6.0, 3.0,
+                    -1.5 if i_axle == "front" else -1.0, 0.05,
+                    key=f"fc_i_g0_{i_axle}"),
+                "camber_gain": d2.number_input(
+                    "Camber gain (deg/mm)", -0.5, 0.5,
+                    -0.035 if i_axle == "front" else -0.028, 0.001,
+                    format="%.4f", key=f"fc_i_gain_{i_axle}"),
+                "toe": 0.0,
+                "rc_height": d3.number_input(
+                    "RC height (mm)", -200.0, 300.0,
+                    55.0 if i_axle == "front" else 38.0, 0.5,
+                    key=f"fc_i_rc_{i_axle}")}
+        bands = {"camber_deg": 0.30, "toe_deg": 0.08,
+                 "rc_height_mm": d4.number_input(
+                     "RC band (mm)", 0.1, 200.0, 18.0, 0.5,
+                     key="fc_i_rb")}
+    return bands, decl, i_axle, rgrad

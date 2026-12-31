@@ -390,7 +390,6 @@ def _explain_result(st, ss, res, man):
                 st.markdown("- " + ln)
 
 
-
 def _hardpoints_from_session(ss):
     """The live geometry (mm) and where it came from (suspension/live_geometry.py)."""
     from suspension.live_geometry import hardpoints_from_session
@@ -625,7 +624,6 @@ def _results_panel(st, pd, np, ss, run):
     """Everything shown after a run; reads only ``ss['ig_run']``."""
     from suspension import inverse_genesis as ig
     from suspension import genesis_repro as gr
-    from suspension import kinematik_stochastic as ks
 
     man = gr.GenesisManifest.from_json(run["manifest_json"])
     res = run["result"]
@@ -651,141 +649,7 @@ def _results_panel(st, pd, np, ss, run):
         for d in diffs:
             st.caption(d)
 
-    rep = getattr(res, "start_search", None)
-    if rep:
-        moved = ", ".join(f"{k} {round(v, 1)}" for k, v in sorted(rep.get("shift_mm", {}).items(),
-                                                          key=lambda kv: -abs(kv[1]))[:6])
-        msg = (f"Start search: {rep['evaluations']} evaluations; "
-               + ("every wall holds" if rep.get("walls_met", rep.get("walls_hold")) else
-                  "walls still broken: " + ", ".join(rep.get("final_violated") or []))
-               + (f", curves at {round(rep['final_band'], 2)} of their bands" if rep.get("final_band") is not None else "")
-               + (f". Largest moves (mm): {moved}." if moved else "."))
-        (st.info if rep.get("walls_met", rep.get("walls_hold")) else st.warning)(msg)
-
-    if res.winner is None:
-        st.markdown("## ⚪ NO LEGAL GEOMETRY REACHES THE CURVES")
-        st.error(res.reason)
-        if res.best_fit is not None:
-            st.caption(f"Closest legal approach: "
-                       f"{_g(res.best_fit.max_band_frac, '× band', digits=3)}, governed "
-                       f"by {res.best_fit.worst_row}. This is an upper bound "
-                       "on the true minimax distance, not the distance.")
-    else:
-        w = res.winner
-        badge, blurb = _VERDICT_BLURB.get(w.verdict, ("", ""))
-        ytxt = f" — build yield {_g(w.yield_frac * 100, '%', _TOL)}" \
-            if w.yield_frac is not None else ""
-        st.markdown(f"## {badge} {w.verdict}{ytxt}")
-        st.caption(blurb)
-        quick = None if run.get("replayed") else yield_precision_note(w.yield_frac, man.search.n_yield,
-                                                                      man.search.n_starts)
-        if quick:
-            st.warning("⚡ " + quick)
-        if res.ok and len(res.candidates) <= 1:
-            # the engine's sentence compares the winner with the other candidates; with one there is no comparison
-            st.success("The curves are reached inside every declared wall"
-                       + (f", and the geometry is {w.verdict} at the declared tolerances "
-                          f"({_cell(round(100 * w.yield_frac, 1))} % build yield)." if w.yield_frac is not None else "."))
-        else:
-            (st.success if res.ok else st.warning)(res.reason)
-        for caveat in result_caveats(res, man, fld):
-            st.warning(caveat)
-        thin = as_built_unpriced(res)
-        if thin:
-            # one line under the report's 400-character banner limit, however many properties are thin
-            items = [f"{lab.split(' (')[0]} {_cell(round(m, 3))} {lab.split('(')[-1].rstrip(')')}"
-                     if "(" in lab else f"{lab} {_cell(round(m, 3))}" for lab, m in thin]
-            head = "Build yield prices the camber, toe and roll-centre curves only. Met at nominal, unchecked across builds, little margin: "
-            tail = ". Tolerances can take these out of bounds."
-            while items and len(head + "; ".join(items) + tail) > 395:
-                items = items[:-1]
-            more = len(thin) - len(items)
-            st.warning(head + "; ".join(items) + (f"; {more} more" if more else "") + tail)
-        m1, m2, m3, m4 = st.columns(4)
-        if w.yield_frac is not None:
-            m1.metric("Build yield", _g(w.yield_frac * 100, "%", _TOL))
-        m2.metric("Worst station", _g(w.max_band_frac, "× band", digits=3),
-                  delta=w.worst_row, delta_color="off")
-        m3.metric("Iterations", f"{w.iterations}")
-        if res.resilience_premium is not None:
-            m4.metric("Resilience premium",
-                      f"{res.resilience_premium*100:+.1f} pts")
-
-    _explain_result(st, ss, res, man)
-    st.caption(f"Manifest `{man.name}` · inputs sha256 "
-               f"`{man.inputs_sha256[:16]}…` · seed {man.search.seed} · "
-               f"{man.search.n_starts} starts · N = {man.search.n_yield} · "
-               f"KinematiK {man.kinematik_version}")
-
-    # ---- candidate field -------------------------------------------------- #
-    st.markdown("###### Candidate field")
-    st.dataframe(pd.DataFrame(
-        [{"#": i + 1, "verdict": c.verdict, "hit": c.hit,
-          "worst station (×band)": round(c.max_band_frac, 3),
-          "build yield": (_g(c.yield_frac * 100, "%", _TOL)
-                          if c.yield_frac is not None else "—"),
-          "governed by": c.worst_row, "iterations": c.iterations,
-          "clamped to box face": ", ".join(c.clamped) or "—",
-          "steps refused by keep-out / property / wheel / node":
-              f"{c.keepout_rejections} / {c.property_rejections} / {c.envelope_rejections} / {c.node_rejections}",
-          "wheel clearance beyond the required gap (mm)": (round(c.envelope_margin_mm, 2)
-                                                           if c.envelope_margin_mm is not None
-                                                           else "—")}
-         for i, c in enumerate(res.candidates)])
-        if _name_next(ss, "Candidates the search returned, best first") else None,
-        hide_index=True, width="stretch")
-
-    # ---- solved properties the search bounded ----------------------------- #
-    if res.property_bounds is not None and res.winner is not None \
-            and res.winner.properties:
-        st.markdown("###### Solved properties, bounded inside the search")
-        st.caption("Evaluated at the static state on every trial geometry "
-                   "(migration as the least-squares slope over the travel "
-                   "range), and a step that left the range was refused. "
-                   "These bound the nominal corner, not every as-built one: "
-                   "the build-yield stage still prices only the four curve "
-                   "channels.")
-        _name_next(ss, "Solved properties the search bounded: the bound, the value delivered, the margin left")
-        st.dataframe(pd.DataFrame(
-            [{"property": ig._PROPERTY_LABELS[b.prop], "bound": bound_text(b.lo, b.hi),
-              "delivered": round(res.winner.properties.get(b.prop,
-                                                           float("nan")), 3),
-              "margin": round(b.margin(res.winner.properties.get(
-                  b.prop, float("nan"))), 3)}
-             for b in res.property_bounds.bounds]),
-            hide_index=True, width="stretch")
-
-    if res.wheel_envelope is None and res.winner_hp is not None:
-        # Never silent: with the wall off, still check the result against a
-        # standard wheel and say so if a link passes through it.
-        post = ig.WheelEnvelope(travel_mm=(-25.0, 25.0))
-        pv = post.violations(res.winner_hp)
-        if pv:
-            w = min(pv, key=lambda v: v[2])
-            st.warning(f"This geometry puts **{w[0]}** {abs(w[2]):.1f} mm "
-                       f"inside a standard 10-inch wheel ({w[1]}). The search "
-                       "did not forbid it because the wheel envelope was off. "
-                       "Turn on 🛞 Wheel envelope in section 3, with your own "
-                       "wheel dimensions, and regenerate.")
-    if res.wheel_envelope is not None and res.winner is not None \
-            and res.winner.envelope_margin_mm is not None:
-        m = res.winner.envelope_margin_mm
-        gap = float(getattr(res.wheel_envelope, "clearance_mm", 0.0) or 0.0)
-        where = "over the declared travel" + (" and both steering locks" if res.wheel_envelope.rack_travel_mm else "")
-        if m < 0:
-            st.error(f"Wheel envelope: worst clearance {m:+.2f} mm {where}: a link or outboard pickup is inside "
-                     "the rim or tire" + (f", or closer to it than the {_cell(gap)} mm required" if gap else "") + ".")
-        elif gap > 0:
-            st.success(f"Wheel envelope: {_cell(round(m + gap, 2))} mm from the nearest link or outboard pickup to "
-                       f"the rim and tire {where}: {_cell(gap)} mm required, {_cell(round(m, 2))} mm to spare.")
-        elif m < _MIN_RUNNING_CLEARANCE_MM:
-            st.warning(f"Wheel envelope: nothing enters the rim or tire {where}, but the nearest link is "
-                       f"{_cell(round(m, 2))} mm from it and no running clearance was declared: rim run-out and "
-                       f"link deflection can use that up. Declare a gap ({_MIN_RUNNING_CLEARANCE_MM:g} mm or more) "
-                       "in the wheel envelope.")
-        else:
-            st.success(f"Wheel envelope: {_cell(round(m, 2))} mm from the nearest link or outboard pickup to the "
-                       f"rim and tire {where}.")
+    _search_report(fld, man, pd, res, run, ss, st)
 
     if res.winner_hp is None:
         return
@@ -936,6 +800,26 @@ def _results_panel(st, pd, np, ss, run):
                         [{"link": k, **v} for k, v in sw["per_link"].items()]),
                         hide_index=True, width="stretch")
 
+    _yield_by_shop(man, pd, ss, st)
+
+    for wmsg in res.warnings:
+        if wmsg == gr.REPLAY_NOTE:
+            from suspension import report_capture as rc
+            with rc.unreported(ss):          # the run summary already says it, once, in the report
+                st.warning(wmsg)
+        else:
+            st.warning(wmsg)
+    if res.ok and st.button("Apply the generated geometry to the live "
+                            "hardpoints", key="ig_apply"):
+        ss["hardpoints"] = whp
+        st.success("Applied. The generative and topology tabs now use the generated corner. The Kinematics tab "
+                   "keeps its own points.")
+
+
+def _yield_by_shop(man, pd, ss, st):
+    """The same field for every shop class: share of builds that stay inside the targets."""
+    from suspension import genesis_repro as gr, kinematik_stochastic as ks
+
     # ---- the same field under every shop class --------------------------- #
     with st.expander("🏭 Candidate yield by shop class"):
         st.caption("Re-runs these exact declarations once per shop class; "
@@ -979,18 +863,146 @@ def _results_panel(st, pd, np, ss, run):
         st.caption("Name each run (Run name) after its declaration; run the "
                    "swept-volume check to fill the clearance column.")
 
-    for wmsg in res.warnings:
-        if wmsg == gr.REPLAY_NOTE:
-            from suspension import report_capture as rc
-            with rc.unreported(ss):          # the run summary already says it, once, in the report
-                st.warning(wmsg)
+
+def _search_report(fld, man, pd, res, run, ss, st):
+    """How the search went: starts, evaluations and what stopped it (no units)."""
+    from suspension import inverse_genesis as ig
+
+    rep = getattr(res, "start_search", None)
+    if rep:
+        moved = ", ".join(f"{k} {round(v, 1)}" for k, v in sorted(rep.get("shift_mm", {}).items(),
+                                                          key=lambda kv: -abs(kv[1]))[:6])
+        msg = (f"Start search: {rep['evaluations']} evaluations; "
+               + ("every wall holds" if rep.get("walls_met", rep.get("walls_hold")) else
+                  "walls still broken: " + ", ".join(rep.get("final_violated") or []))
+               + (f", curves at {round(rep['final_band'], 2)} of their bands" if rep.get("final_band") is not None else "")
+               + (f". Largest moves (mm): {moved}." if moved else "."))
+        (st.info if rep.get("walls_met", rep.get("walls_hold")) else st.warning)(msg)
+
+    if res.winner is None:
+        st.markdown("## ⚪ NO LEGAL GEOMETRY REACHES THE CURVES")
+        st.error(res.reason)
+        if res.best_fit is not None:
+            st.caption(f"Closest legal approach: "
+                       f"{_g(res.best_fit.max_band_frac, '× band', digits=3)}, governed "
+                       f"by {res.best_fit.worst_row}. This is an upper bound "
+                       "on the true minimax distance, not the distance.")
+    else:
+        w = res.winner
+        badge, blurb = _VERDICT_BLURB.get(w.verdict, ("", ""))
+        ytxt = f" — build yield {_g(w.yield_frac * 100, '%', _TOL)}" \
+            if w.yield_frac is not None else ""
+        st.markdown(f"## {badge} {w.verdict}{ytxt}")
+        st.caption(blurb)
+        quick = None if run.get("replayed") else yield_precision_note(w.yield_frac, man.search.n_yield,
+                                                                      man.search.n_starts)
+        if quick:
+            st.warning("⚡ " + quick)
+        if res.ok and len(res.candidates) <= 1:
+            # the engine's sentence compares the winner with the other candidates; with one there is no comparison
+            st.success("The curves are reached inside every declared wall"
+                       + (f", and the geometry is {w.verdict} at the declared tolerances "
+                          f"({_cell(round(100 * w.yield_frac, 1))} % build yield)." if w.yield_frac is not None else "."))
         else:
-            st.warning(wmsg)
-    if res.ok and st.button("Apply the generated geometry to the live "
-                            "hardpoints", key="ig_apply"):
-        ss["hardpoints"] = whp
-        st.success("Applied. The generative and topology tabs now use the generated corner. The Kinematics tab "
-                   "keeps its own points.")
+            (st.success if res.ok else st.warning)(res.reason)
+        for caveat in result_caveats(res, man, fld):
+            st.warning(caveat)
+        thin = as_built_unpriced(res)
+        if thin:
+            # one line under the report's 400-character banner limit, however many properties are thin
+            items = [f"{lab.split(' (')[0]} {_cell(round(m, 3))} {lab.split('(')[-1].rstrip(')')}"
+                     if "(" in lab else f"{lab} {_cell(round(m, 3))}" for lab, m in thin]
+            head = "Build yield prices the camber, toe and roll-centre curves only. Met at nominal, unchecked across builds, little margin: "
+            tail = ". Tolerances can take these out of bounds."
+            while items and len(head + "; ".join(items) + tail) > 395:
+                items = items[:-1]
+            more = len(thin) - len(items)
+            st.warning(head + "; ".join(items) + (f"; {more} more" if more else "") + tail)
+        m1, m2, m3, m4 = st.columns(4)
+        if w.yield_frac is not None:
+            m1.metric("Build yield", _g(w.yield_frac * 100, "%", _TOL))
+        m2.metric("Worst station", _g(w.max_band_frac, "× band", digits=3),
+                  delta=w.worst_row, delta_color="off")
+        m3.metric("Iterations", f"{w.iterations}")
+        if res.resilience_premium is not None:
+            m4.metric("Resilience premium",
+                      f"{res.resilience_premium*100:+.1f} pts")
+
+    _explain_result(st, ss, res, man)
+    st.caption(f"Manifest `{man.name}` · inputs sha256 "
+               f"`{man.inputs_sha256[:16]}…` · seed {man.search.seed} · "
+               f"{man.search.n_starts} starts · N = {man.search.n_yield} · "
+               f"KinematiK {man.kinematik_version}")
+
+    # ---- candidate field -------------------------------------------------- #
+    st.markdown("###### Candidate field")
+    st.dataframe(pd.DataFrame(
+        [{"#": i + 1, "verdict": c.verdict, "hit": c.hit,
+          "worst station (×band)": round(c.max_band_frac, 3),
+          "build yield": (_g(c.yield_frac * 100, "%", _TOL)
+                          if c.yield_frac is not None else "—"),
+          "governed by": c.worst_row, "iterations": c.iterations,
+          "clamped to box face": ", ".join(c.clamped) or "—",
+          "steps refused by keep-out / property / wheel / node":
+              f"{c.keepout_rejections} / {c.property_rejections} / {c.envelope_rejections} / {c.node_rejections}",
+          "wheel clearance beyond the required gap (mm)": (round(c.envelope_margin_mm, 2)
+                                                           if c.envelope_margin_mm is not None
+                                                           else "—")}
+         for i, c in enumerate(res.candidates)])
+        if _name_next(ss, "Candidates the search returned, best first") else None,
+        hide_index=True, width="stretch")
+
+    # ---- solved properties the search bounded ----------------------------- #
+    if res.property_bounds is not None and res.winner is not None \
+            and res.winner.properties:
+        st.markdown("###### Solved properties, bounded inside the search")
+        st.caption("Evaluated at the static state on every trial geometry "
+                   "(migration as the least-squares slope over the travel "
+                   "range), and a step that left the range was refused. "
+                   "These bound the nominal corner, not every as-built one: "
+                   "the build-yield stage still prices only the four curve "
+                   "channels.")
+        _name_next(ss, "Solved properties the search bounded: the bound, the value delivered, the margin left")
+        st.dataframe(pd.DataFrame(
+            [{"property": ig._PROPERTY_LABELS[b.prop], "bound": bound_text(b.lo, b.hi),
+              "delivered": round(res.winner.properties.get(b.prop,
+                                                           float("nan")), 3),
+              "margin": round(b.margin(res.winner.properties.get(
+                  b.prop, float("nan"))), 3)}
+             for b in res.property_bounds.bounds]),
+            hide_index=True, width="stretch")
+
+    if res.wheel_envelope is None and res.winner_hp is not None:
+        # Never silent: with the wall off, still check the result against a
+        # standard wheel and say so if a link passes through it.
+        post = ig.WheelEnvelope(travel_mm=(-25.0, 25.0))
+        pv = post.violations(res.winner_hp)
+        if pv:
+            w = min(pv, key=lambda v: v[2])
+            st.warning(f"This geometry puts **{w[0]}** {abs(w[2]):.1f} mm "
+                       f"inside a standard 10-inch wheel ({w[1]}). The search "
+                       "did not forbid it because the wheel envelope was off. "
+                       "Turn on 🛞 Wheel envelope in section 3, with your own "
+                       "wheel dimensions, and regenerate.")
+    if res.wheel_envelope is not None and res.winner is not None \
+            and res.winner.envelope_margin_mm is not None:
+        m = res.winner.envelope_margin_mm
+        gap = float(getattr(res.wheel_envelope, "clearance_mm", 0.0) or 0.0)
+        where = "over the declared travel" + (" and both steering locks" if res.wheel_envelope.rack_travel_mm else "")
+        if m < 0:
+            st.error(f"Wheel envelope: worst clearance {m:+.2f} mm {where}: a link or outboard pickup is inside "
+                     "the rim or tire" + (f", or closer to it than the {_cell(gap)} mm required" if gap else "") + ".")
+        elif gap > 0:
+            st.success(f"Wheel envelope: {_cell(round(m + gap, 2))} mm from the nearest link or outboard pickup to "
+                       f"the rim and tire {where}: {_cell(gap)} mm required, {_cell(round(m, 2))} mm to spare.")
+        elif m < _MIN_RUNNING_CLEARANCE_MM:
+            st.warning(f"Wheel envelope: nothing enters the rim or tire {where}, but the nearest link is "
+                       f"{_cell(round(m, 2))} mm from it and no running clearance was declared: rim run-out and "
+                       f"link deflection can use that up. Declare a gap ({_MIN_RUNNING_CLEARANCE_MM:g} mm or more) "
+                       "in the wheel envelope.")
+        else:
+            st.success(f"Wheel envelope: {_cell(round(m, 2))} mm from the nearest link or outboard pickup to the "
+                       f"rim and tire {where}.")
 
 
 def render():
@@ -1154,7 +1166,6 @@ def _render_generate():
     import streamlit as st
     from suspension import units as _units
     from suspension import inverse_genesis as ig
-    from suspension import kinematik_stochastic as ks
     from suspension import genesis_repro as gr
     from suspension import report_capture as rc
 
@@ -1537,46 +1548,7 @@ def _render_generate():
     # ---- bounds on properties the curve channels do not carry ------------ #
     with st.expander("⭐ Bounds on solved properties — anti-squat, "
                      "migration, caster (the channels do NOT carry these)"):
-        st.caption("The four curve channels do not carry anti-squat, "
-                   "anti-dive, roll-centre migration rate, caster or kingpin "
-                   "inclination, and the engine is indifferent to any "
-                   "property it is not told about. A row here is a wall: the "
-                   "property is evaluated on every trial geometry and a step "
-                   "that leaves the range is refused, exactly as a keep-out "
-                   "violation is. Leave a side empty for a one-sided bound.")
-        pb_df = st.data_editor(
-            pd.DataFrame(columns=["property", "lo", "hi"]),
-            num_rows="dynamic", key="ig_pbounds", hide_index=True,
-            column_config={
-                "property": st.column_config.SelectboxColumn(
-                    options=list(ig.BOUNDABLE_PROPERTIES), width="medium"),
-                "lo": st.column_config.NumberColumn(help="empty = no floor"),
-                "hi": st.column_config.NumberColumn(help="empty = no ceiling")})
-        pv = _veh(ss)
-        p1, p2 = st.columns(2)
-        drive_rear = float(p1.number_input(
-            "Drive bias to this axle", 0.0, 1.0,
-            1.0 if axle == "rear" else 0.0, 0.05,
-            help=_HELP["ig_pb_drive"], key="ig_pb_drive"))
-        pb_nodes = int(p2.number_input(
-            "Property sweep nodes", 3, 21, 5, 1,
-            help=_HELP["ig_pb_nodes"], key="ig_pb_nodes"))
-        # ---- elastokinematic load case for the compliance_* rows ------- #
-        st.markdown("**Compliance under load** — for any `compliance_*` row")
-        st.caption("The corner is solved with the chassis pickups on springs: "
-                   "the node, bracket and bearing in series at each one. Member "
-                   "forces are re-resolved on the deflected geometry at every "
-                   "load step, so compliance steer and compliance camber become "
-                   "walls like any other property. Use the stiffness your pull "
-                   "tests measured; a declared value is reported as declared.")
-        c1, c2, c3 = st.columns(3)
-        ek_k = float(c1.number_input("Pickup stiffness (kN/mm)", 1.0, 500.0,
-                                     30.0, 1.0, key="ig_ek_k",
-                                     help="Series stiffness of node, bracket "
-                                          "and bearing at every chassis pickup."))
-        ek_prov = c2.selectbox("Stiffness source", ["declared", "measured", "fea"],
-                               key="ig_ek_prov")
-        ek_steps = int(c3.number_input("Load steps", 1, 20, 5, 1, key="ig_ek_steps"))
+        drive_rear, ek_k, ek_prov, ek_steps, pb_df, pb_nodes, pv = _axle_targets(axle, ss)
         c4, c5 = st.columns(2)
         ek_lat = float(c4.number_input("Lateral g at this corner", 0.0, 3.0,
                                        1.5, 0.1, key="ig_ek_lat"))
@@ -1629,77 +1601,8 @@ def _render_generate():
     # ---- the wheel as a solid no link may enter ------------------------- #
     with st.expander("🛞 Wheel envelope — no link may pass through the rim "
                      "or tire", expanded=False):
-        st.caption("The solver has no wheel in it: without this, it can "
-                   "return a corner whose toe link crosses the tire while "
-                   "every curve sits in its band. With it on, the rim and tire "
-                   "are a solid the search refuses to enter, checked along "
-                   "every link body at every travel station and, if you give "
-                   "a rack travel, at both steering locks. Replace the "
-                   "defaults with your own wheel and upright.")
-        use_env = st.checkbox(
-            "Enforce the wheel envelope inside the search", value=False,
-            key="ig_env_on",
-            help="Off by default only so that existing declarations and "
-                 "manifests replay unchanged. Even when off, every result is "
-                 "checked against this wheel afterwards and you are told if a "
-                 "link passes through it.")
-        e1, e2, e3 = st.columns(3)
-        env_pick = float(e1.number_input(
-            "Upright envelope radius (mm)", 40.0, 250.0, 115.0, 1.0,
-            key="ig_env_pick",
-            help="Outboard pickups must sit within this radius of the spin "
-                 "axis: the space the hub, upright and brake leave."))
-        env_rim = float(e2.number_input(
-            "Rim inner radius (mm)", 60.0, 300.0, 127.0, 1.0,
-            key="ig_env_rim",
-            help="Inner radius of the rim/tire solid. 127 mm is a 10-inch "
-                 "bead seat."))
-        env_tire = float(e3.number_input(
-            "Tire outer radius (mm)", 100.0, 400.0, 228.0, 1.0,
-            key="ig_env_tire"))
-        e4, e5, e6 = st.columns(3)
-        env_rimw = float(e4.number_input(
-            "Rim half-width (mm)", 20.0, 200.0, 89.0, 1.0, key="ig_env_rimw",
-            help="Flange to flange, halved. 89 mm is a 7-inch barrel."))
-        env_tirew = float(e5.number_input(
-            "Tire section half-width (mm)", 20.0, 250.0, 95.0, 1.0,
-            key="ig_env_tirew"))
-        env_rack = float(e6.number_input(
-            "Rack travel to lock (± mm)", 0.0, 120.0,
-            32.0 if axle == "front" else 0.0, 1.0, key="ig_env_rack",
-            help="Checked at centre and at both locks. 0 for a rear corner. "
-                 "Rack travel ≈ steering arm × sin(road-wheel lock)."))
-        e7, e8 = st.columns(2)
-        env_off = float(e7.number_input(
-            "Rim offset from wheel centre (mm, + outboard)", -100.0, 100.0,
-            0.0, 1.0, key="ig_env_off"))
-        env_cl = float(e8.number_input(
-            "Extra clearance required (mm)", 0.0, 50.0, 20.0, 0.5,
-            key="ig_env_cl",
-            help=("Gap kept between every link or rod end and the rim and "
-                  "tyre, on top of their radii. 20 mm by default: the "
-                  "geometry here is an estimate, so a margin for build and "
-                  "model error is kept. A team chasing outright pace can "
-                  "lower it; record why in the design notes.")))
-        e9, e10, e11 = st.columns(3)
-        env_lr = float(e9.number_input(
-            "Link tube radius (mm)", 0.0, 20.0, 8.0, 0.1, key="ig_env_lr",
-            help="Links are checked as tubes, not lines. 8 mm covers a "
-                 "5/8-inch wishbone tube. This number decides tight packaging "
-                 "cases: use your real tube."))
-        env_ro = float(e10.number_input(
-            "Rod-end / ball-joint housing radius (mm)", 0.0, 25.0, 11.0, 0.5,
-            key="ig_env_ro",
-            help="The housing around each outboard pickup must clear the rim "
-                 "barrel, not just its centre."))
-        env_swing = float(e11.number_input(
-            "Rod-end misalignment rating (± deg, 0 = off)", 0.0, 45.0, 0.0,
-            0.5, key="ig_env_swing",
-            help="Every joint's swing over the travel and both locks must "
-                 "stay inside this, or the rod end is loaded in bending. "
-                 "Standard rod ends are typically rated around ±13-16 deg; "
-                 "high-misalignment parts or spacers go further. Use the "
-                 "rating printed for your part."))
+        e6, env_pick, env_rim, env_rimw, env_tire, env_tirew, use_env = _wheel_envelope()
+        env_cl, env_lr, env_off, env_rack, env_ro, env_swing = _steering_envelope(axle, e6)
 
     wheel_env = None
     if use_env:
@@ -1772,54 +1675,7 @@ def _render_generate():
         st.error(f"Legal volume refused: {e}")
         return
 
-    # ================= 3 · shop & search ==================================
-    ss["ig_ok_volume"] = True
-    st.markdown("###### 4 · How it will be built, and how hard to search")
-    _hint(st, ss, "Pick the tolerance your team can really hold. The engine "
-                  "simulates thousands of builds at that tolerance and keeps "
-                  "the geometry that survives best. The defaults are fine "
-                  "for a first run.")
-    s1, s2, s3 = st.columns([2, 1, 1])
-    shop_label = s1.selectbox("Shop class", list(_SHOPS.keys()),
-                              index=1, help=_HELP["ig_shop"], key="ig_shop")
-    pull = _units.unum(s2, "Weld pull (mm)", 0.0, 3.0, 0.0, 'mm', step=0.1,
-                       help=_HELP["ig_pull"], key="ig_pull")
-    pull_axis = s3.selectbox("Pull axis", _AXES, index=2, key="ig_pull_axis")
-    with st.expander("Per-point tolerance overrides"):
-        st.caption("E.g. a welded rear toe-link tab: tie_rod_inner at the "
-                   "tab tolerance instead of the machined class.")
-        odf = st.data_editor(pd.DataFrame(columns=["point", "± mm"]),
-                             num_rows="dynamic", key="ig_tol_over",
-                             hide_index=True,
-                             column_config={"point": st.column_config
-                                            .SelectboxColumn(options=list(
-                                                ks.PERTURBABLE_POINTS))})
-    overrides = {str(r["point"]): float(r["± mm"])
-                 for _, r in odf.iterrows()
-                 if r.get("point") and r.get("± mm") is not None
-                 and not pd.isna(r.get("± mm"))}
-    fld = gr.field_with_overrides(_SHOPS[shop_label], overrides,
-                                  weld_pull_mm=float(pull),
-                                  pull_axis=pull_axis)
-
-    r1, r2, r3, r4 = st.columns(4)
-    seed = int(r1.number_input("Seed s", 0, 2**31 - 1, 0, 1, help=_HELP["ig_seed"], key="ig_seed"))
-    _hosted = hosted()
-    n_starts = int(r2.number_input("Starts", 1, 64, HOSTED_N_STARTS if _hosted else 6, 1,
-                                   help=_HELP["ig_nstarts"], key="ig_nstarts"))
-    n_yield = int(r3.number_input("Sampled builds N", 100, 50000, HOSTED_N_YIELD if _hosted else 4000, 100,
-                                  help=_HELP["ig_nyield"], key="ig_nyield"))
-    if _hosted:
-        st.caption(f"⚡ Hosted app: a quick search by default ({HOSTED_N_STARTS} start, the seed geometry, and "
-                   f"N = {HOSTED_N_YIELD} sampled builds): seconds, where the full {FULL_N_STARTS}-start search "
-                   f"takes 20 minutes or more and the shared CPU throttles it before it finishes. The result is "
-                   f"labelled quick and says what it left out; for a result you will quote, run KinematiK on your "
-                   f"own machine with {FULL_N_STARTS} starts and N = {FULL_N_YIELD}.")
-        if n_starts > HOSTED_N_STARTS:
-            st.warning("Each start after the first is drawn until it clears every declared wall, which can take "
-                       "minutes per start: on the hosted app this search may be throttled before it finishes.")
-    n_verify = int(r4.number_input("Full-solve verification", 0, 2000, 0,
-                                   10, help=_HELP["ig_nverify"], key="ig_nverify"))
+    fld, n_starts, n_verify, n_yield, overrides, seed = _shop_and_search_inputs(ss)
     with st.expander("Solver constants"):
         q1, q2, q3, q4, q5 = st.columns(5)
         max_iter = int(q1.number_input("Iteration cap", 1, 500, 30, 1,
@@ -1920,6 +1776,197 @@ def _render_generate():
     st.divider()
     _results_panel(st, pd, np, ss, run)
     _actuation_panel(st, pd, np, ss, run)
+
+
+def _axle_targets(axle, ss):
+    """Anti-squat, anti-dive (%), kingpin and caster targets (deg). Returns what was entered."""
+    import pandas as pd
+    import streamlit as st
+    from suspension import inverse_genesis as ig
+
+    st.caption("The four curve channels do not carry anti-squat, "
+               "anti-dive, roll-centre migration rate, caster or kingpin "
+               "inclination, and the engine is indifferent to any "
+               "property it is not told about. A row here is a wall: the "
+               "property is evaluated on every trial geometry and a step "
+               "that leaves the range is refused, exactly as a keep-out "
+               "violation is. Leave a side empty for a one-sided bound.")
+    pb_df = st.data_editor(
+        pd.DataFrame(columns=["property", "lo", "hi"]),
+        num_rows="dynamic", key="ig_pbounds", hide_index=True,
+        column_config={
+            "property": st.column_config.SelectboxColumn(
+                options=list(ig.BOUNDABLE_PROPERTIES), width="medium"),
+            "lo": st.column_config.NumberColumn(help="empty = no floor"),
+            "hi": st.column_config.NumberColumn(help="empty = no ceiling")})
+    pv = _veh(ss)
+    p1, p2 = st.columns(2)
+    drive_rear = float(p1.number_input(
+        "Drive bias to this axle", 0.0, 1.0,
+        1.0 if axle == "rear" else 0.0, 0.05,
+        help=_HELP["ig_pb_drive"], key="ig_pb_drive"))
+    pb_nodes = int(p2.number_input(
+        "Property sweep nodes", 3, 21, 5, 1,
+        help=_HELP["ig_pb_nodes"], key="ig_pb_nodes"))
+    # ---- elastokinematic load case for the compliance_* rows ------- #
+    st.markdown("**Compliance under load** — for any `compliance_*` row")
+    st.caption("The corner is solved with the chassis pickups on springs: "
+               "the node, bracket and bearing in series at each one. Member "
+               "forces are re-resolved on the deflected geometry at every "
+               "load step, so compliance steer and compliance camber become "
+               "walls like any other property. Use the stiffness your pull "
+               "tests measured; a declared value is reported as declared.")
+    c1, c2, c3 = st.columns(3)
+    ek_k = float(c1.number_input("Pickup stiffness (kN/mm)", 1.0, 500.0,
+                                 30.0, 1.0, key="ig_ek_k",
+                                 help="Series stiffness of node, bracket "
+                                      "and bearing at every chassis pickup."))
+    ek_prov = c2.selectbox("Stiffness source", ["declared", "measured", "fea"],
+                           key="ig_ek_prov")
+    ek_steps = int(c3.number_input("Load steps", 1, 20, 5, 1, key="ig_ek_steps"))
+    return drive_rear, ek_k, ek_prov, ek_steps, pb_df, pb_nodes, pv
+
+
+def _wheel_envelope():
+    """The size of the rim and tire (mm) that nothing may touch. Returns what was entered."""
+    import streamlit as st
+
+    st.caption("The solver has no wheel in it: without this, it can "
+               "return a corner whose toe link crosses the tire while "
+               "every curve sits in its band. With it on, the rim and tire "
+               "are a solid the search refuses to enter, checked along "
+               "every link body at every travel station and, if you give "
+               "a rack travel, at both steering locks. Replace the "
+               "defaults with your own wheel and upright.")
+    use_env = st.checkbox(
+        "Enforce the wheel envelope inside the search", value=False,
+        key="ig_env_on",
+        help="Off by default only so that existing declarations and "
+             "manifests replay unchanged. Even when off, every result is "
+             "checked against this wheel afterwards and you are told if a "
+             "link passes through it.")
+    e1, e2, e3 = st.columns(3)
+    env_pick = float(e1.number_input(
+        "Upright envelope radius (mm)", 40.0, 250.0, 115.0, 1.0,
+        key="ig_env_pick",
+        help="Outboard pickups must sit within this radius of the spin "
+             "axis: the space the hub, upright and brake leave."))
+    env_rim = float(e2.number_input(
+        "Rim inner radius (mm)", 60.0, 300.0, 127.0, 1.0,
+        key="ig_env_rim",
+        help="Inner radius of the rim/tire solid. 127 mm is a 10-inch "
+             "bead seat."))
+    env_tire = float(e3.number_input(
+        "Tire outer radius (mm)", 100.0, 400.0, 228.0, 1.0,
+        key="ig_env_tire"))
+    e4, e5, e6 = st.columns(3)
+    env_rimw = float(e4.number_input(
+        "Rim half-width (mm)", 20.0, 200.0, 89.0, 1.0, key="ig_env_rimw",
+        help="Flange to flange, halved. 89 mm is a 7-inch barrel."))
+    env_tirew = float(e5.number_input(
+        "Tire section half-width (mm)", 20.0, 250.0, 95.0, 1.0,
+        key="ig_env_tirew"))
+    return e6, env_pick, env_rim, env_rimw, env_tire, env_tirew, use_env
+
+
+def _steering_envelope(axle, e6):
+    """Rack travel in mm and the room the wheel needs when it steers. Returns what was entered."""
+    import streamlit as st
+
+    env_rack = float(e6.number_input(
+        "Rack travel to lock (± mm)", 0.0, 120.0,
+        32.0 if axle == "front" else 0.0, 1.0, key="ig_env_rack",
+        help="Checked at centre and at both locks. 0 for a rear corner. "
+             "Rack travel ≈ steering arm × sin(road-wheel lock)."))
+    e7, e8 = st.columns(2)
+    env_off = float(e7.number_input(
+        "Rim offset from wheel centre (mm, + outboard)", -100.0, 100.0,
+        0.0, 1.0, key="ig_env_off"))
+    env_cl = float(e8.number_input(
+        "Extra clearance required (mm)", 0.0, 50.0, 20.0, 0.5,
+        key="ig_env_cl",
+        help=("Gap kept between every link or rod end and the rim and "
+              "tyre, on top of their radii. 20 mm by default: the "
+              "geometry here is an estimate, so a margin for build and "
+              "model error is kept. A team chasing outright pace can "
+              "lower it; record why in the design notes.")))
+    e9, e10, e11 = st.columns(3)
+    env_lr = float(e9.number_input(
+        "Link tube radius (mm)", 0.0, 20.0, 8.0, 0.1, key="ig_env_lr",
+        help="Links are checked as tubes, not lines. 8 mm covers a "
+             "5/8-inch wishbone tube. This number decides tight packaging "
+             "cases: use your real tube."))
+    env_ro = float(e10.number_input(
+        "Rod-end / ball-joint housing radius (mm)", 0.0, 25.0, 11.0, 0.5,
+        key="ig_env_ro",
+        help="The housing around each outboard pickup must clear the rim "
+             "barrel, not just its centre."))
+    env_swing = float(e11.number_input(
+        "Rod-end misalignment rating (± deg, 0 = off)", 0.0, 45.0, 0.0,
+        0.5, key="ig_env_swing",
+        help="Every joint's swing over the travel and both locks must "
+             "stay inside this, or the rod end is loaded in bending. "
+             "Standard rod ends are typically rated around ±13-16 deg; "
+             "high-misalignment parts or spacers go further. Use the "
+             "rating printed for your part."))
+    return env_cl, env_lr, env_off, env_rack, env_ro, env_swing
+
+
+def _shop_and_search_inputs(ss):
+    """The tolerance of the shop (mm) and how hard to search. Returns what was entered."""
+    import pandas as pd
+    import streamlit as st
+    from suspension import genesis_repro as gr, kinematik_stochastic as ks, units as _units
+
+    # ================= 3 · shop & search ==================================
+    ss["ig_ok_volume"] = True
+    st.markdown("###### 4 · How it will be built, and how hard to search")
+    _hint(st, ss, "Pick the tolerance your team can really hold. The engine "
+                  "simulates thousands of builds at that tolerance and keeps "
+                  "the geometry that survives best. The defaults are fine "
+                  "for a first run.")
+    s1, s2, s3 = st.columns([2, 1, 1])
+    shop_label = s1.selectbox("Shop class", list(_SHOPS.keys()),
+                              index=1, help=_HELP["ig_shop"], key="ig_shop")
+    pull = _units.unum(s2, "Weld pull (mm)", 0.0, 3.0, 0.0, 'mm', step=0.1,
+                       help=_HELP["ig_pull"], key="ig_pull")
+    pull_axis = s3.selectbox("Pull axis", _AXES, index=2, key="ig_pull_axis")
+    with st.expander("Per-point tolerance overrides"):
+        st.caption("E.g. a welded rear toe-link tab: tie_rod_inner at the "
+                   "tab tolerance instead of the machined class.")
+        odf = st.data_editor(pd.DataFrame(columns=["point", "± mm"]),
+                             num_rows="dynamic", key="ig_tol_over",
+                             hide_index=True,
+                             column_config={"point": st.column_config
+                                            .SelectboxColumn(options=list(
+                                                ks.PERTURBABLE_POINTS))})
+    overrides = {str(r["point"]): float(r["± mm"])
+                 for _, r in odf.iterrows()
+                 if r.get("point") and r.get("± mm") is not None
+                 and not pd.isna(r.get("± mm"))}
+    fld = gr.field_with_overrides(_SHOPS[shop_label], overrides,
+                                  weld_pull_mm=float(pull),
+                                  pull_axis=pull_axis)
+
+    r1, r2, r3, r4 = st.columns(4)
+    seed = int(r1.number_input("Seed s", 0, 2**31 - 1, 0, 1, help=_HELP["ig_seed"], key="ig_seed"))
+    _hosted = hosted()
+    n_starts = int(r2.number_input("Starts", 1, 64, HOSTED_N_STARTS if _hosted else 6, 1,
+                                   help=_HELP["ig_nstarts"], key="ig_nstarts"))
+    n_yield = int(r3.number_input("Sampled builds N", 100, 50000, HOSTED_N_YIELD if _hosted else 4000, 100,
+                                  help=_HELP["ig_nyield"], key="ig_nyield"))
+    if _hosted:
+        st.caption(f"⚡ Hosted app: a quick search by default ({HOSTED_N_STARTS} start, the seed geometry, and "
+                   f"N = {HOSTED_N_YIELD} sampled builds): seconds, where the full {FULL_N_STARTS}-start search "
+                   f"takes 20 minutes or more and the shared CPU throttles it before it finishes. The result is "
+                   f"labelled quick and says what it left out; for a result you will quote, run KinematiK on your "
+                   f"own machine with {FULL_N_STARTS} starts and N = {FULL_N_YIELD}.")
+        if n_starts > HOSTED_N_STARTS:
+            st.warning("Each start after the first is drawn until it clears every declared wall, which can take "
+                       "minutes per start: on the hosted app this search may be throttled before it finishes.")
+    n_verify = int(r4.number_input("Full-solve verification", 0, 2000, 0,
+                                   10, help=_HELP["ig_nverify"], key="ig_nverify"))
+    return fld, n_starts, n_verify, n_yield, overrides, seed
 
 
 def _actuation_panel(st, pd, np, ss, run):
@@ -3481,60 +3528,8 @@ def judge_summary_inputs(ss, v, out, rows, axle, run, defaults):
         if row is not None:
             decisions[k]["target"] = f"{name} {_range_text(row)} {row['unit']}".strip()
 
-    # The manifest's own structural cases and pickup flexibility are what its bounds (section 1) were computed
-    # with; the review tables (section 4) use the generic cases and link stiffness only. Say so where both appear.
-    mprops = ((man.volume or {}).get("properties") or {}) if man is not None and isinstance(man.volume, dict) else {}
-    mcases = list((mprops.get("structure") or {}).get("cases") or {})
-    generic = list(dict.fromkeys(r["load_case"] for r in (sc.get("rows") or [])))
-    if sc:
-        decisions["loads"]["evidence"] = (
-            (f"section 1's link factor comes from the design's own {len(mcases)} load cases ({', '.join(mcases)}); "
-             if mcases else "")
-            + f"section 4 screens every link under {len(generic)} generic load cases ({', '.join(generic)}); every "
-              "link force and factor of safety is in the appendix")
-    if mcases or mprops.get("elasto"):
-        decisions["safety"]["evidence"] = (
-            "the compliance steer in section 1 comes from the design's own load cases and pickup flexibility; the "
-            "appendix's generic compliance table uses link stiffness only, so its kerb-strike value is larger")
-
-    vm = ss.get("ig_veh_from_manifest") or {}
-    srcs = input_sources(ss, v, run, _review_corner(ss, run), axle)
-    n_def = sum(r["source"] == "default" for r in srcs)
-    tools = ["Kinematics and link loads from KinematiK's rigid-link corner solver. Its published benchmarks "
-             "(BENCHMARK.md): kinematics within 0.00003 deg and 0.00003 mm of Adams View 2026.1; link forces within "
-             "0.001 N of Adams View, MATLAB Simscape Multibody and Project Chrono 9.",
-             "Geometry found by InverseGenesis from the stated targets and pickup zones, and priced for build yield "
-             "against the declared shop tolerances; the run is reproducible from its manifest"
-             + (f" `{man.name}` (inputs sha256 {man.inputs_sha256[:12]})" if man is not None else "") + "."]
-    evidence = [f"{len(srcs) - n_def} of {len(srcs)} analysis inputs are declared for this car; {n_def} are tool "
-                "defaults, each named in the appendix's inputs table."]
-    loads = [(m, f, sc.get("governing_case", {}).get(m, "")) for m, f in (sc.get("worst_fos_per_member") or {}).items()]
-    safety = []
-    if sc:
-        safety.append(f"Every link at or above factor of safety {js._num(v['fos_min'])} in every load case: weakest "
-                      f"{sc.get('governing_member')} at {js._num(sc.get('worst_fos_overall'), 3)} (tension yield and "
-                      "pinned-pinned Euler buckling).")
-    env = getattr(res, "wheel_envelope", None) if res is not None else None
-    if w is not None and env is not None and w.envelope_margin_mm is not None:
-        gap = float(getattr(env, "clearance_mm", 0.0) or 0.0)
-        safety.append(f"Nearest link or outboard pickup {js._num(w.envelope_margin_mm + gap, 3)} mm from the rim "
-                      f"and tyre over the travel and both steering locks ({js._num(gap)} mm required).")
-    def _with_unit(lab, m):
-        unit = lab.rsplit(" (", 1)[1].rstrip(")") if lab.endswith(")") and " (" in lab else ""
-        return lab.rsplit(" (", 1)[0], (js._num(m, 3) + ("" if unit in ("", "-") else " " + unit))
-    thin = [_with_unit(lab, m) for lab, m in (as_built_unpriced(res) if res is not None else [])]
-    if res is not None and w is not None and w.yield_frac is not None:
-        safety.append(f"Build yield {js._num(100 * w.yield_frac, 3)} % at the declared shop tolerances (camber, toe "
-                      "and roll-centre curves); measure the built parts before quoting it.")
-    vm_ranges = vm.get("ranges") or {} if run is not None and run.get("source") == "manifest" else {}
-    from suspension import genesis_analysis as ga
-    sg = [(r["check"], f"{js._num(r['value'])} {r['unit']}".strip(),
-           _range_text({"key": r["key"], "lo": lo, "hi": hi}))
-          for r, lo, hi in self_graded(rows, vm_ranges, ga.DEFAULT_REVIEW_LIMITS)]
-    review = [dict(r, range=_range_text(r),
-                   value=("yes" if r["value"] == 1.0 else "no") if r["key"] in _YES_NO_CHECKS and r["value"] is not None
-                   else r["value"]) for r in rows]
-    questions = js.open_questions(review, thin, sg, n_def, len(srcs))
+    evidence, loads, questions, safety, tools = _judge_evidence(axle, decisions, man, res, rows, run, sc, ss, v,
+        w)
 
     parts = out.get("parts")
     parts_rows = []
@@ -3618,6 +3613,67 @@ def judge_summary_inputs(ss, v, out, rows, axle, run, defaults):
                 target_chain=chain, iterations=iterations, weighting=str(ss.get("ig_js_weighting", "") or ""),
                 requirements=str(ss.get("ig_js_requirements", "") or ""),
                 origins={name: str(ss.get(js.origin_key(name), "") or "") for name, *_ in specs}), fig
+
+
+def _judge_evidence(axle, decisions, man, res, rows, run, sc, ss, v, w):
+    """What to show a judge: loads in N, safety factors, the tools and the open questions."""
+    from suspension import judge_summary as js
+
+    # The manifest's own structural cases and pickup flexibility are what its bounds (section 1) were computed
+    # with; the review tables (section 4) use the generic cases and link stiffness only. Say so where both appear.
+    mprops = ((man.volume or {}).get("properties") or {}) if man is not None and isinstance(man.volume, dict) else {}
+    mcases = list((mprops.get("structure") or {}).get("cases") or {})
+    generic = list(dict.fromkeys(r["load_case"] for r in (sc.get("rows") or [])))
+    if sc:
+        decisions["loads"]["evidence"] = (
+            (f"section 1's link factor comes from the design's own {len(mcases)} load cases ({', '.join(mcases)}); "
+             if mcases else "")
+            + f"section 4 screens every link under {len(generic)} generic load cases ({', '.join(generic)}); every "
+              "link force and factor of safety is in the appendix")
+    if mcases or mprops.get("elasto"):
+        decisions["safety"]["evidence"] = (
+            "the compliance steer in section 1 comes from the design's own load cases and pickup flexibility; the "
+            "appendix's generic compliance table uses link stiffness only, so its kerb-strike value is larger")
+
+    vm = ss.get("ig_veh_from_manifest") or {}
+    srcs = input_sources(ss, v, run, _review_corner(ss, run), axle)
+    n_def = sum(r["source"] == "default" for r in srcs)
+    tools = ["Kinematics and link loads from KinematiK's rigid-link corner solver. Its published benchmarks "
+             "(BENCHMARK.md): kinematics within 0.00003 deg and 0.00003 mm of Adams View 2026.1; link forces within "
+             "0.001 N of Adams View, MATLAB Simscape Multibody and Project Chrono 9.",
+             "Geometry found by InverseGenesis from the stated targets and pickup zones, and priced for build yield "
+             "against the declared shop tolerances; the run is reproducible from its manifest"
+             + (f" `{man.name}` (inputs sha256 {man.inputs_sha256[:12]})" if man is not None else "") + "."]
+    evidence = [f"{len(srcs) - n_def} of {len(srcs)} analysis inputs are declared for this car; {n_def} are tool "
+                "defaults, each named in the appendix's inputs table."]
+    loads = [(m, f, sc.get("governing_case", {}).get(m, "")) for m, f in (sc.get("worst_fos_per_member") or {}).items()]
+    safety = []
+    if sc:
+        safety.append(f"Every link at or above factor of safety {js._num(v['fos_min'])} in every load case: weakest "
+                      f"{sc.get('governing_member')} at {js._num(sc.get('worst_fos_overall'), 3)} (tension yield and "
+                      "pinned-pinned Euler buckling).")
+    env = getattr(res, "wheel_envelope", None) if res is not None else None
+    if w is not None and env is not None and w.envelope_margin_mm is not None:
+        gap = float(getattr(env, "clearance_mm", 0.0) or 0.0)
+        safety.append(f"Nearest link or outboard pickup {js._num(w.envelope_margin_mm + gap, 3)} mm from the rim "
+                      f"and tyre over the travel and both steering locks ({js._num(gap)} mm required).")
+    def _with_unit(lab, m):
+        unit = lab.rsplit(" (", 1)[1].rstrip(")") if lab.endswith(")") and " (" in lab else ""
+        return lab.rsplit(" (", 1)[0], (js._num(m, 3) + ("" if unit in ("", "-") else " " + unit))
+    thin = [_with_unit(lab, m) for lab, m in (as_built_unpriced(res) if res is not None else [])]
+    if res is not None and w is not None and w.yield_frac is not None:
+        safety.append(f"Build yield {js._num(100 * w.yield_frac, 3)} % at the declared shop tolerances (camber, toe "
+                      "and roll-centre curves); measure the built parts before quoting it.")
+    vm_ranges = vm.get("ranges") or {} if run is not None and run.get("source") == "manifest" else {}
+    from suspension import genesis_analysis as ga
+    sg = [(r["check"], f"{js._num(r['value'])} {r['unit']}".strip(),
+           _range_text({"key": r["key"], "lo": lo, "hi": hi}))
+          for r, lo, hi in self_graded(rows, vm_ranges, ga.DEFAULT_REVIEW_LIMITS)]
+    review = [dict(r, range=_range_text(r),
+                   value=("yes" if r["value"] == 1.0 else "no") if r["key"] in _YES_NO_CHECKS and r["value"] is not None
+                   else r["value"]) for r in rows]
+    questions = js.open_questions(review, thin, sg, n_def, len(srcs))
+    return evidence, loads, questions, safety, tools
 
 
 def not_covered(rows, parts=None):

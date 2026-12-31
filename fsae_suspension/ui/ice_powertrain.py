@@ -28,15 +28,9 @@ def _ratios(text: str) -> tuple:
 def render(app=None):
     """Draw the combustion screen. `app` (ui/shell.py) saves the ledger with the project; torque in Nm, power in kW."""
     import numpy as np
-    import pandas as pd
     import streamlit as st
 
-    from suspension import Hardpoints, SuspensionKinematics, VehicleDynamics, VehicleParams
-    from suspension.provenance import graded
     from suspension import ice_powertrain as ice
-    from suspension import rulebook as _rulebook
-    from suspension import laptime as lt
-    from suspension import tiremodel as tm
 
     ss = st.session_state
     ss.setdefault("ice_curve_csv", None)
@@ -105,6 +99,17 @@ def render(app=None):
         except Exception as e:                              # noqa: BLE001 - show the input error
             st.error(f"Check the fuel map: {e}. Fuel uses the declared BTE until it reads.")
             fmap = None
+    _engine_results(app, bte, eng, fmap, fuel_key, gb, launch_rpm, mass, rear, restr, ss, tank)
+
+
+def _engine_results(app, bte, eng, fmap, fuel_key, gb, launch_rpm, mass, rear, restr, ss, tank):
+    """The curves, gears, launch, fuel and heat of the engine: torque in N*m, power in kW, mass in kg, fuel in L."""
+    import numpy as np
+    import pandas as pd
+    import streamlit as st
+    from suspension import Hardpoints, SuspensionKinematics, VehicleDynamics, VehicleParams, ice_powertrain as ice, laptime as lt, rulebook as _rulebook, tiremodel as tm
+    from suspension.provenance import graded
+
     veh = ice.ICEVehicle(mass_kg=mass, driven_weight_frac=rear)
     rep_curve = eng.source.startswith("representative")
     grade = "estimate" if rep_curve else "modelled"

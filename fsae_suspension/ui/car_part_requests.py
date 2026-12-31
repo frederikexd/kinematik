@@ -11,13 +11,10 @@ from __future__ import annotations
 
 def render(app, lib, _CP_SUBSYS, _open_reqs):
     """Draw the panel. Positions and sizes in mm, masses in kg. `_open_reqs` are the requests that are not done yet."""
-    import datetime as _datetime
     import streamlit as st
     from suspension import chassis as chassis_mod
     from suspension import fullcar3d as fullcar_mod
-    from suspension import interfaces as interfaces_mod
     from suspension import units as units_mod
-    from suspension.dynamics import VehicleParams
     unum = app.unum
     _part_tools_slot = lib.part_tools_slot
 
@@ -35,100 +32,7 @@ def render(app, lib, _CP_SUBSYS, _open_reqs):
             'your guess, and swaps the stand-in for the real part without losing the '
             'spot you placed it.</p>', unsafe_allow_html=True)
 
-        # Seed the request-form fields once so a "suggest" button can fill them
-        # (a widget can't take both value= and a session_state-owned key).
-        _RQ_DEFAULTS = dict(car3d_rq_l=200.0, car3d_rq_w=150.0, car3d_rq_h=100.0,
-                            car3d_rq_x=0.0, car3d_rq_y=0.0, car3d_rq_z=250.0)
-        for _k, _v in _RQ_DEFAULTS.items():
-            if _k not in st.session_state:
-                st.session_state[_k] = _v
-
-        _rq = st.columns([3, 2, 2])
-        _rq_name = _rq[0].text_input("Part you're waiting on", key="car3d_rq_name",
-                                     placeholder="e.g. Radiator core")
-        _rq_sub = _rq[1].selectbox("For subsystem", _CP_SUBSYS, key="car3d_rq_subsys")
-        _rq_owner = _rq[2].text_input("Owed by (team / person)", key="car3d_rq_owner",
-                                      placeholder="e.g. Powertrain / Joe")
-
-        # ---- FALLBACK: no idea how big it should be? Let the system propose a
-        # target. This is the deepest version of the unblock — a team that can't
-        # even guess gets car-scaled x/y/z dimensions to design TOWARD, derived
-        # from this car's wheelbase/track/tyre and FSAE-typical proportions.
-        _sg1, _sg2 = st.columns([2, 3])
-        if _sg1.button("💡 Suggest target dimensions", key="car3d_rq_suggest",
-                       help="No guess? Fill the boxes with a size the car can "
-                            "actually fit for this subsystem — a number to strive "
-                            "toward until the real part exists."):
-            try:
-                _vp_sg = VehicleParams(**{k: v for k, v in st.session_state.vp.items()
-                                          if k in set(VehicleParams.__dataclass_fields__.keys())})
-            except Exception:
-                _vp_sg = VehicleParams()
-            _sub_for = _rq_sub if _rq_sub != "(custom / unassigned)" else "chassis"
-            try:
-                _led_sg = interfaces_mod.IntegrationLedger.from_dict(st.session_state.ledger)
-            except Exception:
-                _led_sg = None
-            _sg = fullcar_mod.suggest_part_geometry(_vp_sg, _sub_for, ledger=_led_sg)
-            st.session_state.car3d_rq_l = float(_sg["l_mm"])
-            st.session_state.car3d_rq_w = float(_sg["w_mm"])
-            st.session_state.car3d_rq_h = float(_sg["h_mm"])
-            st.session_state.car3d_rq_x = float(_sg["x_mm"])
-            st.session_state.car3d_rq_y = float(_sg["y_mm"])
-            st.session_state.car3d_rq_z = float(_sg["z_mm"])
-            st.session_state.car3d_rq_suggest_basis = _sg
-            st.rerun()
-
-        _sgb = st.session_state.get("car3d_rq_suggest_basis")
-        if _sgb:
-            _decl = (" Kept your declared " + "/".join(_sgb["from_declared"])
-                     + " from the ledger." if _sgb.get("from_declared") else "")
-            _sg2.markdown(
-                '<div style="border:1px solid var(--line);border-left:4px solid '
-                '#9b8cff;border-radius:8px;padding:6px 12px;margin-top:26px;">'
-                '<span style="font-size:.86rem;"><b>Suggested target</b> '
-                f'\u2014 {_sgb["l_mm"]:.0f}\u00d7{_sgb["w_mm"]:.0f}\u00d7{_sgb["h_mm"]:.0f} '
-                'mm. <span class="hint">' + "; ".join(_sgb["basis"]) + "." + _decl +
-                ' A goal to build toward, not a spec.</span></span></div>',
-                unsafe_allow_html=True)
-
-        st.markdown('<p class="hint" style="margin:6px 0 2px;"><b>Best-guess size '
-                    '(mm)</b> \u2014 a rough box is fine, or use the suggestion above; '
-                    'you\u2019ll replace it with the real one.</p>',
-                    unsafe_allow_html=True)
-        _rs = st.columns(3)
-        _rq_l = unum(_rs[0], "Guess L (mm)", 1, 3000, 100, "mm",
-                     step=5.0, key="car3d_rq_l")
-        _rq_w = unum(_rs[1], "Guess W (mm)", 1, 2000, 100, "mm",
-                     step=5.0, key="car3d_rq_w")
-        _rq_h = unum(_rs[2], "Guess H (mm)", 1, 2000, 100, "mm",
-                     step=5.0, key="car3d_rq_h")
-        _rp = st.columns(3)
-        _rq_x = unum(_rp[0], "Centre x (mm)", -1500, 1500, 0, "mm",
-                     step=10.0, key="car3d_rq_x")
-        _rq_y = unum(_rp[1], "Centre y (mm)", -900, 900, 0, "mm",
-                     step=10.0, key="car3d_rq_y")
-        _rq_z = unum(_rp[2], "Centre z (mm)", 0, 1500, 250, "mm",
-                     step=10.0, key="car3d_rq_z")
-
-        if st.button("Place stand-in & log the request", key="car3d_rq_add",
-                     type="primary"):
-            _pid = (f"req_{len(st.session_state.car3d_part_requests)}"
-                    f"_{_datetime.datetime.now().strftime('%H%M%S%f')}")
-            _stand = dict(name=(_rq_name.strip() or "Awaited part"),
-                          subsys=_rq_sub, l_mm=_rq_l, w_mm=_rq_w, h_mm=_rq_h,
-                          x_mm=_rq_x, y_mm=_rq_y, z_mm=_rq_z, shape="box",
-                          provisional=True, req_id=_pid)
-            st.session_state.car3d_custom_parts.append(_stand)
-            st.session_state.car3d_part_requests.append(dict(
-                req_id=_pid, name=_stand["name"], subsys=_rq_sub,
-                owner=_rq_owner.strip(), guess=dict(l_mm=_rq_l, w_mm=_rq_w, h_mm=_rq_h),
-                suggested=bool(_sgb),
-                placed_on=_datetime.date.today().isoformat(), resolved=False))
-            st.session_state.car3d_focus = (_rq_sub if _rq_sub != "(custom / unassigned)"
-                                            else None)
-            st.session_state.pop("car3d_rq_suggest_basis", None)
-            st.rerun()
+        _request_form(app, _CP_SUBSYS)
 
         # ---- open requests: each can take the real CAD and be reconciled ---- #
         if _open_reqs:
@@ -241,3 +145,107 @@ def render(app, lib, _CP_SUBSYS, _open_reqs):
                     f'<span style="font-size:.88rem;">\u2713 <b>{_r["name"]}</b> '
                     f'(<span style="color:{_vc};">{_r.get("verdict","resolved")}</span>) '
                     f'\u2014 now confirmed on the car.</span>', unsafe_allow_html=True)
+
+
+def _request_form(app, _CP_SUBSYS):
+    """Ask another subteam for a part: a stand-in of the right size (mm)."""
+    import datetime as _datetime
+    import streamlit as st
+    from suspension import fullcar3d as fullcar_mod, interfaces as interfaces_mod
+    from suspension.dynamics import VehicleParams
+    unum = app.unum
+
+    # Seed the request-form fields once so a "suggest" button can fill them
+    # (a widget can't take both value= and a session_state-owned key).
+    _RQ_DEFAULTS = dict(car3d_rq_l=200.0, car3d_rq_w=150.0, car3d_rq_h=100.0,
+                        car3d_rq_x=0.0, car3d_rq_y=0.0, car3d_rq_z=250.0)
+    for _k, _v in _RQ_DEFAULTS.items():
+        if _k not in st.session_state:
+            st.session_state[_k] = _v
+
+    _rq = st.columns([3, 2, 2])
+    _rq_name = _rq[0].text_input("Part you're waiting on", key="car3d_rq_name",
+                                 placeholder="e.g. Radiator core")
+    _rq_sub = _rq[1].selectbox("For subsystem", _CP_SUBSYS, key="car3d_rq_subsys")
+    _rq_owner = _rq[2].text_input("Owed by (team / person)", key="car3d_rq_owner",
+                                  placeholder="e.g. Powertrain / Joe")
+
+    # ---- FALLBACK: no idea how big it should be? Let the system propose a
+    # target. This is the deepest version of the unblock — a team that can't
+    # even guess gets car-scaled x/y/z dimensions to design TOWARD, derived
+    # from this car's wheelbase/track/tyre and FSAE-typical proportions.
+    _sg1, _sg2 = st.columns([2, 3])
+    if _sg1.button("💡 Suggest target dimensions", key="car3d_rq_suggest",
+                   help="No guess? Fill the boxes with a size the car can "
+                        "actually fit for this subsystem — a number to strive "
+                        "toward until the real part exists."):
+        try:
+            _vp_sg = VehicleParams(**{k: v for k, v in st.session_state.vp.items()
+                                      if k in set(VehicleParams.__dataclass_fields__.keys())})
+        except Exception:
+            _vp_sg = VehicleParams()
+        _sub_for = _rq_sub if _rq_sub != "(custom / unassigned)" else "chassis"
+        try:
+            _led_sg = interfaces_mod.IntegrationLedger.from_dict(st.session_state.ledger)
+        except Exception:
+            _led_sg = None
+        _sg = fullcar_mod.suggest_part_geometry(_vp_sg, _sub_for, ledger=_led_sg)
+        st.session_state.car3d_rq_l = float(_sg["l_mm"])
+        st.session_state.car3d_rq_w = float(_sg["w_mm"])
+        st.session_state.car3d_rq_h = float(_sg["h_mm"])
+        st.session_state.car3d_rq_x = float(_sg["x_mm"])
+        st.session_state.car3d_rq_y = float(_sg["y_mm"])
+        st.session_state.car3d_rq_z = float(_sg["z_mm"])
+        st.session_state.car3d_rq_suggest_basis = _sg
+        st.rerun()
+
+    _sgb = st.session_state.get("car3d_rq_suggest_basis")
+    if _sgb:
+        _decl = (" Kept your declared " + "/".join(_sgb["from_declared"])
+                 + " from the ledger." if _sgb.get("from_declared") else "")
+        _sg2.markdown(
+            '<div style="border:1px solid var(--line);border-left:4px solid '
+            '#9b8cff;border-radius:8px;padding:6px 12px;margin-top:26px;">'
+            '<span style="font-size:.86rem;"><b>Suggested target</b> '
+            f'\u2014 {_sgb["l_mm"]:.0f}\u00d7{_sgb["w_mm"]:.0f}\u00d7{_sgb["h_mm"]:.0f} '
+            'mm. <span class="hint">' + "; ".join(_sgb["basis"]) + "." + _decl +
+            ' A goal to build toward, not a spec.</span></span></div>',
+            unsafe_allow_html=True)
+
+    st.markdown('<p class="hint" style="margin:6px 0 2px;"><b>Best-guess size '
+                '(mm)</b> \u2014 a rough box is fine, or use the suggestion above; '
+                'you\u2019ll replace it with the real one.</p>',
+                unsafe_allow_html=True)
+    _rs = st.columns(3)
+    _rq_l = unum(_rs[0], "Guess L (mm)", 1, 3000, 100, "mm",
+                 step=5.0, key="car3d_rq_l")
+    _rq_w = unum(_rs[1], "Guess W (mm)", 1, 2000, 100, "mm",
+                 step=5.0, key="car3d_rq_w")
+    _rq_h = unum(_rs[2], "Guess H (mm)", 1, 2000, 100, "mm",
+                 step=5.0, key="car3d_rq_h")
+    _rp = st.columns(3)
+    _rq_x = unum(_rp[0], "Centre x (mm)", -1500, 1500, 0, "mm",
+                 step=10.0, key="car3d_rq_x")
+    _rq_y = unum(_rp[1], "Centre y (mm)", -900, 900, 0, "mm",
+                 step=10.0, key="car3d_rq_y")
+    _rq_z = unum(_rp[2], "Centre z (mm)", 0, 1500, 250, "mm",
+                 step=10.0, key="car3d_rq_z")
+
+    if st.button("Place stand-in & log the request", key="car3d_rq_add",
+                 type="primary"):
+        _pid = (f"req_{len(st.session_state.car3d_part_requests)}"
+                f"_{_datetime.datetime.now().strftime('%H%M%S%f')}")
+        _stand = dict(name=(_rq_name.strip() or "Awaited part"),
+                      subsys=_rq_sub, l_mm=_rq_l, w_mm=_rq_w, h_mm=_rq_h,
+                      x_mm=_rq_x, y_mm=_rq_y, z_mm=_rq_z, shape="box",
+                      provisional=True, req_id=_pid)
+        st.session_state.car3d_custom_parts.append(_stand)
+        st.session_state.car3d_part_requests.append(dict(
+            req_id=_pid, name=_stand["name"], subsys=_rq_sub,
+            owner=_rq_owner.strip(), guess=dict(l_mm=_rq_l, w_mm=_rq_w, h_mm=_rq_h),
+            suggested=bool(_sgb),
+            placed_on=_datetime.date.today().isoformat(), resolved=False))
+        st.session_state.car3d_focus = (_rq_sub if _rq_sub != "(custom / unassigned)"
+                                        else None)
+        st.session_state.pop("car3d_rq_suggest_basis", None)
+        st.rerun()

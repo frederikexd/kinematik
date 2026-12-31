@@ -28,6 +28,7 @@ import io
 import math
 import os
 import re
+import sys
 import struct
 import subprocess
 import tempfile
@@ -37,6 +38,7 @@ import pytest
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _APP = os.path.join(_ROOT, "streamlit_app.py")
+_SOURCES = [os.path.join(_ROOT, "ui", f) for f in ("voice.py", "documentation_center.py")]
 
 _FUNCS = [
     "_vm_ffmpeg", "_vm_to_wav16k",
@@ -57,14 +59,14 @@ _CONSTS = [
 def _grab(src, name):
     m = re.search(
         rf"\ndef {name}\(.*?\n(?=\ndef |\n# ---|\n_VM_STOPWORDS|\Z)", src, re.S)
-    assert m, f"could not find def {name} in streamlit_app.py"
+    assert m, f"could not find def {name} in ui/voice.py or ui/documentation_center.py"
     return m.group(0)
 
 
 @pytest.fixture(scope="module")
 def vm():
     """The real voice helpers, exec'd into an isolated namespace."""
-    src = open(_APP, encoding="utf-8").read()
+    src = "\n\n".join(open(p, encoding="utf-8").read() for p in _SOURCES)
 
     class _Stub:  # minimal st stand-in; the pure helpers don't touch it
         def __getattr__(self, _n):
@@ -72,7 +74,7 @@ def vm():
                 return None
             return _noop
 
-    ns = {"__name__": "vm_test", "__file__": _APP, "st": _Stub()}
+    ns = {"__name__": "vm_test", "__file__": _SOURCES[0], "st": _Stub()}
     for c in _CONSTS:
         exec(c, ns)
     # _vm_words references a real stopword set in the app; pull the true one so
@@ -146,12 +148,13 @@ def test_route_empty_is_safe(vm):
     assert all(v == [] for v in routed.values())
 
 
-def test_apply_prefill_fills_empty_and_appends_to_edited(vm):
+def test_apply_prefill_fills_empty_and_appends_to_edited(vm, monkeypatch):
     picked = _picked()
     routed = {"t1": ["cold tires", "fifty fifty split"], "t2": [], "t3": []}
     state = {}
     # Patch the stub st to expose a real session_state dict.
     vm["st"].session_state = state
+    monkeypatch.setitem(sys.modules, "streamlit", vm["st"])        # the function imports streamlit itself
     filled = vm["_vm_apply_prefill"]("kp", picked, routed)
     assert ("Assumptions", 2) in filled
     assert state["kp_edit_t1"] == "cold tires\nfifty fifty split"

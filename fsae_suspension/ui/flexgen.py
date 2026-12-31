@@ -228,6 +228,20 @@ def render():
             "findings": findings, "down": down, "p_cr": p_cr,
         }
 
+    _design_result()
+    st.caption(
+        "The STEP/STL is the tapered blade **blank** (faceted planar B-rep — "
+        "opens as a solid in FreeCAD/SolidWorks). Fillets, bosses and infill "
+        "are your CAD's job; the orientation map is fibre/build **guidance**, "
+        "not a certified schedule. Validate in ANSYS before cutting."
+    )
+
+
+def _design_result():
+    """The last design with its findings (mm, N/mm, MPa)."""
+    import streamlit as st
+    import suspension.flexgen as fg
+
     last = st.session_state["flexgen_last"]
     blade, spring = last["blade"], last["spring"]
     full, findings = last["full"], last["findings"]
@@ -312,9 +326,3 @@ def render():
                        fg.render_flexgen_md(blade, spring, findings, down),
                        file_name=f"{blade.name}_flexgen.md",
                        mime="text/markdown", key="fxg_dl_md")
-    st.caption(
-        "The STEP/STL is the tapered blade **blank** (faceted planar B-rep — "
-        "opens as a solid in FreeCAD/SolidWorks). Fillets, bosses and infill "
-        "are your CAD's job; the orientation map is fibre/build **guidance**, "
-        "not a certified schedule. Validate in ANSYS before cutting."
-    )

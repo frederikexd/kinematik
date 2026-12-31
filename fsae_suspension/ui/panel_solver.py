@@ -284,107 +284,7 @@ def render(st, default_area_m2: float = 1.0,
                                                 DEFAULT_CHORDWISE)
     from suspension.aero.cfd import CaseSpec, Attitude
 
-    # -------------------------------------------------------- solver picker --
-    solver = st.radio(
-        "Solver",
-        ["Underfloor channel (floors, undertrays — ground effect)",
-         "Vortex lattice (lifting surfaces — wings, dive planes)",
-         "Panel method (thickness + circulation — wings, bluff bodies)"],
-        horizontal=True, key="aero_solver",
-        help="Pick by MECHANISM, not by part. The underfloor model treats the "
-             "gap between the floor and the road as a duct and solves "
-             "continuity plus Bernoulli — that is how a floor makes "
-             "downforce. The vortex lattice carries circulation, which is how "
-             "a wing makes lift. The panel method has neither: source panels "
-             "model displacement only, so use it where displacement IS the "
-             "mechanism. The old label pointed floors at the panel method, "
-             "which is why it reported 14 N on a floor making a few hundred.")
-    use_vlm = solver.startswith("Vortex")
-    use_duct = solver.startswith("Underfloor")
-
-
-    if use_vlm:
-        st.markdown(
-            '<p class="hint">Horseshoe vortex-lattice solve over the mean '
-            'camber surface extracted from your STL, with image vortices for '
-            'ground effect. Checked against theory on a rectangular AR = 8 wing: C_L '
-            'within 6% of lifting-line theory, span efficiency e = 1.004, '
-            'grid-converged under 0.5%. <b>Inviscid and attached</b> — no '
-            'stall, no separation, no profile drag. The drag reported is '
-            '<b>induced drag only</b>; total drag is a lower bound. Trust '
-            'lift, span loading and the ground-effect trend; correlate against '
-            'the tunnel or Fluent before quoting absolutes.</p>',
-            unsafe_allow_html=True)
-    else:
-        st.markdown(
-            '<p class="hint">Solve the real flow on <b>your STL</b> — a 3D '
-            'source-panel (boundary-element) potential-flow solve with a ground '
-            'image, so ground effect comes out of the physics rather than a tuned '
-            'constant. Seconds per attitude, so a ride-height sweep is '
-            'interactive. This is the fidelity step between the analytic surrogate '
-            'and a RANS solve: it captures attached-flow pressure, ground effect '
-            'and the downforce trend with rake, and it does <b>not</b> capture '
-            'separation, wake, stall or vortex shedding \u2014 which is what your '
-            'Fluent deck is for.</p>'
-            '<p class="hint"><b>Bluff bodies, not wings.</b> This is a '
-            'source-panel method with no circulation (no doublets, no Kutta '
-            'condition). It models displacement \u2014 thickness, ground effect, '
-            'attached-flow pressure \u2014 but cannot produce trustworthy lift on '
-            'an isolated lifting surface. Floors, undertrays, sidepods, noses and '
-            'full cars are what it is for. A wing is refused up front rather than '
-            'returning a number you would have to distrust \u2014 use the vortex '
-            'lattice solver for wings.</p>',
-            unsafe_allow_html=True)
-
-    # ------------------------------------------------------------ geometry --
-    up_label = (
-        "Wing or dive-plane geometry (.stl) — a closed solid; the camber surface is extracted automatically"
-        if use_vlm else
-        "Surface geometry (.stl) — the floor, undertray, sidepods or the whole car"
-    )
-    up = st.file_uploader(
-        up_label, type=["stl"],
-        key="vlm_stl" if use_vlm else "pm_stl",
-        help=("Export a closed solid from SolidWorks: File ▸ Save As ▸ STL. "
-              "The solver slices it spanwise and extracts the mean camber line "
-              "at each station — it does not need a clean camber surface from "
-              "you. The road is at z = 0 in the STL's own coordinates."
-              if use_vlm else
-              "SolidWorks: File ▸ Save As ▸ STL. Solved exactly as supplied — "
-              "never decimated, so keep it under the panel budget below. The "
-              "road is z = 0 in the STL's own coordinates."))
-
-    #  Drop the latched duct result when the part or the solver changes —
-    #  otherwise a member swaps STLs and reads the previous floor's numbers
-    #  under the new filename.
-    _ctx = (solver, getattr(up, "name", None), getattr(up, "size", None))
-    if st.session_state.get("_duct_ctx") != _ctx:
-        st.session_state["_duct_ctx"] = _ctx
-        st.session_state.pop("_duct_ran", None)
-
-    #  SECOND EXPORT FOR THE GRID CHECK.
-    #
-    #  The grid check needs the same part at two mesh densities. It used to try
-    #  to make the coarse one itself by halving the panel budget, but since
-    #  decimation was removed a budget is a REFUSAL threshold, not a target —
-    #  so for any mesh bigger than half the budget the coarse solve was refused
-    #  and the check silently never ran. The banner then told the member to
-    #  "export a coarser STL and solve that too", which the UI gave them no way
-    #  to do: one uploader, one file.
-    #
-    #  So take the second file. Optional — leave it empty and the old
-    #  half-budget attempt still runs, which works when the mesh is small
-    #  enough for it.
-    up_coarse = None
-    if not use_vlm and up is not None:
-        up_coarse = st.file_uploader(
-            "Coarser export of the SAME part (.stl) — optional, enables the "
-            "grid-convergence check",
-            type=["stl"], key="pm_stl_coarse",
-            help=("Same part, roughly half the triangles (Save As ▸ STL ▸ "
-                  "Options, raise the tolerances). Both are solved and their "
-                  "C_L compared — agreement within a few percent means the "
-                  "fine mesh is resolving the flow."))
+    up, up_coarse, use_duct, use_vlm = _pick_solver_and_file(st)
 
     if up is None:
         st.info(
@@ -428,71 +328,7 @@ def render(st, default_area_m2: float = 1.0,
     roll  = c[3].number_input("Roll (°)", -8.0, 8.0, 0.0, 0.5,
                               key="vlm_roll" if use_vlm else "pm_roll")
 
-    #  MEASURE THE PLANFORM BEFORE ASKING FOR IT.
-    #
-    #  The lattice extracts span and mean chord from the STL to build itself,
-    #  so it already knows the planform area. It then normalised C_L by
-    #  `spec.reference_area_m2` — a box that defaulted to the panel method's
-    #  whole-car 1.00 m². On a part whose measured planform is 0.84 m² that is
-    #  a silent 16% error in every coefficient, with nothing on screen hinting
-    #  the two numbers were different.
-    #
-    #  Measure it, show it, and default to it. Overriding is still allowed —
-    #  matching the rest of the aero map matters more than being locally
-    #  correct — but now it is a choice rather than an accident.
-    _vlm_planform = None
-    if use_vlm:
-        _pp = None
-        try:
-            from suspension.aero.vortex_lattice import camber_surface_from_stl
-            with tempfile.NamedTemporaryFile(suffix=".stl", delete=False) as _fh:
-                _fh.write(raw)
-                _pp = _fh.name
-            _vs, _vc, _va = camber_surface_from_stl(_pp)[1:4]
-            _vlm_planform = (_vs, _vc, _va)
-        except Exception:                                   # noqa: BLE001
-            #  Extraction failing here is not an error worth surfacing: the
-            #  solve below will raise VortexLatticeUnavailable with the real
-            #  reason. Fall back to the manual defaults and say nothing.
-            _vlm_planform = None
-        finally:
-            if _pp and os.path.exists(_pp):
-                os.remove(_pp)
-
-    c2 = st.columns([1, 1, 1])
-    _area_default = (float(_vlm_planform[2]) if _vlm_planform
-                     else float(default_area_m2))
-    area = c2[0].number_input("Reference area A (m²)", 0.05, 5.0,
-                              _area_default, 0.01,
-                              key="vlm_area" if use_vlm else "pm_area",
-                              help=("Measured off your STL. Change it only to "
-                                    "match what the rest of the aero tab "
-                                    "normalises by."
-                                    if _vlm_planform else
-                                    "Must match what the rest of the aero tab "
-                                    "normalises by, or the coefficients are "
-                                    "silently inconsistent with the map."))
-    if use_vlm:
-        #  The lattice never reads reference_length_m — it reports no pitching
-        #  moment. Showing a box that does nothing invited exactly the
-        #  confusion above, so show the measured mean chord instead, which is
-        #  the number that actually characterises the section.
-        length = float(_vlm_planform[1]) if _vlm_planform else float(default_length_m)
-        c2[1].metric("Mean chord (measured)",
-                     f"{length:.3f} m" if _vlm_planform else "—")
-    else:
-        length = c2[1].number_input("Reference length (m)", 0.5, 4.0,
-                                    float(default_length_m), 0.05,
-                                    key="pm_len",
-                                    help="Wheelbase, for the pitching-moment "
-                                         "coefficient.")
-
-    if _vlm_planform:
-        st.caption(
-            f"Measured from the STL: span {_vlm_planform[0]:.3f} m x mean "
-            f"chord {_vlm_planform[1]:.3f} m = {_vlm_planform[2]:.3f} m² "
-            f"planform, aspect ratio "
-            f"{_vlm_planform[0] / max(_vlm_planform[1], 1e-9):.2f}.")
+    area, c2, length = _reference_sizes(default_area_m2, default_length_m, raw, st, use_vlm)
 
     if use_vlm:
         n_span = int(c2[2].number_input(
@@ -614,100 +450,7 @@ def render(st, default_area_m2: float = 1.0,
     if use_duct:
         _tmp_d = None
         try:
-            from suspension.aero import underfloor as _uf
-            with tempfile.NamedTemporaryFile(suffix=".stl", delete=False) as _f:
-                _f.write(raw)
-                _tmp_d = _f.name
-            _ride0 = float(heights[0]) if heights else 40.0
-            _res = _uf.solve(_tmp_d, _ride0, speed, area)
-            _c = st.columns(4)
-            _c[0].metric("C_L", f"{_res.c_lift:+.3f}")
-            _c[1].metric(f"Downforce at {speed:.0f} m/s",
-                         f"{_res.downforce_N:.0f} N")
-            _c[2].metric("Inlet / throat area", f"{_res.area_ratio:.2f}")
-            _c[3].metric("Diffuser half-angle",
-                         f"{_res.diffuser_angle_deg:.1f}°")
-            if not _res.attached:
-                st.warning(_res.notes)
-            else:
-                st.caption(_res.notes)
-
-            #  THE ROW YOU ASKED FOR MUST BE IN THE TABLE.
-            #
-            #  This was a fixed ladder of 80/60/50/40/30/25/20 mm, so a member
-            #  who typed 130 saw a headline for 130 and a table starting at 80
-            #  — their own setting absent from a table that looked like it
-            #  contained it. Put the requested height in as the first row,
-            #  mark it, and show the standard ladder below it as what lowering
-            #  the car buys.
-            _ride_i = int(round(_ride0))
-            _hs = [_ride_i] + [h for h in (80, 60, 50, 40, 30, 25, 20)
-                               if h < _ride_i]
-            if len(_hs) > 2:
-                _rows = []
-                for _h in _hs:
-                    _r = _uf.solve(_tmp_d, float(_h), speed, area)
-                    _rows.append({
-                        "ride height (mm)": (f"{_h}  ← set"
-                                             if _h == _ride_i else str(_h)),
-                        "C_L": round(_r.c_lift, 4),
-                        "downforce (N)": round(_r.downforce_N, 1),
-                        "inlet/throat": round(_r.area_ratio, 2)})
-                st.dataframe(_rows, width="stretch", hide_index=True)
-                _log_runs(st, "underfloor duct",
-                          {"speed (m/s)": speed, "ref area (m2)": area},
-                          _rows)
-                st.caption(
-                    f"First row is the {_ride_i} mm you set above and matches "
-                    f"the headline; the rest is what lowering the car buys at "
-                    f"this geometry.")
-            # ---- parametric what-if -------------------------------------
-            #  The duct solve is ~0.1 ms, so a 2-D grid costs nothing and
-            #  answers the question a team actually has: not "what does this
-            #  floor do" but "which way should I move". Re-exporting an STL
-            #  per idea is slow enough that people stop asking.
-            with st.expander("What-if sweep — throat position vs ride height",
-                             expanded=False):
-                _sa, _sb = st.columns(2)
-                _inl = _sa.slider("Inlet height above throat (mm)",
-                                  0, 120, 55, 5, key="uf_inl")
-                _exi = _sb.slider("Diffuser exit above throat (mm)",
-                                  0, 250, 115, 5, key="uf_exi")
-                _tfs = [0.25, 0.35, 0.45, 0.55, 0.65]
-                _hs2 = [h for h in (60, 50, 40, 30, 25, 20)]
-                _grid = _uf.sweep("throat_frac", _tfs, "ride_height_mm",
-                                  [float(h) for h in _hs2],
-                                  speed_ms=speed, ref_area_m2=area,
-                                  inlet_rise_mm=float(_inl),
-                                  exit_rise_mm=float(_exi),
-                                  baseline={"throat_frac": 0.45,
-                                            "ride_height_mm": 40.0})
-                _tbl = []
-                for _h in _hs2:
-                    _r = {"ride height (mm)": _h}
-                    for _t in _tfs:
-                        _m = next((g for g in _grid
-                                   if g["throat_frac"] == _t
-                                   and g["ride_height_mm"] == float(_h)), None)
-                        _r[f"throat {int(_t*100)}%"] = (
-                            f"{_m['vs_baseline_pct']:+.0f}%"
-                            + ("" if _m["attached"] else " ⚠")) if _m else "—"
-                    _tbl.append(_r)
-                st.dataframe(_tbl, width="stretch", hide_index=True)
-                st.caption(
-                    "**Change against the 45% / 40 mm cell**, not absolute "
-                    "force — the parametric duct is an idealisation of your "
-                    "meshed one, so the two are comparable in direction and "
-                    "ranking but not in newtons. For absolute numbers, solve the STL above. ⚠ "
-                    "marks a diffuser past the 7° attachment limit, where the "
-                    "figure is an upper bound.")
-
-            st.caption(
-                "**Screening model.** One-dimensional: no spanwise variation, "
-                "no yaw, and no loss of downforce very close to the ground. "
-                "It assumes open sides and a diffuser that stays attached, which is the assumption most likely to be wrong on "
-                "a real car — the angle above is the check. Compare floors "
-                "against each other; correlate before quoting absolutes.")
+            _c, _tmp_d = _duct_solution(area, heights, raw, speed, st)
         except Exception as _de:                        # noqa: BLE001
             st.error(f"Underfloor solve failed: {_de}")
         finally:
@@ -949,94 +692,7 @@ def render(st, default_area_m2: float = 1.0,
             st.info(first_note)
         return
 
-    #  WHAT THIS IS FOR, IN ONE LINE, WHERE THE NUMBERS ARE.
-    #
-    #  Both solvers are potential-flow: no separation, no wake, no profile
-    #  drag. Absolute levels carry real error; differences between geometries
-    #  at the same settings largely do not, because the error is systematic.
-    #  That is the screening use, and saying so once beats every caveat further
-    #  down being read as boilerplate.
-    if use_vlm:
-        st.caption(
-            "**Screening tool.** Compare geometries at identical settings and "
-            "matched mesh density, and read the RATIO between them — that "
-            "holds to a few percent under refinement, absolute levels do not. "
-            "Inviscid: no separation, no wake, no profile drag, so a diffuser "
-            "is assumed to stay attached.")
-    else:
-        st.caption(
-            "**Screening tool.** Source panels for thickness, blockage and "
-            "skin friction, plus a vortex lattice on the mean camber surface "
-            "for circulation — so lift from camber is now represented. On a "
-            "bluff body with no camber surface the lattice declines and you "
-            "get the displacement answer, which is the right one there. "
-            "Compare geometries at matched settings; treat absolute levels as "
-            "indicative.")
-
-    best = ok[0]
-    m = st.columns(4)
-    m[0].metric("C_L", _fmt(best["C_L"]),
-                help="Negative is downforce in this convention.")
-    m[1].metric("C_D", _fmt(best["C_D"]),
-                help="Induced drag only for the vortex lattice — total drag "
-                     "is higher." if use_vlm else None)
-    m[2].metric("Downforce at %.0f m/s" % speed,  # noqa: UP031 -- see test_repo_accuracy_audit
-                "—" if best["downforce (N)"] is None
-                else f"{best['downforce (N)']:.0f} N")
-    #  L/D IS ONLY L/D WHEN THE DRAG IS ALL OF THE DRAG.
-    #
-    #  The lattice reports INDUCED drag and nothing else — no profile drag, no
-    #  separation, no base drag. Near the road the image cancels most of the
-    #  downwash, so induced drag collapses toward zero and the ratio explodes:
-    #  a floor showed C_D = 0.0009 against C_L = 0.64 and the headline read
-    #  "L/D 708.65". That is not an efficient floor, it is a missing
-    #  denominator, and a member reading 708 has no way to know the number is
-    #  three quarters absent. On a real FSAE package L/D is single digits.
-    #
-    #  So the lattice gets a differently-named metric. The panel method
-    #  includes a skin-friction estimate, so its ratio is at least a lower
-    #  bound on the real one and keeps the familiar label.
-    if use_vlm:
-        _ld = ("—" if not best["C_D"]
-               else f"{abs(best['C_L'])/best['C_D']:.0f}")
-        m[3].metric("L/D induced only", _ld,
-                    help="Lift over INDUCED drag. Profile, separation and base "
-                         "drag are not modelled, and near the road induced "
-                         "drag collapses — so this runs far above the real "
-                         "lift-to-drag ratio and is not comparable to a "
-                         "tunnel or CFD number. Use it to compare two wings "
-                         "against each other, never as an efficiency.")
-    else:
-        m[3].metric("L/D",
-                    "—" if not best["C_D"]
-                    else f"{abs(best['C_L'])/best['C_D']:.2f}",
-                    help="Includes the flat-plate skin-friction estimate, so "
-                         "it is a lower bound on the real ratio.")
-
-    #  A blank balance column is a result, not a missing value, and the
-    #  headline row above this view always shows one — so name the difference
-    #  here too rather than leaving the reader to reconcile them.
-    if not use_vlm and any(r.get("aero balance (front)") is None for r in rows):
-        st.caption(
-            "`aero balance (front)` is blank where one end lifts and the other "
-            "pushes down — the ratio is meaningless there. The headline figure "
-            "above is the analytic model, not this solve.")
-
-    #  Every solver reaches this, unlike the grid banners below which are
-    #  panel-method only. A lattice that diverges near the road produced no
-    #  message at all before this.
-    _bad = [r for r in rows if not r["solver ok"]]
-    if _bad:
-        _hs_bad = ", ".join(f"{r['ride height (mm)']:g} mm" for r in _bad)
-        st.error(
-            f"**{len(_bad)} of {len(rows)} case(s) did not converge and have "
-            f"been blanked** ({_hs_bad}). The solver ran but the answer is not "
-            f"physical — near the road an inviscid method with a ground image "
-            f"diverges, and the first sign is usually C_L changing sign or "
-            f"jumping by an order of magnitude.\n\n"
-            f"Raise the ride height until the values return, and read the "
-            f"remaining rows. The blanked cases are not a smaller version of "
-            f"the right answer; they are not an answer.")
+    _what_the_rows_mean(ok, rows, speed, st, use_vlm)
 
     if _unresolved:
         _worst = max((100.0 * g for r, g in zip(rows, _gcis)
@@ -1137,6 +793,81 @@ def render(st, default_area_m2: float = 1.0,
 
     st.caption(f"{len(heights)} case(s) in {elapsed:.1f} s — {solver_tag}.")
 
+    _solver_notes(first_note, prov, st, use_vlm)
+
+
+def _reference_sizes(default_area_m2, default_length_m, raw, st, use_vlm):
+    """Reference area in m^2 and length in m, measured from the STL. Returns both."""
+    #  MEASURE THE PLANFORM BEFORE ASKING FOR IT.
+    #
+    #  The lattice extracts span and mean chord from the STL to build itself,
+    #  so it already knows the planform area. It then normalised C_L by
+    #  `spec.reference_area_m2` — a box that defaulted to the panel method's
+    #  whole-car 1.00 m². On a part whose measured planform is 0.84 m² that is
+    #  a silent 16% error in every coefficient, with nothing on screen hinting
+    #  the two numbers were different.
+    #
+    #  Measure it, show it, and default to it. Overriding is still allowed —
+    #  matching the rest of the aero map matters more than being locally
+    #  correct — but now it is a choice rather than an accident.
+    _vlm_planform = None
+    if use_vlm:
+        _pp = None
+        try:
+            from suspension.aero.vortex_lattice import camber_surface_from_stl
+            with tempfile.NamedTemporaryFile(suffix=".stl", delete=False) as _fh:
+                _fh.write(raw)
+                _pp = _fh.name
+            _vs, _vc, _va = camber_surface_from_stl(_pp)[1:4]
+            _vlm_planform = (_vs, _vc, _va)
+        except Exception:                                   # noqa: BLE001
+            #  Extraction failing here is not an error worth surfacing: the
+            #  solve below will raise VortexLatticeUnavailable with the real
+            #  reason. Fall back to the manual defaults and say nothing.
+            _vlm_planform = None
+        finally:
+            if _pp and os.path.exists(_pp):
+                os.remove(_pp)
+
+    c2 = st.columns([1, 1, 1])
+    _area_default = (float(_vlm_planform[2]) if _vlm_planform
+                     else float(default_area_m2))
+    area = c2[0].number_input("Reference area A (m²)", 0.05, 5.0,
+                              _area_default, 0.01,
+                              key="vlm_area" if use_vlm else "pm_area",
+                              help=("Measured off your STL. Change it only to "
+                                    "match what the rest of the aero tab "
+                                    "normalises by."
+                                    if _vlm_planform else
+                                    "Must match what the rest of the aero tab "
+                                    "normalises by, or the coefficients are "
+                                    "silently inconsistent with the map."))
+    if use_vlm:
+        #  The lattice never reads reference_length_m — it reports no pitching
+        #  moment. Showing a box that does nothing invited exactly the
+        #  confusion above, so show the measured mean chord instead, which is
+        #  the number that actually characterises the section.
+        length = float(_vlm_planform[1]) if _vlm_planform else float(default_length_m)
+        c2[1].metric("Mean chord (measured)",
+                     f"{length:.3f} m" if _vlm_planform else "—")
+    else:
+        length = c2[1].number_input("Reference length (m)", 0.5, 4.0,
+                                    float(default_length_m), 0.05,
+                                    key="pm_len",
+                                    help="Wheelbase, for the pitching-moment "
+                                         "coefficient.")
+
+    if _vlm_planform:
+        st.caption(
+            f"Measured from the STL: span {_vlm_planform[0]:.3f} m x mean "
+            f"chord {_vlm_planform[1]:.3f} m = {_vlm_planform[2]:.3f} m² "
+            f"planform, aspect ratio "
+            f"{_vlm_planform[0] / max(_vlm_planform[1], 1e-9):.2f}.")
+    return area, c2, length
+
+
+def _solver_notes(first_note, prov, st, use_vlm):
+    """What the solver says about its own result (no units)."""
     if not use_vlm:
         _note = (first_note or "")
         if "WARNING" in _note:
@@ -1187,3 +918,300 @@ def render(st, default_area_m2: float = 1.0,
                 "the road position in your STL matters.")
         if first_note:
             st.info(first_note)
+
+
+def _duct_solution(area, heights, raw, speed, st):
+    """The underfloor as a duct: downforce in N, area in m^2, heights in mm, speed in m/s."""
+    from suspension.aero import underfloor as _uf
+    with tempfile.NamedTemporaryFile(suffix=".stl", delete=False) as _f:
+        _f.write(raw)
+        _tmp_d = _f.name
+    _ride0 = float(heights[0]) if heights else 40.0
+    _res = _uf.solve(_tmp_d, _ride0, speed, area)
+    _c = st.columns(4)
+    _c[0].metric("C_L", f"{_res.c_lift:+.3f}")
+    _c[1].metric(f"Downforce at {speed:.0f} m/s",
+                 f"{_res.downforce_N:.0f} N")
+    _c[2].metric("Inlet / throat area", f"{_res.area_ratio:.2f}")
+    _c[3].metric("Diffuser half-angle",
+                 f"{_res.diffuser_angle_deg:.1f}°")
+    if not _res.attached:
+        st.warning(_res.notes)
+    else:
+        st.caption(_res.notes)
+
+    #  THE ROW YOU ASKED FOR MUST BE IN THE TABLE.
+    #
+    #  This was a fixed ladder of 80/60/50/40/30/25/20 mm, so a member
+    #  who typed 130 saw a headline for 130 and a table starting at 80
+    #  — their own setting absent from a table that looked like it
+    #  contained it. Put the requested height in as the first row,
+    #  mark it, and show the standard ladder below it as what lowering
+    #  the car buys.
+    _ride_i = int(round(_ride0))
+    _hs = [_ride_i] + [h for h in (80, 60, 50, 40, 30, 25, 20)
+                       if h < _ride_i]
+    if len(_hs) > 2:
+        _rows = []
+        for _h in _hs:
+            _r = _uf.solve(_tmp_d, float(_h), speed, area)
+            _rows.append({
+                "ride height (mm)": (f"{_h}  ← set"
+                                     if _h == _ride_i else str(_h)),
+                "C_L": round(_r.c_lift, 4),
+                "downforce (N)": round(_r.downforce_N, 1),
+                "inlet/throat": round(_r.area_ratio, 2)})
+        st.dataframe(_rows, width="stretch", hide_index=True)
+        _log_runs(st, "underfloor duct",
+                  {"speed (m/s)": speed, "ref area (m2)": area},
+                  _rows)
+        st.caption(
+            f"First row is the {_ride_i} mm you set above and matches "
+            f"the headline; the rest is what lowering the car buys at "
+            f"this geometry.")
+    # ---- parametric what-if -------------------------------------
+    #  The duct solve is ~0.1 ms, so a 2-D grid costs nothing and
+    #  answers the question a team actually has: not "what does this
+    #  floor do" but "which way should I move". Re-exporting an STL
+    #  per idea is slow enough that people stop asking.
+    with st.expander("What-if sweep — throat position vs ride height",
+                     expanded=False):
+        _sa, _sb = st.columns(2)
+        _inl = _sa.slider("Inlet height above throat (mm)",
+                          0, 120, 55, 5, key="uf_inl")
+        _exi = _sb.slider("Diffuser exit above throat (mm)",
+                          0, 250, 115, 5, key="uf_exi")
+        _tfs = [0.25, 0.35, 0.45, 0.55, 0.65]
+        _hs2 = [h for h in (60, 50, 40, 30, 25, 20)]
+        _grid = _uf.sweep("throat_frac", _tfs, "ride_height_mm",
+                          [float(h) for h in _hs2],
+                          speed_ms=speed, ref_area_m2=area,
+                          inlet_rise_mm=float(_inl),
+                          exit_rise_mm=float(_exi),
+                          baseline={"throat_frac": 0.45,
+                                    "ride_height_mm": 40.0})
+        _tbl = []
+        for _h in _hs2:
+            _r = {"ride height (mm)": _h}
+            for _t in _tfs:
+                _m = next((g for g in _grid
+                           if g["throat_frac"] == _t
+                           and g["ride_height_mm"] == float(_h)), None)
+                _r[f"throat {int(_t*100)}%"] = (
+                    f"{_m['vs_baseline_pct']:+.0f}%"
+                    + ("" if _m["attached"] else " ⚠")) if _m else "—"
+            _tbl.append(_r)
+        st.dataframe(_tbl, width="stretch", hide_index=True)
+        st.caption(
+            "**Change against the 45% / 40 mm cell**, not absolute "
+            "force — the parametric duct is an idealisation of your "
+            "meshed one, so the two are comparable in direction and "
+            "ranking but not in newtons. For absolute numbers, solve the STL above. ⚠ "
+            "marks a diffuser past the 7° attachment limit, where the "
+            "figure is an upper bound.")
+
+    st.caption(
+        "**Screening model.** One-dimensional: no spanwise variation, "
+        "no yaw, and no loss of downforce very close to the ground. "
+        "It assumes open sides and a diffuser that stays attached, which is the assumption most likely to be wrong on "
+        "a real car — the angle above is the check. Compare floors "
+        "against each other; correlate before quoting absolutes.")
+    return _c, _tmp_d
+
+
+def _pick_solver_and_file(st):
+    """The solver and the STL file (m). Returns what was picked."""
+    # -------------------------------------------------------- solver picker --
+    solver = st.radio(
+        "Solver",
+        ["Underfloor channel (floors, undertrays — ground effect)",
+         "Vortex lattice (lifting surfaces — wings, dive planes)",
+         "Panel method (thickness + circulation — wings, bluff bodies)"],
+        horizontal=True, key="aero_solver",
+        help="Pick by MECHANISM, not by part. The underfloor model treats the "
+             "gap between the floor and the road as a duct and solves "
+             "continuity plus Bernoulli — that is how a floor makes "
+             "downforce. The vortex lattice carries circulation, which is how "
+             "a wing makes lift. The panel method has neither: source panels "
+             "model displacement only, so use it where displacement IS the "
+             "mechanism. The old label pointed floors at the panel method, "
+             "which is why it reported 14 N on a floor making a few hundred.")
+    use_vlm = solver.startswith("Vortex")
+    use_duct = solver.startswith("Underfloor")
+
+
+    if use_vlm:
+        st.markdown(
+            '<p class="hint">Horseshoe vortex-lattice solve over the mean '
+            'camber surface extracted from your STL, with image vortices for '
+            'ground effect. Checked against theory on a rectangular AR = 8 wing: C_L '
+            'within 6% of lifting-line theory, span efficiency e = 1.004, '
+            'grid-converged under 0.5%. <b>Inviscid and attached</b> — no '
+            'stall, no separation, no profile drag. The drag reported is '
+            '<b>induced drag only</b>; total drag is a lower bound. Trust '
+            'lift, span loading and the ground-effect trend; correlate against '
+            'the tunnel or Fluent before quoting absolutes.</p>',
+            unsafe_allow_html=True)
+    else:
+        st.markdown(
+            '<p class="hint">Solve the real flow on <b>your STL</b> — a 3D '
+            'source-panel (boundary-element) potential-flow solve with a ground '
+            'image, so ground effect comes out of the physics rather than a tuned '
+            'constant. Seconds per attitude, so a ride-height sweep is '
+            'interactive. This is the fidelity step between the analytic surrogate '
+            'and a RANS solve: it captures attached-flow pressure, ground effect '
+            'and the downforce trend with rake, and it does <b>not</b> capture '
+            'separation, wake, stall or vortex shedding \u2014 which is what your '
+            'Fluent deck is for.</p>'
+            '<p class="hint"><b>Bluff bodies, not wings.</b> This is a '
+            'source-panel method with no circulation (no doublets, no Kutta '
+            'condition). It models displacement \u2014 thickness, ground effect, '
+            'attached-flow pressure \u2014 but cannot produce trustworthy lift on '
+            'an isolated lifting surface. Floors, undertrays, sidepods, noses and '
+            'full cars are what it is for. A wing is refused up front rather than '
+            'returning a number you would have to distrust \u2014 use the vortex '
+            'lattice solver for wings.</p>',
+            unsafe_allow_html=True)
+
+    # ------------------------------------------------------------ geometry --
+    up_label = (
+        "Wing or dive-plane geometry (.stl) — a closed solid; the camber surface is extracted automatically"
+        if use_vlm else
+        "Surface geometry (.stl) — the floor, undertray, sidepods or the whole car"
+    )
+    up = st.file_uploader(
+        up_label, type=["stl"],
+        key="vlm_stl" if use_vlm else "pm_stl",
+        help=("Export a closed solid from SolidWorks: File ▸ Save As ▸ STL. "
+              "The solver slices it spanwise and extracts the mean camber line "
+              "at each station — it does not need a clean camber surface from "
+              "you. The road is at z = 0 in the STL's own coordinates."
+              if use_vlm else
+              "SolidWorks: File ▸ Save As ▸ STL. Solved exactly as supplied — "
+              "never decimated, so keep it under the panel budget below. The "
+              "road is z = 0 in the STL's own coordinates."))
+
+    #  Drop the latched duct result when the part or the solver changes —
+    #  otherwise a member swaps STLs and reads the previous floor's numbers
+    #  under the new filename.
+    _ctx = (solver, getattr(up, "name", None), getattr(up, "size", None))
+    if st.session_state.get("_duct_ctx") != _ctx:
+        st.session_state["_duct_ctx"] = _ctx
+        st.session_state.pop("_duct_ran", None)
+
+    #  SECOND EXPORT FOR THE GRID CHECK.
+    #
+    #  The grid check needs the same part at two mesh densities. It used to try
+    #  to make the coarse one itself by halving the panel budget, but since
+    #  decimation was removed a budget is a REFUSAL threshold, not a target —
+    #  so for any mesh bigger than half the budget the coarse solve was refused
+    #  and the check silently never ran. The banner then told the member to
+    #  "export a coarser STL and solve that too", which the UI gave them no way
+    #  to do: one uploader, one file.
+    #
+    #  So take the second file. Optional — leave it empty and the old
+    #  half-budget attempt still runs, which works when the mesh is small
+    #  enough for it.
+    up_coarse = None
+    if not use_vlm and up is not None:
+        up_coarse = st.file_uploader(
+            "Coarser export of the SAME part (.stl) — optional, enables the "
+            "grid-convergence check",
+            type=["stl"], key="pm_stl_coarse",
+            help=("Same part, roughly half the triangles (Save As ▸ STL ▸ "
+                  "Options, raise the tolerances). Both are solved and their "
+                  "C_L compared — agreement within a few percent means the "
+                  "fine mesh is resolving the flow."))
+    return up, up_coarse, use_duct, use_vlm
+
+
+def _what_the_rows_mean(ok, rows, speed, st, use_vlm):
+    """The table of the sweep and what it is good for: forces in N, speed in m/s."""
+    #  WHAT THIS IS FOR, IN ONE LINE, WHERE THE NUMBERS ARE.
+    #
+    #  Both solvers are potential-flow: no separation, no wake, no profile
+    #  drag. Absolute levels carry real error; differences between geometries
+    #  at the same settings largely do not, because the error is systematic.
+    #  That is the screening use, and saying so once beats every caveat further
+    #  down being read as boilerplate.
+    if use_vlm:
+        st.caption(
+            "**Screening tool.** Compare geometries at identical settings and "
+            "matched mesh density, and read the RATIO between them — that "
+            "holds to a few percent under refinement, absolute levels do not. "
+            "Inviscid: no separation, no wake, no profile drag, so a diffuser "
+            "is assumed to stay attached.")
+    else:
+        st.caption(
+            "**Screening tool.** Source panels for thickness, blockage and "
+            "skin friction, plus a vortex lattice on the mean camber surface "
+            "for circulation — so lift from camber is now represented. On a "
+            "bluff body with no camber surface the lattice declines and you "
+            "get the displacement answer, which is the right one there. "
+            "Compare geometries at matched settings; treat absolute levels as "
+            "indicative.")
+
+    best = ok[0]
+    m = st.columns(4)
+    m[0].metric("C_L", _fmt(best["C_L"]),
+                help="Negative is downforce in this convention.")
+    m[1].metric("C_D", _fmt(best["C_D"]),
+                help="Induced drag only for the vortex lattice — total drag "
+                     "is higher." if use_vlm else None)
+    m[2].metric("Downforce at %.0f m/s" % speed,  # noqa: UP031 -- see test_repo_accuracy_audit
+                "—" if best["downforce (N)"] is None
+                else f"{best['downforce (N)']:.0f} N")
+    #  L/D IS ONLY L/D WHEN THE DRAG IS ALL OF THE DRAG.
+    #
+    #  The lattice reports INDUCED drag and nothing else — no profile drag, no
+    #  separation, no base drag. Near the road the image cancels most of the
+    #  downwash, so induced drag collapses toward zero and the ratio explodes:
+    #  a floor showed C_D = 0.0009 against C_L = 0.64 and the headline read
+    #  "L/D 708.65". That is not an efficient floor, it is a missing
+    #  denominator, and a member reading 708 has no way to know the number is
+    #  three quarters absent. On a real FSAE package L/D is single digits.
+    #
+    #  So the lattice gets a differently-named metric. The panel method
+    #  includes a skin-friction estimate, so its ratio is at least a lower
+    #  bound on the real one and keeps the familiar label.
+    if use_vlm:
+        _ld = ("—" if not best["C_D"]
+               else f"{abs(best['C_L'])/best['C_D']:.0f}")
+        m[3].metric("L/D induced only", _ld,
+                    help="Lift over INDUCED drag. Profile, separation and base "
+                         "drag are not modelled, and near the road induced "
+                         "drag collapses — so this runs far above the real "
+                         "lift-to-drag ratio and is not comparable to a "
+                         "tunnel or CFD number. Use it to compare two wings "
+                         "against each other, never as an efficiency.")
+    else:
+        m[3].metric("L/D",
+                    "—" if not best["C_D"]
+                    else f"{abs(best['C_L'])/best['C_D']:.2f}",
+                    help="Includes the flat-plate skin-friction estimate, so "
+                         "it is a lower bound on the real ratio.")
+
+    #  A blank balance column is a result, not a missing value, and the
+    #  headline row above this view always shows one — so name the difference
+    #  here too rather than leaving the reader to reconcile them.
+    if not use_vlm and any(r.get("aero balance (front)") is None for r in rows):
+        st.caption(
+            "`aero balance (front)` is blank where one end lifts and the other "
+            "pushes down — the ratio is meaningless there. The headline figure "
+            "above is the analytic model, not this solve.")
+
+    #  Every solver reaches this, unlike the grid banners below which are
+    #  panel-method only. A lattice that diverges near the road produced no
+    #  message at all before this.
+    _bad = [r for r in rows if not r["solver ok"]]
+    if _bad:
+        _hs_bad = ", ".join(f"{r['ride height (mm)']:g} mm" for r in _bad)
+        st.error(
+            f"**{len(_bad)} of {len(rows)} case(s) did not converge and have "
+            f"been blanked** ({_hs_bad}). The solver ran but the answer is not "
+            f"physical — near the road an inviscid method with a ground image "
+            f"diverges, and the first sign is usually C_L changing sign or "
+            f"jumping by an order of magnitude.\n\n"
+            f"Raise the ride height until the values return, and read the "
+            f"remaining rows. The blanked cases are not a smaller version of "
+            f"the right answer; they are not an answer.")
