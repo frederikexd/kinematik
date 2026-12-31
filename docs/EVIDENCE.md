@@ -58,7 +58,7 @@ listed amendments.
 | Suspension link forces | A team's strain-gauged links (Manchester Stinger Motorsports) | Registered 2026-12-09, waiting for the team's test ([registration](../fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)) |
 | Brake rotor temperatures over a session | A team's IR rotor sensors (Knights Racing Formula SAE, UCF) | Registered 2026-12-16, waiting for the team's session ([registration](../fsae_suspension/benchmarks/team_brake_rotor/REGISTRATION.md)) |
 | Brake disc convection, spinning in still air | A pin-vented disc on a spin rig, 16 points (Mingozzi et al., Cranfield 2023) | KinematiK: pass, 16 of 16 within 30 % (9 to 17 % low). A vented-disc model fitted on another disc: miss, 0 of 16 (58 to 76 % high) ([result](../fsae_suspension/benchmarks/published_cranfield_pin_disc/RESULTS.md)) |
-| Radiator heat on a bench | A student motorcycle racing team's bench test | Registered 2026-12-24, waiting for the team's measured heat ([registration](../fsae_suspension/benchmarks/team_radiator_bench/REGISTRATION.md)) |
+| Radiator heat on a bench | UMA Racing Team's bench test | Miss: 1.35 to 2.7 times the measured heat, from the radiator's size alone ([case study](case-studies/uma-radiator-bench-miss.md)) |
 | Radiator heat on a car | A Canadian student team's car test | Registered 2026-12-25 (UTC), waiting for the team's test ([registration](../fsae_suspension/benchmarks/team_radiator_car/REGISTRATION.md)) |
 | Vented rotor cooling in still air | A used 285 mm vented rotor, warmed and logged with a probe (the author's own test) | Registered 2026-12-20, two predictions, waiting for the run ([registration](../fsae_suspension/benchmarks/home_rotor_cooling/REGISTRATION.md)) |
 

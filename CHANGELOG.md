@@ -3,6 +3,10 @@
 
 ## Unreleased
 
+**Blind test on a team's bench: a miss, and what came from it.** From the radiator's size alone, KinematiK predicted 1.35 to 2.7 times
+the heat UMA Racing Team measured. It is why the app now starts from measured points and calls a rating from size a rough one
+([case study](docs/case-studies/uma-radiator-bench-miss.md)).
+
 **New: check a prediction on your own measurement, and share only how close it was.** In the radiator-from-points panel you can enter a
 point the prediction did not get, and in the temperature-from-a-log panel the rest of your log is compared by itself. Both
 give a short text to copy with the error only, no temperatures, currents, flows or sizes. Nothing is sent by itself. Every

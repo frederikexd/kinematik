@@ -55,16 +55,14 @@ Registered on GitHub before the teams' results were seen. The comparison follows
   ([registration](fsae_suspension/benchmarks/team_gauged_links/REGISTRATION.md)).
 - **Knights Racing Formula SAE (University of Central Florida).** Brake rotor temperatures over a session on its new
   rotors ([registration](fsae_suspension/benchmarks/team_brake_rotor/REGISTRATION.md)).
-- **Two teams not named here.** The heat their radiators give off, one on a bench, where the result is in and waits
-  for the team's approval of the text
-  ([registration](fsae_suspension/benchmarks/team_radiator_bench/REGISTRATION.md)) and one on the car
+- **A team not named here.** The heat its radiator gives off on the car
   ([registration](fsae_suspension/benchmarks/team_radiator_car/REGISTRATION.md)).
 
 ## In 30 seconds
 
 - **What it is.** A free, open-source design checker for Formula Student cars: suspension, aero, brakes, cooling,
   accumulator, chassis, wiring and circuit boards, run before parts are made.
-- **How it is tested.** Predictions go on GitHub before the measurements are read: 27 hits, 18 partials and 29 misses
+- **How it is tested.** Predictions go on GitHub before the measurements are read: 27 hits, 18 partials and 30 misses
   so far, all published. The six Formula Student teams named [above](#what-it-has-found-on-real-cars) shared data for
   checks or blind tests.
 - **Where it stops.** Every test so far was scored by the author, and the suspension has not been checked against an
@@ -90,8 +88,8 @@ Integration tools, where every subsystem's numbers meet:
 ## How it is tested
 
 - **Blind, against measurements.** The prediction and its pass limits are pushed to GitHub before the data are read:
-  27 hits, 18 partials and 29 misses on a 1:5 scale suspension model, 52 wind-tunnel wings, three laboratory radiators
-  and four cars' logged runs.
+  27 hits, 18 partials and 30 misses on a 1:5 scale suspension model, 52 wind-tunnel wings, three laboratory radiators,
+  a radiator on a team's bench and four cars' logged runs.
   Three of the cars' runs missed. On the fourth, the battery was a partial and the motor a hit. Counted separately, a brake-disc test passed and a circuit-board chart test missed.
   One more, against a team's own load calculator, mostly missed; it is published once the team approves the text.
 - **Against established tools.** Suspension angles within 0.00003° of Adams View and link forces within 0.0009 N. This
@@ -208,6 +206,9 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
   rotor, pad and IR sensor details for a rotor temperature prediction registered before the team's session
   ([registration](fsae_suspension/benchmarks/team_brake_rotor/REGISTRATION.md)).
 - Ignacio Herrera Luna (Head of Powertrain), Cordoba Racing Team, shared the team's radiator and cooling design point, and his question led to the radiator design check ([case study](docs/case-studies/cordoba-radiator-design-check.md)).
+- Rubén Abad Tarifa (Head of Aerodynamics & Thermal Management), UMA Racing Team (Universidad de Málaga), shared his team’s radiator
+  bench test for a blind test: KinematiK made its prediction before seeing the result. The miss led to KinematiK’s method that
+  starts from measured points instead of the radiator’s size ([case study](docs/case-studies/uma-radiator-bench-miss.md)).
 - Mason Kramer (Thermal Systems Lead), Purdue Electric Racing, explained how his team models an air-cooled battery, including the full fan curve and air that bypasses the cells, which helped shape KinematiK's battery airflow model.
 - Maximous Masih (Electronics Enclosures Lead), Purdue Electric Racing, explained how his team checks the cooling of its electronics, and introduced Mason Kramer.
 - Marcos Alberto di Moisé (co-founder of Arts & Métiers Racing Team, former Head of Vehicle Dynamics at Cheetah

@@ -143,11 +143,14 @@
    "registration": [
     "REGISTRATION.md"
    ],
-   "results": [],
-   "status": "withheld",
-   "verdict": "the team's result is in; published once the team approves the text",
-   "source": "a student motorcycle racing team's bench test",
-   "private_files": "team data and the full registration, held privately until the team agrees in writing",
+   "results": [
+    "RESULTS.md",
+    "docs/case-studies/uma-radiator-bench-miss.md"
+   ],
+   "status": "scored",
+   "verdict": "miss: 1.35 to 2.7 times the measured heat, from the radiator's size alone",
+   "source": "UMA Racing Team's bench test",
+   "private_files": "team data and the full registration, kept private; only the figures the team approved are published",
    "scored_by": "author"
   },
   {
