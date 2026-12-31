@@ -151,7 +151,7 @@
    "verdict": "miss: 1.35 to 2.7 times the measured heat, from the radiator's size alone",
    "source": "UMA Racing Team's bench test",
    "private_files": "team data and the full registration, kept private; only the figures the team approved are published",
-   "scored_by": "author"
+   "scored_by": "author; the comparison made by the team, from its own measurements"
   },
   {
    "id": "team_radiator_car",

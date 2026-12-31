@@ -38,7 +38,7 @@ same commit. The verdicts stand as registered, misses included.
 **Check it yourself.** [BLIND_TESTS.md](../BLIND_TESTS.md) lists the 24 tests registered in their own folders,
 including those waiting for data and those that could not be scored. Older tests whose limits were set before the
 run are in [BENCHMARK.md](../BENCHMARK.md) and not yet in that list. How the next ones are chosen, so the choice can't be
-steered either: [docs/TEST_SELECTION.md](../docs/TEST_SELECTION.md). Every test so far was scored by the author. On a full
+steered either: [docs/TEST_SELECTION.md](../docs/TEST_SELECTION.md). Every test so far was scored by the author, one of them from a comparison the team made itself. On a full
 clone, `python fsae_suspension/scripts/verify_blind_tests.py`
 checks each one against the git history. It confirms that the registration commit came before the results, that
 every claimed checksum matches the file as registered, and that nothing registered changed afterwards, apart from

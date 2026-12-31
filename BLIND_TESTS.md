@@ -10,7 +10,7 @@ a full clone to check every line below against the git history.
 fix. *Checksums*: every sha256 the registration claims matches the file as registered. *Frozen*: nothing the
 registration committed has changed since, except listed amendments. Commit dates are shown but are set by the
 author; GitHub's own push times, where shown, are an independent clock. 'Scored by' says who scored each test:
-so far the author, every time.
+so far the author, every time. For one of them the team made the comparison itself.
 
 | Test | Domain | Status | Verdict | Registered | Results | Check | Scored by |
 |---|---|---|---|---|---|---|---|
@@ -22,7 +22,7 @@ so far the author, every time.
 | [Wing lift-curve slope, 28 plan forms](fsae_suspension/benchmarks/published_naca_tn2445) | Aerodynamics | scored | 6 hits, 9 partials, 13 misses | `7c8688b` 2026-12-19 21:45 | `942ea07` 2026-12-19 23:20 | ok | author |
 | [Wing lift-curve slope, seven high-aspect-ratio wings, A/B](fsae_suspension/benchmarks/published_naca_tn1270) | Aerodynamics | scored | default 4 hits, 3 partials; with the section-slope correction 7 hits, not judged better | `d57f1e7` 2026-12-19 23:53 | `0f89832` 2026-12-19 23:56 | ok | author |
 | [Coolant temperature on track](fsae_suspension/benchmarks/team_cooling_trace) | Cooling | scored | 2 misses | `200cff6` 2026-12-14 09:33 | `91aebf7` 2026-12-15 00:04 | ok | author; the comparison checked by the team (Echo Newbery, University of Nottingham Racing) |
-| [Radiator heat on a team's bench](fsae_suspension/benchmarks/team_radiator_bench) | Cooling | scored | miss: 1.35 to 2.7 times the measured heat, from the radiator's size alone | `4dc3e8d` 2026-12-24 14:27 | `96bce69` 2026-12-30 16:52 | ok | author |
+| [Radiator heat on a team's bench](fsae_suspension/benchmarks/team_radiator_bench) | Cooling | scored | miss: 1.35 to 2.7 times the measured heat, from the radiator's size alone | `4dc3e8d` 2026-12-24 14:27 | `96bce69` 2026-12-30 16:52 | ok | author; the comparison made by the team, from its own measurements |
 | [Radiator heat on a team's car](fsae_suspension/benchmarks/team_radiator_car) | Cooling | waiting for data | waiting for the team's test | `2d1217c` 2026-12-24 20:40 |  | ok | author |
 | [Standing-start 75 m times, three gearings](fsae_suspension/benchmarks/published_waikato_accel) | Vehicle dynamics | scored | 3 misses, order of the gearings right | `0e383a3` 2026-12-18 00:54 | `caa2f58` 2026-12-18 01:16 | ok | author |
 | [Standing start, speed against time (EV)](fsae_suspension/benchmarks/published_polito_sc18_accel) | Vehicle dynamics | scored | 4 misses | `36ce4cf` 2026-12-18 01:16 | `a20d51e` 2026-12-18 01:21 | ok | author |
@@ -56,7 +56,7 @@ so far the author, every time.
 - **Wing lift-curve slope, 28 plan forms** (Purser and Spearman, NACA TN 2445, 1951): 4 checksums verified.
 - **Wing lift-curve slope, seven high-aspect-ratio wings, A/B** (Neely et al., NACA TN 1270, 1947): 5 checksums verified.
 - **Coolant temperature on track** (a team's logged run (University of Nottingham Racing)): 0 checksums verified; 4 for files held privately (team data and the full registration, held privately until the team agrees in writing), verifiable only with those files; results edited in 2 later commits: 3610c38, 76a627d.
-- **Radiator heat on a team's bench** (UMA Racing Team's bench test): 0 checksums verified; 3 for files held privately (team data and the full registration, kept private; only the figures the team approved are published), verifiable only with those files; results edited in 1 later commit: 8591c84.
+- **Radiator heat on a team's bench** (UMA Racing Team's bench test): 0 checksums verified; 3 for files held privately (team data and the full registration, kept private; only the figures the team approved are published), verifiable only with those files; results edited in 2 later commits: 38e87d6, c72822d.
 - **Radiator heat on a team's car** (a Canadian student team's car test): 0 checksums verified; 4 for files held privately (team data and the full registration, held privately until the team agrees in writing), verifiable only with those files.
 - **Standing-start 75 m times, three gearings** (Piebenga, Waikato W-FS-18, 2021): 1 checksum verified; results edited in 1 later commit: adc9241.
 - **Standing start, speed against time (EV)** (Marongiu, Squadra Corse PoliTo SC18): 1 checksum verified.

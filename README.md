@@ -65,7 +65,9 @@ Registered on GitHub before the teams' results were seen. The comparison follows
 - **How it is tested.** Predictions go on GitHub before the measurements are read: 27 hits, 18 partials and 30 misses
   so far, all published. The six Formula Student teams named [above](#what-it-has-found-on-real-cars) shared data for
   checks or blind tests.
-- **Where it stops.** Every test so far was scored by the author, and the suspension has not been checked against an
+- **How it was thought through.** [Handwritten notes](docs/hand-notes/README.md): 6 pages of blueprints from June 2026 and 36 pages of
+  derivations, mistakes included. The page also says how KinematiK was made and how to check it.
+- **Where it stops.** Every test so far was scored by the author, one of them from a comparison the team made itself, and the suspension has not been checked against an
   instrumented car or a K&C rig ([Known limitations](#known-limitations)).
 
 **Checking the claims?** Start with [BLIND_TESTS.md](BLIND_TESTS.md), then [docs/EVIDENCE.md](docs/EVIDENCE.md): what matched,
@@ -96,7 +98,7 @@ Integration tools, where every subsystem's numbers meet:
   shows the equations are solved right, not that they describe a real car.
 - **Check it yourself.** [BLIND_TESTS.md](BLIND_TESTS.md) lists all 31 registered tests, including the ones still waiting,
   and `python fsae_suspension/scripts/verify_blind_tests.py` checks each against the git history on a full clone. Every
-  test so far was scored by the author. You can change that: the radiator and temperature-from-a-log panels compare a
+  test so far was scored by the author, one of them from a comparison the team made itself. You can change that: the radiator and temperature-from-a-log panels compare a
   prediction with your own measurement and give a text to share that holds only the error.
 
 ## How far to trust each part

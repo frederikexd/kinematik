@@ -6,7 +6,8 @@ The prediction was 1.35 to 2.7 times the measured heat. The full story, in the t
 Published with the team's written consent, 2026-12-30. The team approved the case study and its figures; the notes on scoring below are
 the author's.
 
-**How it was scored.** By the author. The point that decides, the hottest inlet, is past the 35 % limit at 1 m/s and at 2 m/s, and
+**How it was scored.** The team compared the prediction with its own measurements and worked out the 1.35 to 2.7 times. The author
+then applied the registered limits. The point that decides, the hottest inlet, is past the 35 % limit at 1 m/s and at 2 m/s, and
 the measured air speed lay between them, so it is a miss at any reading.
 
 **One registered rule was not met.** The air speed had to be settled before the measured heat was received, and both came together.
