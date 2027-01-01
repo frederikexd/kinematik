@@ -236,6 +236,13 @@ def test_upload_via_mock_service_returns_id_and_link(tmp_path, monkeypatch):
     monkeypatch.setattr(gh, "MediaFileUpload",
                         lambda *a, **k: object())
 
+    # Pin today's date so the expected year folder doesn't go stale every January.
+    class _FixedDate(dx._dt.date):
+        @classmethod
+        def today(cls):
+            return cls(2026, 7, 1)
+    monkeypatch.setattr(dx._dt, "date", _FixedDate)
+
     r = dx.export_report(str(pdf), "front-upright.pdf", team="Suspension",
                          read_credential=lambda n: "{}")
     assert r.ok is True
