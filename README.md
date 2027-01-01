@@ -216,7 +216,7 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
 - Marcos Alberto di Moisé (co-founder of Arts & Métiers Racing Team, former Head of Vehicle Dynamics at Cheetah
   Racing FSAE, and Formula Student design judge) suggested ISO 7401-style step steer and sine sweep analysis with K&C
   inputs, and his review of the compliance model led to the braking-in-a-turn model with toe compliance at each wheel.
-- Jack Chester, MEng ACGI AMIMechE, Technical Manager at Procter & Chester (Measurements) Ltd (PCM), reviewed the
+- Jack Chester, MEng ACGI AMIMechE, Technical Director at Procter & Chester (Measurements) Ltd (PCM), reviewed the
   measurement side of an earlier draft of the methodology paper, and his review shaped the gauged-link design module
   ([PCM Formula Student support](https://www.pcm-uk.com/about/formula-student)).
 - Kyle Streuter (PFC Brakes) suggested the effusivity-based heat split between rotor and pads, the parked-rotor
