@@ -23,14 +23,14 @@ open source ([AGPL-3.0](#license))
 Rather send your files? **[Run a check with KinematiK](docs/RUN_A_CHECK.md)**: what to send for each check, what
 comes back, and how your files are handled.
 
-**Contents:** [What it found on real cars](#what-it-has-found-on-real-cars) ·
+**Contents:** [What it found with real teams](#what-it-has-found-with-real-teams) ·
 [Predicted, waiting](#predicted-waiting-for-measurements) · [In 30 seconds](#in-30-seconds) ·
 [Screenshots](#screenshots) · [How it is tested](#how-it-is-tested) · [How far to trust each part](#how-far-to-trust-each-part) ·
 [Run it locally](#run-it-locally) · [Check a board offline](#check-a-board-offline) ·
 [Known limitations](#known-limitations) · [Acknowledgments](#acknowledgments) · [Contributing](#contributing) ·
 [License](#license)
 
-## What it has found on real cars
+## What it has found with real teams
 
 - **Calvin Racing.** Checked the team's PE3 ECU tune against three harness wiring tables before power-up. Every wired
   pin matched; it flagged a fan relay whose coil was fed through another relay's output, which the team plans to move
@@ -42,6 +42,10 @@ comes back, and how your files are handled.
   before the log was seen, missed: a peak of 28.8 °C predicted against 17.1 °C logged. The miss showed less heat
   reaching the coolant and a stronger radiator than modelled ([case
   study](docs/case-studies/uon-cooling-blind-miss.md)).
+- **UMA Racing Team (Universidad de Málaga).** A blind prediction of the heat its radiator gave off on the team's own
+  bench, made before the result was seen, missed: from the radiator's size alone, KinematiK predicted 1.35 to 2.7 times
+  the measured heat. The miss changed the method, which now starts from measured points. A bench test, not on the car
+  ([case study](docs/case-studies/uma-radiator-bench-miss.md)).
 - **Cordoba Racing Team.** Checked from its core size whether a radiator with no supplier rating could reject a 32 kW
   target: probably not at the design point (about 23 to 24 kW), with the air flow through the core the largest
   uncertainty. A design check before the build, not a validation
@@ -63,7 +67,7 @@ Registered on GitHub before the teams' results were seen. The comparison follows
 - **What it is.** A free, open-source design checker for Formula Student cars: suspension, aero, brakes, cooling,
   accumulator, chassis, wiring and circuit boards, run before parts are made.
 - **How it is tested.** Predictions go on GitHub before the measurements are read: 27 hits, 18 partials and 30 misses
-  so far, all published. The six Formula Student teams named [above](#what-it-has-found-on-real-cars) shared data for
+  so far, all published. The seven Formula Student teams named [above](#what-it-has-found-with-real-teams) shared data for
   checks or blind tests.
 - **How it was thought through.** [Handwritten notes](docs/hand-notes/README.md): 6 pages of blueprints from June 2026 and 36 pages of
   derivations, mistakes included. The page also says how KinematiK was made and how to check it.
