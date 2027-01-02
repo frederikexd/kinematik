@@ -67,7 +67,7 @@ Registered on GitHub before the teams' results were seen. The comparison follows
 - **What it is.** A free, open-source design checker for Formula Student cars: suspension, aero, brakes, cooling,
   accumulator, chassis, wiring and circuit boards, run before parts are made.
 - **How it is tested.** Predictions go on GitHub before the measurements are read: 27 hits, 18 partials and 30 misses
-  so far, all published. The seven student teams named [above](#what-it-has-found-with-real-teams) shared data for
+  so far, all published. The seven student teams named above shared data for
   checks or blind tests.
 - **How it was thought through.** [Handwritten notes](docs/hand-notes/README.md): 6 pages of blueprints from June 2026 and 36 pages of
   derivations, mistakes included. The page also says how KinematiK was made and how to check it.
@@ -175,8 +175,9 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
 
 - **It does not replace testing.** KinematiK checks designs before there is a car. Treat every number as a starting point
   for your own test day.
-- **Not compared with a measured car's suspension** or a K&C rig. The blind tests on whole cars (one logged coolant run,
-  two cars' acceleration runs) all missed. The other measured comparisons are parts (a scale model, wings, radiators,
+- **Not compared with a measured car's suspension** or a K&C rig. Of the blind tests on whole cars, three missed (one
+  logged coolant run, two cars' acceleration runs); on a fourth car's log, the motor temperature was a hit and the
+  battery a partial. The other measured comparisons are parts (a scale model, wings, radiators,
   brake discs, a pack) and official event times that were already public, so not blind
   ([ledger](docs/PREDICTION_LEDGER.md)).
 - **Synthetic default tire.** Load your own Magic Formula coefficients for absolute grip numbers.
