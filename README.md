@@ -183,6 +183,8 @@ any FAIL (or WARN with `--fail-on warning`), so it can gate a CI run. KiCad and 
 - **Simple models.** Lap time, load transfer and temperatures give trends, not transients. The aero models see no
   separation or stall. Bolts, tear-out and welds are hand calculations.
 - **Wrong inputs that look believable,** such as a driver left out of the mass, are not caught.
+- **Built for Formula Student cars.** Its radiator method was also tested with a MotoStudent team's bench data, but it
+  has not been checked for motorcycle design as a whole.
 - **One author, not peer reviewed yet.** Industry engineers have reviewed drafts of the manuscript, which is being
   prepared for journal submission. 472 of the 499 numbers in the paper and its supplement are recomputed in CI every week; the other
   27 need CAD files not in the repo.
