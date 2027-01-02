@@ -67,7 +67,7 @@ Registered on GitHub before the teams' results were seen. The comparison follows
 - **What it is.** A free, open-source design checker for Formula Student cars: suspension, aero, brakes, cooling,
   accumulator, chassis, wiring and circuit boards, run before parts are made.
 - **How it is tested.** Predictions go on GitHub before the measurements are read: 27 hits, 18 partials and 30 misses
-  so far, all published. The seven Formula Student teams named [above](#what-it-has-found-with-real-teams) shared data for
+  so far, all published. The seven student teams named [above](#what-it-has-found-with-real-teams) shared data for
   checks or blind tests.
 - **How it was thought through.** [Handwritten notes](docs/hand-notes/README.md): 6 pages of blueprints from June 2026 and 36 pages of
   derivations, mistakes included. The page also says how KinematiK was made and how to check it.
