@@ -23,6 +23,8 @@ only assembles the wheel loads. Steps it adds, which a report should state:
   * braking adds the fore-aft transfer m.a.h/L to the vertical loads and splits the brake force by the brake bias;
     brakes on the upright put it at the contact patch, inboard brakes (or drive) at the wheel centre;
   * lateral force on each tyre = lateral g x its vertical load (equal utilisation);
+  * with a tire trail, each cornering tyre's lateral force also acts that far behind the contact patch centre (the
+    aligning moment), which mostly loads the tie rod. Off (0) unless a trail is given;
   * static camber and toe, when asked for, are built in by turning the wheel about the ball joints.
 
 Axes: SAE corner axes of the right-hand corner (x rearward, y outboard, z up), mm, N.
@@ -50,6 +52,23 @@ UNIT_CASES = {
     "Fx_rear_cp": ("Braking, brakes on upright", lp.WheelLoad(Fx=1000.0)),
     "Fx_rear_wc": ("Braking, inboard brakes / drive", lp.WheelLoad(Fx_wc=1000.0)),
 }
+
+#: Wheel load (N) at which a tire trail is quoted, the published trail there (mm) and how trail grows with load.
+#: Two points for one FSAE tire size (16 x 7.5-10): 54.46 N·m at 2258 N side force and 1046 N load (24.1 mm), and
+#: 3.303 N·m at 245.3 N and 106.5 N (13.5 mm). J. Phys.: Conf. Ser. 1478 (2020) 012032, tables 4 and 5; the paper
+#: does not state the slip angle or pressure.
+TRAIL_REF_LOAD_N = 1046.0
+PUBLISHED_TRAIL_MM = 24.1
+TRAIL_LOAD_EXPONENT = 0.255
+
+
+def tire_trail_mm(Fz_N: float, trail_ref_mm: float = PUBLISHED_TRAIL_MM) -> float:
+    """Distance (mm) the lateral force acts behind the contact patch centre at a wheel load of Fz_N (N).
+
+    ``trail_ref_mm`` is the trail at TRAIL_REF_LOAD_N; it grows with load through the two published points. It does
+    not fall off near the grip limit, as a real tire's does, so past that point it overstates the moment.
+    """
+    return trail_ref_mm * (max(Fz_N, 0.0) / TRAIL_REF_LOAD_N) ** TRAIL_LOAD_EXPONENT
 
 
 def _rot(v, axis, ang_deg, about):
@@ -85,8 +104,9 @@ def unit_table(kin) -> dict:
     """Table 1: axial force (N, + tension) in each link per 1 kN at the tyre, statics at ride height.
 
     Returns {case: {link: N}} for the cases in UNIT_CASES, plus "_model" (the solver's load-path model: "two-force",
-    or "wishbone-pushrod" when the pushrod sits on a wishbone and that wishbone's legs share an indeterminate split)
-    and "_residual_N" (the worst equilibrium residual, N).
+    or "wishbone-pushrod" when the pushrod sits on a wishbone and that wishbone's legs share an indeterminate split),
+    "_Mz_N_per_Nm" ({link: N per N·m of aligning moment about +z}) and "_residual_N" (the worst equilibrium
+    residual, N).
     """
     s = kin.solve_at_travel(0.0)
     out, worst, model = {}, 0.0, "two-force"
@@ -95,22 +115,25 @@ def unit_table(kin) -> dict:
         out[name] = {m: float(mf.forces[m]) for m in LINKS if m in mf.forces}
         worst = max(worst, float(mf.residual))
         model = mf.model
+    mf = lp.solve_member_forces(kin, s, lp.WheelLoad(Mz=1000.0))
+    out["_Mz_N_per_Nm"] = {m: float(mf.forces[m]) for m in LINKS if m in mf.forces}
     out["_model"] = model
     out["_residual_N"] = worst
     return out
 
 
 def link_forces_N(table: dict, Fz_N: float, Fy_inboard_N: float = 0.0, Fx_cp_N: float = 0.0,
-                  Fx_wc_N: float = 0.0) -> dict:
+                  Fx_wc_N: float = 0.0, Mz_Nm: float = 0.0) -> dict:
     """Axial force (N, + tension) in each link for a wheel load built from Table 1 by superposition.
 
     Fz_N up, Fy_inboard_N toward the centreline, Fx_cp_N rearward at the contact patch (brakes on the upright),
-    Fx_wc_N rearward at the wheel centre (inboard brakes; negative for drive). Statics at a fixed position are linear,
-    so this equals solving the combined load directly.
+    Fx_wc_N rearward at the wheel centre (inboard brakes; negative for drive), Mz_Nm the aligning moment about +z
+    (negative on an outer wheel). Statics at a fixed position are linear, so this equals solving the combined load
+    directly.
     """
     links = table["Fz_up"].keys()
     return {m: (table["Fz_up"][m] * Fz_N + table["Fy_inboard"][m] * Fy_inboard_N + table["Fx_rear_cp"][m] * Fx_cp_N
-                + table["Fx_rear_wc"][m] * Fx_wc_N) / 1000.0 for m in links}
+                + table["Fx_rear_wc"][m] * Fx_wc_N) / 1000.0 + table["_Mz_N_per_Nm"][m] * Mz_Nm for m in links}
 
 
 def aero_N_per_kg(table: dict) -> dict:
@@ -136,6 +159,7 @@ class CarInputs:
 
     roll_mode: "springs" (spring_rate_* at the damper through each corner's motion ratio, plus arb_*), or "split"
     (roll_split_front = front share of the roll stiffness, 0-1). Only the front/rear ratio sets the steady transfer.
+    tire_trail_mm is the trail at TRAIL_REF_LOAD_N (mm); 0 leaves the aligning moment out.
     """
     mass_kg: float
     cg_height_mm: float
@@ -152,6 +176,7 @@ class CarInputs:
     arb_front: float = 0.0
     arb_rear: float = 0.0
     roll_split_front: float = 0.5
+    tire_trail_mm: float = 0.0
 
 
 def static_wheel_load_N(car: CarInputs, axle: str) -> float:
@@ -188,7 +213,8 @@ def per_g_table(tables: dict, car: CarInputs, front_kin, rear_kin, g_levels=(0.5
     """Table 2: link forces (N, + tension) at steady lateral and braking g for the right-hand corner of each axle.
 
     tables: {"front": unit_table(front), "rear": unit_table(rear)}. Returns {axle: [row, ...]}, each row
-    {"case", "g", "Fz_N", "Fy_inboard_N", "Fx_N", "links": {link: N}, "delta": {link: N change from static}}.
+    {"case", "g", "Fz_N", "Fy_inboard_N", "Fx_N", "Mz_Nm", "links": {link: N}, "delta": {link: N change from static}}.
+    The aligning moment Mz = -Fy_inboard x trail turns each wheel back out of its slip; 0 without a tire trail.
     Lateral rows: the outer wheel in a left turn (force inboard) and the inner wheel in a right turn (force outboard).
     Braking rows: fore-aft transfer added, brake force split by bias, at the contact patch or (inboard) wheel centre.
     """
@@ -198,23 +224,25 @@ def per_g_table(tables: dict, car: CarInputs, front_kin, rear_kin, g_levels=(0.5
         tab = tables[axle]
         fz0 = static_wheel_load_N(car, axle)
         base = link_forces_N(tab, fz0)
-        rows = [{"case": "static", "g": 0.0, "Fz_N": fz0, "Fy_inboard_N": 0.0, "Fx_N": 0.0, "links": base}]
+        rows = [{"case": "static", "g": 0.0, "Fz_N": fz0, "Fy_inboard_N": 0.0, "Fx_N": 0.0, "Mz_Nm": 0.0,
+                 "links": base}]
         inboard = car.front_brakes_inboard if axle == "front" else car.rear_brakes_inboard
         share = car.brake_bias_front if axle == "front" else 1.0 - car.brake_bias_front
         for g in g_levels:
             loads, _ = veh.lateral_load_transfer(g)
             fz_out = loads.fr if axle == "front" else loads.rr
             fz_in = loads.fl if axle == "front" else loads.rl
-            rows.append({"case": "lateral, outer (left turn)", "g": g, "Fz_N": fz_out, "Fy_inboard_N": g * fz_out,
-                         "Fx_N": 0.0, "links": link_forces_N(tab, fz_out, g * fz_out)})
-            rows.append({"case": "lateral, inner (right turn)", "g": g, "Fz_N": fz_in, "Fy_inboard_N": -g * fz_in,
-                         "Fx_N": 0.0, "links": link_forces_N(tab, fz_in, -g * fz_in)})
+            for name, fz, fy in (("lateral, outer (left turn)", fz_out, g * fz_out),
+                                 ("lateral, inner (right turn)", fz_in, -g * fz_in)):
+                mz = -fy * tire_trail_mm(fz, car.tire_trail_mm) / 1000.0
+                rows.append({"case": name, "g": g, "Fz_N": fz, "Fy_inboard_N": fy, "Fx_N": 0.0, "Mz_Nm": mz,
+                             "links": link_forces_N(tab, fz, fy, Mz_Nm=mz)})
             dW, _ = veh.longitudinal_load_transfer(g)
             fz_b = fz0 + (dW / 2.0 if axle == "front" else -dW / 2.0)
             fx = share * car.mass_kg * g * G / 2.0
             links = (link_forces_N(tab, fz_b, Fx_wc_N=fx) if inboard else link_forces_N(tab, fz_b, Fx_cp_N=fx))
             rows.append({"case": "braking" + (" (inboard brakes)" if inboard else ""), "g": g, "Fz_N": fz_b,
-                         "Fy_inboard_N": 0.0, "Fx_N": fx, "links": links})
+                         "Fy_inboard_N": 0.0, "Fx_N": fx, "Mz_Nm": 0.0, "links": links})
         for r in rows:
             r["delta"] = {m: r["links"][m] - base[m] for m in base}
         out[axle] = rows
@@ -255,7 +283,7 @@ def equilibrium_imbalance(kin, wl) -> float:
     cp, wc = np.asarray(s.contact_patch, float), np.asarray(s.wheel_center, float)
     fa, fw = np.array([wl.Fx, wl.Fy, wl.Fz]), np.array([wl.Fx_wc, 0.0, 0.0])
     F += fa + fw
-    M += np.cross(cp, fa) + np.cross(wc, fw)
+    M += np.cross(cp, fa) + np.cross(wc, fw) + np.array([0.0, 0.0, wl.Mz])
     return float(max(np.abs(F).max(), np.abs(M).max() / 1000.0))
 
 

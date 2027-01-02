@@ -101,6 +101,39 @@ def test_per_g_rows_follow_the_load_transfer(corner):
     assert rb["links"] == pytest.approx(ll.link_forces_N(tab, rb["Fz_N"], Fx_wc_N=rb["Fx_N"]))
 
 
+def test_the_trail_goes_through_both_published_points():
+    """54.46 N·m at 2258 N and 1046 N load; 3.303 N·m at 245.3 N and 106.52 N load (J. Phys. Conf. Ser. 1478 012032)."""
+    assert ll.tire_trail_mm(1046.0) == pytest.approx(54.46 / 2258.0 * 1000.0, rel=0.002)
+    assert ll.tire_trail_mm(106.52) == pytest.approx(3.303 / 245.3 * 1000.0, rel=0.005)
+    assert ll.tire_trail_mm(1046.0, 30.0) == pytest.approx(30.0)
+    assert ll.tire_trail_mm(-50.0) == 0.0                                          # a lifted wheel has none
+    assert ll.tire_trail_mm(700.0, 0.0) == 0.0
+
+
+def test_cornering_rows_carry_the_aligning_moment(corner):
+    kin, tab = corner
+    tables = {"front": tab, "rear": tab}
+    off = ll.per_g_table(tables, _car(), kin, kin, (1.2,))
+    on = ll.per_g_table(tables, _car(tire_trail_mm=24.1), kin, kin, (1.2,))
+    s = kin.solve_at_travel(0.0)
+    for axle in ("front", "rear"):
+        for a, b in zip(off[axle], on[axle], strict=True):
+            assert a["Mz_Nm"] == 0.0
+            if not b["case"].startswith("lateral"):
+                assert b["Mz_Nm"] == 0.0 and b["links"] == pytest.approx(a["links"])
+                continue
+            # the same as a direct solve with the lateral force moved rearward by the trail
+            t = ll.tire_trail_mm(b["Fz_N"])
+            assert b["Mz_Nm"] == pytest.approx(-b["Fy_inboard_N"] * t / 1000.0)
+            wl = lp.WheelLoad(Fz=b["Fz_N"], Fy=-b["Fy_inboard_N"], Mz=b["Mz_Nm"] * 1000.0)
+            direct = lp.solve_member_forces(kin, s, wl).forces
+            assert b["links"] == pytest.approx({m: direct[m] for m in b["links"]}, abs=1e-6)
+            assert ll.equilibrium_imbalance(kin, wl) < 1e-6                        # balanced with the moment included
+            assert abs(b["links"]["TR"]) > abs(a["links"]["TR"])                   # adds to the caster trail
+    out = next(r for r in on["front"] if "outer" in r["case"])
+    assert out["Mz_Nm"] < 0.0                                                      # turns an outer wheel out of the corner
+
+
 def test_roll_modes_and_transfer_bookkeeping(corner):
     kin, _tab = corner
     split = ll.vehicle(_car(roll_mode="split", roll_split_front=0.6), kin, kin)
@@ -151,6 +184,11 @@ def test_panel_draws_both_tables_checks_and_a_checksum(mode):
     assert any("Rear corner tab" in i.value for i in at.info)  # the rear reuses the front corner here
     at.toggle(key="ll_delta").set_value(True).run()
     assert not at.exception
+    assert at.number_input(key="ll_trail").value == 24.0
+    tr = [float(at.dataframe[2].value["TR"].iloc[1])]
+    at.number_input(key="ll_trail").set_value(0.0).run()
+    assert not at.exception
+    assert abs(tr[0]) > abs(float(at.dataframe[2].value["TR"].iloc[1]))        # the panel's trail reaches the table
 
 
 def test_g_levels_are_parsed_forgivingly():

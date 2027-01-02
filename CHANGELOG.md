@@ -3,6 +3,12 @@
 
 ## Unreleased
 
+**Link loads: cornering now includes the tire's aligning moment, so tie rod forces go up.** A tire's side force acts a little
+behind the middle of its contact patch. The Link loads panel left that out of Table 2, which made the tie rod force in corners
+too low. It now has a tire trail input, 24 mm by default, from one published paper on a 16 x 7.5-10 tire. It is the least certain
+number in a corner, so use your own tire data if you have it. Table 1 and the braking rows don't change, and 0 gives the old
+numbers.
+
 **Six screens now use the suspension you drew.** GhostTopology, KinematiK Stochastic, MorphMesh, OmniCore, Phantom Envelope and
 SimulForge, and the express lane, ignored the points from the Kinematics tab and always ran on the default corner. The six
 screens did show "default FSAE front corner", but nothing said why. If you had changed your geometry, their results will change.

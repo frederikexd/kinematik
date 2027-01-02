@@ -68,7 +68,8 @@ def _table2_frame(rows, links, delta):
 
     out = []
     for r in rows:
-        row = {"Case": r["case"], "g": r["g"], "Tyre Fz (N)": round(r["Fz_N"])}
+        row = {"Case": r["case"], "g": r["g"], "Tyre Fz (N)": round(r["Fz_N"]),
+               "Aligning moment (N·m)": round(r["Mz_Nm"], 1)}
         src = r["delta"] if delta else r["links"]
         for m in links:
             if m in src:
@@ -138,14 +139,21 @@ def render(front_kin, rear_kin, vp, rear_is_own: bool = True):
         bias = b3.number_input("Brake bias, front share (0-1)", 0.3, 0.9, 0.6, 0.01, key="ll_bias")
         g_text = b4.text_input("g levels", "0.5, 1.0, 1.5", key="ll_g",
                                help="Used for both cornering and braking.")
-        d1, d2 = st.columns(2)
+        d1, d2, d3 = st.columns(3)
         f_in = d1.checkbox("Front brakes inboard", False, key="ll_fin")
         r_in = d2.checkbox("Rear brakes inboard", False, key="ll_rin")
+        trail = d3.number_input("Tire trail at 1,046 N (mm)", 0.0, 60.0, float(round(ll.PUBLISHED_TRAIL_MM)), 1.0,
+                                key="ll_trail",
+                                help="How far behind the contact patch centre the cornering force acts. It mostly "
+                                     "loads the tie rod. 24 mm is from one published paper on a 16 x 7.5-10 tire, "
+                                     "and it grows with wheel load. Use your own tire data if you have it; 0 leaves "
+                                     "it out, as versions before this one did.")
         mode = st.radio("Roll stiffness", list(_ROLL_MODES), format_func=_ROLL_MODES.get, key="ll_roll",
                         horizontal=False)
         car = ll.CarInputs(mass_kg=mass, cg_height_mm=cg, wheelbase_mm=wb, track_front_mm=tf, track_rear_mm=tr,
                            weight_dist_front=wd, brake_bias_front=bias, front_brakes_inboard=f_in,
-                           rear_brakes_inboard=r_in, roll_mode="split" if mode == "split" else "springs")
+                           rear_brakes_inboard=r_in, roll_mode="split" if mode == "split" else "springs",
+                           tire_trail_mm=trail)
         mr = {a: float(kins[a].motion_ratio()) for a in kins}
         if mode == "springs":
             e1, e2, e3, e4 = st.columns(4)
@@ -184,7 +192,9 @@ def render(front_kin, rear_kin, vp, rear_is_own: bool = True):
                   + (", change from static" if delta else ""))
             st.dataframe(_table2_frame(t2[axle], links, delta), hide_index=True, width='stretch')
         st.caption("Lateral: outer wheel in a left turn (force inboard), inner wheel in a right turn (force outboard), "
-                   "each tyre's lateral force = g × its load. Braking: fore-aft transfer m·a·h/L added, brake force "
+                   "each tyre's lateral force = g × its load, acting the tire trail behind the contact patch centre. "
+                   "The tie rod depends strongly on that trail, so treat it as the least certain link in a corner. "
+                   "Near the grip limit a real tire's trail shrinks, which this leaves out. Braking: fore-aft transfer m·a·h/L added, brake force "
                    "split by the bias, at the contact patch (brakes on the upright) or wheel centre (inboard). "
                    "Steady state only; add the aero column of Table 1 for downforce.")
 
